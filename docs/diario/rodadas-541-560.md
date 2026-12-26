@@ -122,3 +122,10 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; o somali é, com o turcomeno, o que mais precisa de revisão.
 - **Commit:** "Textos em maltês e somali".
+
+### Rodada 557 — Textos em xhosa e zulu
+
+- **Escritos:** xhosa e zulu. São 52 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos. Onde deu, o número vai depois de "Palavra:", para não mudar o começo da palavra.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; precisam de revisão, como o somali e o turcomeno.
+- **Commit:** "Textos em xhosa e zulu".

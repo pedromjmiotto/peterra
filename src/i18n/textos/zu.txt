@@ -1,0 +1,636 @@
+@1
+Idatha iyalayisha…
+Idatha yemephu ayikwazanga ukulayishwa.
+Inqubekelaphambili ayikwazanga ukulondolozwa kule divayisi. Khulula isikhala noma uthekelise inqubekelaphambili kumasethingi.
+Zama futhi
+Isilwane sesizwe
+Ukudla kwendabuko
+Khetha indlela yokudlala
+Dlala
+Thepha
+Thayipha
+Emuva
+Siyakwamukela ku-PeTerra!
+Funda imephu yomhlaba ngokudlala.
+Thepha leli zwe: {0}
+Okulapha
+Qhubeka
+Yeqa
+Ubani igama lakho?
+Igama lilondolozwa namarekhodi kule divayisi.
+Londoloza
+@2
+Thayipha igama.
+Lelo gama selikhona.
+Abasebenzisi
+udlala manje
+Umkhawulo wabasebenzisi abangu-5 ufinyelelwe.
+Engeza umsebenzisi
+Imiphumela engu-10 ehamba phambili
+Thepha
+Thayipha
+Umjaho nesikhathi
+Konke
+Ayikho imiphumela okwamanje kule ndlela.
+Alikho igama
+Umdlali
+Irekhodi
+Amazwe aseYurophu
+Amazwe aseMelika
+Izifundazwe zase-USA
+Khetha isifunda noma izwekazi lonke
+Umhlaba wonke
+@3
+izwekazi lonke
+Umhlaba wonke
+IMelika
+IYurophu
+I-Afrika
+I-Asia
+I-Oceania
+I-Antarctica
+INingizimu Melika
+IMelika Ephakathi (neCaribbean)
+INyakatho Melika
+INtshonalanga Yurophu
+IMpumalanga Yurophu
+I-Afrika (maphakathi kuya enyakatho)
+I-Afrika (maphakathi kuya eningizimu)
+I-Asia Ephakathi
+IMpumalanga Asia
+INingizimu Asia
+INingizimu-mpumalanga Asia
+INtshonalanga Asia
+@4
+Yazi kahle i-USA
+Yazi kahle iMelika
+Yazi kahle iYurophu
+Yazi kahle i-Afrika
+Yazi kahle i-Asia
+Yazi kahle i-Oceania
+Khetha izwe. Umbala ukhombisa ukuthi wazi kangakanani: mpunga akukaqalwa, phuzi ngokwengxenye, luhlaza ngokuphelele.
+Izinhlokodolobha: {0}
+Ikhwizi: {0}
+Ikhwizi yamadolobha
+Phendula kahle okungenani u-80% wekhwizi yaleli zwe ({0}) ukuze uvule amadolobha. Kubalwa le khwizi kuphela, hhayi eyezinhlokodolobha.
+Izimpendulo ezilungile ezisadingeka: {0}.
+Kukhiyiwe: {0}. Phendula kahle okungenani u-80% wekhwizi yezifunda ukuze uvule amadolobha.
+Alikho okwamanje izwe elinamadolobha avuliwe kuleli zwekazi. Phendula kahle okungenani u-80% wekhwizi yezifunda ukuze uwavule.
+Ukuze udlale lawa makhwizi, vula indlela enzima kumasethingi.
+Vula manje
+Ngiyezwa
+Iya kukhwizi yezifunda
+Amakhwizi amaqembu awokuzilolonga kuphela. Ukuze uvule amadolobha, dlala ikhwizi enazo zonke izifunda.
+Ivuleka ngo-80% wezifunda · kusele {0}
+@5
+Amadolobha
+Qhubeka: {0}
+Okusele kuphela
+Setha kabusha inqubekelaphambili yaleli zwe
+Yonke idatha yamakhwizi aleli zwe izosulwa unomphela: {0}.
+Iqembu {0}
+Dlala ngamaqembu
+Uqinisekile ukuthi ufuna ukusula idatha yakho?
+Sula
+Khansela
+Idatha yamadolobha: GeoNames (CC BY 4.0).
+Amanye amadolobha: © abanikeli be-OpenStreetMap (ODbL).
+Amanye amakhwizi
+Amamephu nemingcele
+Ijografi yemvelo
+Izinhlokodolobha, amafulegi nezifunda
+Amazwe nohulumeni
+Amasiko namaqiniso athakazelisayo
+Umlando
+Umakhelwane ofanayo
+@6
+Indawo elingana kanye
+Inani labantu elifanayo
+Izwe elinendawo ephakeme kunazo zonke
+Icala phakathi kwezinhlokodolobha
+Inhlokodolobha engangeni
+Ingxenye yomhlaba yenhlokodolobha
+Imingcele esendleleni
+Indawo engangeni
+Imali efanayo
+Lingena kangaki
+Elathola inkululeko kuqala
+Izwe ledolobha
+Izwe lesifunda
+Idolobha elinabantu abaningi
+Inhlokodolobha esenyakatho kakhulu
+Ibanga phakathi kwezinhlokodolobha
+Igama ngolimi lwendawo
+I-Equator
+ITropic of Cancer
+ITropic of Capricorn
+@7
+Umugqa waseGreenwich
+Izwe ngomakhelwane balo
+Akuyena umakhelwane
+Inhlokodolobha eseduze
+Omakhelwane
+Yiliphi elikhulu
+Nika amagama kumephu
+Indlela phakathi kwamazwe
+Hlela ngenani labantu
+Hlela ngobukhulu
+Imifula
+Izintaba ezinkulu
+Izingwadule
+Izilwandlekazi nezilwandle
+Izimali
+Izilimi
+Izindawo zezivakashi
+Amachibi
+Uchungechunge lwezintaba
+Izinhlonhlo
+@8
+Amagalufu
+Iziqhingi zeCaribbean
+Iziqhingi zePasifiki
+Iziqhingi zase-Indonesia
+Iziqhingi zaseGreece
+Izintaba-mlilo
+Izintaba-mlilo ezisebenzayo (ziqhume ngo-2025 noma ngo-2026)
+Uhlobo lukahulumeni
+Unyaka wokusungulwa kwezwe
+Unyaka wenkululeko yezwe
+Isizinda se-inthanethi
+Ikhodi yocingo
+Ikhodi ye-ISO yezwe
+Bangaki omakhelwane
+Yiliphi elinendawo enkulu
+Ukuminyana kwabantu
+Yiliphi elisenyakatho kakhudlwana
+Izwekazi lezwe
+Inhlangano yezwe ngalinye
+Amalungu e-European Union
+@9
+Amalungu e-Mercosur
+Amalungu e-OPEC
+Amazwe angenalo ulwandle
+Inkolo enkulu
+Amazwe anomakhelwane abaningi
+Amazwe anezilimi ezimbili ezisemthethweni
+Amazwe anezilimi ezisemthethweni ezingaphezu kwezintathu
+IsiPutukezi njengolimi olusemthethweni
+IsiFulentshi njengolimi olusemthethweni
+Isi-Arabhu njengolimi olusemthethweni
+ISpanishi njengolimi olusemthethweni
+Amazwe anezindawo zesikhathi eziningi
+Intaba ephakeme kunazo zonke yezwe ngalinye
+Indawo ephakeme kunazo zonke yezwekazi ngalinye
+Imisele yemikhumbi
+Ukudla kwendabuko kwezwe ngalinye
+Imizila yezitimela edumile
+Imicingo yolwandle edumile
+Umdlalo wesizwe wezwe ngalinye
+Insimbi yomculo wendabuko yezwe ngalinye
+@10
+Umdanso wendabuko wezwe ngalinye
+Imali yakudala yezwe ngalinye
+Igama lakudala lezwe
+Amazwe ashintshe igama
+Izwe eliphume kwelinye
+Amazwe angasekho
+Indawo edumile yezwe ngalinye
+Ifa Lomhlaba lezwe ngalinye
+Isilwane sesizwe sezwe ngalinye
+Amazwe anomngcele neBrazil
+Amazwe anomngcele neShayina
+Amazwe anomngcele neRussia
+Amazwe anomngcele neNdiya
+Amazwe anomngcele neJalimane
+Thepha amazwe kusukela kwelinabantu abaningi kuya kwelinabantu abambalwa.
+Thepha amazwe kusukela kwelikhulu kunawo wonke kuya kwelincane kunawo wonke.
+Ukulandelana kulungile!
+Cha okwamanje: akulona elilandelayo.
+Le ntaba-mlilo ikuliphi izwe? {0}
+Yiliphi kulawa mazwe elinomngcele nawo womabili? {0} – {1}
+@11
+{0}: yiliphi kulawa mazwe elinobukhulu obuseduze?
+{0}: yiliphi kulawa mazwe elinenani labantu eliseduze?
+Yiliphi kulawa mazwe elinendawo ephakeme kunazo zonke?
+Ukusuka enhlokodolobha yokuqala, eyesibili ikuliphi icala? {0} → {1}
+Enyakatho
+Eningizimu
+Empumalanga
+Entshonalanga
+{0}: iyiphi kulezi zinhlokodolobha engekho kuleli zwekazi?
+Leli dolobha likuziphi izingxenye zomhlaba? {0}
+Enyakatho nasempumalanga
+Enyakatho nasentshonalanga
+Eningizimu nasempumalanga
+Eningizimu nasentshonalanga
+Mingaki imingcele, okungenani, okufanele yeqiwe ngomhlaba phakathi kwalawa mazwe amabili? {0} – {1}
+{0}: iyiphi kulezi zindawo engekho kuleli zwe?
+{0}: yiliphi kulawa mazwe elinemali efanayo?
+Izwe elincane lingena kangaki ebukhulwini belikhulu? {0} – {1}
+Yiliphi kulawa mazwe elathola inkululeko kuqala?
+Yiliphi kulawa madolobha elinabantu abaningi?
+@12
+Iyiphi kulezi zinhlokodolobha esenyakatho kakhulu?
+Lingakanani ibanga ngomugqa oqondile? {0} – {1}
+Yiliphi izwe elibizwa kanje ngolimi lwendawo? {0}
+Thepha izwe okudlula kulo lo mugqa: {0}
+Yiliphi izwe elinomngcele nawo wonke lawa? {0}
+{0}: yiliphi kulawa mazwe elingenamngcele nalo?
+Iyiphi inhlokodolobha eseduze kakhulu nale? {0}
+Thepha izwe eliyilungu: {0}
+Yiliphi kulawa mazwe elinezindawo zesikhathi eziningi?
+{0}: iyiphi intaba ephakeme kunazo zonke?
+{0}: iyiphi indawo ephakeme kunazo zonke?
+{0}: kuyini ukudla kwendabuko?
+{0}: yisiphi isilwane sesizwe?
+{0}: yimuphi umdlalo wesizwe?
+{0}: iyiphi insimbi yomculo wendabuko?
+{0}: yimuphi umdanso wendabuko?
+{0}: yayiyini imali ngaphambi kweyamanje?
+{0}: leli zwe laliphethe liphi igama ngaphambili?
+{0}: leli zwe libizwa ngokuthini manje?
+{0}: liphume kuliphi izwe?
+@13
+Yiliphi kulawa mazwe elingasekho?
+Thepha izwe elinomngcele naleli: {0}
+I-European Union
+Mercosur
+OPEC
+Yiliphi kulawa mazwe elinomngcele namazwe amaningi?
+{0}: ingabe lolu wulimi olusemthethweni? {1}
+{0}: ingabe zikhona izilimi ezimbili ezisemthethweni?
+{0}: ingabe zikhona izilimi ezisemthethweni ezingaphezu kwezintathu?
+{0}: iyiphi inkolo enkulu? (2010)
+UbuKrestu
+Ubu-Islam
+UbuBuddha
+UbuHindu
+UbuJuda
+Izinkolo zendabuko
+Ayikho inkolo
+Yebo
+Cha
+I-European Union
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+I-Arab League
+I-African Union
+I-Commonwealth
+{0}: hlobo luni lukahulumeni?
+Ubukhosi obunomthethosisekelo
+Ubukhosi obuphelele
+IRiphabhulikhi kamongameli
+IRiphabhulikhi enesigamu samandla kamongameli
+IRiphabhulikhi yephalamende
+{0}: izwe lasungulwa ngamuphi unyaka?
+{0}: izwe lathola inkululeko ngamuphi unyaka?
+{0}: siyini isizinda se-inthanethi?
+{0}: linomngcele namazwe amangaki?
+{0}: ithini ikhodi ye-ISO enezinhlamvu ezimbili?
+{0}: likuliphi izwekazi?
+{0}: ithini ikhodi yocingo?
+@15
+{0}: ingabe leli yizwe elingenalo ulwandle?
+Leli zwe likuyiphi kulezi zinhlangano?
+Yimuphi lo mfula?
+Yiziphi lezi zintaba?
+Yiluphi lolu gwadule?
+Yiluphi lolu lwandle noma ulwandlekazi?
+Yiliphi leli chibi?
+Yiziphi lezi zintaba?
+Iyiphi le nhlonhlo?
+Iyiphi le galufu?
+Yisiphi lesi siqhingi seCaribbean?
+Yisiphi lesi siqhingi sePasifiki?
+Yisiphi lesi siqhingi sase-Indonesia?
+Yisiphi lesi siqhingi saseGreece?
+{0}: iyini imali?
+{0}: yiluphi ulimi olusemthethweni?
+Le ndawo ikuliphi izwe? {0}
+Leli fulegi ngelasiphi isifunda?
+Yiliphi izwe elinomngcele naleli? {0}
+Yiliphi elinabantu abaningi?
+@16
+Yiliphi elinendawo enkulu?
+Yiliphi elinabantu abaningi nge-km² ngayinye?
+Yiliphi elisenyakatho kakhudlwana?
+Yiliphi izwe eliphawuliwe?
+Suka ezweni lokuqala uye kwelesibili ngokudlula komakhelwane: {0} → {1}
+Imingcele endleleni emfushane kunazo zonke: {0}.
+Kusele okungenani {0}.
+Ufikile! Izinyathelo: {0}
+Hlehlisa isinyathelo
+Amakhodi
+Thayipha ikhodi
+Ikhodi ayaziwa.
+Bonisa i-FPS
+Yiliphi izwe elinalesi simo?
+Usizo
+Usizo
+Ukuzilolonga
+Amakhwizi adlalwa ngokuthepha noma ngokuthayipha kumephu. Khetha ikhwizi nendlela; izimpendulo ezilungile zinika amaphuzu.
+Umjaho nesikhathi
+Ivuleka uma uqeda ikhwizi. Uyawina uma udlula isikhathi sakho esihle kunazo zonke.
+@17
+Amaphuzu
+Impendulo ngayinye elungile inika amaphuzu angu-10. Indlela enemingcele iyalinciphisa leli nani.
+Incazelo yemibala
+Mhlophe: kulungile okokuqala. Phuzi: kulungile ngemva kwephutha. Bomvu: ayikho impendulo elungile.
+Amakhwizi engeziwe
+Omakhelwane, okukhulu kunakho konke, amagama kumephu, ukuhlela ngenani labantu, izindlela, izinhlokodolobha, amafulegi, izintaba-mlilo nokunye.
+Imephu
+Sondeza ngeminwe emibili bese uhudula ukuze uhambise. Kukhibhodi, sebenzisa imicibisholo no-Enter.
+Inqubekelaphambili namarekhodi
+Kulondolozwa kule divayisi. Ungayisula idatha kumasethingi.
+Izilimi
+Khetha ulimi lwe-app kumasethingi.
+Imithombo
+Imithombo yedatha namalayisensi kusesikrinini esithi “Mayelana ne-app” kumasethingi.
+Thola ikhwizi yakho
+Sesha indawo
+Uhlobo lwekhwizi
+Indawo
+Indlela yokuphendula
+Khetha izwe.
+@18
+Amakhwizi: {0}
+Imephu
+Inhlokodolobha → izwe
+Izwe → inhlokodolobha
+Ifulegi → izwe
+Izwe → ifulegi
+Isimo sezwe
+Izwe
+Isifunda
+Idolobha
+Awekho amadolobha emthonjeni: {0} (akukho kule khwizi).
+Izindawo ezikude, njengeFrench Guiana, azikho kule ndlela.
+Wonke amadolobha ({0})
+Izifunda ezincane
+Amadolobha: {0}
+Amadolobha amakhulu kunawo wonke: {0}
+Ayikho inqubekelaphambili
+isikhathi esihle kunazo zonke
+Umthombo: US Census Bureau (okomphakathi). Izindawo zivela kuGazetteer, isilinganiso sabantu sango-{0}. Izindawo ezengeziwe kuze kufike ku-50 zivela ku-GeoNames (CC BY 4.0).
+Izinhlokodolobha namafulegi
+@19
+Ukuzilolonga
+Ulwazi oluphelele
+Amazwe
+Izifunda
+Amamephu
+Amafulegi
+INyakatho neMelika Ephakathi
+INingizimu Melika
+ICaribbean
+IYurophu
+I-Asia
+I-Oceania
+I-Afrika
+Izinhlokodolobha
+Imisindo
+Usuku luqediwe
+Inyanga edlule
+Inyanga elandelayo
+Ubunzima
+ayikho inhlokodolobha
+@20
+Imali
+Funda
+Izinketho
+Itimu
+okuzenzakalelayo
+okukhanyayo
+okumnyama
+Imibala yabangayiboni kahle imibala
+Imephu engokoqobo
+Indlela enzima (izifunda, iziqhingi, izindawo ezibuswayo namanye amakhwizi)
+Isikhulisi: khulisa amazwe amancane
+Umdlalo
+Ukubukeka
+Idatha
+Mayelana ne-app
+Usayizi wombhalo
+Ovamile
+Omkhulu
+Ingemuva elimnyama lamamephu
+Setha kabusha inqubekelaphambili yekhwizi eyodwa
+@21
+Lokhu kusula kuphela amarekhodi nezibalo zale khwizi. Akukwazi ukuhlehliswa.
+Setha kabusha amarekhodi nezibalo ze-“{0}”? Lokhu akukwazi ukuhlehliswa.
+Inqubekelaphambili ye-“{0}” isethwe kabusha.
+Dlidliza uma wenza iphutha
+Nciphisa ukunyakaza
+Umehluko omkhulu wemibala
+Umbala womhlaba kumephu
+Okuzenzakalelayo
+Bheyiji
+Mpunga
+Landa izibalo
+Ifonti yedyslexia
+Imifula namachibi kumephu
+Umbala ohlukile wezwe ngalinye
+Ulimi
+Izibalo
+Ayikho imidlalo okwamanje.
+Imidlalo: {0}
+Imidlalo
+Isilinganiso sokunemba
+@22
+Amakhwizi akho
+ukunemba
+Isikrini
+Umsindo
+Isifinyezo
+Bona uhlu oluphelele
+Amakhwizi aqediwe
+Isikhathi esidlaliwe
+Imidlalo engenamaphutha
+Izinsuku ezilandelanayo zenselele yosuku
+Qeda
+{0} kwezingu-{1}
+Amadolobha amakhulu kunawo wonke emhlabeni
+Inani labantu bedolobha nendawo yasedolobheni elizungezile ngo-2025. Umthombo: iZizwe Ezihlangene (World Urbanization Prospects 2025).
+Izintandokazi
+Engeza kuzintandokazi
+Thepha inhliziyo ephezulu kukhwizi ukuze uyigcine lapha.
+Impumelelo
+Kuphelele!
+Umdlalo omuhle!
+@23
+Ucishe waphumelela!
+Umzuliswano ngamunye ukusiza ukhumbule.
+kuqediwe
+Izwe losuku
+Okudlalwe kamuva
+Izinga lakho
+Izinga elisha
+Izinga elilandelayo
+Ithusi
+Isiliva
+Igolide
+Iplatinamu
+Idayimane
+Ingcweti
+Ikhwizi ngayinye eqediwe inika iphuzu elingu-1. Ngaphandle kwamaphutha, noma ngokuthayipha wonke amagama, uthola amanye angu-2.
+Umdlalo wokuqala
+Umdlalo ongenamaphutha
+Ukunemba okungu-90%
+Ngaphansi komzuzu ongu-1
+Inselele yosuku iqediwe
+@24
+Umhloli
+Umqoqi
+Okuthathu kulandelana
+Umgijimi osheshayo
+Umthayiphi osheshayo
+Umgijimi wemarathoni
+Uchungechunge lwansuku zonke
+Dlala ikhwizi
+Phendula konke kahle okokuqala kukhwizi
+Qeda ikhwizi ngo-90% olungile okokuqala
+Qeda ikhwizi ngaphansi komzuzu ongu-1
+Yenza inselele yosuku
+Dlala amakhwizi angu-3 ahlukene
+Qeda amakhwizi angu-5 ahlukene
+Dlala imidlalo engu-3 engenamaphutha
+Qeda ikhwizi ngaphansi kwemizuzwana engu-30
+Qeda ikhwizi ngokuthayipha
+Dlala imidlalo engu-50
+Yenza inselele yosuku izinsuku ezingu-7 zilandelana
+Qala
+@25
+Sesha amazwe kumephu ngesivinini sakho
+Funda ngamakhadi namamephu
+Inselele entsha nsuku zonke
+Sesha
+Amasethingi
+Amasethingi
+Inselele yosuku
+Inselele: {0}
+Qhubeka nenselele
+Kulungile
+Kulungile, kodwa hhayi okokuqala: awekho amaphuzu.
+Isifunda {0}
+Sondeza
+Hlehlisa
+Zilolonge ngamaphutha
+Misa kancane
+Buyela kukhwizi
+Phuma kukhwizi
+Inqubekelaphambili yakho izolahleka.
+Umjaho nesikhathi
+@26
+Amaphuzu
+Uwinile: uqede ngesikhathi serekhodi lakho.
+Uhlulekile: isikhathi serekhodi lakho siphelile.
+Inguqulo entsha iyatholakala: thepha ukuze ubuyekeze
+Inguqulo entsha iyalandwa: gcina i-app ivuliwe
+Mayelana ne-app
+Thekelisa inqubekelaphambili
+Ngenisa inqubekelaphambili
+Ushintsha inqubekelaphambili yale divayisi ngale esefayeleni?
+Leli fayela akuyona ikhophi yenqubekelaphambili ye-PeTerra.
+Izinsuku ezilandelanayo: {0}
+ilayisensi ayikaqinisekiswa
+amamephu
+amadolobha
+amadolobha nezifundazwe zase-USA
+amazwe nezimali
+izifunda
+amagama
+amafulegi
+amafonti
+@27
+okomphakathi
+Inani labantu
+Ubukhulu
+Izilimi
+Omakhelwane
+Indawo ephakeme kunazo zonke: {0} ({1} m).
+Qala inselele
+Usuyenzile namuhla: {0} kwezingu-{1}.
+Yabelana
+Umphumela ukopishiwe.
+Akukwazekanga ukwabelana kulesi siphequluli.
+PeTerra · {0} ({1}): {2} kwezingu-{3} ngo-{4}
+PeTerra · Inselele {0}: {1} kwezingu-{2} kulungile
+Le nhlokodolobha ngeyaliphi izwe? {0}
+{0}: iyiphi inhlokodolobha?
+Leli fulegi ngelaliphi izwe?
+{0}: yiliphi ifulegi?
+Nemingcele
+Ngaphandle kwemingcele
+Ngaphandle kosizo
+@28
+Inhlokodolobha → izwe
+Izwe → inhlokodolobha
+Ifulegi → izwe
+Izwe → ifulegi
+Kuxubile
+Isimo sezwe
+Okulandelayo
+Kulungile!
+Akulungile.
+Impendulo: {0}
+Izimpendulo ezilungile: {0} kwezingu-{1}.
+Umzuliswano omusha
+Ifulegi
+Imephu esebenzisanayo
+Buyisela usayizi
+Inqubekelaphambili
+Amaphutha
+Isikhathi
+Okutholiwe
+Umdlalo uphelile
+@29
+Lapho wenze khona amaphutha:
+Dlala futhi
+Yekela
+Thumela
+Okuqanjiwe
+Okusele
+Igama
+Thayipha igama
+Leli gama alikho kukhwizi. Hlola isipelingi.
+Leli gama selithayiphiwe.
+Thayipha igama.
+Umdlalo usuphelile.
+Funda
+Imininingwane yamazwe
+Amacebiso okukhumbula
+Amaqiniso
+Inselele esheshayo
+Okuqukethwe akukangezwa.
+Ukubuyekeza kosuku
+Akukho okumele kubuyekezwe namuhla.
+@30
+Amazwe, izinhlokodolobha namadolobha owaphendula kumakhwizi abuya lapha ukuze abuyekezwe ngemva kosuku olungu-1 kuya kwezingu-30.
+Okumele kubuyekezwe: {0}.
+{0}: le ndawo ikusiphi isifunda?
+Uphawu lwezwe elincane
+Encane
+Emaphakathi
+Enkulu
+Mp
+Nt
+Umbono wemephu
+UN
+Ubani olawula ngempela
+Izwe lolimi
+Imephu engenamagama
+Igama lezwe nangolimi lwalo
+Indawo yami
+Indawo yakho ayitholakalanga.
+entsha
+iyafundwa
+iyaziwa
+@fim
+luhlaza
+luhlaza okwesibhakabhaka
+Bomvu:
+Olintshi:
+izifundazwe, izifundazwe, izifunda, izifunda zangaphakathi, amadiphathimenti, amakhawunti, amaprefekthi, amagavanoreyithi, amapharishi, omasipala, amakhantoni, izigaba, ama-emirethi, amavoivodeship, ama-atholi
