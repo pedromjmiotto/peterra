@@ -193,3 +193,10 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 a 18 ms por quadro
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em eslovaco, búlgaro e sérvio".
+
+### Rodada 539 — Textos em chinês, japonês e coreano
+
+- **Escritos:** chinês simplificado, japonês e coreano. São 16 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Não vistos nas telas nem lidos por falante nativo; a letra dessas escritas ainda precisa ser conferida no app.
+- **Commit:** "Textos em chinês, japonês e coreano".
