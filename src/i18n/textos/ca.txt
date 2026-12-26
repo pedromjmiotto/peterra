@@ -1,0 +1,636 @@
+@1
+Carregant les dades…
+No s’han pogut carregar les dades del mapa.
+No s’ha pogut desar el teu progrés en aquest dispositiu. Allibera espai o exporta el progrés a la configuració.
+Torna-ho a provar
+Animal nacional
+Plat típic
+Tria el mode
+Juga
+Clicar
+Escriure
+Enrere
+Et donem la benvinguda a PeTerra!
+Aprèn el mapa del món jugant.
+Toca aquest país: {0}
+Què hi trobaràs
+Continua
+Omet
+Com et dius?
+Es desa amb els rècords en aquest dispositiu.
+Desa
+@2
+Escriu un nom.
+Aquest nom ja existeix.
+Usuaris
+jugant ara
+S’ha arribat al límit de 5 usuaris.
+Afegeix un usuari
+10 millors resultats
+Clicar
+Escriure
+Contrarellotge
+Tots
+Encara no hi ha resultats en aquest mode.
+Sense nom
+Jugant com a
+Rècord
+Països d’Europa
+Països d’Amèrica
+Estats dels EUA
+Tria una subregió o tot el continent
+Tot el món
+@3
+tot el continent
+Tot el món
+Amèrica
+Europa
+Àfrica
+Àsia
+Oceania
+Antàrtida
+Amèrica del Sud
+Amèrica Central (incl. el Carib)
+Amèrica del Nord
+Europa Occidental
+Europa Oriental
+Àfrica (del centre al nord)
+Àfrica (del centre al sud)
+Àsia Central
+Àsia Oriental
+Àsia del Sud
+Sud-est Asiàtic
+Àsia Occidental
+@4
+Domini dels EUA
+Domini d’Amèrica
+Domini d’Europa
+Domini d’Àfrica
+Domini d’Àsia
+Domini d’Oceania
+Tria un país. El color mostra el teu domini: gris sense començar, groc parcial, verd complet.
+Capitals: {0}
+Test: {0}
+Test de ciutats
+Encerta almenys el 80 % del test del país ({0}) per desbloquejar les ciutats. Només compta aquest test: el de capitals no.
+{0|Falta|Falten|Falten} {0} {0|encert|encerts|encerts}.
+{0} està bloquejat. Encerta almenys el 80 % del seu test d’estats per desbloquejar-ne les ciutats.
+Cap país d’aquest continent té encara ciutats desbloquejades. Encerta almenys el 80 % d’un test d’estats per desbloquejar-ne un.
+Activa el mode complex a la configuració per jugar a aquests tests.
+Activa’l ara
+Entesos
+Ves al test d’estats
+Els tests per grups són només per practicar. Per desbloquejar les ciutats, juga al test de tots els estats.
+Es desbloqueja amb el 80 % dels estats · en falten {0}
+@5
+Ciutats
+Continua: {0}
+Només el que falta
+Reinicia el progrés d’aquest país
+S’esborraran per sempre totes les dades dels tests de {0}.
+Grup {0}
+Juga per grups
+Segur que vols esborrar les teves dades?
+Esborra
+Cancel·la
+Dades de ciutats: GeoNames (CC BY 4.0).
+Algunes ciutats: © col·laboradors d’OpenStreetMap (ODbL).
+Més tests
+Mapes i fronteres
+Geografia física
+Capitals, banderes i estats
+Països i govern
+Cultura i curiositats
+Història
+Veí en comú
+@6
+Superfície semblant
+Població semblant
+País amb el punt més alt
+Direcció entre capitals
+Capital intrusa
+Hemisferi de la capital
+Fronteres pel camí
+Lloc intrús
+La mateixa moneda
+Quantes vegades hi cap
+Independent des de fa més temps
+País de la ciutat
+País de l’estat
+Ciutat amb més habitants
+Capital més al nord
+Distància entre capitals
+Nom en la llengua local
+Equador
+Tròpic de Càncer
+Tròpic de Capricorn
+@7
+Meridià de Greenwich
+País segons els veïns
+No és veí
+Capital més propera
+Veïns
+Quin és més gran
+Anomena’l al mapa
+Ruta entre països
+Ordre per població
+Ordre per superfície
+Rius
+Serralades principals
+Deserts
+Oceans i mars
+Monedes
+Llengües
+Llocs emblemàtics
+Llacs
+Serralades
+Penínsules
+@8
+Golfs i badies
+Illes del Carib
+Illes del Pacífic
+Illes d’Indonèsia
+Illes gregues
+Volcans
+Volcans actius (amb erupció el 2025 o el 2026)
+Forma de govern
+Any de fundació del país
+Any d’independència del país
+Domini d’internet
+Prefix telefònic
+Codi ISO del país
+Quants veïns
+Quin té més superfície
+Densitat de població
+Quin és més al nord
+Continent del país
+Organització de cada país
+Membres de la Unió Europea
+@9
+Membres del Mercosur
+Membres de l’OPEP
+Països sense litoral
+Religió majoritària
+Països amb més veïns
+Països amb dues llengües oficials
+Països amb més de tres llengües oficials
+El portuguès com a llengua oficial
+El francès com a llengua oficial
+L’àrab com a llengua oficial
+L’espanyol com a llengua oficial
+Països amb més fusos horaris
+Muntanya més alta de cada país
+Punt més alt de cada continent
+Canals artificials
+Plat típic de cada país
+Ferrocarrils famosos
+Estrets famosos
+Esport nacional de cada país
+Instrument típic de cada país
+@10
+Ball típic de cada país
+Moneda antiga de cada país
+Nom antic d’un país
+Països que van canviar de nom
+País sorgit d’un altre
+Països que ja no existeixen
+Lloc famós de cada país
+Patrimoni Mundial de cada país
+Animal nacional de cada país
+Països que limiten amb el Brasil
+Països que limiten amb la Xina
+Països que limiten amb Rússia
+Països que limiten amb l’Índia
+Països que limiten amb Alemanya
+Toca els països del més poblat al menys poblat.
+Toca els països de més superfície a menys.
+Ordre correcte!
+Encara no: no és el següent.
+En quin país és el volcà {0}?
+Quin d’aquests països limita amb tots dos? {0} – {1}
+@11
+{0}: quin d’aquests països té la superfície més semblant?
+{0}: quin d’aquests països té la població més semblant?
+Quin d’aquests països té el punt més alt?
+Des de la primera capital, en quina direcció és la segona? {0} → {1}
+Nord
+Sud
+Est
+Oest
+{0}: quina d’aquestes capitals no és en aquest continent?
+En quins hemisferis és {0}?
+Nord i est
+Nord i oest
+Sud i est
+Sud i oest
+Per terra, quin és el nombre mínim de fronteres que cal creuar entre aquests dos països? {0} – {1}
+{0}: quin d’aquests llocs no és en aquest país?
+{0}: quin d’aquests països fa servir la mateixa moneda?
+Quantes vegades cap la superfície del país més petit en la del més gran? {0} – {1}
+Quin d’aquests països és independent des de fa més temps?
+Quina d’aquestes ciutats té més habitants?
+@12
+Quina d’aquestes capitals és més al nord?
+Quina és la distància en línia recta entre {0} i {1}?
+Quin país té aquest nom en una llengua local? {0}
+Toca un país travessat per aquesta línia: {0}
+Quin país limita amb tots aquests? {0}
+{0}: amb quin d’aquests països no limita?
+Quina capital és més a prop de {0}?
+Toca un país que sigui membre {0}
+Quin d’aquests països té més fusos horaris?
+{0}: quina és la muntanya més alta?
+{0}: quin és el punt més alt?
+{0}: quin és el plat típic?
+{0}: quin és l’animal nacional?
+{0}: quin és l’esport nacional?
+{0}: quin és l’instrument típic?
+{0}: quin és el ball típic?
+{0}: quina moneda tenia abans de l’actual?
+{0}: com es deia abans?
+{0}: com es diu ara?
+{0}: de quin país va sorgir?
+@13
+Quin d’aquests països ja no existeix?
+Toca un país que limiti amb aquest: {0}
+de la Unió Europea
+del Mercosur
+de l’OPEP
+Quin d’aquests països limita amb més països?
+{0}: és llengua oficial aquesta? {1}
+{0}: té dues llengües oficials?
+{0}: té més de tres llengües oficials?
+{0}: quina és la religió majoritària? (2010)
+Cristianisme
+Islam
+Budisme
+Hinduisme
+Judaisme
+Religions populars
+Sense religió
+Sí
+No
+Unió Europea
+@14
+Mercosur
+OPEP
+OTAN
+ASEAN
+Lliga Àrab
+Unió Africana
+Commonwealth
+{0}: quina és la forma de govern?
+Monarquia constitucional
+Monarquia absoluta
+República presidencialista
+República semipresidencialista
+República parlamentària
+{0}: en quin any es va fundar?
+{0}: en quin any es va independitzar?
+{0}: quin és el domini d’internet?
+{0}: amb quants països limita?
+{0}: quin és el codi ISO de dues lletres?
+{0}: en quin continent és?
+{0}: quin és el prefix telefònic?
+@15
+{0}: és un país sense litoral?
+A quina d’aquestes organitzacions pertany aquest país?
+Quin riu és aquest?
+Quina serralada és aquesta?
+Quin desert és aquest?
+Quin mar o oceà és aquest?
+Quin llac és aquest?
+Quina serralada és aquesta?
+Quina península és aquesta?
+Quin golf o badia és aquest?
+Quina illa del Carib és aquesta?
+Quina illa del Pacífic és aquesta?
+Quina illa d’Indonèsia és aquesta?
+Quina illa grega és aquesta?
+{0}: quina és la moneda?
+{0}: quina llengua és oficial?
+En quin país és això: {0}?
+Quin estat té aquesta bandera?
+Quin país limita amb aquest? {0}
+Quin té més habitants?
+@16
+Quin té més superfície?
+Quin té més habitants per km²?
+Quin és més al nord?
+Quin país està destacat?
+Ves de {0} a {1} passant pels veïns
+El camí més curt creua {0} fronteres.
+En falten almenys {0}.
+Hi has arribat en {0} passos!
+Desfés
+Codis
+Escriu un codi
+Codi desconegut.
+Mostra els FPS
+Quin país té aquest contorn?
+Ajuda
+Ajuda
+Mode pràctica
+Tests de clicar o escriure al mapa. Tria el test i el mode; els encerts donen punts.
+Contrarellotge
+Es desbloqueja quan acabes un test. Guanyes si superes el teu millor temps.
+@17
+Puntuació
+Cada encert val 10 punts. El mode amb fronteres en redueix el valor.
+Codi de colors
+Blanc: encert a la primera. Groc: encert després d’un error. Vermell: no encertat.
+Tests extra
+Veïns, el més gran, anomena’l al mapa, ordre per població, rutes, capitals, banderes, volcans i més.
+Mapa
+Pessiga per ampliar i arrossega per moure’t. Amb teclat, fes servir les fletxes i Retorn.
+Progrés i rècords
+Es desen en aquest dispositiu. A Configuració pots esborrar les dades.
+Llengües
+A Configuració tries la llengua de l’aplicació.
+Crèdits
+Les fonts de dades i les llicències són a la pantalla Quant a, a Configuració.
+Cerca un test
+Cerca un lloc
+Tipus de test
+Lloc
+Com respondre
+Tria el país.
+@18
+{0} {0|test|tests|tests}
+Mapa
+Capital → país
+País → capital
+Bandera → país
+País → bandera
+Contorn del país
+País
+Estat
+Ciutat
+Sense ciutats a la font: {0} (fora d’aquest test).
+Els territoris llunyans, com la Guaiana Francesa, no formen part d’aquest mode.
+Totes les ciutats ({0})
+Regions petites
+{0} ciutats
+Les {0} ciutats més grans
+Sense progrés
+millor temps
+Font: US Census Bureau (domini públic). Llocs del Gazetteer i estimacions de població del {0}. Els llocs afegits per arribar a 50 són de GeoNames (CC BY 4.0).
+Capitals i banderes
+@19
+Mode pràctica
+Mode domini
+Països
+Estats
+Mapes
+Banderes
+Amèrica del Nord i Central
+Amèrica del Sud
+Carib
+Europa
+Àsia
+Oceania
+Àfrica
+Capitals
+Efectes de so
+Dia completat
+Mes anterior
+Mes següent
+Dificultat
+sense capital
+@20
+Moneda
+Mode estudi
+Opcions
+Tema
+automàtic
+clar
+fosc
+Colors per a daltònics
+Mapa realista
+Mode complex (estats, illes, territoris i altres tests)
+Lupa: amplia els països petits
+Joc
+Aparença
+Dades
+Quant a
+Mida del text
+Normal
+Gran
+Fons fosc per als mapes
+Reinicia el progrés d’un test
+@21
+Esborra només els rècords i les estadístiques d’aquest test. No es pot desfer.
+Vols reiniciar els rècords i les estadístiques de «{0}»? No es pot desfer.
+S’ha reiniciat el progrés de «{0}».
+Vibra en cas d’error
+Redueix les animacions
+Contrast alt
+Color de la terra al mapa
+Predeterminat
+Beix
+Gris
+Baixa les estadístiques
+Lletra per a la dislèxia
+Rius i llacs al mapa
+Un to diferent per a cada país
+Llengua
+Estadístiques
+Encara no hi ha cap partida.
+{0} {0|partida|partides|partides}
+Partides
+Precisió mitjana
+@22
+Els teus tests
+precisió
+Pantalla
+Àudio
+Resum
+Mostra la llista sencera
+Tests fets
+Temps de joc
+Partides perfectes
+Dies seguits del repte diari
+Completa
+{0} de {1}
+Ciutats més grans del món
+Població de la ciutat i de l’àrea urbana del voltant el 2025. Font: Nacions Unides (World Urbanization Prospects 2025).
+Preferits
+Afegeix als preferits
+Toca el cor de dalt d’un test per tenir-lo aquí.
+Fites
+Perfecte!
+Molt ben jugat!
+@23
+Gairebé!
+Cada ronda t’ajuda a recordar.
+fet
+País del dia
+Jugats fa poc
+El teu nivell
+Nivell nou
+Nivell següent
+Bronze
+Plata
+Or
+Platí
+Diamant
+Mestre
+Cada test que acabes val 1 punt. Acabar-lo sense errors, o escrivint tots els noms, val 2 punts més.
+Primera partida
+Partida perfecta
+90 % de precisió
+Menys d’1 minut
+Repte diari fet
+@24
+Explorador
+Col·leccionista
+Triplet
+Velocista
+Mecanògraf
+Maratonià
+Ratxa diària
+Juga a un test
+Encerta-ho tot a la primera en un test
+Acaba un test amb un 90 % d’encerts a la primera
+Acaba un test en menys d’1 minut
+Fes el repte diari
+Juga a 3 tests diferents
+Completa 5 tests diferents
+Fes 3 partides perfectes
+Acaba un test en menys de 30 segons
+Acaba un test en el mode d’escriure
+Juga 50 partides
+Fes el repte diari 7 dies seguits
+Comença
+@25
+Troba països al mapa, al teu ritme
+Aprèn amb fitxes i mapes
+Un repte nou cada dia
+Cerca
+Configuració
+Configuració
+Repte diari
+Repte del {0}
+Continua el repte
+Encerts
+Correcte, però no a la primera: cap punt.
+Regió {0}
+Apropa
+Allunya
+Practica els errors
+En pausa
+Torna al test
+Surt del test
+Perdràs el progrés.
+Contrarellotge
+@26
+Punts
+Has guanyat: has acabat dins del teu rècord.
+Has perdut: s’ha acabat el temps del teu rècord.
+Hi ha una versió nova: toca per actualitzar
+Baixant la versió nova: deixa l’aplicació oberta
+Quant a
+Exporta el progrés
+Importa el progrés
+Vols substituir el progrés d’aquest dispositiu pel del fitxer?
+Aquest fitxer no és una còpia del progrés de PeTerra.
+{0} {0|dia seguit|dies seguits|dies seguits}
+llicència per confirmar
+mapes
+ciutats
+ciutats i estats dels EUA
+països i monedes
+subregions
+noms
+banderes
+tipus de lletra
+@27
+domini públic
+Població
+Superfície
+Llengües
+Veïns
+Punt més alt: {0} ({1} m).
+Comença el repte
+Avui ja l’has fet: {0} de {1}.
+Comparteix
+S’ha copiat el resultat al porta-retalls.
+No s’ha pogut compartir en aquest navegador.
+PeTerra · {0} ({1}): {2} de {3} en {4}
+PeTerra · repte {0}: {1} de {2} encerts
+Quin país té aquesta capital? {0}
+{0}: quina és la capital?
+Quin país té aquesta bandera?
+{0}: quina és la bandera?
+Amb fronteres
+Sense fronteres
+Sense pistes
+@28
+Capital → país
+País → capital
+Bandera → país
+País → bandera
+Barrejat
+Contorn del país
+Següent
+Correcte!
+Incorrecte.
+Resposta: {0}
+N’has encertat {0} de {1}.
+Ronda nova
+Bandera
+Mapa interactiu
+Restableix el zoom
+Progrés
+Errors
+Temps
+Trobats
+Fi de la partida
+@29
+Elements amb errors:
+Torna a jugar
+Abandona
+Envia
+Anomenats
+Falten
+Nom
+Escriu el nom
+Aquest nom no és en aquest test. Comprova que estigui ben escrit.
+Aquest nom ja l’has dit.
+Escriu un nom.
+La partida ja s’ha acabat.
+Mode estudi
+Identitats
+Pistes i trucs de memòria
+Dades
+Repte ràpid
+Contingut pendent d’omplir.
+Repàs diari
+Avui no hi ha res per repassar.
+@30
+Els països, les capitals i les ciutats que respons als tests tornen aquí per repassar-los d’1 a 30 dies després.
+{0} {0|element|elements|elements} per repassar.
+{0}: en quin estat és?
+Marcador de país petit
+Petit
+Mitjà
+Gran
+E
+O
+Punt de vista del mapa
+ONU
+Qui ho controla
+País de la llengua
+Mapa net, sense noms
+Nom del país també en la seva llengua
+La meva ubicació
+No s’ha pogut obtenir la teva ubicació.
+nou
+aprenent
+dominat
+@fim
+verd
+blau
+Vermell:
+Taronja:
+estats, províncies, regions, districtes, departaments, comtats, prefectures, governacions, parròquies, municipis, cantons, divisions, emirats, voivodats, atols

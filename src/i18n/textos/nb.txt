@@ -1,0 +1,636 @@
+@1
+Laster inn data…
+Kunne ikke laste inn kartdataene.
+Kunne ikke lagre fremgangen din på denne enheten. Frigjør plass, eller eksporter fremgangen i innstillingene.
+Prøv igjen
+Nasjonaldyr
+Typisk rett
+Velg modus
+Spill
+Klikk
+Skriv
+Tilbake
+Velkommen til PeTerra!
+Lær verdenskartet mens du spiller.
+Trykk på dette landet: {0}
+Dette finner du her
+Fortsett
+Hopp over
+Hva heter du?
+Det lagres sammen med rekordene på denne enheten.
+Lagre
+@2
+Skriv et navn.
+Navnet finnes allerede.
+Brukere
+spiller nå
+Grensen på 5 brukere er nådd.
+Legg til bruker
+10 beste resultater
+Klikk
+Skriv
+Nedtelling
+Alle
+Ingen resultater i denne modusen ennå.
+Uten navn
+Spiller som
+Rekord
+Land i Europa
+Land i Amerika
+USAs delstater
+Velg en delregion eller hele kontinentet
+Hele verden
+@3
+hele kontinentet
+Hele verden
+Amerika
+Europa
+Afrika
+Asia
+Oseania
+Antarktis
+Sør-Amerika
+Mellom-Amerika (inkl. Karibia)
+Nord-Amerika
+Vest-Europa
+Øst-Europa
+Afrika (midten til nord)
+Afrika (midten til sør)
+Sentral-Asia
+Øst-Asia
+Sør-Asia
+Sørøst-Asia
+Vest-Asia
+@4
+Mestring av USA
+Mestring av Amerika
+Mestring av Europa
+Mestring av Afrika
+Mestring av Asia
+Mestring av Oseania
+Velg et land. Fargen viser hvor langt du har kommet: grå ikke begynt, gul delvis, grønn fullført.
+Hovedsteder: {0}
+Quiz: {0}
+Quiz om byer
+Få minst 80 % i landets quiz ({0}) for å låse opp byene. Bare den quizen teller: quizen om hovedsteder gjør det ikke.
+Du mangler {0} {0|riktig svar|riktige svar}.
+{0} er låst. Få minst 80 % i landets quiz om delstater for å låse opp byene.
+Ingen land på dette kontinentet har låst opp byer ennå. Få minst 80 % i en quiz om delstater for å låse opp.
+Slå på kompleks modus i innstillingene for å spille disse quizene.
+Slå på nå
+Skjønner
+Gå til quizen om delstater
+Gruppequizer er bare øving. Spill quizen med alle delstatene for å låse opp byene.
+Låses opp ved 80 % av delstatene · {0} igjen
+@5
+Byer
+Fortsett: {0}
+Bare det som gjenstår
+Nullstill fremgangen for dette landet
+Alle quizdata for {0} slettes for godt.
+Gruppe {0}
+Spill i grupper
+Er du sikker på at du vil slette dataene dine?
+Slett
+Avbryt
+Bydata: GeoNames (CC BY 4.0).
+Noen byer: © OpenStreetMap-bidragsytere (ODbL).
+Flere quizer
+Kart og grenser
+Fysisk geografi
+Hovedsteder, flagg og delstater
+Land og styresett
+Kultur og kuriosa
+Historie
+Felles nabo
+@6
+Lignende areal
+Lignende folketall
+Land med det høyeste punktet
+Retning mellom hovedsteder
+Hovedstad som ikke passer inn
+Halvkulen til hovedstaden
+Grenser på veien
+Sted som ikke passer inn
+Samme valuta
+Hvor mange ganger får det plass
+Selvstendig lengst
+Landet til byen
+Landet til delstaten
+By med flest innbyggere
+Nordligste hovedstad
+Avstand mellom hovedsteder
+Navn på det lokale språket
+Ekvator
+Krepsens vendekrets
+Steinbukkens vendekrets
+@7
+Greenwich-meridianen
+Land ut fra naboene
+Ikke en nabo
+Nærmeste hovedstad
+Naboland
+Hvilket er størst
+Skriv navnet på kartet
+Rute mellom land
+Rekkefølge etter folketall
+Rekkefølge etter areal
+Elver
+Viktigste fjellkjeder
+Ørkener
+Verdenshav og hav
+Valutaer
+Språk
+Severdigheter
+Innsjøer
+Fjellkjeder
+Halvøyer
+@8
+Gulfer og bukter
+Karibiske øyer
+Stillehavsøyer
+Indonesiske øyer
+Greske øyer
+Vulkaner
+Aktive vulkaner (utbrudd i 2025 eller 2026)
+Styreform
+Året landet ble grunnlagt
+Året landet ble selvstendig
+Internettdomene
+Landskode for telefon
+ISO-koden til landet
+Hvor mange naboland
+Hvilket har størst areal
+Befolkningstetthet
+Hvilket ligger lengst nord
+Kontinentet til landet
+Organisasjonen til hvert land
+Medlemmer av EU
+@9
+Medlemmer av Mercosur
+Medlemmer av OPEC
+Land uten kyst
+Største religion
+Land med flest naboer
+Land med to offisielle språk
+Land med mer enn tre offisielle språk
+Portugisisk som offisielt språk
+Fransk som offisielt språk
+Arabisk som offisielt språk
+Spansk som offisielt språk
+Land med flest tidssoner
+Høyeste fjell i hvert land
+Høyeste punkt på hvert kontinent
+Kunstige kanaler
+Typisk rett i hvert land
+Kjente jernbaner
+Kjente sund
+Nasjonalsport i hvert land
+Typisk instrument i hvert land
+@10
+Typisk dans i hvert land
+Tidligere valuta i hvert land
+Tidligere navn på et land
+Land som byttet navn
+Land som oppsto av et annet
+Land som ikke finnes lenger
+Kjent severdighet i hvert land
+Verdensarvsted i hvert land
+Nasjonaldyr i hvert land
+Land som grenser til Brasil
+Land som grenser til Kina
+Land som grenser til Russland
+Land som grenser til India
+Land som grenser til Tyskland
+Trykk på landene fra flest til færrest innbyggere.
+Trykk på landene fra størst til minst areal.
+Riktig rekkefølge!
+Ikke ennå: det er ikke det neste.
+I hvilket land ligger vulkanen {0}?
+Hvilket av disse landene grenser til begge? {0} – {1}
+@11
+{0}: hvilket av disse landene har mest likt areal?
+{0}: hvilket av disse landene har mest likt folketall?
+Hvilket av disse landene har det høyeste punktet?
+I hvilken retning ligger den andre hovedstaden fra den første? {0} → {1}
+Nord
+Sør
+Øst
+Vest
+{0}: hvilken av disse hovedstedene ligger ikke på dette kontinentet?
+På hvilke halvkuler ligger {0}?
+Nord og øst
+Nord og vest
+Sør og øst
+Sør og vest
+Hva er det minste antallet grenser du må krysse over land mellom disse to landene? {0} – {1}
+{0}: hvilket av disse stedene ligger ikke i dette landet?
+{0}: hvilket av disse landene bruker samme valuta?
+Hvor mange ganger får arealet til det minste landet plass i det største? {0} – {1}
+Hvilket av disse landene har vært selvstendig lengst?
+Hvilken av disse byene har flest innbyggere?
+@12
+Hvilken av disse hovedstedene ligger lengst nord?
+Hva er avstanden i luftlinje mellom {0} og {1}?
+Hvilket land heter dette på et lokalt språk? {0}
+Trykk på et land som denne linjen går gjennom: {0}
+Hvilket land grenser til alle disse? {0}
+{0}: hvilket av disse landene grenser det ikke til?
+Hvilken hovedstad ligger nærmest {0}?
+Trykk på et land som er medlem {0}
+Hvilket av disse landene har flest tidssoner?
+{0}: hva er det høyeste fjellet?
+{0}: hva er det høyeste punktet?
+{0}: hva er den typiske retten?
+{0}: hva er nasjonaldyret?
+{0}: hva er nasjonalsporten?
+{0}: hva er det typiske instrumentet?
+{0}: hva er den typiske dansen?
+{0}: hvilken valuta ble brukt før den nåværende?
+Hva het {0} før?
+Hva heter {0} i dag?
+Hvilket land oppsto {0} av?
+@13
+Hvilket av disse landene finnes ikke lenger?
+Trykk på et land som grenser til {0}
+av EU
+av Mercosur
+av OPEC
+Hvilket av disse landene grenser til flest land?
+{0}: er {1} et offisielt språk?
+Har {0} to offisielle språk?
+Har {0} mer enn tre offisielle språk?
+{0}: hva er den største religionen? (2010)
+Kristendom
+Islam
+Buddhisme
+Hinduisme
+Jødedom
+Folkereligioner
+Ingen religion
+Ja
+Nei
+Den europeiske union
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Den arabiske liga
+Den afrikanske union
+Samveldet av nasjoner
+{0}: hva er styreformen?
+Konstitusjonelt monarki
+Eneveldig monarki
+Presidentstyrt republikk
+Semipresidentiell republikk
+Parlamentarisk republikk
+I hvilket år ble {0} grunnlagt?
+I hvilket år ble {0} selvstendig?
+{0}: hva er internettdomenet?
+Hvor mange land grenser til {0}?
+{0}: hva er ISO-koden på to bokstaver?
+På hvilket kontinent ligger {0}?
+{0}: hva er landskoden for telefon?
+@15
+Er {0} uten kyst?
+Hvilken av disse organisasjonene er landet med i?
+Hvilken elv er dette?
+Hvilken fjellkjede er dette?
+Hvilken ørken er dette?
+Hvilket hav er dette?
+Hvilken innsjø er dette?
+Hvilken fjellkjede er dette?
+Hvilken halvøy er dette?
+Hvilken gulf eller bukt er dette?
+Hvilken karibisk øy er dette?
+Hvilken stillehavsøy er dette?
+Hvilken indonesisk øy er dette?
+Hvilken gresk øy er dette?
+{0}: hva er valutaen?
+{0}: hvilket språk er offisielt?
+I hvilket land ligger dette: {0}?
+Hvilken delstat har dette flagget?
+Hvilket land grenser til {0}?
+Hvilket har flest innbyggere?
+@16
+Hvilket har størst areal?
+Hvilket har flest innbyggere per km²?
+Hvilket ligger lengst nord?
+Hvilket land er markert?
+Gå fra {0} til {1} gjennom naboland
+Den korteste veien krysser {0} grenser.
+Minst {0} igjen.
+Du kom frem på {0} steg!
+Angre
+Koder
+Skriv en kode
+Ukjent kode.
+Vis FPS
+Hvilket land har dette omrisset?
+Hjelp
+Hjelp
+Øving
+Klikke- eller skrivequizer på kartet. Velg quiz og modus; riktige svar gir poeng.
+Nedtelling
+Låses opp når du har fullført en quiz. Du vinner ved å slå din egen beste tid.
+@17
+Poeng
+Hvert riktige svar gir 10 poeng. Modusen med grenser gir mindre.
+Fargenøkkel
+Hvit: riktig på første forsøk. Gul: riktig etter en feil. Rød: ikke besvart riktig.
+Ekstra quizer
+Naboer, størst, skriv navnet på kartet, folketall, ruter, hovedsteder, flagg, vulkaner og mer.
+Kart
+Knip for å zoome, og dra for å flytte. Med tastatur bruker du pilene og Enter.
+Fremgang og rekorder
+Lagres på denne enheten. Du kan slette dataene i Innstillinger.
+Språk
+Du velger språket i appen i Innstillinger.
+Kreditering
+Datakilder og lisenser står på skjermen Om, i Innstillinger.
+Finn en quiz
+Søk etter sted
+Type quiz
+Sted
+Slik svarer du
+Velg landet.
+@18
+{0} {0|quiz|quizer}
+Kart
+Hovedstad → land
+Land → hovedstad
+Flagg → land
+Land → flagg
+Omrisset av landet
+Land
+Delstat
+By
+Ingen byer i kilden: {0} (ikke med i denne quizen).
+Fjerne territorier, som Fransk Guyana, er ikke med i denne modusen.
+Alle byer ({0})
+Små regioner
+{0} byer
+De {0} største byene
+Ingen fremgang
+beste tid
+Kilde: US Census Bureau (offentlig eiendom). Steder fra Gazetteer og befolkningsanslag for {0}. Steder lagt til for å nå 50 kommer fra GeoNames (CC BY 4.0).
+Hovedsteder og flagg
+@19
+Øving
+Mestring
+Land
+Delstater
+Kart
+Flagg
+Nord- og Mellom-Amerika
+Sør-Amerika
+Karibia
+Europa
+Asia
+Oseania
+Afrika
+Hovedsteder
+Lydeffekter
+Dagen fullført
+Forrige måned
+Neste måned
+Vanskelighetsgrad
+ingen hovedstad
+@20
+Valuta
+Studiemodus
+Valg
+Tema
+automatisk
+lyst
+mørkt
+Farger for fargeblinde
+Realistisk kart
+Kompleks modus (delstater, øyer, territorier og andre quizer)
+Lupe: forstørr små land
+Spill
+Utseende
+Data
+Om
+Tekststørrelse
+Normal
+Stor
+Mørk bakgrunn for kart
+Nullstill fremgangen i én quiz
+@21
+Sletter bare rekordene og statistikken for den quizen. Dette kan ikke angres.
+Vil du nullstille rekordene og statistikken for «{0}»? Dette kan ikke angres.
+Fremgangen i «{0}» er nullstilt.
+Vibrer ved feil
+Færre animasjoner
+Høy kontrast
+Landfarge på kartet
+Standard
+Beige
+Grå
+Last ned statistikk
+Skrift for dyslektikere
+Elver og innsjøer på kartet
+En egen nyanse for hvert land
+Språk
+Statistikk
+Ingen spill registrert ennå.
+{0} {0|spill|spill}
+Spill
+Gjennomsnittlig presisjon
+@22
+Quizene dine
+presisjon
+Skjerm
+Lyd
+Sammendrag
+Se hele listen
+Fullførte quizer
+Spilletid
+Perfekte spill
+Dager på rad med dagens utfordring
+Fullfør
+{0} av {1}
+Verdens største byer
+Innbyggere i byen og byområdet rundt i 2025. Kilde: De forente nasjoner (World Urbanization Prospects 2025).
+Favoritter
+Legg til i favoritter
+Trykk på hjertet øverst i en quiz for å ha den her.
+Prestasjoner
+Perfekt!
+Godt spilt!
+@23
+Nesten i mål!
+Hver runde hjelper deg å huske.
+fullført
+Dagens land
+Sist spilt
+Nivået ditt
+Nytt nivå
+Neste nivå
+Bronse
+Sølv
+Gull
+Platina
+Diamant
+Mester
+Hver quiz du fullfører, gir 1 poeng. Uten feil, eller når du skriver alle navnene, får du 2 til.
+Første spill
+Perfekt spill
+90 % presisjon
+Under 1 minutt
+Dagens utfordring klart
+@24
+Oppdager
+Samler
+Hat trick
+Lynrask
+Skribent
+Maratonløper
+Daglig rekke
+Spill en quiz
+Få alt riktig på første forsøk i en quiz
+Fullfør en quiz med 90 % riktig på første forsøk
+Fullfør en quiz på under 1 minutt
+Gjør dagens utfordring
+Spill 3 forskjellige quizer
+Fullfør 5 forskjellige quizer
+Få 3 perfekte spill
+Fullfør en quiz på under 30 sekunder
+Fullfør en quiz i skrivemodus
+Spill 50 spill
+Gjør dagens utfordring 7 dager på rad
+Start
+@25
+Finn land på kartet i ditt eget tempo
+Lær med kort og kart
+En ny utfordring hver dag
+Søk
+Innstillinger
+Innstillinger
+Dagens utfordring
+Utfordring for {0}
+Fortsett utfordringen
+Riktige
+Riktig, men ikke på første forsøk: ingen poeng.
+Region {0}
+Zoom inn
+Zoom ut
+Øv på feilene
+Pause
+Tilbake til quizen
+Forlat quizen
+Fremgangen din går tapt.
+Nedtelling
+@26
+Poeng
+Du vant: ferdig innenfor rekorden din.
+Du tapte: rekordtiden din gikk ut.
+Ny versjon tilgjengelig: trykk for å oppdatere
+Laster ned den nye versjonen: hold appen åpen
+Om
+Eksporter fremgang
+Importer fremgang
+Vil du erstatte fremgangen på denne enheten med filen?
+Filen er ikke en sikkerhetskopi fra PeTerra.
+{0} {0|dag|dager} på rad
+lisens må bekreftes
+kart
+byer
+byer og delstater i USA
+land og valutaer
+delregioner
+navn
+flagg
+skrifter
+@27
+offentlig eiendom
+Folketall
+Areal
+Språk
+Naboland
+Høyeste punkt: {0} ({1} m).
+Start utfordringen
+Du har allerede gjort den i dag: {0} av {1}.
+Del
+Resultatet er kopiert til utklippstavlen.
+Kunne ikke dele i denne nettleseren.
+PeTerra · {0} ({1}): {2} av {3} på {4}
+PeTerra · utfordring {0}: {1} av {2} riktige
+Hvilket land har hovedstaden {0}?
+{0}: hva er hovedstaden?
+Hvilket land har dette flagget?
+{0}: hvilket flagg er det?
+Med grenser
+Uten grenser
+Uten hint
+@28
+Hovedstad → land
+Land → hovedstad
+Flagg → land
+Land → flagg
+Blandet
+Omrisset av landet
+Neste
+Riktig!
+Feil.
+Svar: {0}
+Du fikk {0} av {1}.
+Ny runde
+Flagg
+Interaktivt kart
+Nullstill zoom
+Fremgang
+Feil
+Tid
+Funnet
+Spillet er slutt
+@29
+Det du bommet på:
+Spill igjen
+Gi opp
+Send
+Nevnt
+Mangler
+Navn
+Skriv navnet
+Navnet er ikke med i denne quizen. Sjekk hele skrivemåten.
+Det navnet er allerede nevnt.
+Skriv et navn.
+Spillet er allerede slutt.
+Studiemodus
+Identiteter
+Ledetråder og huskeregler
+Fakta
+Rask utfordring
+Innholdet er ikke fylt ut ennå.
+Dagens repetisjon
+Ingenting å repetere i dag.
+@30
+Landene, hovedstedene og byene du svarer på i quizene, kommer tilbake hit til repetisjon 1 til 30 dager senere.
+{0} {0|element|elementer} å repetere.
+I hvilken delstat ligger {0}?
+Markør for små land
+Liten
+Middels
+Stor
+Ø
+V
+Kartets synspunkt
+FN
+Hvem som har kontroll
+Landet til språket
+Rent kart uten navn
+Landets navn også på dets eget språk
+Min posisjon
+Kunne ikke finne posisjonen din.
+ny
+lærer
+mestret
+@fim
+grønn
+blå
+Rød:
+Oransje:
+delstater, provinser, regioner, distrikter, departementer, fylker, prefekturer, guvernementer, sogn, kommuner, kantoner, divisjoner, emirater, voivodskap, atoller

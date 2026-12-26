@@ -1,0 +1,636 @@
+@1
+Cargando os datos…
+Non se puideron cargar os datos do mapa.
+Non se puido gardar o teu progreso neste dispositivo. Libera espazo ou exporta o progreso nos axustes.
+Tentar de novo
+Animal nacional
+Prato típico
+Escolle o modo
+Xogar
+Premer
+Escribir
+Volver
+Dámosche a benvida a PeTerra!
+Aprende o mapa do mundo xogando.
+Toca este país: {0}
+O que atoparás aquí
+Continuar
+Omitir
+Como te chamas?
+Gárdase cos récords neste dispositivo.
+Gardar
+@2
+Escribe un nome.
+Este nome xa existe.
+Usuarios
+xogando agora
+Chegouse ao límite de 5 usuarios.
+Engadir usuario
+10 mellores resultados
+Premer
+Escribir
+Contrarreloxo
+Todos
+Aínda non hai resultados neste modo.
+Sen nome
+Xogando como
+Récord
+Países de Europa
+Países de América
+Estados dos EUA
+Escolle unha subrexión ou o continente enteiro
+O mundo enteiro
+@3
+continente enteiro
+O mundo enteiro
+América
+Europa
+África
+Asia
+Oceanía
+Antártida
+América do Sur
+América Central (incl. o Caribe)
+América do Norte
+Europa Occidental
+Europa Oriental
+África (do centro ao norte)
+África (do centro ao sur)
+Asia Central
+Asia Oriental
+Asia do Sur
+Sueste Asiático
+Asia Occidental
+@4
+Dominio dos EUA
+Dominio de América
+Dominio de Europa
+Dominio de África
+Dominio de Asia
+Dominio de Oceanía
+Escolle un país. A cor mostra o teu dominio: gris sen comezar, amarelo parcial, verde completo.
+Capitais: {0}
+Cuestionario: {0}
+Cuestionario de cidades
+Acerta polo menos o 80 % do cuestionario do país ({0}) para desbloquear as cidades. Só conta ese cuestionario: o das capitais non.
+{0|Falta|Faltan} {0} {0|acerto|acertos}.
+{0} está bloqueado. Acerta polo menos o 80 % do seu cuestionario de estados para desbloquear as súas cidades.
+Ningún país deste continente ten aínda cidades desbloqueadas. Acerta polo menos o 80 % dun cuestionario de estados para desbloquear un.
+Activa o modo complexo nos axustes para xogar a estes cuestionarios.
+Activar agora
+Entendido
+Ir ao cuestionario de estados
+Os cuestionarios por grupos son só para practicar. Para desbloquear as cidades, xoga ao cuestionario de todos os estados.
+Desbloquéase co 80 % dos estados · faltan {0}
+@5
+Cidades
+Continuar: {0}
+Só o que falta
+Reiniciar o progreso deste país
+Borraranse para sempre todos os datos dos cuestionarios de {0}.
+Grupo {0}
+Xogar por grupos
+Seguro que queres borrar os teus datos?
+Borrar
+Cancelar
+Datos de cidades: GeoNames (CC BY 4.0).
+Algunhas cidades: © colaboradores de OpenStreetMap (ODbL).
+Máis cuestionarios
+Mapas e fronteiras
+Xeografía física
+Capitais, bandeiras e estados
+Países e goberno
+Cultura e curiosidades
+Historia
+Veciño en común
+@6
+Superficie parecida
+Poboación parecida
+País co punto máis alto
+Dirección entre capitais
+Capital intrusa
+Hemisferio da capital
+Fronteiras polo camiño
+Lugar intruso
+A mesma moeda
+Cantas veces cabe
+Independente desde hai máis tempo
+País da cidade
+País do estado
+Cidade con máis habitantes
+Capital máis ao norte
+Distancia entre capitais
+Nome na lingua local
+Ecuador
+Trópico de Cáncer
+Trópico de Capricornio
+@7
+Meridiano de Greenwich
+País polos seus veciños
+Non é veciño
+Capital máis próxima
+Veciños
+Cal é máis grande
+Noméao no mapa
+Ruta entre países
+Orde por poboación
+Orde por superficie
+Ríos
+Principais cordilleiras
+Desertos
+Océanos e mares
+Moedas
+Linguas
+Lugares emblemáticos
+Lagos
+Cordilleiras
+Penínsulas
+@8
+Golfos e baías
+Illas do Caribe
+Illas do Pacífico
+Illas de Indonesia
+Illas gregas
+Volcáns
+Volcáns activos (con erupción en 2025 ou 2026)
+Forma de goberno
+Ano de fundación do país
+Ano de independencia do país
+Dominio de internet
+Prefixo telefónico
+Código ISO do país
+Cantos veciños
+Cal ten máis superficie
+Densidade de poboación
+Cal está máis ao norte
+Continente do país
+Organización de cada país
+Membros da Unión Europea
+@9
+Membros do Mercosur
+Membros da OPEP
+Países sen litoral
+Relixión maioritaria
+Países con máis veciños
+Países con dúas linguas oficiais
+Países con máis de tres linguas oficiais
+O portugués como lingua oficial
+O francés como lingua oficial
+O árabe como lingua oficial
+O español como lingua oficial
+Países con máis fusos horarios
+Montaña máis alta de cada país
+Punto máis alto de cada continente
+Canles artificiais
+Prato típico de cada país
+Ferrocarrís famosos
+Estreitos famosos
+Deporte nacional de cada país
+Instrumento típico de cada país
+@10
+Danza típica de cada país
+Moeda antiga de cada país
+Nome antigo dun país
+Países que cambiaron de nome
+País que xurdiu doutro
+Países que xa non existen
+Lugar famoso de cada país
+Patrimonio Mundial de cada país
+Animal nacional de cada país
+Países que limitan co Brasil
+Países que limitan coa China
+Países que limitan con Rusia
+Países que limitan coa India
+Países que limitan con Alemaña
+Toca os países do máis poboado ao menos poboado.
+Toca os países de máis superficie a menos.
+Orde correcta!
+Aínda non: ese non é o seguinte.
+En que país está o volcán {0}?
+Cal destes países limita cos dous? {0} – {1}
+@11
+{0}: cal destes países ten a superficie máis parecida?
+{0}: cal destes países ten a poboación máis parecida?
+Cal destes países ten o punto máis alto?
+Desde a primeira capital, en que dirección está a segunda? {0} → {1}
+Norte
+Sur
+Leste
+Oeste
+{0}: cal destas capitais non está neste continente?
+En que hemisferios está {0}?
+Norte e leste
+Norte e oeste
+Sur e leste
+Sur e oeste
+Por terra, cal é o número mínimo de fronteiras que hai que cruzar entre estes dous países? {0} – {1}
+{0}: cal destes lugares non está neste país?
+{0}: cal destes países usa a mesma moeda?
+Cantas veces cabe a superficie do país máis pequeno na do máis grande? {0} – {1}
+Cal destes países é independente desde hai máis tempo?
+Cal destas cidades ten máis habitantes?
+@12
+Cal destas capitais está máis ao norte?
+Cal é a distancia en liña recta entre {0} e {1}?
+Que país ten este nome nunha lingua local? {0}
+Toca un país atravesado por esta liña: {0}
+Que país limita con todos estes? {0}
+{0}: con cal destes países non limita?
+Que capital está máis preto de {0}?
+Toca un país que sexa membro {0}
+Cal destes países ten máis fusos horarios?
+{0}: cal é a montaña máis alta?
+{0}: cal é o punto máis alto?
+{0}: cal é o prato típico?
+{0}: cal é o animal nacional?
+{0}: cal é o deporte nacional?
+{0}: cal é o instrumento típico?
+{0}: cal é a danza típica?
+{0}: que moeda usaba antes da actual?
+{0}: como se chamaba antes?
+{0}: como se chama agora?
+{0}: de que país xurdiu?
+@13
+Cal destes países xa non existe?
+Toca un país que limite con este: {0}
+da Unión Europea
+do Mercosur
+da OPEP
+Cal destes países limita con máis países?
+{0}: é lingua oficial esta? {1}
+{0}: ten dúas linguas oficiais?
+{0}: ten máis de tres linguas oficiais?
+{0}: cal é a relixión maioritaria? (2010)
+Cristianismo
+Islam
+Budismo
+Hinduísmo
+Xudaísmo
+Relixións populares
+Sen relixión
+Si
+Non
+Unión Europea
+@14
+Mercosur
+OPEP
+OTAN
+ASEAN
+Liga Árabe
+Unión Africana
+Commonwealth
+{0}: cal é a forma de goberno?
+Monarquía constitucional
+Monarquía absoluta
+República presidencialista
+República semipresidencialista
+República parlamentaria
+{0}: en que ano se fundou?
+{0}: en que ano se independizou?
+{0}: cal é o dominio de internet?
+{0}: con cantos países limita?
+{0}: cal é o código ISO de dúas letras?
+{0}: en que continente está?
+{0}: cal é o prefixo telefónico?
+@15
+{0}: é un país sen litoral?
+A cal destas organizacións pertence este país?
+Que río é este?
+Que cordilleira é esta?
+Que deserto é este?
+Que mar ou océano é este?
+Que lago é este?
+Que cordilleira é esta?
+Que península é esta?
+Que golfo ou baía é este?
+Que illa do Caribe é esta?
+Que illa do Pacífico é esta?
+Que illa de Indonesia é esta?
+Que illa grega é esta?
+{0}: cal é a moeda?
+{0}: que lingua é oficial?
+En que país está isto: {0}?
+Que estado ten esta bandeira?
+Que país limita con este? {0}
+Cal ten máis habitantes?
+@16
+Cal ten máis superficie?
+Cal ten máis habitantes por km²?
+Cal está máis ao norte?
+Que país está destacado?
+Vai de {0} a {1} pasando polos veciños
+O camiño máis curto cruza {0} fronteiras.
+Faltan polo menos {0}.
+Chegaches en {0} pasos!
+Desfacer
+Códigos
+Escribe un código
+Código descoñecido.
+Amosar os FPS
+Que país ten este contorno?
+Axuda
+Axuda
+Modo práctica
+Cuestionarios de premer ou escribir no mapa. Escolle o cuestionario e o modo; os acertos dan puntos.
+Contrarreloxo
+Desbloquéase cando rematas un cuestionario. Gañas se superas o teu mellor tempo.
+@17
+Puntuación
+Cada acerto vale 10 puntos. O modo con fronteiras reduce o seu valor.
+Clave de cores
+Branco: acerto á primeira. Amarelo: acerto despois dun erro. Vermello: non acertado.
+Cuestionarios extra
+Veciños, o máis grande, noméao no mapa, orde por poboación, rutas, capitais, bandeiras, volcáns e máis.
+Mapa
+Belisca para ampliar e arrastra para moverte. Co teclado, usa as frechas e Intro.
+Progreso e récords
+Gárdanse neste dispositivo. En Axustes podes borrar os datos.
+Linguas
+En Axustes escolles a lingua da aplicación.
+Créditos
+As fontes de datos e as licenzas están na pantalla Acerca de, en Axustes.
+Buscar un cuestionario
+Buscar un lugar
+Tipo de cuestionario
+Lugar
+Como responder
+Escolle o país.
+@18
+{0} {0|cuestionario|cuestionarios}
+Mapa
+Capital → país
+País → capital
+Bandeira → país
+País → bandeira
+Contorno do país
+País
+Estado
+Cidade
+Sen cidades na fonte: {0} (fóra deste cuestionario).
+Os territorios afastados, como a Güiana Francesa, non forman parte deste modo.
+Todas as cidades ({0})
+Rexións pequenas
+{0} cidades
+As {0} cidades máis grandes
+Sen progreso
+mellor tempo
+Fonte: US Census Bureau (dominio público). Lugares do Gazetteer e estimacións de poboación de {0}. Os lugares engadidos para chegar a 50 son de GeoNames (CC BY 4.0).
+Capitais e bandeiras
+@19
+Modo práctica
+Modo dominio
+Países
+Estados
+Mapas
+Bandeiras
+América do Norte e Central
+América do Sur
+Caribe
+Europa
+Asia
+Oceanía
+África
+Capitais
+Efectos de son
+Día completado
+Mes anterior
+Mes seguinte
+Dificultade
+sen capital
+@20
+Moeda
+Modo estudo
+Opcións
+Tema
+automático
+claro
+escuro
+Cores para daltónicos
+Mapa realista
+Modo complexo (estados, illas, territorios e outros cuestionarios)
+Lupa: ampliar os países pequenos
+Xogo
+Aparencia
+Datos
+Acerca de
+Tamaño do texto
+Normal
+Grande
+Fondo escuro para os mapas
+Reiniciar o progreso dun cuestionario
+@21
+Borra só os récords e as estatísticas dese cuestionario. Non se pode desfacer.
+Queres reiniciar os récords e as estatísticas de «{0}»? Non se pode desfacer.
+Reiniciouse o progreso de «{0}».
+Vibrar ao fallar
+Reducir as animacións
+Contraste alto
+Cor da terra no mapa
+Predeterminada
+Beixe
+Gris
+Descargar as estatísticas
+Letra para a dislexia
+Ríos e lagos no mapa
+Un ton diferente para cada país
+Lingua
+Estatísticas
+Aínda non hai partidas.
+{0} {0|partida|partidas}
+Partidas
+Precisión media
+@22
+Os teus cuestionarios
+precisión
+Pantalla
+Son
+Resumo
+Ver a lista completa
+Cuestionarios feitos
+Tempo xogado
+Partidas perfectas
+Días seguidos do reto diario
+Completar
+{0} de {1}
+Cidades máis grandes do mundo
+Poboación da cidade e da área urbana que a rodea en 2025. Fonte: Nacións Unidas (World Urbanization Prospects 2025).
+Favoritos
+Engadir a favoritos
+Toca o corazón na parte superior dun cuestionario para telo aquí.
+Logros
+Perfecto!
+Moi ben xogado!
+@23
+Case!
+Cada rolda axúdache a lembrar.
+feito
+País do día
+Xogados hai pouco
+O teu nivel
+Novo nivel
+Seguinte nivel
+Bronce
+Prata
+Ouro
+Platino
+Diamante
+Mestre
+Cada cuestionario que rematas vale 1 punto. Rematalo sen erros, ou escribindo todos os nomes, vale 2 máis.
+Primeira partida
+Partida perfecta
+90 % de precisión
+Menos de 1 minuto
+Reto diario feito
+@24
+Explorador
+Coleccionista
+Triplete
+Velocista
+Mecanógrafo
+Maratoniano
+Secuencia diaria
+Xoga a un cuestionario
+Acerta todo á primeira nun cuestionario
+Remata un cuestionario cun 90 % de acertos á primeira
+Remata un cuestionario en menos de 1 minuto
+Fai o reto diario
+Xoga a 3 cuestionarios diferentes
+Completa 5 cuestionarios diferentes
+Consegue 3 partidas perfectas
+Remata un cuestionario en menos de 30 segundos
+Remata un cuestionario no modo de escribir
+Xoga 50 partidas
+Fai o reto diario 7 días seguidos
+Comezar
+@25
+Atopa países no mapa, ao teu ritmo
+Aprende con fichas e mapas
+Un reto novo cada día
+Buscar
+Axustes
+Axustes
+Reto diario
+Reto do {0}
+Continuar o reto
+Acertos
+Correcto, pero non á primeira: ningún punto.
+Rexión {0}
+Achegar
+Afastar
+Practicar os erros
+En pausa
+Volver ao cuestionario
+Saír do cuestionario
+Perderás o teu progreso.
+Contrarreloxo
+@26
+Puntos
+Gañaches: remataches dentro do teu récord.
+Perdiches: acabouse o tempo do teu récord.
+Hai unha versión nova: toca para actualizar
+Descargando a versión nova: deixa a aplicación aberta
+Acerca de
+Exportar o progreso
+Importar o progreso
+Queres substituír o progreso deste dispositivo polo do ficheiro?
+Este ficheiro non é unha copia do progreso de PeTerra.
+{0} {0|día seguido|días seguidos}
+licenza por confirmar
+mapas
+cidades
+cidades e estados dos EUA
+países e moedas
+subrexións
+nomes
+bandeiras
+tipos de letra
+@27
+dominio público
+Poboación
+Superficie
+Linguas
+Veciños
+Punto máis alto: {0} ({1} m).
+Comezar o reto
+Hoxe xa o fixeches: {0} de {1}.
+Compartir
+Copiouse o resultado ao portapapeis.
+Non se puido compartir neste navegador.
+PeTerra · {0} ({1}): {2} de {3} en {4}
+PeTerra · reto {0}: {1} de {2} acertos
+Que país ten esta capital? {0}
+{0}: cal é a capital?
+Que país ten esta bandeira?
+{0}: cal é a bandeira?
+Con fronteiras
+Sen fronteiras
+Sen pistas
+@28
+Capital → país
+País → capital
+Bandeira → país
+País → bandeira
+Mesturado
+Contorno do país
+Seguinte
+Correcto!
+Incorrecto.
+Resposta: {0}
+Acertaches {0} de {1}.
+Nova rolda
+Bandeira
+Mapa interactivo
+Restablecer o zoom
+Progreso
+Erros
+Tempo
+Atopados
+Fin da partida
+@29
+Elementos con erros:
+Xogar de novo
+Abandonar
+Enviar
+Nomeados
+Faltan
+Nome
+Escribe o nome
+Ese nome non está neste cuestionario. Comproba que estea ben escrito.
+Ese nome xa o dixeches.
+Escribe un nome.
+A partida xa rematou.
+Modo estudo
+Identidades
+Pistas e trucos de memoria
+Datos
+Reto rápido
+Contido pendente de encher.
+Repaso diario
+Hoxe non hai nada que repasar.
+@30
+Os países, capitais e cidades que respondes nos cuestionarios volven aquí para repasalos de 1 a 30 días despois.
+{0} {0|elemento|elementos} para repasar.
+{0}: en que estado está?
+Marcador de país pequeno
+Pequeno
+Mediano
+Grande
+L
+O
+Punto de vista do mapa
+ONU
+Quen o controla
+País da lingua
+Mapa limpo, sen nomes
+Nome do país tamén na súa lingua
+A miña localización
+Non se puido obter a túa localización.
+novo
+aprendendo
+dominado
+@fim
+verde
+azul
+Vermello:
+Laranxa:
+estados, provincias, rexións, distritos, departamentos, condados, prefecturas, gobernacións, parroquias, municipios, cantóns, divisións, emiratos, voivodatos, atois
