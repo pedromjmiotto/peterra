@@ -10,7 +10,7 @@ import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte
 import { fundoLeve } from './mapaLeve'
 import { carregarFonte, gerarRelevo, pintarRelevo, type Relevo, type Trecho } from './relevo'
 import { lugarEm } from './relevoContas'
-import { comTelaParada, FOLGA_PARADA, umPorQuadro } from './folga'
+import { comTelaParada, fatiaDaFolga, FOLGA_PARADA, umPorQuadro } from './folga'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { aquecerPlaca, criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
@@ -642,7 +642,8 @@ const travarVertical = useRef(false)
   useEffect(() => {
     if (!window.requestIdleCallback) return
     const fila = [...features]
-    let id = window.requestIdleCallback(function medir(prazo) {
+    let id = window.requestIdleCallback(function medir(folga) {
+      const prazo = fatiaDaFolga(folga)
       while (fila.length && !mexendoRef.current && prazo.timeRemaining() > 8) lugarDoNome(fila.pop()!)
       if (fila.length) id = window.requestIdleCallback(medir)
     })
@@ -1284,7 +1285,8 @@ const travarVertical = useRef(false)
     if (!temLeve || !window.requestIdleCallback) return
     const fila = [...vaos, ...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     detalhadosRef.current = false
-    let id = window.requestIdleCallback(function adiantar(prazo) {
+    let id = window.requestIdleCallback(function adiantar(folga) {
+      const prazo = fatiaDaFolga(folga)
       // Durante um gesto o prazo nunca passa de um quadro (16 ms): mais que isso, a tela está parada.
       // Já aproximado, o detalhe faz falta: anda mesmo com uma animação na tela, que nunca deixa 20 ms livres.
       while (fila.length && prazo.timeRemaining() > (leveRef.current ? 20 : 5)) preparar(fila.pop()?.d)

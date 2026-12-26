@@ -1,6 +1,12 @@
 // Folga só com a tela parada: durante um gesto ou uma rolagem, ela nunca passa de um quadro (16 ms).
 export const FOLGA_PARADA = 20
 
+// A folga chega a 50 ms, e o dedo que encosta no meio dela espera ela acabar: usa só 12 ms por vez, menos que um quadro. A continuação fica para a folga seguinte.
+export function fatiaDaFolga(prazo: Pick<IdleDeadline, 'timeRemaining'>): Pick<IdleDeadline, 'timeRemaining'> {
+  const fim = performance.now() + 12
+  return { timeRemaining: () => (performance.now() < fim ? prazo.timeRemaining() : 0) }
+}
+
 // Sem esperar a tela parar: um pedaço de uns 15 ms por quadro, para o que a pessoa já pediu. Com o medidor de FPS ligado, a folga nunca vinha.
 export function umPorQuadro(f: (prazo: Pick<IdleDeadline, 'timeRemaining'>) => void): () => void {
   let timer = 0

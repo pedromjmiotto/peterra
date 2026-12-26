@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { comTelaParada } from './folga'
+import { comTelaParada, fatiaDaFolga } from './folga'
 
 it('espera a tela parar, desiste de esperar depois de 4 s e pode ser cancelado', () => {
   let agora = 0
@@ -27,4 +27,14 @@ it('espera a tela parar, desiste de esperar depois de 4 s e pode ser cancelado',
   cancelar()
   expect(fila.size).toBe(0)
   vi.unstubAllGlobals()
+})
+
+it('a fatia acaba antes de um quadro, mesmo com folga sobrando', () => {
+  let agora = 100
+  const relogio = vi.spyOn(performance, 'now').mockImplementation(() => agora)
+  const fatia = fatiaDaFolga({ timeRemaining: () => 40 })
+  expect(fatia.timeRemaining()).toBe(40)
+  agora += 13
+  expect(fatia.timeRemaining()).toBe(0)
+  relogio.mockRestore()
 })

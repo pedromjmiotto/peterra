@@ -7,6 +7,7 @@ import { usePintou } from '../components/usePintou'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { TelaComPausa, useAndamento } from '../components/TelaComPausa'
+import { fatiaDaFolga } from '../components/folga'
 import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
@@ -946,7 +947,8 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
   useEffect(() => {
     if (pronta !== atual || !seguinte || !window.requestIdleCallback) return
     const adiantar = (folga: IdleDeadline) => {
-      if (!prepararMapa(seguinte, formas, () => folga.timeRemaining() > 0)) id = window.requestIdleCallback(adiantar)
+      const fatia = fatiaDaFolga(folga)
+      if (!prepararMapa(seguinte, formas, () => fatia.timeRemaining() > 0)) id = window.requestIdleCallback(adiantar)
       // As opções também, senão a conta ficava para o toque em "Próxima".
       else id = window.requestIdleCallback(() => void seguinte.opcoes)
     }

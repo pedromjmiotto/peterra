@@ -52,3 +52,13 @@ Os dois primeiros itens e a publicação foram pedidos pelo usuário em 2026-12-
 - **Arquivos:** `scripts/dados/build-mapa.mjs`, `src/data/enquadramentos.json`, `src/game/{leitner,leitner.test,dominio}.ts`, `src/dominio/DominioAmerica.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com dois testes novos da revisão; fotos do mundo em 360 px e 1280 px, normal e realista; arrastar e pinça no mundo com quadro pior de 22 ms (celular 4 vezes mais lento). Não testado num celular de verdade.
 - **Commit:** "Versão 0.123.0: África no centro e revisão no dia certo".
+
+### Rodada 526 — O mapa recém-aberto responde logo ao dedo
+
+- **O que mudou:** depois de abrir, o mapa prepara os contornos de perto, os lugares dos nomes e as peças da placa de vídeo. Cada preparo ocupava a folga inteira do navegador, e o dedo que encostasse nesse meio-tempo esperava. Agora cada um para em 12 ms e continua na folga seguinte. Vale também para o mapa da próxima pergunta em "Mais quizzes".
+- **Medida (celular 4 vezes mais lento):** a maior tarefa de preparo caiu de 28 a 46 ms para 16 a 19 ms. A abertura ficou igual: mundo com mediana de 181 ms antes e 163 depois; Europa, 130 a 133 antes e 140 a 146 depois.
+- **Custo:** o preparo todo, no mundo, termina em até 0,8 s, e não em 0,4 s.
+- **Tentado e desfeito:** fatias de 8 ms (o preparo passava de 1 s) e fatiar também o preparo dos menus (a Europa abria uns 25 ms mais tarde).
+- **Arquivos:** `src/components/{folga,folga.test,mapaGl}.ts`, `src/components/GeoMap.tsx`, `src/extras/Extras.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com um teste novo. Não testado num celular de verdade.
+- **Commit:** "O mapa recém-aberto responde logo ao dedo".

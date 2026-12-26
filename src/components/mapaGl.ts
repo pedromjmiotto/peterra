@@ -1,5 +1,6 @@
 // O mapa desenhado pela placa de vídeo (WebGL). O SVG fica por cima, transparente, só com nomes, cidades, toque e teclado.
 // O SVG repintava o mapa inteiro a cada zoom e a cada dedo solto: 16 quadros por segundo no celular do usuário.
+import { fatiaDaFolga } from './folga'
 import { CAMPOS_PECA, type Malha } from './malha'
 import type { Relevo, Trecho } from './relevo'
 import MalhaWorker from './malha.worker?worker&inline'
@@ -248,7 +249,8 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   const cancelarFolga = () => (window.cancelIdleCallback ? window.cancelIdleCallback(folga) : clearTimeout(folga))
   function adiantarPerto() {
     let n = 0
-    folga = pedirFolga(function passo(prazo) {
+    folga = pedirFolga(function passo(folgaToda) {
+      const prazo = fatiaDaFolga(folgaToda)
       while (vivo && n < pecas.length && prazo.timeRemaining() > 5) {
         const p = pecas[n]
         if (p.d !== p.dLeve) {
