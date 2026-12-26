@@ -65,3 +65,10 @@
 - **Arquivos:** `src/i18n/textos/`, `src/i18n/montar.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em islandês e basco".
+
+### Rodada 549 — Textos em cazaque e quirguiz
+
+- **Escritos:** cazaque e quirguiz. São 37 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em cazaque e quirguiz".
