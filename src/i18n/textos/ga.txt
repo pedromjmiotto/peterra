@@ -1,0 +1,636 @@
+@1
+Sonraí á lódáil…
+Níorbh fhéidir sonraí na léarscáile a lódáil.
+Níorbh fhéidir an dul chun cinn a shábháil ar an ngléas seo. Saor spás nó easpórtáil an dul chun cinn sna socruithe.
+Bain triail eile as
+Ainmhí náisiúnta
+Béile traidisiúnta
+Roghnaigh an mód
+Imir
+Tapáil
+Clóscríobh
+Siar
+Fáilte go PeTerra!
+Foghlaim léarscáil an domhain trí imirt.
+Tapáil an tír seo: {0}
+Cad atá anseo
+Ar aghaidh
+Léim thairis
+Cad is ainm duit?
+Sábháiltear an t-ainm leis na curiarrachtaí ar an ngléas seo.
+Sábháil
+@2
+Clóscríobh ainm.
+Tá an t-ainm sin ann cheana.
+Úsáideoirí
+ag imirt anois
+Baineadh an teorainn de 5 úsáideoir amach.
+Cuir úsáideoir leis
+Na 10 dtoradh is fearr
+Tapáil
+Clóscríobh
+In aghaidh an chloig
+Gach rud
+Níl aon torthaí sa mhód seo fós.
+Gan ainm
+Imreoir
+Curiarracht
+Tíortha na hEorpa
+Tíortha Mheiriceá
+Stáit SAM
+Roghnaigh foréigiún nó an mhór-roinn ar fad
+An domhan ar fad
+@3
+an mhór-roinn ar fad
+An domhan ar fad
+Meiriceá
+An Eoraip
+An Afraic
+An Áise
+An Aigéine
+Antartaice
+Meiriceá Theas
+Meiriceá Láir (leis an Muir Chairib)
+Meiriceá Thuaidh
+Iarthar na hEorpa
+Oirthear na hEorpa
+An Afraic (ón lár ó thuaidh)
+An Afraic (ón lár ó dheas)
+An Áise Láir
+Oirthear na hÁise
+Deisceart na hÁise
+Oirdheisceart na hÁise
+Iarthar na hÁise
+@4
+Máistreacht ar SAM
+Máistreacht ar Mheiriceá
+Máistreacht ar an Eoraip
+Máistreacht ar an Afraic
+Máistreacht ar an Áise
+Máistreacht ar an Aigéine
+Roghnaigh tír. Léiríonn an dath an mháistreacht atá agat: liath gan tosú, buí go páirteach, glas go hiomlán.
+Príomhchathracha: {0}
+Tráth na gceist: {0}
+Tráth na gceist faoi chathracha
+Freagair ar a laghad 80% de thráth na gceist faoin tír seo ({0}) i gceart chun na cathracha a dhíghlasáil. Ní chuirtear san áireamh ach an ceann seo, ní ceann na bpríomhchathracha.
+Freagraí cearta ag teastáil fós: {0}.
+Faoi ghlas: {0}. Freagair ar a laghad 80% de thráth na gceist faoi réigiúin i gceart chun na cathracha a dhíghlasáil.
+Níl aon tír sa mhór-roinn seo a bhfuil a cathracha díghlasáilte fós. Freagair ar a laghad 80% de thráth na gceist faoi réigiúin i gceart chun iad a dhíghlasáil.
+Chun iad seo a imirt, cas air an mód deacair sna socruithe.
+Cas air anois
+Tuigim
+Téigh go tráth na gceist faoi réigiúin
+Níl sna grúpaí ach cleachtadh. Chun na cathracha a dhíghlasáil, imir an ceann a bhfuil na réigiúin go léir ann.
+Díghlasáiltear é ag 80% de na réigiúin · {0} fágtha
+@5
+Cathracha
+Lean ar aghaidh: {0}
+An chuid atá fágtha amháin
+Athshocraigh dul chun cinn na tíre seo
+Scriosfar sonraí uile na tíre seo go deo: {0}.
+Grúpa {0}
+Imir i ngrúpaí
+An bhfuil tú cinnte gur mian leat do shonraí a scriosadh?
+Scrios
+Cealaigh
+Sonraí cathracha: GeoNames (CC BY 4.0).
+Roinnt cathracha: © rannpháirtithe OpenStreetMap (ODbL).
+Tuilleadh tráthanna na gceist
+Léarscáileanna agus teorainneacha
+Tíreolaíocht fhisiciúil
+Príomhchathracha, bratacha agus réigiúin
+Tíortha agus rialtas
+Cultúr agus fíricí spéisiúla
+Stair
+Comharsa choiteann
+@6
+Achar cosúil
+Daonra cosúil
+Tír a bhfuil an pointe is airde aici
+Treo idir príomhchathracha
+An phríomhchathair chorr
+Leathsféar na príomhchathrach
+Teorainneacha ar an mbealach
+An áit chorr
+An t-airgeadra céanna
+Cé mhéad uair a luíonn sí isteach
+Neamhspleách leis an tréimhse is faide
+Tír na cathrach
+Tír an réigiúin
+An chathair is mó daonra
+An phríomhchathair is faide ó thuaidh
+Fad idir príomhchathracha
+Ainm sa teanga áitiúil
+An meánchiorcal
+Trópaic an Phortáin
+Trópaic an Ghabhair
+@7
+Meiridián Greenwich
+An tír de réir a comharsana
+Ní comharsa í
+An phríomhchathair is gaire
+Comharsana
+Cé acu is mó
+Ainmnigh ar an léarscáil
+Bealach idir tíortha
+Sórtáil de réir daonra
+Sórtáil de réir achair
+Aibhneacha
+Príomhshléibhte
+Fásaigh
+Aigéin agus farraigí
+Airgeadraí
+Teangacha
+Ionaid turasóireachta
+Lochanna
+Sliabhraonta
+Leithinsí
+@8
+Murascaillí
+Oileáin Mhuir Chairib
+Oileáin an Aigéin Chiúin
+Oileáin na hIndinéise
+Oileáin na Gréige
+Bolcáin
+Bolcáin bheo (brúchtadh in 2025 nó 2026)
+Cineál rialtais
+Bliain bhunaithe na tíre
+Bliain neamhspleáchais na tíre
+Fearann idirlín
+Cód gutháin
+Cód ISO na tíre
+Cé mhéad comharsa
+Cé acu is mó achar
+Dlús daonra
+Cé acu is faide ó thuaidh
+Mór-roinn na tíre
+Eagraíocht gach tíre
+Baill an Aontais Eorpaigh
+@9
+Baill Mercosur
+Baill OPEC
+Tíortha gan chósta
+Príomhreiligiún
+Na tíortha is mó comharsana
+Tíortha a bhfuil dhá theanga oifigiúla acu
+Tíortha a bhfuil níos mó ná trí theanga oifigiúla acu
+An Phortaingéilis ina teanga oifigiúil
+An Fhraincis ina teanga oifigiúil
+An Araibis ina teanga oifigiúil
+An Spáinnis ina teanga oifigiúil
+Na tíortha is mó creasa ama
+An sliabh is airde i ngach tír
+An pointe is airde i ngach mór-roinn
+Canálacha
+Béile traidisiúnta gach tíre
+Iarnróid cháiliúla
+Caolais cháiliúla
+Spórt náisiúnta gach tíre
+Uirlis thraidisiúnta gach tíre
+@10
+Damhsa traidisiúnta gach tíre
+Seanairgeadra gach tíre
+Seanainm na tíre
+Tíortha a d’athraigh a n-ainm
+Tír a tháinig as tír eile
+Tíortha nach ann dóibh a thuilleadh
+Áit cháiliúil gach tíre
+Oidhreacht Dhomhanda gach tíre
+Ainmhí náisiúnta gach tíre
+Tíortha a bhfuil teorainn acu leis an mBrasaíl
+Tíortha a bhfuil teorainn acu leis an tSín
+Tíortha a bhfuil teorainn acu leis an Rúis
+Tíortha a bhfuil teorainn acu leis an India
+Tíortha a bhfuil teorainn acu leis an nGearmáin
+Tapáil na tíortha ón daonra is mó go dtí an daonra is lú.
+Tapáil na tíortha ón achar is mó go dtí an t-achar is lú.
+Ord ceart!
+Fós ní hé: ní hé seo an chéad cheann eile.
+Cén tír ina bhfuil an bolcán seo? {0}
+Cé acu de na tíortha seo a bhfuil teorainn aici leis an dá cheann? {0} – {1}
+@11
+{0}: cé acu de na tíortha seo is cosúla achar?
+{0}: cé acu de na tíortha seo is cosúla daonra?
+Cé acu de na tíortha seo a bhfuil an pointe is airde aici?
+Ón gcéad phríomhchathair, cén treo ina bhfuil an dara ceann? {0} → {1}
+Thuaidh
+Theas
+Thoir
+Thiar
+{0}: cé acu de na príomhchathracha seo nach bhfuil sa mhór-roinn seo?
+Cé na leathsféir ina bhfuil an chathair seo? {0}
+Thuaidh agus thoir
+Thuaidh agus thiar
+Theas agus thoir
+Theas agus thiar
+Cé mhéad teorainn ar a laghad atá le trasnú de thalamh idir an dá thír seo? {0} – {1}
+{0}: cé acu de na háiteanna seo nach bhfuil sa tír seo?
+{0}: cé acu de na tíortha seo a bhfuil an t-airgeadra céanna aici?
+Cé mhéad uair a luíonn an tír bheag isteach in achar na tíre móire? {0} – {1}
+Cé acu de na tíortha seo atá neamhspleách leis an tréimhse is faide?
+Cé acu de na cathracha seo is mó daonra?
+@12
+Cé acu de na príomhchathracha seo is faide ó thuaidh?
+Cén fad atá ann i líne dhíreach? {0} – {1}
+Cén tír a bhfuil an t-ainm seo uirthi sa teanga áitiúil? {0}
+Tapáil tír a dtéann an líne seo tríthi: {0}
+Cén tír a bhfuil teorainn aici leo seo go léir? {0}
+{0}: cé acu de na tíortha seo nach bhfuil teorainn aici léi?
+Cén phríomhchathair is gaire dó seo? {0}
+Tapáil tír atá ina ball: {0}
+Cé acu de na tíortha seo is mó creasa ama?
+{0}: cad é an sliabh is airde?
+{0}: cad é an pointe is airde?
+{0}: cad é an béile traidisiúnta?
+{0}: cad é an t-ainmhí náisiúnta?
+{0}: cad é an spórt náisiúnta?
+{0}: cad í an uirlis thraidisiúnta?
+{0}: cad é an damhsa traidisiúnta?
+{0}: cén t-airgeadra a bhí ann roimh an gceann reatha?
+{0}: cén t-ainm a bhí ar an tír seo roimhe seo?
+{0}: cén t-ainm atá ar an tír seo anois?
+{0}: cén tír as ar tháinig sí?
+@13
+Cé acu de na tíortha seo nach ann di a thuilleadh?
+Tapáil tír a bhfuil teorainn aici léi seo: {0}
+An tAontas Eorpach
+Mercosur
+OPEC
+Cé acu de na tíortha seo a bhfuil teorainn aici leis an líon is mó tíortha?
+{0}: an teanga oifigiúil í seo? {1}
+{0}: an bhfuil dhá theanga oifigiúla ann?
+{0}: an bhfuil níos mó ná trí theanga oifigiúla ann?
+{0}: cad é an príomhreiligiún? (2010)
+An Chríostaíocht
+Ioslam
+An Búdachas
+An Hiondúchas
+An Giúdachas
+Reiligiúin tíre
+Gan reiligiún
+Is ea
+Ní hea
+An tAontas Eorpach
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+An Conradh Arabach
+An tAontas Afracach
+An Comhlathas
+{0}: cad é an cineál rialtais?
+Monarcacht bhunreachtúil
+Monarcacht absalóideach
+Poblacht uachtaránachta
+Poblacht leath-uachtaránachta
+Poblacht pharlaiminteach
+{0}: cén bhliain ar bunaíodh an tír?
+{0}: cén bhliain ar bhain an tír neamhspleáchas amach?
+{0}: cad é an fearann idirlín?
+{0}: cé mhéad tír a bhfuil teorainn aici leo?
+{0}: cad é an cód ISO dhá litir?
+{0}: cén mhór-roinn ina bhfuil sí?
+{0}: cad é an cód gutháin?
+@15
+{0}: an tír gan chósta í seo?
+Cé acu de na heagraíochtaí seo a bhfuil an tír seo inti?
+Cén abhainn í seo?
+Cén sliabhraon é seo?
+Cén fásach é seo?
+Cén fharraige nó aigéan é seo?
+Cén loch é seo?
+Cén sliabhraon é seo?
+Cén leithinis í seo?
+Cén mhurascaill í seo?
+Cén t-oileán i Muir Chairib é seo?
+Cén t-oileán san Aigéan Ciúin é seo?
+Cén t-oileán de chuid na hIndinéise é seo?
+Cén t-oileán de chuid na Gréige é seo?
+{0}: cad é an t-airgeadra?
+{0}: cén teanga atá oifigiúil?
+Cén tír ina bhfuil sé seo? {0}
+Cén réigiún ar leis an bhratach seo?
+Cén tír a bhfuil teorainn aici léi seo? {0}
+Cé acu is mó daonra?
+@16
+Cé acu is mó achar?
+Cé acu is mó daoine in aghaidh an km²?
+Cé acu is faide ó thuaidh?
+Cén tír atá aibhsithe?
+Téigh ón gcéad tír go dtí an dara ceann trí na comharsana: {0} → {1}
+Teorainneacha ar an mbealach is giorra: {0}.
+{0} ar a laghad fágtha.
+Bhain tú amach é! Céimeanna: {0}
+Cealaigh an chéim
+Cóid
+Clóscríobh cód
+Cód anaithnid.
+Taispeáin FPS
+Cén tír a bhfuil an cruth seo uirthi?
+Cabhair
+Cabhair
+Cleachtadh
+Tráthanna na gceist le himirt trí thapáil nó clóscríobh ar an léarscáil. Roghnaigh an ceann agus an mód is mian leat; tugann freagraí cearta pointí.
+In aghaidh an chloig
+Díghlasáiltear é nuair a chríochnaíonn tú tráth na gceist. Buann tú má sháraíonn tú d’am is fearr.
+@17
+Pointí
+Tugann gach freagra ceart 10 bpointe. Laghdaíonn an mód le teorainneacha an luach seo.
+Ciall na ndathanna
+Bán: ceart ar an gcéad iarracht. Buí: ceart tar éis botúin. Dearg: gan freagra ceart.
+Tráthanna breise na gceist
+Comharsana, na cinn is mó, ainmniú ar an léarscáil, sórtáil de réir daonra, bealaí, príomhchathracha, bratacha, bolcáin agus tuilleadh.
+Léarscáil
+Zúmáil le dhá mhéar agus tarraing chun bogadh. Ar an méarchlár, úsáid na saigheada agus Enter.
+Dul chun cinn agus curiarrachtaí
+Sábháiltear ar an ngléas seo iad. Is féidir leat na sonraí a scriosadh sna socruithe.
+Teangacha
+Roghnaigh teanga na haipe sna socruithe.
+Foinsí
+Tá foinsí na sonraí agus na ceadúnais ar an scáileán “Maidir leis an aip” sna socruithe.
+Aimsigh do thráth na gceist
+Cuardaigh áit
+Cineál tráth na gceist
+Áit
+Conas freagra a thabhairt
+Roghnaigh tír.
+@18
+Tráthanna na gceist: {0}
+Léarscáil
+Príomhchathair → tír
+Tír → príomhchathair
+Bratach → tír
+Tír → bratach
+Cruth na tíre
+Tír
+Réigiún
+Cathair
+Gan cathracha san fhoinse: {0} (níl sé anseo).
+Níl críocha i bhfad i gcéin, ar nós Ghuáin na Fraince, sa mhód seo.
+Gach cathair ({0})
+Réigiúin bheaga
+Cathracha: {0}
+Na cathracha is mó: {0}
+Gan dul chun cinn
+an t-am is fearr
+Foinse: US Census Bureau (fearann poiblí). Áiteanna ón Gazetteer, meastachán daonra do {0}. Is ó GeoNames (CC BY 4.0) na háiteanna a cuireadh leis suas go 50.
+Príomhchathracha agus bratacha
+@19
+Cleachtadh
+Máistreacht
+Tíortha
+Réigiúin
+Léarscáileanna
+Bratacha
+Meiriceá Thuaidh agus Láir
+Meiriceá Theas
+Muir Chairib
+An Eoraip
+An Áise
+An Aigéine
+An Afraic
+Príomhchathracha
+Fuaimeanna
+Lá déanta
+An mhí roimhe
+An mhí seo chugainn
+Deacracht
+gan phríomhchathair
+@20
+Airgeadra
+Foghlaim
+Roghanna
+Téama
+uathoibríoch
+geal
+dorcha
+Dathanna do dhathdhaille
+Léarscáil réadúil
+Mód deacair (réigiúin, oileáin, críocha agus tráthanna eile na gceist)
+Lionsa: méadaigh tíortha beaga
+Cluiche
+Cuma
+Sonraí
+Maidir leis an aip
+Méid an téacs
+Gnáth
+Mór
+Cúlra dorcha ar na léarscáileanna
+Athshocraigh dul chun cinn tráth na gceist amháin
+@21
+Ní scriosann sé seo ach curiarrachtaí agus staitisticí an chinn seo. Ní féidir é a chealú.
+Athshocraigh curiarrachtaí agus staitisticí “{0}”? Ní féidir é a chealú.
+Athshocraíodh dul chun cinn “{0}”.
+Crith nuair a dhéantar botún
+Laghdaigh beochan
+Codarsnacht ard
+Dath na talún ar an léarscáil
+Réamhshocrú
+Béas
+Liath
+Íoslódáil na staitisticí
+Cló don disléicse
+Aibhneacha agus lochanna ar an léarscáil
+Imir dhifriúil do gach tír
+Teanga
+Staitisticí
+Gan cluichí fós.
+Cluichí: {0}
+Cluichí
+Meánchruinneas
+@22
+Do thráthanna na gceist
+cruinneas
+Scáileán
+Fuaim
+Achoimre
+Féach ar an liosta iomlán
+Tráthanna na gceist críochnaithe
+Am imeartha
+Cluichí gan bhotún
+Laethanta as a chéile le dúshlán an lae
+Críochnaigh
+{0} as {1}
+Na cathracha is mó ar domhan
+Daonra na cathrach agus an cheantair uirbigh timpeall uirthi in 2025. Foinse: Na Náisiúin Aontaithe (World Urbanization Prospects 2025).
+Ceanáin
+Cuir leis na ceanáin
+Tapáil an croí ag barr tráth na gceist chun é a choinneáil anseo.
+Éachtaí
+Foirfe!
+Cluiche iontach!
+@23
+Beagnach!
+Cabhraíonn gach babhta leat cuimhneamh.
+críochnaithe
+Tír an lae
+Imeartha le déanaí
+Do leibhéal
+Leibhéal nua
+An chéad leibhéal eile
+Cré-umha
+Airgead
+Ór
+Platanam
+Diamant
+Máistir
+Tugann gach tráth na gceist a chríochnaítear 1 phointe. Gan bhotún, nó má chlóscríobhann tú na hainmneacha go léir, gheobhaidh tú 2 eile.
+An chéad chluiche
+Cluiche gan bhotún
+Cruinneas 90%
+Faoi 1 nóiméad
+Dúshlán an lae déanta
+@24
+Taiscéalaí
+Bailitheoir
+Trí cinn as a chéile
+Rábálaí
+Clóscríobhaí tapa
+Reathaí maratóin
+Sraith laethúil
+Imir tráth na gceist
+Freagair gach rud i gceart ar an gcéad iarracht i dtráth na gceist
+Críochnaigh tráth na gceist le 90% ceart ar an gcéad iarracht
+Críochnaigh tráth na gceist faoi 1 nóiméad
+Déan dúshlán an lae
+Imir 3 cinn éagsúla
+Críochnaigh 5 cinn éagsúla
+Imir 3 chluiche gan bhotún
+Críochnaigh tráth na gceist faoi 30 soicind
+Críochnaigh tráth na gceist trí chlóscríobh
+Imir 50 cluiche
+Déan dúshlán an lae 7 lá as a chéile
+Tosaigh
+@25
+Cuardaigh tíortha ar an léarscáil ar do luas féin
+Foghlaim le cártaí agus léarscáileanna
+Dúshlán nua gach lá
+Cuardaigh
+Socruithe
+Socruithe
+Dúshlán an lae
+Dúshlán: {0}
+Lean leis an dúshlán
+Ceart
+Ceart, ach ní ar an gcéad iarracht: gan phointí.
+Réigiún {0}
+Zúmáil isteach
+Zúmáil amach
+Cleacht na botúin
+Sos
+Ar ais go tráth na gceist
+Fág tráth na gceist
+Caillfidh tú do dhul chun cinn.
+In aghaidh an chloig
+@26
+Pointí
+Bua: chríochnaigh tú laistigh de d’am curiarrachta.
+Cailleadh: tá d’am curiarrachta caite.
+Leagan nua ar fáil: tapáil chun nuashonrú
+Leagan nua á íoslódáil: coinnigh an aip ar oscailt
+Maidir leis an aip
+Easpórtáil dul chun cinn
+Iompórtáil dul chun cinn
+Cuir an dul chun cinn sa chomhad in ionad an chinn ar an ngléas seo?
+Ní cóip de dhul chun cinn PeTerra é an comhad seo.
+Laethanta as a chéile: {0}
+ceadúnas gan deimhniú fós
+léarscáileanna
+cathracha
+cathracha agus stáit SAM
+tíortha agus airgeadraí
+foréigiúin
+ainmneacha
+bratacha
+clónna
+@27
+fearann poiblí
+Daonra
+Achar
+Teangacha
+Comharsana
+An pointe is airde: {0} ({1} m).
+Tosaigh an dúshlán
+Rinne tú inniu é: {0} as {1}.
+Comhroinn
+Cóipeáladh an toradh chuig an ngearrthaisce.
+Níorbh fhéidir comhroinnt sa bhrabhsálaí seo.
+PeTerra · {0} ({1}): {2} as {3} in {4}
+PeTerra · Dúshlán {0}: {1} as {2} ceart
+Cén tír ar léi an phríomhchathair seo? {0}
+{0}: cad í an phríomhchathair?
+Cén tír ar léi an bhratach seo?
+{0}: cé acu an bhratach?
+Le teorainneacha
+Gan teorainneacha
+Gan chabhair
+@28
+Príomhchathair → tír
+Tír → príomhchathair
+Bratach → tír
+Tír → bratach
+Measctha
+Cruth na tíre
+Ar aghaidh
+Ceart!
+Mícheart.
+Freagra: {0}
+Freagraí cearta: {0} as {1}.
+Babhta nua
+Bratach
+Léarscáil idirghníomhach
+Athshocraigh an zúmáil
+Dul chun cinn
+Botúin
+Am
+Aimsithe
+Cluiche críochnaithe
+@29
+Cá raibh na botúin:
+Imir arís
+Géill
+Seol
+Ainmnithe
+Fágtha
+Ainm
+Clóscríobh ainm
+Níl an t-ainm seo i dtráth na gceist. Seiceáil an litriú.
+Clóscríobhadh an t-ainm seo cheana.
+Clóscríobh ainm.
+Tá an cluiche thart cheana.
+Foghlaim
+Próifílí tíortha
+Leideanna agus cleasa cuimhne
+Fíricí
+Dúshlán tapa
+Níor cuireadh an t-ábhar leis fós.
+Athbhreithniú an lae
+Níl aon rud le hathbhreithniú inniu.
+@30
+Filleann na tíortha, na príomhchathracha agus na cathracha a fhreagraíonn tú anseo le hathbhreithniú tar éis 1 go 30 lá.
+Le hathbhreithniú: {0}.
+{0}: cén réigiún ina bhfuil sé seo?
+Marc tíre bige
+Beag
+Meánach
+Mór
+O
+I
+Dearcadh na léarscáile
+NA
+Cé atá i gceannas i ndáiríre
+Tír na teanga
+Léarscáil bhán gan ainmneacha
+Ainm na tíre ina teanga féin freisin
+Mo shuíomh
+Níorbh fhéidir do shuíomh a aimsiú.
+nua
+á fhoghlaim
+máistrithe
+@fim
+glas
+gorm
+Dearg:
+Oráiste:
+stáit, cúigí, réigiúin, ceantair, ranna, contaetha, maorachtaí, gobharnóireachtaí, paróistí, bardais, cantúin, rannáin, éimíríochtaí, vóivóidachtaí, atóil

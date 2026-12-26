@@ -1,0 +1,636 @@
+@1
+Wrthi’n llwytho data…
+Doedd dim modd llwytho data’r map.
+Doedd dim modd cadw’r cynnydd ar y ddyfais hon. Rhyddhewch le neu allforiwch y cynnydd yn y gosodiadau.
+Rhoi cynnig arall arni
+Anifail cenedlaethol
+Pryd traddodiadol
+Dewiswch y modd
+Chwarae
+Tapio
+Teipio
+Yn ôl
+Croeso i PeTerra!
+Dysgwch fap y byd drwy chwarae.
+Tapiwch y wlad hon: {0}
+Beth sydd yma
+Ymlaen
+Hepgor
+Beth yw eich enw chi?
+Mae’r enw’n cael ei gadw gyda’r recordiau ar y ddyfais hon.
+Cadw
+@2
+Teipiwch enw.
+Mae’r enw hwnnw’n bod yn barod.
+Defnyddwyr
+yn chwarae nawr
+Wedi cyrraedd y terfyn o 5 defnyddiwr.
+Ychwanegu defnyddiwr
+Y 10 canlyniad gorau
+Tapio
+Teipio
+Yn erbyn y cloc
+Popeth
+Does dim canlyniadau yn y modd hwn eto.
+Dim enw
+Chwaraewr
+Record
+Gwledydd Ewrop
+Gwledydd America
+Taleithiau UDA
+Dewiswch isranbarth neu’r cyfandir cyfan
+Y byd i gyd
+@3
+y cyfandir cyfan
+Y byd i gyd
+America
+Ewrop
+Affrica
+Asia
+Oceania
+Antarctica
+De America
+Canolbarth America (gyda’r Caribî)
+Gogledd America
+Gorllewin Ewrop
+Dwyrain Ewrop
+Affrica (o’r canol i’r gogledd)
+Affrica (o’r canol i’r de)
+Canolbarth Asia
+Dwyrain Asia
+De Asia
+De-ddwyrain Asia
+Gorllewin Asia
+@4
+Meistroli UDA
+Meistroli America
+Meistroli Ewrop
+Meistroli Affrica
+Meistroli Asia
+Meistroli Oceania
+Dewiswch wlad. Mae’r lliw yn dangos faint rydych wedi’i feistroli: llwyd heb ddechrau, melyn yn rhannol, gwyrdd yn llwyr.
+Prifddinasoedd: {0}
+Cwis: {0}
+Cwis dinasoedd
+Atebwch o leiaf 80% o gwis y wlad hon ({0}) yn gywir i ddatgloi’r dinasoedd. Dim ond y cwis hwn sy’n cyfrif, nid cwis y prifddinasoedd.
+Atebion cywir sydd eu hangen o hyd: {0}.
+Ar glo: {0}. Atebwch o leiaf 80% o gwis y rhanbarthau yn gywir i ddatgloi’r dinasoedd.
+Does dim gwlad ar y cyfandir hwn wedi datgloi ei dinasoedd eto. Atebwch o leiaf 80% o gwis y rhanbarthau yn gywir i’w datgloi.
+I chwarae’r cwisiau hyn, trowch y modd anodd ymlaen yn y gosodiadau.
+Troi ymlaen nawr
+Iawn
+Mynd i gwis y rhanbarthau
+Ymarfer yn unig yw’r cwisiau grŵp. I ddatgloi’r dinasoedd, chwaraewch y cwis gyda’r holl ranbarthau.
+Yn datgloi ar 80% o’r rhanbarthau · {0} ar ôl
+@5
+Dinasoedd
+Parhau: {0}
+Dim ond y rhai sydd ar ôl
+Ailosod cynnydd y wlad hon
+Bydd holl ddata cwis y wlad hon yn cael ei ddileu am byth: {0}.
+Grŵp {0}
+Chwarae mewn grwpiau
+Ydych chi wir eisiau dileu eich data?
+Dileu
+Canslo
+Data dinasoedd: GeoNames (CC BY 4.0).
+Rhai dinasoedd: © cyfranwyr OpenStreetMap (ODbL).
+Rhagor o gwisiau
+Mapiau a ffiniau
+Daearyddiaeth ffisegol
+Prifddinasoedd, baneri a rhanbarthau
+Gwledydd a llywodraeth
+Diwylliant a ffeithiau diddorol
+Hanes
+Cymydog cyffredin
+@6
+Arwynebedd tebyg
+Poblogaeth debyg
+Gwlad â’r pwynt uchaf
+Cyfeiriad rhwng prifddinasoedd
+Y brifddinas nad yw’n perthyn
+Hemisffer y brifddinas
+Ffiniau ar y ffordd
+Y lle nad yw’n perthyn
+Yr un arian
+Sawl gwaith mae’n ffitio
+Annibynnol ers y cyfnod hiraf
+Gwlad y ddinas
+Gwlad y rhanbarth
+Dinas â’r boblogaeth fwyaf
+Y brifddinas fwyaf gogleddol
+Pellter rhwng prifddinasoedd
+Enw yn yr iaith leol
+Y cyhydedd
+Trofan Cancr
+Trofan Capricorn
+@7
+Meridian Greenwich
+Y wlad yn ôl ei chymdogion
+Ddim yn gymydog
+Y brifddinas agosaf
+Cymdogion
+Pa un sy’n fwy
+Enwi ar y map
+Llwybr rhwng gwledydd
+Trefnu yn ôl poblogaeth
+Trefnu yn ôl arwynebedd
+Afonydd
+Prif gadwyni mynyddoedd
+Diffeithdiroedd
+Cefnforoedd a moroedd
+Arian
+Ieithoedd
+Atyniadau
+Llynnoedd
+Cadwyni mynyddoedd
+Gorynysoedd
+@8
+Gylffau
+Ynysoedd y Caribî
+Ynysoedd y Môr Tawel
+Ynysoedd Indonesia
+Ynysoedd Gwlad Groeg
+Llosgfynyddoedd
+Llosgfynyddoedd byw (echdoriad yn 2025 neu 2026)
+Math o lywodraeth
+Blwyddyn sefydlu’r wlad
+Blwyddyn annibyniaeth y wlad
+Parth rhyngrwyd
+Cod ffôn
+Cod ISO y wlad
+Sawl cymydog
+Pa un sydd â mwy o arwynebedd
+Dwysedd poblogaeth
+Pa un sydd fwyaf gogleddol
+Cyfandir y wlad
+Sefydliad pob gwlad
+Aelodau’r Undeb Ewropeaidd
+@9
+Aelodau Mercosur
+Aelodau OPEC
+Gwledydd heb fôr
+Prif grefydd
+Gwledydd â’r mwyaf o gymdogion
+Gwledydd â dwy iaith swyddogol
+Gwledydd â mwy na thair iaith swyddogol
+Portiwgaleg yn iaith swyddogol
+Ffrangeg yn iaith swyddogol
+Arabeg yn iaith swyddogol
+Sbaeneg yn iaith swyddogol
+Gwledydd â’r mwyaf o gylchfaoedd amser
+Mynydd uchaf pob gwlad
+Pwynt uchaf pob cyfandir
+Camlesi
+Pryd traddodiadol pob gwlad
+Rheilffyrdd enwog
+Culforoedd enwog
+Chwaraeon cenedlaethol pob gwlad
+Offeryn traddodiadol pob gwlad
+@10
+Dawns draddodiadol pob gwlad
+Hen arian pob gwlad
+Hen enw’r wlad
+Gwledydd a newidiodd eu henw
+Gwlad a ddaeth o wlad arall
+Gwledydd nad ydynt yn bod mwyach
+Lle enwog pob gwlad
+Treftadaeth y Byd pob gwlad
+Anifail cenedlaethol pob gwlad
+Gwledydd sy’n ffinio â Brasil
+Gwledydd sy’n ffinio â Tsieina
+Gwledydd sy’n ffinio â Rwsia
+Gwledydd sy’n ffinio ag India
+Gwledydd sy’n ffinio â’r Almaen
+Tapiwch y gwledydd o’r boblogaeth fwyaf i’r lleiaf.
+Tapiwch y gwledydd o’r arwynebedd mwyaf i’r lleiaf.
+Trefn gywir!
+Ddim eto: nid hwn yw’r nesaf.
+Ym mha wlad mae’r llosgfynydd hwn? {0}
+Pa un o’r gwledydd hyn sy’n ffinio â’r ddwy? {0} – {1}
+@11
+{0}: pa un o’r gwledydd hyn sydd â’r arwynebedd tebycaf?
+{0}: pa un o’r gwledydd hyn sydd â’r boblogaeth debycaf?
+Pa un o’r gwledydd hyn sydd â’r pwynt uchaf?
+O’r brifddinas gyntaf, i ba gyfeiriad mae’r ail? {0} → {1}
+Gogledd
+De
+Dwyrain
+Gorllewin
+{0}: pa un o’r prifddinasoedd hyn nad yw ar y cyfandir hwn?
+Ym mha hemisfferau mae’r ddinas hon? {0}
+Gogledd a dwyrain
+Gogledd a gorllewin
+De a dwyrain
+De a gorllewin
+Sawl ffin o leiaf sydd i’w chroesi dros y tir rhwng y ddwy wlad hyn? {0} – {1}
+{0}: pa un o’r lleoedd hyn nad yw yn y wlad hon?
+{0}: pa un o’r gwledydd hyn sydd â’r un arian?
+Sawl gwaith mae’r wlad fach yn ffitio yn arwynebedd y wlad fawr? {0} – {1}
+Pa un o’r gwledydd hyn sydd wedi bod yn annibynnol hiraf?
+Pa un o’r dinasoedd hyn sydd â’r boblogaeth fwyaf?
+@12
+Pa un o’r prifddinasoedd hyn sydd fwyaf gogleddol?
+Beth yw’r pellter mewn llinell syth? {0} – {1}
+Pa wlad sydd â’r enw hwn yn yr iaith leol? {0}
+Tapiwch wlad y mae’r llinell hon yn mynd drwyddi: {0}
+Pa wlad sy’n ffinio â’r rhain i gyd? {0}
+{0}: pa un o’r gwledydd hyn nad yw’n ffinio â hi?
+Pa brifddinas sydd agosaf at hon? {0}
+Tapiwch wlad sy’n aelod: {0}
+Pa un o’r gwledydd hyn sydd â’r mwyaf o gylchfaoedd amser?
+{0}: beth yw’r mynydd uchaf?
+{0}: beth yw’r pwynt uchaf?
+{0}: beth yw’r pryd traddodiadol?
+{0}: beth yw’r anifail cenedlaethol?
+{0}: beth yw’r gamp genedlaethol?
+{0}: beth yw’r offeryn traddodiadol?
+{0}: beth yw’r ddawns draddodiadol?
+{0}: beth oedd yr arian cyn yr un presennol?
+{0}: beth oedd enw’r wlad hon o’r blaen?
+{0}: beth yw enw’r wlad hon nawr?
+{0}: o ba wlad y daeth?
+@13
+Pa un o’r gwledydd hyn nad yw’n bod mwyach?
+Tapiwch wlad sy’n ffinio â hon: {0}
+Yr Undeb Ewropeaidd
+Mercosur
+OPEC
+Pa un o’r gwledydd hyn sy’n ffinio â’r nifer mwyaf o wledydd?
+{0}: ydy hon yn iaith swyddogol? {1}
+{0}: oes dwy iaith swyddogol?
+{0}: oes mwy na thair iaith swyddogol?
+{0}: beth yw’r brif grefydd? (2010)
+Cristnogaeth
+Islam
+Bwdhaeth
+Hindŵaeth
+Iddewiaeth
+Crefyddau gwerin
+Dim crefydd
+Ie
+Na
+Yr Undeb Ewropeaidd
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Y Cynghrair Arabaidd
+Yr Undeb Affricanaidd
+Y Gymanwlad
+{0}: beth yw’r math o lywodraeth?
+Brenhiniaeth gyfansoddiadol
+Brenhiniaeth absoliwt
+Gweriniaeth arlywyddol
+Gweriniaeth led-arlywyddol
+Gweriniaeth seneddol
+{0}: ym mha flwyddyn y sefydlwyd y wlad?
+{0}: ym mha flwyddyn y daeth y wlad yn annibynnol?
+{0}: beth yw’r parth rhyngrwyd?
+{0}: â sawl gwlad mae’n ffinio?
+{0}: beth yw’r cod ISO dwy lythyren?
+{0}: ar ba gyfandir mae hi?
+{0}: beth yw’r cod ffôn?
+@15
+{0}: ydy hon yn wlad heb fôr?
+I ba un o’r sefydliadau hyn mae’r wlad hon yn perthyn?
+Pa afon yw hon?
+Pa gadwyn o fynyddoedd yw hon?
+Pa ddiffeithdir yw hwn?
+Pa fôr neu gefnfor yw hwn?
+Pa lyn yw hwn?
+Pa gadwyn o fynyddoedd yw hon?
+Pa orynys yw hon?
+Pa gwlff yw hwn?
+Pa ynys yn y Caribî yw hon?
+Pa ynys yn y Môr Tawel yw hon?
+Pa ynys yn Indonesia yw hon?
+Pa ynys yng Ngwlad Groeg yw hon?
+{0}: beth yw’r arian?
+{0}: pa iaith sy’n swyddogol?
+Ym mha wlad mae hyn? {0}
+Baner pa ranbarth yw hon?
+Pa wlad sy’n ffinio â hon? {0}
+Pa un sydd â’r boblogaeth fwyaf?
+@16
+Pa un sydd â’r arwynebedd mwyaf?
+Pa un sydd â mwy o bobl fesul km²?
+Pa un sydd fwyaf gogleddol?
+Pa wlad sydd wedi’i hamlygu?
+Ewch o’r wlad gyntaf i’r ail drwy’r cymdogion: {0} → {1}
+Ffiniau ar y llwybr byrraf: {0}.
+O leiaf {0} ar ôl.
+Wedi cyrraedd! Camau: {0}
+Dadwneud
+Codau
+Teipiwch god
+Cod anhysbys.
+Dangos FPS
+Pa wlad sydd â’r siâp hwn?
+Cymorth
+Cymorth
+Ymarfer
+Cwisiau i’w chwarae drwy dapio neu deipio ar y map. Dewiswch y cwis a’r modd; mae atebion cywir yn rhoi pwyntiau.
+Yn erbyn y cloc
+Yn datgloi pan fyddwch yn gorffen cwis. Rydych yn ennill os ydych yn gwella eich amser gorau.
+@17
+Pwyntiau
+Mae pob ateb cywir yn rhoi 10 pwynt. Mae’r modd gyda ffiniau yn lleihau’r gwerth hwn.
+Ystyr y lliwiau
+Gwyn: cywir ar y cynnig cyntaf. Melyn: cywir ar ôl camgymeriad. Coch: dim ateb cywir.
+Cwisiau ychwanegol
+Cymdogion, y mwyaf, enwi ar y map, trefnu yn ôl poblogaeth, llwybrau, prifddinasoedd, baneri, llosgfynyddoedd a mwy.
+Map
+Chwyddwch â dau fys a llusgwch i symud. Ar y bysellfwrdd, defnyddiwch y saethau ac Enter.
+Cynnydd a recordiau
+Maen nhw’n cael eu cadw ar y ddyfais hon. Gallwch ddileu’r data yn y gosodiadau.
+Ieithoedd
+Dewiswch iaith yr ap yn y gosodiadau.
+Ffynonellau
+Mae’r ffynonellau data a’r trwyddedau ar y sgrin “Ynghylch yr ap” yn y gosodiadau.
+Dod o hyd i’ch cwis
+Chwilio am le
+Math o gwis
+Lle
+Sut i ateb
+Dewiswch wlad.
+@18
+Cwisiau: {0}
+Map
+Prifddinas → gwlad
+Gwlad → prifddinas
+Baner → gwlad
+Gwlad → baner
+Siâp y wlad
+Gwlad
+Rhanbarth
+Dinas
+Dim dinasoedd yn y ffynhonnell: {0} (ddim yn y cwis hwn).
+Dyw tiriogaethau pell, fel Guyane Ffrengig, ddim yn y modd hwn.
+Pob dinas ({0})
+Rhanbarthau bach
+Dinasoedd: {0}
+Dinasoedd mwyaf: {0}
+Dim cynnydd
+amser gorau
+Ffynhonnell: US Census Bureau (parth cyhoeddus). Lleoedd o’r Gazetteer, amcangyfrif poblogaeth ar gyfer {0}. Mae’r lleoedd a ychwanegwyd hyd at 50 yn dod o GeoNames (CC BY 4.0).
+Prifddinasoedd a baneri
+@19
+Ymarfer
+Meistroli
+Gwledydd
+Rhanbarthau
+Mapiau
+Baneri
+Gogledd a Chanolbarth America
+De America
+Y Caribî
+Ewrop
+Asia
+Oceania
+Affrica
+Prifddinasoedd
+Effeithiau sain
+Diwrnod wedi’i wneud
+Mis blaenorol
+Mis nesaf
+Anhawster
+dim prifddinas
+@20
+Arian
+Dysgu
+Dewisiadau
+Thema
+awtomatig
+golau
+tywyll
+Lliwiau ar gyfer dallineb lliw
+Map realistig
+Modd anodd (rhanbarthau, ynysoedd, tiriogaethau a chwisiau eraill)
+Chwyddwydr: gwneud gwledydd bach yn fwy
+Gêm
+Golwg
+Data
+Ynghylch yr ap
+Maint y testun
+Arferol
+Mawr
+Cefndir tywyll i’r mapiau
+Ailosod cynnydd un cwis
+@21
+Yn dileu recordiau ac ystadegau’r cwis hwn yn unig. Does dim modd dadwneud hyn.
+Ailosod recordiau ac ystadegau “{0}”? Does dim modd dadwneud hyn.
+Cynnydd “{0}” wedi’i ailosod.
+Dirgrynu ar gamgymeriad
+Llai o animeiddio
+Cyferbyniad uchel
+Lliw’r tir ar y map
+Rhagosodedig
+Llwydfelyn
+Llwyd
+Lawrlwytho’r ystadegau
+Ffont ar gyfer dyslecsia
+Afonydd a llynnoedd ar y map
+Arlliw gwahanol i bob gwlad
+Iaith
+Ystadegau
+Dim gemau eto.
+Gemau: {0}
+Gemau
+Cywirdeb cyfartalog
+@22
+Eich cwisiau
+cywirdeb
+Sgrin
+Sain
+Crynodeb
+Gweld y rhestr lawn
+Cwisiau wedi’u gorffen
+Amser chwarae
+Gemau perffaith
+Diwrnodau yn olynol gyda her y dydd
+Gorffen
+{0} o {1}
+Dinasoedd mwyaf y byd
+Poblogaeth y ddinas a’r ardal drefol o’i chwmpas yn 2025. Ffynhonnell: Y Cenhedloedd Unedig (World Urbanization Prospects 2025).
+Ffefrynnau
+Ychwanegu at y ffefrynnau
+Tapiwch y galon ar frig cwis i’w gael yma.
+Cyflawniadau
+Perffaith!
+Gêm wych!
+@23
+Bron iawn!
+Mae pob rownd yn eich helpu i gofio.
+wedi gorffen
+Gwlad y dydd
+Chwaraewyd yn ddiweddar
+Eich lefel
+Lefel newydd
+Lefel nesaf
+Efydd
+Arian
+Aur
+Platinwm
+Diemwnt
+Meistr
+Mae pob cwis wedi’i orffen yn rhoi 1 pwynt. Heb gamgymeriad, neu drwy deipio’r holl enwau, cewch 2 arall.
+Gêm gyntaf
+Gêm berffaith
+Cywirdeb o 90%
+Llai nag 1 munud
+Her y dydd wedi’i gwneud
+@24
+Fforiwr
+Casglwr
+Tair yn olynol
+Gwibiwr
+Teipydd cyflym
+Rhedwr marathon
+Cyfres ddyddiol
+Chwaraewch gwis
+Atebwch bopeth yn gywir ar y cynnig cyntaf mewn cwis
+Gorffennwch gwis gyda 90% yn gywir ar y cynnig cyntaf
+Gorffennwch gwis mewn llai nag 1 munud
+Gwnewch her y dydd
+Chwaraewch 3 chwis gwahanol
+Gorffennwch 5 cwis gwahanol
+Chwaraewch 3 gêm berffaith
+Gorffennwch gwis mewn llai na 30 eiliad
+Gorffennwch gwis drwy deipio
+Chwaraewch 50 gêm
+Gwnewch her y dydd 7 diwrnod yn olynol
+Dechrau
+@25
+Chwiliwch am wledydd ar y map wrth eich pwysau
+Dysgwch gyda chardiau a mapiau
+Her newydd bob dydd
+Chwilio
+Gosodiadau
+Gosodiadau
+Her y dydd
+Her: {0}
+Parhau â’r her
+Cywir
+Cywir, ond nid ar y cynnig cyntaf: dim pwyntiau.
+Rhanbarth {0}
+Chwyddo i mewn
+Chwyddo allan
+Ymarfer y camgymeriadau
+Saib
+Yn ôl i’r cwis
+Gadael y cwis
+Byddwch yn colli eich cynnydd.
+Yn erbyn y cloc
+@26
+Pwyntiau
+Ennill: gorffennoch chi o fewn eich amser record.
+Colli: mae eich amser record wedi dod i ben.
+Fersiwn newydd ar gael: tapiwch i ddiweddaru
+Wrthi’n lawrlwytho fersiwn newydd: cadwch yr ap ar agor
+Ynghylch yr ap
+Allforio’r cynnydd
+Mewnforio cynnydd
+Disodli’r cynnydd ar y ddyfais hon â’r un yn y ffeil?
+Nid copi o gynnydd PeTerra yw’r ffeil hon.
+Diwrnodau yn olynol: {0}
+trwydded heb ei chadarnhau eto
+mapiau
+dinasoedd
+dinasoedd a thaleithiau UDA
+gwledydd ac arian
+isranbarthau
+enwau
+baneri
+ffontiau
+@27
+parth cyhoeddus
+Poblogaeth
+Arwynebedd
+Ieithoedd
+Cymdogion
+Pwynt uchaf: {0} ({1} m).
+Dechrau’r her
+Rydych wedi’i gwneud heddiw: {0} o {1}.
+Rhannu
+Canlyniad wedi’i gopïo i’r clipfwrdd.
+Doedd dim modd rhannu yn y porwr hwn.
+PeTerra · {0} ({1}): {2} o {3} mewn {4}
+PeTerra · Her {0}: {1} o {2} yn gywir
+Pa wlad sydd â’r brifddinas hon? {0}
+{0}: beth yw’r brifddinas?
+Pa wlad sydd â’r faner hon?
+{0}: pa un yw’r faner?
+Gyda ffiniau
+Heb ffiniau
+Heb gymorth
+@28
+Prifddinas → gwlad
+Gwlad → prifddinas
+Baner → gwlad
+Gwlad → baner
+Cymysg
+Siâp y wlad
+Nesaf
+Cywir!
+Anghywir.
+Ateb: {0}
+Atebion cywir: {0} o {1}.
+Rownd newydd
+Baner
+Map rhyngweithiol
+Ailosod y chwyddo
+Cynnydd
+Camgymeriadau
+Amser
+Wedi’u canfod
+Diwedd y gêm
+@29
+Ble roedd y camgymeriadau:
+Chwarae eto
+Rhoi’r gorau iddi
+Anfon
+Wedi’u henwi
+Ar ôl
+Enw
+Teipiwch enw
+Dyw’r enw hwn ddim yn y cwis. Gwiriwch y sillafu.
+Mae’r enw hwn wedi’i deipio’n barod.
+Teipiwch enw.
+Mae’r gêm eisoes ar ben.
+Dysgu
+Proffiliau gwledydd
+Awgrymiadau a thriciau i gofio
+Ffeithiau
+Her gyflym
+Dyw’r cynnwys ddim wedi’i ychwanegu eto.
+Adolygu’r dydd
+Does dim i’w adolygu heddiw.
+@30
+Mae’r gwledydd, y prifddinasoedd a’r dinasoedd rydych yn eu hateb mewn cwisiau yn dod yn ôl yma i’w hadolygu ar ôl 1 i 30 diwrnod.
+I’w hadolygu: {0}.
+{0}: ym mha ranbarth mae hyn?
+Marc gwlad fach
+Bach
+Canolig
+Mawr
+Dn
+G
+Safbwynt y map
+Y Cenhedloedd Unedig
+Pwy sy’n rheoli mewn gwirionedd
+Gwlad yr iaith
+Map gwag heb enwau
+Enw’r wlad yn ei hiaith ei hun hefyd
+Fy lleoliad
+Doedd dim modd canfod eich lleoliad.
+newydd
+yn dysgu
+wedi’i feistroli
+@fim
+gwyrdd
+glas
+Coch:
+Oren:
+taleithiau, taleithiau, rhanbarthau, ardaloedd, départements, siroedd, rhaglawiaethau, llywodraethiaethau, plwyfi, bwrdeistrefi, cantonau, adrannau, emiradau, voivodiaethau, atolau

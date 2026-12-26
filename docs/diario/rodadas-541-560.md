@@ -108,3 +108,10 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; o turcomeno é o que mais precisa de revisão.
 - **Commit:** "Textos em javanês e turcomeno".
+
+### Rodada 555 — Textos em galês e irlandês
+
+- **Escritos:** galês e irlandês. São 48 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos. Onde o número mudaria a palavra, o texto virou "Palavra: número".
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em galês e irlandês".
