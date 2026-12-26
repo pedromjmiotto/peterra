@@ -6,7 +6,7 @@ type Extras = { cores: [[string, string], [string, string]]; divisoes: string }
 
 // O navegador do celular não traz a regra de plural destes idiomas: cada um usa a de um igual ao seu no CLDR.
 const PLURAL_COMO: Record<string, string> = {
-  be: 'uk', bs: 'hr', eu: 'en', gl: 'en', kk: 'en', ky: 'en', lb: 'en', mn: 'en', ne: 'en', or: 'en', as: 'hi', pa: 'fr', so: 'en', sq: 'en', tk: 'en', xh: 'en', zu: 'hi', jv: 'id', my: 'id',
+  be: 'uk', bs: 'hr', eu: 'en', gl: 'en', kk: 'en', ky: 'en', lb: 'en', mk: 'en', mn: 'en', ne: 'en', or: 'en', as: 'hi', pa: 'fr', so: 'en', sq: 'en', tk: 'en', xh: 'en', zu: 'hi', jv: 'id', my: 'id',
 }
 
 // Os textos dos idiomas novos são uma linha por frase, na ordem de en.ts, em blocos de até 20 que começam por "@".

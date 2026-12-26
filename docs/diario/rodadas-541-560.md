@@ -18,3 +18,11 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em malaio e lituano".
+
+### Rodada 543 — Textos em letão e macedônio
+
+- **Escritos:** letão e macedônio. São 25 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Plural do macedônio:** o navegador do celular não tem essa regra, então usa a do inglês. Em 21, 31, 41... a palavra sai no plural, quando o certo seria o singular.
+- **Arquivos:** `src/i18n/textos/`, `src/i18n/montar.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em letão e macedônio".

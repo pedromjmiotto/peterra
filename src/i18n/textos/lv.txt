@@ -1,0 +1,636 @@
+@1
+Ielādē datus…
+Neizdevās ielādēt kartes datus.
+Neizdevās saglabāt progresu šajā ierīcē. Atbrīvo vietu vai eksportē progresu iestatījumos.
+Mēģināt vēlreiz
+Nacionālais dzīvnieks
+Tradicionālais ēdiens
+Izvēlies režīmu
+Spēlēt
+Pieskāriens
+Rakstīšana
+Atpakaļ
+Laipni lūdzam PeTerra!
+Iepazīsti pasaules karti spēlējot.
+Pieskaries šai valstij: {0}
+Kas te ir
+Turpināt
+Izlaist
+Kā tevi sauc?
+Vārds tiek saglabāts kopā ar rekordiem šajā ierīcē.
+Saglabāt
+@2
+Ieraksti vārdu.
+Šāds vārds jau ir.
+Lietotāji
+tagad spēlē
+Sasniegts 5 lietotāju ierobežojums.
+Pievienot lietotāju
+10 labākie rezultāti
+Pieskāriens
+Rakstīšana
+Pret laiku
+Visi
+Šajā režīmā rezultātu vēl nav.
+Bez vārda
+Spēlētājs
+Rekords
+Eiropas valstis
+Amerikas valstis
+ASV štati
+Izvēlies apakšreģionu vai visu kontinentu
+Visa pasaule
+@3
+viss kontinents
+Visa pasaule
+Amerika
+Eiropa
+Āfrika
+Āzija
+Okeānija
+Antarktīda
+Dienvidamerika
+Centrālamerika (ar Karību reģionu)
+Ziemeļamerika
+Rietumeiropa
+Austrumeiropa
+Āfrika (no vidus uz ziemeļiem)
+Āfrika (no vidus uz dienvidiem)
+Vidusāzija
+Austrumāzija
+Dienvidāzija
+Dienvidaustrumāzija
+Rietumāzija
+@4
+ASV apgūšana
+Amerikas apgūšana
+Eiropas apgūšana
+Āfrikas apgūšana
+Āzijas apgūšana
+Okeānijas apgūšana
+Izvēlies valsti. Krāsa rāda, cik labi tā apgūta: pelēka – nav sākta, dzeltena – daļēji, zaļa – pilnībā.
+Galvaspilsētas: {0}
+Viktorīna: {0}
+Pilsētu viktorīna
+Atbildi pareizi vismaz uz 80 % šīs valsts viktorīnas ({0}), lai atbloķētu pilsētas. Skaitās tikai šī viktorīna, galvaspilsētu – ne.
+Vēl {0} {0|pareizu atbilžu|pareiza atbilde|pareizas atbildes}.
+Bloķēts: {0}. Atbildi pareizi vismaz uz 80 % reģionu viktorīnas, lai atbloķētu pilsētas.
+Šajā kontinentā vēl nav valsts ar atbloķētām pilsētām. Atbildi pareizi vismaz uz 80 % reģionu viktorīnas, lai tās atbloķētu.
+Lai spēlētu šīs viktorīnas, iestatījumos ieslēdz sarežģīto režīmu.
+Ieslēgt tagad
+Sapratu
+Uz reģionu viktorīnu
+Grupu viktorīnas ir tikai treniņam. Lai atbloķētu pilsētas, spēlē viktorīnu ar visiem reģioniem.
+Atbloķējas pie 80 % reģionu · atlicis {0}
+@5
+Pilsētas
+Turpināt: {0}
+Tikai trūkstošais
+Atiestatīt šīs valsts progresu
+Visi šīs valsts viktorīnu dati tiks neatgriezeniski dzēsti: {0}.
+{0}. grupa
+Spēlēt pa grupām
+Vai tiešām vēlies dzēst savus datus?
+Dzēst
+Atcelt
+Pilsētu dati: GeoNames (CC BY 4.0).
+Dažas pilsētas: © OpenStreetMap līdzstrādnieki (ODbL).
+Vairāk viktorīnu
+Kartes un robežas
+Fiziskā ģeogrāfija
+Galvaspilsētas, karogi un reģioni
+Valstis un pārvalde
+Kultūra un interesanti fakti
+Vēsture
+Kopīgs kaimiņš
+@6
+Līdzīga platība
+Līdzīgs iedzīvotāju skaits
+Valsts ar augstāko punktu
+Virziens starp galvaspilsētām
+Liekā galvaspilsēta
+Galvaspilsētas puslode
+Robežas ceļā
+Liekā vieta
+Tā pati valūta
+Cik reižu ietilpst
+Visilgāk neatkarīga
+Pilsētas valsts
+Reģiona valsts
+Pilsēta ar visvairāk iedzīvotāju
+Vistālāk ziemeļos esošā galvaspilsēta
+Attālums starp galvaspilsētām
+Nosaukums vietējā valodā
+Ekvators
+Vēža tropiskais loks
+Mežāža tropiskais loks
+@7
+Griničas meridiāns
+Valsts pēc kaimiņiem
+Nav kaimiņš
+Tuvākā galvaspilsēta
+Kaimiņi
+Kura ir lielāka
+Nosauc kartē
+Ceļš starp valstīm
+Sakārto pēc iedzīvotāju skaita
+Sakārto pēc platības
+Upes
+Galvenās kalnu grēdas
+Tuksneši
+Okeāni un jūras
+Valūtas
+Valodas
+Ievērojamas vietas
+Ezeri
+Kalnu grēdas
+Pussalas
+@8
+Līči
+Karību salas
+Klusā okeāna salas
+Indonēzijas salas
+Grieķijas salas
+Vulkāni
+Aktīvie vulkāni (izvirdums 2025. vai 2026. gadā)
+Pārvaldes forma
+Valsts dibināšanas gads
+Valsts neatkarības gads
+Interneta domēns
+Tālruņa kods
+Valsts ISO kods
+Cik kaimiņu
+Kurai ir lielāka platība
+Iedzīvotāju blīvums
+Kura ir tālāk ziemeļos
+Valsts kontinents
+Katras valsts organizācija
+Eiropas Savienības dalībvalstis
+@9
+MERCOSUR dalībvalstis
+OPEC dalībvalstis
+Valstis bez jūras
+Izplatītākā reliģija
+Valstis ar visvairāk kaimiņiem
+Valstis ar divām oficiālajām valodām
+Valstis ar vairāk nekā trim oficiālajām valodām
+Portugāļu valoda kā oficiālā
+Franču valoda kā oficiālā
+Arābu valoda kā oficiālā
+Spāņu valoda kā oficiālā
+Valstis ar visvairāk laika joslām
+Katras valsts augstākais kalns
+Katra kontinenta augstākais punkts
+Kanāli
+Katras valsts tradicionālais ēdiens
+Slaveni dzelzceļi
+Slaveni jūras šaurumi
+Katras valsts nacionālais sporta veids
+Katras valsts tradicionālais instruments
+@10
+Katras valsts tradicionālā deja
+Katras valsts bijusī valūta
+Valsts bijušais nosaukums
+Valstis, kas mainījušas nosaukumu
+No citas valsts radusies valsts
+Valstis, kuru vairs nav
+Katras valsts slavena vieta
+Katras valsts pasaules mantojums
+Katras valsts nacionālais dzīvnieks
+Valstis, kas robežojas ar Brazīliju
+Valstis, kas robežojas ar Ķīnu
+Valstis, kas robežojas ar Krieviju
+Valstis, kas robežojas ar Indiju
+Valstis, kas robežojas ar Vāciju
+Pieskaries valstīm no visvairāk līdz vismazāk apdzīvotajai.
+Pieskaries valstīm no lielākās līdz mazākajai platībai.
+Pareiza secība!
+Vēl ne: šī nav nākamā.
+Kurā valstī ir šis vulkāns? {0}
+Kura no šīm valstīm robežojas ar abām? {0} – {1}
+@11
+{0}: kurai no šīm valstīm ir vislīdzīgākā platība?
+{0}: kurai no šīm valstīm ir vislīdzīgākais iedzīvotāju skaits?
+Kurā no šīm valstīm ir augstākais punkts?
+Kurā virzienā no pirmās galvaspilsētas ir otrā? {0} → {1}
+Ziemeļi
+Dienvidi
+Austrumi
+Rietumi
+{0}: kura no šīm galvaspilsētām nav šajā kontinentā?
+Kurās puslodēs ir šī pilsēta? {0}
+Ziemeļu un austrumu
+Ziemeļu un rietumu
+Dienvidu un austrumu
+Dienvidu un rietumu
+Cik robežu vismaz jāšķērso pa sauszemi starp šīm divām valstīm? {0} – {1}
+{0}: kura no šīm vietām nav šajā valstī?
+{0}: kurā no šīm valstīm ir tā pati valūta?
+Cik reižu mazākā valsts ietilpst lielākās platībā? {0} – {1}
+Kura no šīm valstīm ir visilgāk neatkarīga?
+Kurā no šīm pilsētām ir visvairāk iedzīvotāju?
+@12
+Kura no šīm galvaspilsētām ir vistālāk ziemeļos?
+Kāds ir attālums taisnā līnijā? {0} – {1}
+Kuru valsti tā sauc vietējā valodā? {0}
+Pieskaries valstij, kuru šķērso šī līnija: {0}
+Kura valsts robežojas ar visām šīm? {0}
+{0}: ar kuru no šīm valstīm tā nerobežojas?
+Kura galvaspilsēta ir vistuvāk šai? {0}
+Pieskaries valstij, kas ir dalībniece: {0}
+Kurā no šīm valstīm ir visvairāk laika joslu?
+{0}: kurš ir augstākais kalns?
+{0}: kurš ir augstākais punkts?
+{0}: kāds ir tradicionālais ēdiens?
+{0}: kāds ir nacionālais dzīvnieks?
+{0}: kāds ir nacionālais sporta veids?
+{0}: kāds ir tradicionālais instruments?
+{0}: kāda ir tradicionālā deja?
+{0}: kāda valūta bija pirms pašreizējās?
+{0}: kā šo valsti sauca agrāk?
+{0}: kā šo valsti sauc tagad?
+{0}: no kuras valsts tā radās?
+@13
+Kuras no šīm valstīm vairs nav?
+Pieskaries valstij, kas robežojas ar šo: {0}
+Eiropas Savienība
+MERCOSUR
+OPEC
+Kura no šīm valstīm robežojas ar visvairāk valstīm?
+{0}: vai šī ir oficiālā valoda? {1}
+{0}: vai ir divas oficiālās valodas?
+{0}: vai ir vairāk nekā trīs oficiālās valodas?
+{0}: kura reliģija ir visizplatītākā? (2010)
+Kristietība
+Islāms
+Budisms
+Hinduisms
+Jūdaisms
+Tautas reliģijas
+Bez reliģijas
+Jā
+Nē
+Eiropas Savienība
+@14
+MERCOSUR
+OPEC
+NATO
+ASEAN
+Arābu līga
+Āfrikas Savienība
+Nāciju Sadraudzība
+{0}: kāda ir pārvaldes forma?
+Konstitucionāla monarhija
+Absolūta monarhija
+Prezidentāla republika
+Pusprezidentāla republika
+Parlamentāra republika
+{0}: kurā gadā valsts dibināta?
+{0}: kurā gadā valsts kļuva neatkarīga?
+{0}: kāds ir interneta domēns?
+{0}: ar cik valstīm tā robežojas?
+{0}: kāds ir divu burtu ISO kods?
+{0}: kurā kontinentā tā atrodas?
+{0}: kāds ir tālruņa kods?
+@15
+{0}: vai šai valstij nav jūras?
+Kurā no šīm organizācijām ir šī valsts?
+Kura upe tā ir?
+Kura kalnu grēda tā ir?
+Kurš tuksnesis tas ir?
+Kura jūra vai okeāns tas ir?
+Kurš ezers tas ir?
+Kura kalnu grēda tā ir?
+Kura pussala tā ir?
+Kurš līcis tas ir?
+Kura Karību sala tā ir?
+Kura Klusā okeāna sala tā ir?
+Kura Indonēzijas sala tā ir?
+Kura Grieķijas sala tā ir?
+{0}: kāda ir valūta?
+{0}: kura valoda ir oficiālā?
+Kurā valstī tas atrodas: {0}?
+Kuram reģionam ir šis karogs?
+Kura valsts robežojas ar šo? {0}
+Kur ir vairāk iedzīvotāju?
+@16
+Kurai ir lielāka platība?
+Kur ir vairāk iedzīvotāju uz km²?
+Kura ir tālāk ziemeļos?
+Kura valsts ir izcelta?
+Dodies no pirmās valsts uz otro caur kaimiņiem: {0} → {1}
+Robežu skaits īsākajā ceļā: {0}.
+Atlicis vismaz {0}.
+Galā! Soļu skaits: {0}
+Atsaukt
+Kodi
+Ieraksti kodu
+Nezināms kods.
+Rādīt FPS
+Kuras valsts kontūra tā ir?
+Palīdzība
+Palīdzība
+Treniņš
+Viktorīnas, kurās pieskaries kartei vai raksti nosaukumus. Izvēlies viktorīnu un režīmu; par pareizām atbildēm saņem punktus.
+Pret laiku
+Atbloķējas, kad pabeidz viktorīnu. Tu uzvari, ja uzlabo savu labāko laiku.
+@17
+Punkti
+Katra pareizā atbilde dod 10 punktus. Režīms ar robežām šo vērtību samazina.
+Krāsu nozīme
+Balta: pareizi ar pirmo mēģinājumu. Dzeltena: pareizi pēc kļūdas. Sarkana: bez pareizas atbildes.
+Papildu viktorīnas
+Kaimiņi, lielākās, nosauc kartē, sakārto pēc iedzīvotāju skaita, ceļi, galvaspilsētas, karogi, vulkāni un vēl.
+Karte
+Tuvini ar diviem pirkstiem un velc, lai pārvietotos. Ar tastatūru lieto bultiņas un Enter.
+Progress un rekordi
+Tiek glabāti šajā ierīcē. Datus vari dzēst iestatījumos.
+Valodas
+Lietotnes valodu izvēlies iestatījumos.
+Avoti
+Datu avoti un licences ir iestatījumu ekrānā “Par”.
+Atrodi viktorīnu
+Meklēt vietu
+Viktorīnas veids
+Vieta
+Kā atbildēt
+Izvēlies valsti.
+@18
+{0} {0|viktorīnu|viktorīna|viktorīnas}
+Karte
+Galvaspilsēta → valsts
+Valsts → galvaspilsēta
+Karogs → valsts
+Valsts → karogs
+Valsts kontūra
+Valsts
+Reģions
+Pilsēta
+Avotā nav pilsētu: {0} (nav šajā viktorīnā).
+Tālas teritorijas, piemēram, Franču Gviāna, šajā režīmā nav iekļautas.
+Visas pilsētas ({0})
+Mazie reģioni
+Pilsētas: {0}
+Lielākās pilsētas: {0}
+Nav progresa
+labākais laiks
+Avots: US Census Bureau (publiskais īpašums). Vietas ir no Gazetteer, iedzīvotāju skaita aplēses – no {0}. gada. Vietas, kas pievienotas līdz 50, ir no GeoNames (CC BY 4.0).
+Galvaspilsētas un karogi
+@19
+Treniņš
+Apgūšana
+Valstis
+Reģioni
+Kartes
+Karogi
+Ziemeļamerika un Centrālamerika
+Dienvidamerika
+Karību reģions
+Eiropa
+Āzija
+Okeānija
+Āfrika
+Galvaspilsētas
+Skaņas efekti
+Diena paveikta
+Iepriekšējais mēnesis
+Nākamais mēnesis
+Grūtība
+nav galvaspilsētas
+@20
+Valūta
+Mācības
+Opcijas
+Motīvs
+automātisks
+gaišs
+tumšs
+Krāsas daltoniķiem
+Reālistiska karte
+Sarežģītais režīms (reģioni, salas, teritorijas un citas viktorīnas)
+Lupa: palielināt mazās valstis
+Spēle
+Izskats
+Dati
+Par
+Teksta izmērs
+Parasts
+Liels
+Tumšs karšu fons
+Atiestatīt vienas viktorīnas progresu
+@21
+Dzēš tikai šīs viktorīnas rekordus un statistiku. To nevar atsaukt.
+Vai atiestatīt viktorīnas “{0}” rekordus un statistiku? To nevar atsaukt.
+Viktorīnas “{0}” progress ir atiestatīts.
+Vibrēt, ja kļūdies
+Mazāk animāciju
+Augsts kontrasts
+Sauszemes krāsa kartē
+Noklusējums
+Smilškrāsa
+Pelēka
+Lejupielādēt statistiku
+Fonts disleksijai
+Upes un ezeri kartē
+Katrai valstij cits tonis
+Valoda
+Statistika
+Spēļu vēl nav.
+{0} {0|spēļu|spēle|spēles}
+Spēles
+Vidējā precizitāte
+@22
+Tavas viktorīnas
+precizitāte
+Ekrāns
+Skaņa
+Kopsavilkums
+Skatīt visu sarakstu
+Pabeigtās viktorīnas
+Spēles laiks
+Spēles bez kļūdām
+Dienas izaicinājums pēc kārtas
+Pabeigt
+{0} no {1}
+Pasaules lielākās pilsētas
+Pilsētas un tās apkārtnes pilsētteritorijas iedzīvotāju skaits 2025. gadā. Avots: Apvienoto Nāciju Organizācija (World Urbanization Prospects 2025).
+Izlase
+Pievienot izlasei
+Pieskaries sirdij viktorīnas augšpusē, lai tā būtu šeit.
+Sasniegumi
+Perfekti!
+Lieliski nospēlēts!
+@23
+Gandrīz!
+Katra kārta palīdz atcerēties.
+pabeigts
+Dienas valsts
+Nesen spēlēts
+Tavs līmenis
+Jauns līmenis
+Nākamais līmenis
+Bronza
+Sudrabs
+Zelts
+Platīns
+Dimants
+Meistars
+Katra pabeigta viktorīna dod 1 punktu. Bez kļūdām vai ierakstot visus nosaukumus, saņem vēl 2.
+Pirmā spēle
+Spēle bez kļūdām
+90 % precizitāte
+Ātrāk par 1 minūti
+Dienas izaicinājums izpildīts
+@24
+Pētnieks
+Kolekcionārs
+Trīs pēc kārtas
+Sprinteris
+Mašīnrakstītājs
+Maratonists
+Dienu sērija
+Izspēlē vienu viktorīnu
+Vienā viktorīnā uz visu atbildi pareizi ar pirmo mēģinājumu
+Pabeidz viktorīnu ar 90 % pareizu atbilžu pirmajā mēģinājumā
+Pabeidz viktorīnu ātrāk nekā 1 minūtē
+Izpildi dienas izaicinājumu
+Izspēlē 3 dažādas viktorīnas
+Pabeidz 5 dažādas viktorīnas
+Izspēlē 3 spēles bez kļūdām
+Pabeidz viktorīnu ātrāk nekā 30 sekundēs
+Pabeidz viktorīnu rakstīšanas režīmā
+Izspēlē 50 spēles
+Izpildi dienas izaicinājumu 7 dienas pēc kārtas
+Sākt
+@25
+Meklē valstis kartē savā tempā
+Mācies ar kartītēm un kartēm
+Katru dienu jauns izaicinājums
+Meklēšana
+Iestatījumi
+Iestatījumi
+Dienas izaicinājums
+Izaicinājums: {0}
+Turpināt izaicinājumu
+Pareizi
+Pareizi, bet ne ar pirmo mēģinājumu: punktu nav.
+Reģions {0}
+Tuvināt
+Tālināt
+Trenēt kļūdas
+Pauze
+Atpakaļ uz viktorīnu
+Iziet no viktorīnas
+Tavs progress tiks zaudēts.
+Pret laiku
+@26
+Punkti
+Uzvara: iekļāvies sava rekorda laikā.
+Zaudējums: tava rekorda laiks ir beidzies.
+Pieejama jauna versija: pieskaries, lai atjauninātu
+Lejupielādē jauno versiju: neaizver lietotni
+Par
+Eksportēt progresu
+Importēt progresu
+Vai aizstāt progresu šajā ierīcē ar failā esošo?
+Šis fails nav PeTerra progresa kopija.
+{0} {0|dienu|diena|dienas} pēc kārtas
+licence vēl nav apstiprināta
+kartes
+pilsētas
+ASV pilsētas un štati
+valstis un valūtas
+apakšreģioni
+nosaukumi
+karogi
+fonti
+@27
+publiskais īpašums
+Iedzīvotāji
+Platība
+Valodas
+Kaimiņi
+Augstākais punkts: {0} ({1} m).
+Sākt izaicinājumu
+Šodien tas jau izpildīts: {0} no {1}.
+Kopīgot
+Rezultāts nokopēts starpliktuvē.
+Šajā pārlūkā neizdevās kopīgot.
+PeTerra · {0} ({1}): {2} no {3}, laiks {4}
+PeTerra · izaicinājums {0}: pareizi {1} no {2}
+Kurai valstij ir šī galvaspilsēta? {0}
+{0}: kura ir galvaspilsēta?
+Kurai valstij ir šis karogs?
+{0}: kurš ir karogs?
+Ar robežām
+Bez robežām
+Bez norādēm
+@28
+Galvaspilsēta → valsts
+Valsts → galvaspilsēta
+Karogs → valsts
+Valsts → karogs
+Jaukti
+Valsts kontūra
+Tālāk
+Pareizi!
+Nepareizi.
+Atbilde: {0}
+Pareizās atbildes: {0} no {1}.
+Jauna kārta
+Karogs
+Interaktīva karte
+Atiestatīt tālummaiņu
+Progress
+Kļūdas
+Laiks
+Atrasts
+Spēle beigusies
+@29
+Kur bija kļūdas:
+Spēlēt vēlreiz
+Padoties
+Nosūtīt
+Nosaukts
+Trūkst
+Nosaukums
+Ieraksti nosaukumu
+Šāda nosaukuma viktorīnā nav. Pārbaudi, vai tas uzrakstīts pareizi.
+Šis nosaukums jau ir ierakstīts.
+Ieraksti nosaukumu.
+Spēle jau ir beigusies.
+Mācības
+Valstu apraksti
+Norādes un atcerēšanās paņēmieni
+Fakti
+Ātrais izaicinājums
+Saturs vēl nav pievienots.
+Dienas atkārtošana
+Šodien nav ko atkārtot.
+@30
+Valstis, galvaspilsētas un pilsētas, par kurām atbildi viktorīnās, pēc 1–30 dienām atgriežas šeit atkārtošanai.
+Jāatkārto: {0}.
+{0}: kurā reģionā tas ir?
+Mazas valsts marķieris
+Mazs
+Vidējs
+Liels
+A
+R
+Kartes skatpunkts
+ANO
+Kas kontrolē
+Valodas valsts
+Tīra karte bez nosaukumiem
+Valsts nosaukums arī tās valodā
+Mana atrašanās vieta
+Neizdevās noteikt tavu atrašanās vietu.
+jauns
+mācos
+apgūts
+@fim
+zaļa
+zila
+Sarkana:
+Oranža:
+štati, provinces, reģioni, apgabali, departamenti, grāfistes, prefektūras, gubernijas, pagasti, pašvaldības, kantoni, divīzijas, emirāti, vojevodistes, atoli
