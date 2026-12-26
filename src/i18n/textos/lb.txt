@@ -1,0 +1,636 @@
+@1
+Date gi gelueden…
+D’Kaartendate konnten net geluede ginn.
+De Fortschrëtt konnt op dësem Apparat net gespäichert ginn. Maach Plaz fräi oder exportéier de Fortschrëtt an den Astellungen.
+Nach eng Kéier probéieren
+Nationaldéier
+Traditionellt Plat
+Wiel de Modus
+Spillen
+Tippen
+Schreiwen
+Zeréck
+Wëllkomm bei PeTerra!
+Léier d’Weltkaart beim Spillen.
+Tipp op dëst Land: {0}
+Wat et hei gëtt
+Weider
+Iwwersprangen
+Wéi heeschs du?
+Den Numm gëtt mat de Rekorder op dësem Apparat gespäichert.
+Späicheren
+@2
+Schreif en Numm.
+Deen Numm gëtt et schonn.
+Benotzer
+spillt elo
+D’Limitt vu 5 Benotzer ass erreecht.
+Benotzer derbäisetzen
+Déi 10 bescht Resultater
+Tippen
+Schreiwen
+Géint d’Auer
+All
+An dësem Modus gëtt et nach keng Resultater.
+Ouni Numm
+Spiller
+Rekord
+Länner an Europa
+Länner an Amerika
+Staate vun den USA
+Wiel eng Ënnerregioun oder de ganze Kontinent
+Déi ganz Welt
+@3
+ganze Kontinent
+Déi ganz Welt
+Amerika
+Europa
+Afrika
+Asien
+Ozeanien
+Antarktis
+Südamerika
+Zentralamerika (mat der Karibik)
+Nordamerika
+Westeuropa
+Osteuropa
+Afrika (vun der Mëtt no Norden)
+Afrika (vun der Mëtt no Süden)
+Zentralasien
+Ostasien
+Südasien
+Südostasien
+Westasien
+@4
+USA beherrschen
+Amerika beherrschen
+Europa beherrschen
+Afrika beherrschen
+Asien beherrschen
+Ozeanien beherrschen
+Wiel e Land. D’Faarf weist, wéi gutt s du et beherrschs: gro net ugefaang, giel deelweis, gréng ganz.
+Haaptstied: {0}
+Quiz: {0}
+Stiedquiz
+Äntwer op op d’mannst 80 % vum Quiz vun dësem Land ({0}) richteg, fir d’Stied fräizeschalten. Nëmmen dëse Quiz zielt, net dee vun den Haaptstied.
+Nach {0} {0|richteg Äntwert|richteg Äntwerten}.
+Gespaart: {0}. Äntwer op op d’mannst 80 % vum Regiounequiz richteg, fir d’Stied fräizeschalten.
+Op dësem Kontinent huet nach kee Land fräigeschalte Stied. Äntwer op op d’mannst 80 % vum Regiounequiz richteg, fir se fräizeschalten.
+Fir dës Quizzer ze spillen, schalt de schwéiere Modus an den Astellungen un.
+Elo uschalten
+Verstanen
+Bei de Regiounequiz
+D’Gruppequizzer si just fir ze üben. Fir d’Stied fräizeschalten, spill de Quiz mat alle Regiounen.
+Gëtt bei 80 % vun de Regioune fräigeschalt · nach {0}
+@5
+Stied
+Weider: {0}
+Nëmmen dat, wat feelt
+Fortschrëtt vun dësem Land zerécksetzen
+All d’Quizdate vun dësem Land gi fir ëmmer geläscht: {0}.
+Grupp {0}
+A Gruppe spillen
+Wëlls du deng Date wierklech läschen?
+Läschen
+Ofbriechen
+Stieddaten: GeoNames (CC BY 4.0).
+Verschidde Stied: © OpenStreetMap-Matwierkender (ODbL).
+Méi Quizzer
+Kaarten a Grenzen
+Physesch Geographie
+Haaptstied, Fändelen a Regiounen
+Länner a Regierung
+Kultur a Kuriositéiten
+Geschicht
+Gemeinsamen Noper
+@6
+Ähnlech Fläch
+Ähnlech Awunnerzuel
+Land mam héchste Punkt
+Richtung tëschent Haaptstied
+Déi falsch Haaptstad
+Hallefkugel vun der Haaptstad
+Grenzen um Wee
+Déi falsch Plaz
+Déi selwecht Wärung
+Wéi dacks passt et eran
+Am längsten onofhängeg
+Land vun der Stad
+Land vun der Regioun
+Stad mat de meeschten Awunner
+Nërdlechst Haaptstad
+Distanz tëschent Haaptstied
+Numm an der Landessprooch
+Equator
+Nërdleche Wendekrees
+Südleche Wendekrees
+@7
+Meridian vu Greenwich
+Land no sengen Noperen
+Keen Noper
+Nootst Haaptstad
+Noperen
+Wat ass méi grouss
+Op der Kaart nennen
+Wee tëschent Länner
+No Awunner sortéieren
+No Fläch sortéieren
+Flëss
+Wichtegst Biergketten
+Wüsten
+Ozeanen a Mierer
+Wärungen
+Sproochen
+Sehenswürdegkeeten
+Séien
+Biergketten
+Hallefinselen
+@8
+Golfen
+Karibesch Inselen
+Pazifesch Inselen
+Indonesesch Inselen
+Griichesch Inselen
+Vulkaner
+Aktiv Vulkaner (Ausbroch 2025 oder 2026)
+Regierungsform
+Grënnungsjoer vum Land
+Joer vun der Onofhängegkeet
+Internet-Domain
+Telefonsvirwal
+ISO-Code vum Land
+Wéi vill Noperen
+Wat huet méi Fläch
+Bevëlkerungsdicht
+Wat läit méi nërdlech
+Kontinent vum Land
+Organisatioun vun all Land
+Membere vun der Europäescher Unioun
+@9
+Mercosur-Memberen
+OPEC-Memberen
+Länner ouni Mier
+Haaptrelioun
+Länner mat de meeschten Noperen
+Länner mat zwou offizielle Sproochen
+Länner mat méi wéi dräi offizielle Sproochen
+Portugisesch als offiziell Sprooch
+Franséisch als offiziell Sprooch
+Arabesch als offiziell Sprooch
+Spuenesch als offiziell Sprooch
+Länner mat de meeschten Zäitzonen
+Héchste Bierg vun all Land
+Héchste Punkt vun all Kontinent
+Kanäl
+Traditionellt Plat vun all Land
+Berüümt Eisebunnen
+Berüümt Mieresstroossen
+Nationalsport vun all Land
+Traditionellt Instrument vun all Land
+@10
+Traditionellen Danz vun all Land
+Fréier Wärung vun all Land
+Fréieren Numm vum Land
+Länner, déi den Numm geännert hunn
+Land, dat aus engem aneren entstanen ass
+Länner, déi et net méi gëtt
+Berüümte Plaz vun all Land
+Weltierwen vun all Land
+Nationaldéier vun all Land
+Länner mat enger Grenz mat Brasilien
+Länner mat enger Grenz mat China
+Länner mat enger Grenz mat Russland
+Länner mat enger Grenz mat Indien
+Länner mat enger Grenz mat Däitschland
+Tipp op d’Länner vun de meeschten zu de mannsten Awunner.
+Tipp op d’Länner vun der gréisster zu der klengster Fläch.
+Richteg Reiefolleg!
+Nach net: dat ass net dat nächst.
+A wéi engem Land ass dëse Vulkan? {0}
+Wéi eent vun dëse Länner huet eng Grenz mat deenen zwee? {0} – {1}
+@11
+{0}: wéi eent vun dëse Länner huet déi ähnlechst Fläch?
+{0}: wéi eent vun dëse Länner huet déi ähnlechst Awunnerzuel?
+Wéi eent vun dëse Länner huet den héchste Punkt?
+A wéi enger Richtung läit déi zweet Haaptstad vun der éischter aus? {0} → {1}
+Norden
+Süden
+Osten
+Westen
+{0}: wéi eng vun dësen Haaptstied ass net op dësem Kontinent?
+Op wéi engen Hallefkugelen ass dës Stad? {0}
+Nord an Ost
+Nord a West
+Süd an Ost
+Süd a West
+Wéi vill Grenze muss een op d’mannst iwwer Land tëschent dësen zwee Länner iwwerschreiden? {0} – {1}
+{0}: wéi eng vun dëse Plazen ass net an dësem Land?
+{0}: wéi eent vun dëse Länner huet déi selwecht Wärung?
+Wéi dacks passt dat klengt Land an d’Fläch vum groussen? {0} – {1}
+Wéi eent vun dëse Länner ass am längsten onofhängeg?
+Wéi eng vun dëse Stied huet déi meescht Awunner?
+@12
+Wéi eng vun dësen Haaptstied läit am nërdlechsten?
+Wéi grouss ass d’Distanz an der Loftlinn? {0} – {1}
+Wéi e Land heescht esou an der Landessprooch? {0}
+Tipp op e Land, duerch dat dës Linn geet: {0}
+Wéi e Land huet eng Grenz mat all dësen? {0}
+{0}: mat wéi engem vun dëse Länner huet et keng Grenz?
+Wéi eng Haaptstad ass am noosten un dëser? {0}
+Tipp op e Memberland: {0}
+Wéi eent vun dëse Länner huet déi meescht Zäitzonen?
+{0}: wat ass den héchste Bierg?
+{0}: wat ass den héchste Punkt?
+{0}: wat ass dat traditionellt Plat?
+{0}: wat ass d’Nationaldéier?
+{0}: wat ass den Nationalsport?
+{0}: wat ass dat traditionellt Instrument?
+{0}: wat ass den traditionellen Danz?
+{0}: wat war d’Wärung virun der aktueller?
+{0}: wéi huet dëst Land fréier geheescht?
+{0}: wéi heescht dëst Land haut?
+{0}: aus wéi engem Land ass et entstanen?
+@13
+Wéi eent vun dëse Länner gëtt et net méi?
+Tipp op e Land mat enger Grenz mat dësem: {0}
+Europäesch Unioun
+Mercosur
+OPEC
+Wéi eent vun dëse Länner huet Grenze mat de meeschte Länner?
+{0}: ass dat eng offiziell Sprooch? {1}
+{0}: gëtt et zwou offiziell Sproochen?
+{0}: gëtt et méi wéi dräi offiziell Sproochen?
+{0}: wat ass d’Haaptrelioun? (2010)
+Chrëschtentum
+Islam
+Buddhismus
+Hinduismus
+Juddentum
+Volleksreliounen
+Keng Relioun
+Jo
+Neen
+Europäesch Unioun
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Arabesch Liga
+Afrikanesch Unioun
+Commonwealth
+{0}: wat ass d’Regierungsform?
+Konstitutionell Monarchie
+Absolut Monarchie
+Presidentiell Republik
+Hallefpresidentiell Republik
+Parlamentaresch Republik
+{0}: a wéi engem Joer gouf d’Land gegrënnt?
+{0}: a wéi engem Joer gouf d’Land onofhängeg?
+{0}: wat ass d’Internet-Domain?
+{0}: mat wéi ville Länner huet et eng Grenz?
+{0}: wat ass den ISO-Code mat zwee Buschtawen?
+{0}: op wéi engem Kontinent läit et?
+{0}: wat ass d’Telefonsvirwal?
+@15
+{0}: ass dat e Land ouni Mier?
+Zu wéi enger vun dësen Organisatioune gehéiert dëst Land?
+Wéi e Floss ass dat?
+Wéi eng Biergkett ass dat?
+Wéi eng Wüst ass dat?
+Wéi e Mier oder Ozean ass dat?
+Wéi e Séi ass dat?
+Wéi eng Biergkett ass dat?
+Wéi eng Hallefinsel ass dat?
+Wéi e Golf ass dat?
+Wéi eng karibesch Insel ass dat?
+Wéi eng pazifesch Insel ass dat?
+Wéi eng indonesesch Insel ass dat?
+Wéi eng griichesch Insel ass dat?
+{0}: wat ass d’Wärung?
+{0}: wéi eng Sprooch ass offiziell?
+A wéi engem Land ass dat? {0}
+Wéi eng Regioun huet dëse Fändel?
+Wéi e Land huet eng Grenz mat dësem? {0}
+Wat huet méi Awunner?
+@16
+Wat huet méi Fläch?
+Wat huet méi Awunner pro km²?
+Wat läit méi nërdlech?
+Wéi e Land ass ervirgehuewen?
+Géi vum éischte Land bei dat zweet iwwer d’Noperen: {0} → {1}
+Grenzen um kierzte Wee: {0}.
+Op d’mannst nach {0}.
+Ukomm! Schrëtt: {0}
+Réckgängeg
+Coden
+Schreif e Code
+Onbekannte Code.
+FPS weisen
+Wéi e Land huet dës Form?
+Hëllef
+Hëllef
+Training
+Quizzer mat Tippen oder Schreiwen op der Kaart. Wiel de Quiz an de Modus; richteg Äntwerte ginn Punkten.
+Géint d’Auer
+Gëtt fräigeschalt, wann s du e Quiz fäerdeg méchs. Du gewënns, wann s du deng bescht Zäit verbessers.
+@17
+Punkten
+All richteg Äntwert zielt 10 Punkten. De Modus mat Grenze reduzéiert dëse Wäert.
+Wat d’Faarwe bedeiten
+Wäiss: richteg beim éischte Versuch. Giel: richteg no engem Feeler. Rout: keng richteg Äntwert.
+Zousätzlech Quizzer
+Noperen, déi gréisst, op der Kaart nennen, no Awunner sortéieren, Weeër, Haaptstied, Fändelen, Vulkaner a méi.
+Kaart
+Zoom mat zwee Fanger an zéi fir ze réckelen. Op der Tastatur benotz d’Feiler an Enter.
+Fortschrëtt a Rekorder
+Ginn op dësem Apparat gespäichert. Du kanns d’Daten an den Astellunge läschen.
+Sproochen
+Wiel d’Sprooch vun der App an den Astellungen.
+Quellen
+D’Datequellen an d’Lizenze stinn an den Astellungen op der Säit „Iwwer d’App“.
+Fann de Quiz
+Plaz sichen
+Aart vu Quiz
+Plaz
+Wéi äntweren
+Wiel e Land.
+@18
+{0} {0|Quiz|Quizzer}
+Kaart
+Haaptstad → Land
+Land → Haaptstad
+Fändel → Land
+Land → Fändel
+Form vum Land
+Land
+Regioun
+Stad
+Keng Stied an der Quell: {0} (net an dësem Quiz).
+Wäit ewech Territoiren, wéi Franséisch-Guayana, sinn net an dësem Modus.
+All d’Stied ({0})
+Kleng Regiounen
+Stied: {0}
+Gréisst Stied: {0}
+Kee Fortschrëtt
+bescht Zäit
+Quell: US Census Bureau (Domaine public). D’Plaze sinn aus dem Gazetteer, d’Schätzunge vun der Bevëlkerung vum Joer {0}. D’Plazen, déi bis 50 derbäikoumen, si vu GeoNames (CC BY 4.0).
+Haaptstied a Fändelen
+@19
+Training
+Beherrschen
+Länner
+Regiounen
+Kaarten
+Fändelen
+Nord- an Zentralamerika
+Südamerika
+Karibik
+Europa
+Asien
+Ozeanien
+Afrika
+Haaptstied
+Toneffekter
+Dag gemaach
+Mount virdrun
+Nächste Mount
+Schwieregkeet
+keng Haaptstad
+@20
+Wärung
+Léieren
+Optiounen
+Design
+automatesch
+hell
+däischter
+Faarwe fir Faarweblannheet
+Realistesch Kaart
+Schwéiere Modus (Regiounen, Inselen, Territoiren an aner Quizzer)
+Lupp: kleng Länner vergréisseren
+Spill
+Ausgesinn
+Daten
+Iwwer d’App
+Textgréisst
+Normal
+Grouss
+Däischteren Hannergrond vun de Kaarten
+Fortschrëtt vun engem Quiz zerécksetzen
+@21
+Läscht nëmmen d’Rekorder an d’Statistik vun dësem Quiz. Dat kann net réckgängeg gemaach ginn.
+Rekorder a Statistik vu „{0}“ zerécksetzen? Dat kann net réckgängeg gemaach ginn.
+De Fortschrëtt vu „{0}“ gouf zeréckgesat.
+Vibréiere bei engem Feeler
+Manner Animatiounen
+Héije Kontrast
+Faarf vum Land op der Kaart
+Standard
+Beige
+Gro
+Statistik eroflueden
+Schrëft fir Dyslexie
+Flëss a Séien op der Kaart
+Aneren Toun fir all Land
+Sprooch
+Statistik
+Nach keng Spiller.
+{0} {0|Partie|Partien}
+Partien
+Duerchschnëttlech Genauegkeet
+@22
+Deng Quizzer
+Genauegkeet
+Bildschierm
+Toun
+Iwwerbléck
+Ganz Lëscht weisen
+Fäerdeg Quizzer
+Spillzäit
+Perfekt Partien
+Deeg hannereneen mat der Erausfuerderung vum Dag
+Fäerdeg maachen
+{0} vun {1}
+Gréisst Stied vun der Welt
+Bevëlkerung vun der Stad an dem Stadgebitt ronderëm am Joer 2025. Quell: Vereent Natiounen (World Urbanization Prospects 2025).
+Favoritten
+Bei d’Favoritte setzen
+Tipp op d’Häerz uewen am Quiz, fir en hei ze hunn.
+Erfolleger
+Perfekt!
+Super gespillt!
+@23
+Bal!
+All Ronn hëlleft dir, dech ze erënneren.
+fäerdeg
+Land vum Dag
+Viru Kuerzem gespillt
+Däin Niveau
+Neien Niveau
+Nächsten Niveau
+Bronze
+Sëlwer
+Gold
+Platin
+Diamant
+Meeschter
+All fäerdege Quiz zielt 1 Punkt. Ouni Feeler oder mat all den Nimm geschriwwe kriss du nach 2.
+Éischt Partie
+Perfekt Partie
+90 % Genauegkeet
+Ënner 1 Minutt
+Erausfuerderung vum Dag gemaach
+@24
+Entdecker
+Sammler
+Dräi hannereneen
+Sprinter
+Séierschreiwer
+Marathonleefer
+Deeglech Serie
+Spill e Quiz
+Äntwer an engem Quiz op alles richteg beim éischte Versuch
+Maach e Quiz mat 90 % richteg beim éischte Versuch fäerdeg
+Maach e Quiz a manner wéi 1 Minutt fäerdeg
+Maach d’Erausfuerderung vum Dag
+Spill 3 verschidde Quizzer
+Maach 5 verschidde Quizzer fäerdeg
+Schaf 3 perfekt Partien
+Maach e Quiz a manner wéi 30 Sekonne fäerdeg
+Maach e Quiz mat Schreiwe fäerdeg
+Spill 50 Partien
+Maach d’Erausfuerderung vum Dag 7 Deeg hannereneen
+Ufänken
+@25
+Sich Länner op der Kaart an dengem Tempo
+Léier mat Kaarten a Fichen
+All Dag eng nei Erausfuerderung
+Sichen
+Astellungen
+Astellungen
+Erausfuerderung vum Dag
+Erausfuerderung: {0}
+Erausfuerderung weidermaachen
+Richteg
+Richteg, awer net beim éischte Versuch: keng Punkten.
+Regioun {0}
+Eranzoomen
+Erauszoomen
+Feeler üben
+Paus
+Zeréck bei de Quiz
+Quiz verloossen
+Däi Fortschrëtt geet verluer.
+Géint d’Auer
+@26
+Punkten
+Gewonnen: du bass bannent denger Rekordzäit fäerdeg ginn.
+Verluer: deng Rekordzäit ass eriwwer.
+Nei Versioun disponibel: tipp fir ze aktualiséieren
+Nei Versioun gëtt erofgelueden: looss d’App op
+Iwwer d’App
+Fortschrëtt exportéieren
+Fortschrëtt importéieren
+De Fortschrëtt op dësem Apparat duerch dee vum Fichier ersetzen?
+Dëse Fichier ass keng Kopie vum PeTerra-Fortschrëtt.
+{0} {0|Dag|Deeg} hannereneen
+Lizenz nach net confirméiert
+Kaarten
+Stied
+Stied a Staate vun den USA
+Länner a Wärungen
+Ënnerregiounen
+Nimm
+Fändelen
+Schrëften
+@27
+Domaine public
+Bevëlkerung
+Fläch
+Sproochen
+Noperen
+Héchste Punkt: {0} ({1} m).
+Erausfuerderung ufänken
+Du hues se haut scho gemaach: {0} vun {1}.
+Deelen
+D’Resultat gouf an d’Tëschenoflag kopéiert.
+Deelen huet an dësem Browser net geklappt.
+PeTerra · {0} ({1}): {2} vun {3} an {4}
+PeTerra · Erausfuerderung {0}: {1} vun {2} richteg
+Wéi e Land huet dës Haaptstad? {0}
+{0}: wat ass d’Haaptstad?
+Wéi e Land huet dëse Fändel?
+{0}: wéi ee Fändel ass et?
+Mat Grenzen
+Ouni Grenzen
+Ouni Hëllef
+@28
+Haaptstad → Land
+Land → Haaptstad
+Fändel → Land
+Land → Fändel
+Gemëscht
+Form vum Land
+Weider
+Richteg!
+Falsch.
+Äntwert: {0}
+Richteg Äntwerten: {0} vun {1}.
+Nei Ronn
+Fändel
+Interaktiv Kaart
+Zoom zerécksetzen
+Fortschrëtt
+Feeler
+Zäit
+Fonnt
+Spill eriwwer
+@29
+Wou et Feeler gouf:
+Nach eng Kéier spillen
+Opginn
+Schécken
+Genannt
+Feelen
+Numm
+Schreif en Numm
+Dësen Numm ass net am Quiz. Kuck no, ob e richteg geschriwwen ass.
+Dësen Numm gouf scho geschriwwen.
+Schreif en Numm.
+D’Spill ass schonn eriwwer.
+Léieren
+Länner am Portrait
+Tipps an Tricke fir sech ze erënneren
+Fakten
+Séier Erausfuerderung
+Den Inhalt gouf nach net derbäigesat.
+Widderhuelung vum Dag
+Haut gëtt et näischt ze widderhuelen.
+@30
+D’Länner, Haaptstied a Stied, op déi s du an de Quizzer äntwers, kommen no 1 bis 30 Deeg heihin zeréck fir se ze widderhuelen.
+Ze widderhuelen: {0}.
+{0}: a wéi enger Regioun ass et?
+Markéierung fir klengt Land
+Kleng
+Mëttel
+Grouss
+O
+W
+Siicht vun der Kaart
+UNO
+Wien et kontrolléiert
+Land vun der Sprooch
+Eidel Kaart ouni Nimm
+Numm vum Land och a senger eegener Sprooch
+Meng Plaz
+Deng Plaz konnt net bestëmmt ginn.
+nei
+um Léieren
+beherrscht
+@fim
+gréng
+blo
+Rout:
+Orange:
+Staaten, Provënzen, Regiounen, Distrikter, Departementer, Grofschaften, Präfekturen, Gouvernoraten, Paren, Gemengen, Kantonen, Divisiounen, Emirater, Woiwodschaften, Atollen

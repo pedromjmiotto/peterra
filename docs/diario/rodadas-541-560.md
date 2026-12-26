@@ -72,3 +72,11 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em cazaque e quirguiz".
+
+### Rodada 550 — Textos em luxemburguês; versão 0.125.0
+
+- **Escrito:** luxemburguês. São 38 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Versão 0.125.0:** APK e exe da rodada 550, com as listas de países com bandeira da rodada 541. Não publicada no site.
+- **Arquivos:** `src/i18n/textos/`, `package.json`, `android/app/build.gradle`, `README.md`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em luxemburguês; versão 0.125.0".
