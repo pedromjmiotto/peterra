@@ -80,3 +80,10 @@
 - **Arquivos:** `src/i18n/textos/`, `package.json`, `android/app/build.gradle`, `README.md`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em luxemburguês; versão 0.125.0".
+
+### Rodada 551 — Textos em tailandês e mongol
+
+- **Escritos:** tailandês e mongol. São 40 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em tailandês e mongol".
