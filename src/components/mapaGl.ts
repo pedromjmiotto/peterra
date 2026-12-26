@@ -216,7 +216,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   }
 
   const trabalhador = new MalhaWorker()
-  trabalhador.onmessage = (e: MessageEvent<{ n: number; malha: Malha }>) => {
+  trabalhador.onmessage = async (e: MessageEvent<{ n: number; malha: Malha }>) => {
     if (!vivo) return
     const { n, malha } = e.data
     if (n >= 0) {
@@ -225,9 +225,19 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       if (ultima && !ultima.deLonge) desenhar()
       return
     }
-    ;[area, traco, terra] = programas.map(lugares)
+    // Um passo por vez, com a tela livre entre eles: juntos, paravam o mundo por 45 ms num celular fraco. O mapa já aparece pelo SVG.
+    const respiro = () => new Promise((r) => setTimeout(r))
+    const prontos: ReturnType<typeof lugares>[] = []
+    for (const p of programas) {
+      prontos.push(lugares(p))
+      await respiro()
+      if (!vivo) return
+    }
+    ;[area, traco, terra] = prontos
     if (!area || !traco || !terra) return aoPerder()
     longe = guardar(malha)
+    await respiro()
+    if (!vivo) return
     aoFicarPronto()
     adiantarPerto()
   }

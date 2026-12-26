@@ -133,3 +133,15 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 ms.
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`, `src/components/GeoMap.tsx`, `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, `ferramentas/blocos.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; medidas antes e depois. Não testado num celular de verdade.
 - **Commit:** "Menus seguram menos o dedo".
+
+### Rodada 533 — O mapa do mundo abre com menos paradas
+
+Medidas 4x mais lentas, como num celular fraco; o ideal é 16 ms.
+
+- **Placa de vídeo:** pouco depois de o mapa abrir, a placa assume o desenho, e tudo isso rodava de uma vez (43 a 48 ms). Agora são cinco passos com a tela livre entre eles, de até 20 ms. Quem tocava no país logo ao abrir esperava essa parada.
+- **Desenho:** seis fotos idênticas ponto a ponto às de antes (mundo, Ásia e África, normal e realista).
+- **Tentado e desfeito:** esconder as formas até o mapa tomar posição (sem ganho).
+- **Sobra:** a primeira parada, no toque em "Jogar", continua em 50 a 60 ms.
+- **Arquivos:** `src/components/mapaGl.ts`, `src/components/GeoMap.tsx`, `ferramentas/blocos.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; medidas antes e depois, alternadas. Não testado num celular de verdade.
+- **Commit:** "O mapa do mundo abre com menos paradas".

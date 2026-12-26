@@ -1212,12 +1212,15 @@ const travarVertical = useRef(false)
         // Quando a placa volta, o relevo já existia.
         if (relevoRef.current) await gl.porRelevo(relevoRef.current, amostra('relevo')).catch(() => {})
         if (!montado) return
-        glRef.current = gl
-        semPlacaRef.current = false
-        jaTevePlaca.current = true
         // Só da cópia que fica: as outras saem no celular, e um elemento fora da página não tem cor (os países sumiam).
         porId = new Map([...copiasRef.current[periodo > 0 ? COPIAS.indexOf(0) : 0]!.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
         pintar()
+        // Ler as cores e desenhar em tarefas separadas: juntas, eram 25 ms num celular fraco.
+        await new Promise((r) => setTimeout(r))
+        if (!montado) return
+        glRef.current = gl
+        semPlacaRef.current = false
+        jaTevePlaca.current = true
         redesenharGl.current()
         nitidoRef.current()
         setComGl(true)

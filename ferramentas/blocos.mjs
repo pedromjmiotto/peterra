@@ -26,5 +26,5 @@ profile.samples.forEach((id, i) => {
   for (let x = id; x; x = pai.get(x)) vistas.add(nos.get(x).callFrame.functionName || 'linha ' + nos.get(x).callFrame.lineNumber)
   for (const v of vistas) bloco.total[v] = (bloco.total[v] ?? 0) + ms
 })
-for (const b of blocos.filter((x) => x.ms > minimo)) console.log(Math.round(b.t), 'dura', Math.round(b.ms), Object.entries(b.total).filter(([k]) => k !== '(root)').sort((x, y) => y[1] - x[1]).slice(0, 14).map(([k, v]) => Math.round(v) + ' ' + k).join(' | '))
+for (const b of blocos.filter((x) => x.ms > minimo)) console.log(Math.round(b.t), 'dura', Math.round(b.ms), Object.entries(b.total).filter(([k]) => k !== '(root)').sort((x, y) => y[1] - x[1]).slice(0, Number(process.env.LINHAS ?? 14)).map(([k, v]) => Math.round(v) + ' ' + k).join(' | '))
 await fim()
