@@ -143,3 +143,11 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; são línguas de palavras longas, e os botões estreitos precisam de atenção na conferência das telas.
 - **Commit:** "Textos em tâmil e malaiala".
+
+### Rodada 560 — Textos em assamês e oriá; versão 0.125.1
+
+- **Escritos:** assamês e oriá. São 58 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos. Faltam amárico e birmanês.
+- **Versão 0.125.1:** APK e exe da rodada 560. Para quem joga, nada muda em relação à 0.125.0: os idiomas novos ainda não aparecem. Não publicada no site.
+- **Arquivos:** `src/i18n/textos/`, `package.json`, `android/app/build.gradle`, `README.md`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em assamês e oriá; versão 0.125.1".
