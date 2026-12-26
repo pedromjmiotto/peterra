@@ -41,3 +41,11 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em árabe e hindi".
+
+### Rodada 546 — Textos em persa e hebraico
+
+- **Escritos:** persa e hebraico. São 31 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos e a tela virar da direita para a esquerda.
+- **Setas:** já escritas como "←", no sentido da leitura, como no árabe.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em persa e hebraico".
