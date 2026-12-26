@@ -115,3 +115,10 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em galês e irlandês".
+
+### Rodada 556 — Textos em maltês e somali
+
+- **Escritos:** maltês e somali. São 50 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; o somali é, com o turcomeno, o que mais precisa de revisão.
+- **Commit:** "Textos em maltês e somali".

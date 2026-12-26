@@ -1,0 +1,636 @@
+@1
+Xogta ayaa soo degaysa…
+Xogta khariidadda lama soo dejin karin.
+Horumarka laguma kaydin karin qalabkan. Meel banneey ama horumarka ka dhoofi dejinta.
+Isku day mar kale
+Xayawaanka qaranka
+Cunto dhaqameed
+Dooro habka
+Ciyaar
+Taabo
+Qor
+Dib u noqo
+Ku soo dhawoow PeTerra!
+Baro khariidadda adduunka adigoo ciyaaraya.
+Taabo dalkan: {0}
+Waxa halkan yaal
+Sii wad
+Ka bood
+Magacaa?
+Magaca waxaa lagu kaydiyaa qalabkan oo ay la socdaan rikoodhada.
+Kaydi
+@2
+Qor magac.
+Magacaas hore ayuu u jiray.
+Isticmaaleyaal
+hadda ciyaaraya
+Waxaa la gaaray xadka 5 isticmaale.
+Ku dar isticmaale
+10-ka natiijo ee ugu fiican
+Taabo
+Qor
+Tartan waqti
+Dhammaan
+Weli natiijo kuma jirto habkan.
+Magac la’aan
+Ciyaaryahan
+Rikoodh
+Dalalka Yurub
+Dalalka Ameerika
+Gobollada Maraykanka
+Dooro gobol-hoosaad ama qaaradda oo dhan
+Adduunka oo dhan
+@3
+qaaradda oo dhan
+Adduunka oo dhan
+Ameerika
+Yurub
+Afrika
+Aasiya
+Oshiyaaniya
+Antaarktika
+Koonfurta Ameerika
+Bartamaha Ameerika (oo ay ku jirto Kariibiyaanka)
+Waqooyiga Ameerika
+Galbeedka Yurub
+Bariga Yurub
+Afrika (bartamaha ilaa waqooyiga)
+Afrika (bartamaha ilaa koonfurta)
+Bartamaha Aasiya
+Bariga Aasiya
+Koonfurta Aasiya
+Koonfur-bari Aasiya
+Galbeedka Aasiya
+@4
+Ku xeel dheerow Maraykanka
+Ku xeel dheerow Ameerika
+Ku xeel dheerow Yurub
+Ku xeel dheerow Afrika
+Ku xeel dheerow Aasiya
+Ku xeel dheerow Oshiyaaniya
+Dooro dal. Midabku wuxuu muujinayaa inta aad ku xeel dheeraatay: cawl lama bilaabin, jaalle qayb, cagaar dhammaan.
+Caasimado: {0}
+Kediso: {0}
+Kedisaha magaalooyinka
+Si sax ah uga jawaab ugu yaraan 80% kedisaha dalkan ({0}) si aad u furto magaalooyinka. Kedisahan oo keliya ayaa la tirinayaa, ma aha kan caasimadaha.
+Jawaabaha saxda ah ee weli dhiman: {0}.
+Waa xiran: {0}. Si sax ah uga jawaab ugu yaraan 80% kedisaha gobollada si aad u furto magaalooyinka.
+Weli qaaraddan kuma jiro dal magaalooyinkiisu furan yihiin. Si sax ah uga jawaab ugu yaraan 80% kedisaha gobollada si aad u furto.
+Si aad u ciyaarto kedisooyinkan, ka shid habka adag dejinta.
+Hadda shid
+Waan fahmay
+Tag kedisaha gobollada
+Kedisooyinka kooxuhu waa tababar oo keliya. Si aad u furto magaalooyinka, ciyaar kedisaha ay ku jiraan dhammaan gobolladu.
+Wuxuu furmaa marka la gaaro 80% gobollada · {0} ayaa dhiman
+@5
+Magaalooyin
+Sii wad: {0}
+Kuwa dhiman oo keliya
+Dib u bilow horumarka dalkan
+Dhammaan xogta kedisooyinka dalkan si joogto ah ayaa loo tirtirayaa: {0}.
+Kooxda {0}
+Koox koox u ciyaar
+Ma hubtaa inaad rabto inaad tirtirto xogtaada?
+Tirtir
+Jooji
+Xogta magaalooyinka: GeoNames (CC BY 4.0).
+Magaalooyinka qaarkood: © ka-qaybgalayaasha OpenStreetMap (ODbL).
+Kedisooyin kale
+Khariidado iyo xuduudo
+Juqraafiga dabiiciga ah
+Caasimado, calammo iyo gobollo
+Dalal iyo dawlad
+Dhaqan iyo waxyaabo xiiso leh
+Taariikh
+Deris wadaag ah
+@6
+Bed isku dhow
+Dad isku dhow
+Dalka leh meesha ugu sarraysa
+Jihada u dhexaysa caasimadaha
+Caasimadda ka duwan
+Badhka dhulka ee caasimadda
+Xuduudaha jidka
+Meesha ka duwan
+Isla lacagta
+Immisa jeer ayay ku gashaa
+Kii ugu horreeyay ee xorooba
+Dalka magaalada
+Dalka gobolka
+Magaalada ugu dadka badan
+Caasimadda ugu waqooyisa
+Masaafada u dhexaysa caasimadaha
+Magaca luqadda maxalliga ah
+Dhulbaraha
+Kulaalaha Waqooyi
+Kulaalaha Koonfureed
+@7
+Meridiyaanka Greenwich
+Dalka laga garto derisyadiisa
+Deris ma aha
+Caasimadda ugu dhow
+Derisyo
+Kee weyn
+Magacow khariidadda
+Jidka u dhexeeya dalalka
+U kala hormari dadka
+U kala hormari bedka
+Webiyo
+Silsiladaha buuraha ee waaweyn
+Saxaraha
+Badweynno iyo bado
+Lacago
+Luqado
+Goobaha dalxiiska
+Harooyin
+Silsilado buureed
+Gacanno dhuleed
+@8
+Gacannada badda
+Jasiiradaha Kariibiyaanka
+Jasiiradaha Baasifigga
+Jasiiradaha Indoneesiya
+Jasiiradaha Giriigga
+Foolkaanooyin
+Foolkaanooyin firfircoon (qarxay 2025 ama 2026)
+Nooca dawladda
+Sannadka la aasaasay dalka
+Sannadka dalku xoroobay
+Domaynka internetka
+Koodhka telefoonka
+Koodhka ISO ee dalka
+Immisa deris
+Kee bed weyn
+Cufnaanta dadka
+Kee ka sii waqooyeeya
+Qaaradda dalka
+Ururka dal kasta
+Xubnaha Midowga Yurub
+@9
+Xubnaha Mercosur
+Xubnaha OPEC
+Dalalka aan bad lahayn
+Diinta ugu weyn
+Dalalka ugu derisyada badan
+Dalalka leh laba luqadood oo rasmi ah
+Dalalka leh in ka badan saddex luqadood oo rasmi ah
+Boortaqiisku waa luqad rasmi ah
+Faransiisku waa luqad rasmi ah
+Carabigu waa luqad rasmi ah
+Isbaanishku waa luqad rasmi ah
+Dalalka ugu aagagga waqtiga badan
+Buurta ugu dheer dal kasta
+Meesha ugu sarraysa qaarad kasta
+Kanaallo
+Cunto dhaqameedka dal kasta
+Tareenno caan ah
+Marinnada badda ee caanka ah
+Isboortiga qaranka ee dal kasta
+Qalabka muusigga dhaqanka ee dal kasta
+@10
+Ciyaar dhaqameedka dal kasta
+Lacagtii hore ee dal kasta
+Magacii hore ee dalka
+Dalal magacooda beddelay
+Dal ka go’ay dal kale
+Dalal aan hadda jirin
+Meel caan ah oo dal kasta
+Hiddaha Adduunka ee dal kasta
+Xayawaanka qaranka ee dal kasta
+Dalalka xuduud la leh Baraasiil
+Dalalka xuduud la leh Shiinaha
+Dalalka xuduud la leh Ruushka
+Dalalka xuduud la leh Hindiya
+Dalalka xuduud la leh Jarmalka
+Taabo dalalka laga bilaabo kan ugu dadka badan ilaa kan ugu yar.
+Taabo dalalka laga bilaabo kan ugu bedka weyn ilaa kan ugu yar.
+Kala horraynta waa sax!
+Weli maya: kani ma aha kan xiga.
+Foolkaanahan dalkee ayuu ku yaal? {0}
+Dalalkan kee ayaa xuduud la leh labadaba? {0} – {1}
+@11
+{0}: dalalkan kee ayaa bedkiisu ugu dhow yahay?
+{0}: dalalkan kee ayaa dadkiisu ugu dhow yahay?
+Dalalkan kee ayaa leh meesha ugu sarraysa?
+Caasimadda koowaad, jihadee ayay ka jirtaa ta labaad? {0} → {1}
+Waqooyi
+Koonfur
+Bari
+Galbeed
+{0}: caasimadahan tee aan ku oollin qaaraddan?
+Magaaladani badhkee dhulka ayay ku taal? {0}
+Waqooyi iyo bari
+Waqooyi iyo galbeed
+Koonfur iyo bari
+Koonfur iyo galbeed
+Ugu yaraan immisa xuduudood ayaa dhulka looga gudbaa labadan dal dhexdooda? {0} – {1}
+{0}: meelahan tee aan ku oollin dalkan?
+{0}: dalalkan kee ayaa leh isla lacagta?
+Dalka yari immisa jeer ayuu ku galaa bedka dalka weyn? {0} – {1}
+Dalalkan kee ayaa ugu horreeyay ee xorooba?
+Magaalooyinkan tee ayaa ugu dad badan?
+@12
+Caasimadahan tee ayaa ugu waqooyisa?
+Waa immisa masaafada xariiq toosan? {0} – {1}
+Dalkee ayaa sidan looga yiraahdaa luqadda maxalliga ah? {0}
+Taabo dal uu xariiqani dhex maro: {0}
+Dalkee ayaa xuduud la leh kuwan oo dhan? {0}
+{0}: dalalkan kee aanu xuduud la lahayn?
+Caasimaddee ayaa ugu dhow tan? {0}
+Taabo dal xubin ah: {0}
+Dalalkan kee ayaa leh aagagga waqtiga ugu badan?
+{0}: waa maxay buurta ugu dheer?
+{0}: waa maxay meesha ugu sarraysa?
+{0}: waa maxay cunto dhaqameedku?
+{0}: waa maxay xayawaanka qaranku?
+{0}: waa maxay isboortiga qaranku?
+{0}: waa maxay qalabka muusigga dhaqanku?
+{0}: waa maxay ciyaar dhaqameedku?
+{0}: maxay ahayd lacagtii ka horraysay ta hadda?
+{0}: dalkan maxaa hore loo oran jiray?
+{0}: dalkan maxaa hadda la yiraahdaa?
+{0}: dalkee ayuu ka go’ay?
+@13
+Dalalkan kee aan hadda jirin?
+Taabo dal xuduud la leh kan: {0}
+Midowga Yurub
+Mercosur
+OPEC
+Dalalkan kee ayaa xuduud la leh dalalka ugu badan?
+{0}: kani ma luqad rasmi ah baa? {1}
+{0}: ma jiraan laba luqadood oo rasmi ah?
+{0}: ma jiraan in ka badan saddex luqadood oo rasmi ah?
+{0}: waa maxay diinta ugu weyn? (2010)
+Masiixiyad
+Islaam
+Buudismo
+Hinduismo
+Yuhuudiyad
+Diimaha dhaqanka
+Diin la’aan
+Haa
+Maya
+Midowga Yurub
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Jaamacadda Carabta
+Midowga Afrika
+Barwaaqo-sooranka
+{0}: waa maxay nooca dawladdu?
+Boqortooyo dastuuri ah
+Boqortooyo buuxda
+Jamhuuriyad madaxweyne
+Jamhuuriyad madaxweyne-badh
+Jamhuuriyad baarlamaani ah
+{0}: sannadkee ayaa la aasaasay dalka?
+{0}: sannadkee ayuu dalku xoroobay?
+{0}: waa maxay domaynka internetku?
+{0}: immisa dal ayuu xuduud la leeyahay?
+{0}: waa maxay koodhka ISO ee labada xaraf?
+{0}: qaaraddee ayuu ku yaal?
+{0}: waa maxay koodhka telefoonku?
+@15
+{0}: kani ma dal aan bad lahayn baa?
+Ururradan kee ayuu dalkani ku jiraa?
+Waa webigee kani?
+Waa silsiladdee buuraha tani?
+Waa saxarihee kani?
+Waa baddee ama badweyntee tani?
+Waa haradee tani?
+Waa silsiladdee buuraha tani?
+Waa gacankee dhuleed kani?
+Waa gacankee badda kani?
+Waa jasiiraddee Kariibiyaanka tani?
+Waa jasiiraddee Baasifigga tani?
+Waa jasiiraddee Indoneesiya tani?
+Waa jasiiraddee Giriigga tani?
+{0}: waa maxay lacagtu?
+{0}: luqaddee ayaa rasmi ah?
+Dalkee ayay tani ku taal? {0}
+Calankan gobolkee ayaa leh?
+Dalkee ayaa xuduud la leh kan? {0}
+Kee dad badan?
+@16
+Kee bed weyn?
+Kee dad ka badan yihiin km² kasta?
+Kee ka sii waqooyeeya?
+Dalkee ayaa la calaamadeeyay?
+Dalka koowaad ka tag oo gaar ka labaad adigoo sii maraya derisyada: {0} → {1}
+Xuduudaha jidka ugu gaaban: {0}.
+Ugu yaraan {0} ayaa dhiman.
+Waad gaadhay! Tallaabooyin: {0}
+Ka noqo
+Koodhadh
+Qor koodh
+Koodh aan la aqoon.
+Muuji FPS
+Dalkee ayaa qaabkan leh?
+Caawimo
+Caawimo
+Tababar
+Kedisooyin lagu ciyaaro taabasho ama qoraal khariidadda dusheeda. Dooro kedisaha iyo habka; jawaabaha saxda ahi waxay bixiyaan dhibco.
+Tartan waqti
+Wuxuu furmaa markaad dhammayso kediso. Waad guulaysataa haddaad ka fiicnaato waqtigaagii ugu fiicnaa.
+@17
+Dhibco
+Jawaab kasta oo sax ah waxay bixisaa 10 dhibcood. Habka xuduudaha leh ayaa qiimahan dhimaya.
+Macnaha midabada
+Caddaan: sax isku daygii koowaad. Jaalle: sax khalad ka dib. Casaan: jawaab sax ah ma jirto.
+Kedisooyin dheeraad ah
+Derisyo, kuwa ugu waaweyn, magacow khariidadda, kala hormarinta dadka, jidad, caasimado, calammo, foolkaanooyin iyo kuwo kale.
+Khariidad
+Laba farood ku weynee oo jiid si aad u dhaqaajiso. Kiiboodhka, isticmaal fallaaraha iyo Enter.
+Horumar iyo rikoodho
+Waxaa lagu kaydiyaa qalabkan. Xogta waxaad ka tirtiri kartaa dejinta.
+Luqado
+Luqadda abka ka dooro dejinta.
+Ilo
+Ilaha xogta iyo shatiyadu waxay ku jiraan shaashadda “Ku saabsan abka” ee dejinta.
+Raadi kedisahaaga
+Raadi meel
+Nooca kedisaha
+Meel
+Sida loo jawaabo
+Dooro dal.
+@18
+Kedisooyin: {0}
+Khariidad
+Caasimad → dal
+Dal → caasimad
+Calan → dal
+Dal → calan
+Qaabka dalka
+Dal
+Gobol
+Magaalo
+Magaalo kuma jirto isha: {0} (kuma jiro kedisahan).
+Dhulalka fog, sida Guyana Faransiis, kuma jiraan habkan.
+Magaalooyinka oo dhan ({0})
+Gobollo yaryar
+Magaalooyin: {0}
+Magaalooyinka ugu waaweyn: {0}
+Horumar ma jiro
+waqtiga ugu fiican
+Isha: US Census Bureau (hanti dadweyne). Meelaha waxaa laga keenay Gazetteer, qiyaasta dadka waa {0}. Meelaha lagu daray ilaa 50 waxay ka yimaadeen GeoNames (CC BY 4.0).
+Caasimado iyo calammo
+@19
+Tababar
+Xeel-dheeri
+Dalal
+Gobollo
+Khariidado
+Calammo
+Waqooyiga iyo Bartamaha Ameerika
+Koonfurta Ameerika
+Kariibiyaanka
+Yurub
+Aasiya
+Oshiyaaniya
+Afrika
+Caasimado
+Dhawaaqyo
+Maanta waa la dhammeeyay
+Bishii hore
+Bisha xigta
+Adayg
+caasimad la’aan
+@20
+Lacag
+Baro
+Doorashooyin
+Muuqaal
+toos
+iftiin
+mugdi
+Midabbo loogu talagalay indho-midab la’aanta
+Khariidad dhab u eg
+Habka adag (gobollo, jasiirado, dhulal iyo kedisooyin kale)
+Weyneeye: weynee dalalka yaryar
+Ciyaar
+Muuqaalka
+Xog
+Ku saabsan abka
+Cabbirka qoraalka
+Caadi
+Weyn
+Gadaal mugdi ah oo khariidadaha
+Dib u bilow horumarka hal kediso
+@21
+Wuxuu tirtiraa oo keliya rikoodhada iyo tirakoobka kedisahan. Tan lagama noqon karo.
+Ma dib ayaa loo bilaabayaa rikoodhada iyo tirakoobka “{0}”? Tan lagama noqon karo.
+Horumarka “{0}” dib ayaa loo bilaabay.
+Gariir markaad khaldanto
+Yaree dhaqdhaqaaqa
+Kala duwanaansho sare
+Midabka dhulka ee khariidadda
+Caadiga ah
+Bunni khafiif ah
+Cawl
+Soo deji tirakoobka
+Farta loogu talagalay disleksiyada
+Webiyo iyo harooyin khariidadda
+Midab yara duwan dal kasta
+Luqad
+Tirakoob
+Weli ciyaar ma jirto.
+Ciyaaro: {0}
+Ciyaaro
+Celceliska saxnaanta
+@22
+Kedisooyinkaaga
+saxnaan
+Shaashad
+Cod
+Koobitaan
+Eeg liiska oo dhan
+Kedisooyin la dhammeeyay
+Waqtiga la ciyaaray
+Ciyaaro aan khalad lahayn
+Maalmo isku xiga oo caqabadda maanta la dhammeeyay
+Dhammee
+{0} ka mid ah {1}
+Magaalooyinka ugu waaweyn adduunka
+Dadka magaalada iyo aagga magaalo ee ku wareegsan 2025. Isha: Qaramada Midoobay (World Urbanization Prospects 2025).
+Kuwa aan jeclahay
+Ku dar kuwa aan jeclahay
+Taabo wadnaha kore ee kedisaha si uu halkan u joogo.
+Guulo
+Dhammaystiran!
+Ciyaar aad u fiican!
+@23
+Wax yar baa dhimmaa!
+Wareeg kastaa wuxuu kaa caawiyaa inaad xasuusato.
+dhammaaday
+Dalka maanta
+Dhowaan la ciyaaray
+Heerkaaga
+Heer cusub
+Heerka xiga
+Naxaas
+Qalin
+Dahab
+Balaatiin
+Dheeman
+Khabiir
+Kediso kasta oo la dhammeeyo waxay bixisaa 1 dhibic. Khalad la’aan ama adigoo qora magacyada oo dhan, waxaad helaysaa 2 kale.
+Ciyaartii koowaad
+Ciyaar aan khalad lahayn
+Saxnaan 90%
+In ka yar 1 daqiiqo
+Caqabadda maanta waa la dhammeeyay
+@24
+Sahamiye
+Ururiye
+Saddex isku xigta
+Orodyahan degdeg ah
+Qoraa degdeg ah
+Orodyahan maratoon
+Taxane maalinle ah
+Ciyaar hal kediso
+Si sax ah uga jawaab dhammaan isku dayga koowaad hal kediso
+Ku dhammee kediso 90% sax isku dayga koowaad
+Ku dhammee kediso in ka yar 1 daqiiqo
+Dhammee caqabadda maanta
+Ciyaar 3 kediso oo kala duwan
+Dhammee 5 kediso oo kala duwan
+Ciyaar 3 jeer khalad la’aan
+Ku dhammee kediso in ka yar 30 ilbiriqsi
+Ku dhammee kediso qoraal
+Ciyaar 50 jeer
+Dhammee caqabadda maanta 7 maalmood oo isku xiga
+Bilow
+@25
+Ka raadi dalalka khariidadda xawaarahaaga
+Ku baro kaararka iyo khariidadaha
+Caqabad cusub maalin kasta
+Raadi
+Dejinta
+Dejinta
+Caqabadda maanta
+Caqabad: {0}
+Sii wad caqabadda
+Sax
+Sax, laakiin ma aha isku dayga koowaad: dhibco ma leh.
+Gobolka {0}
+Weynee
+Yaree
+Ku celceli khaladaadka
+Hakad
+Ku noqo kedisaha
+Ka bax kedisaha
+Horumarkaagu wuu lumi doonaa.
+Tartan waqti
+@26
+Dhibco
+Guul: waxaad ku dhammaysay waqtigaaga rikoodhka.
+Guuldarro: waqtigaagii rikoodhku wuu dhammaaday.
+Nooc cusub ayaa diyaar ah: taabo si aad u cusboonaysiiso
+Nooc cusub ayaa soo degaya: abka furnaansho ku hay
+Ku saabsan abka
+Dhoofi horumarka
+Soo geli horumarka
+Ma lagu beddelaa horumarka qalabkan kan faylka?
+Faylkani ma aha nuqul horumarka PeTerra.
+Maalmo isku xiga: {0}
+shatiga weli lama xaqiijin
+khariidado
+magaalooyin
+magaalooyinka iyo gobollada Maraykanka
+dalal iyo lacago
+gobollo-hoosaadyo
+magacyo
+calammo
+faro
+@27
+hanti dadweyne
+Dadka
+Bedka
+Luqado
+Derisyo
+Meesha ugu sarraysa: {0} ({1} m).
+Bilow caqabadda
+Maanta waad dhammaysay: {0} ka mid ah {1}.
+La wadaag
+Natiijada waa la koobiyeeyay.
+Laguma wadaagi karin biraawsarkan.
+PeTerra · {0} ({1}): {2} ka mid ah {3}, waqti {4}
+PeTerra · Caqabadda {0}: {1} ka mid ah {2} sax
+Caasimaddani dalkee ayay leedahay? {0}
+{0}: waa maxay caasimaddu?
+Calankan dalkee ayaa leh?
+{0}: waa kee calanku?
+Xuduudo leh
+Xuduudo la’aan
+Caawimo la’aan
+@28
+Caasimad → dal
+Dal → caasimad
+Calan → dal
+Dal → calan
+Isku dhafan
+Qaabka dalka
+Xiga
+Sax!
+Khalad.
+Jawaab: {0}
+Jawaabaha saxda ah: {0} ka mid ah {1}.
+Wareeg cusub
+Calan
+Khariidad la falgal leh
+Dib u celi cabbirka
+Horumar
+Khaladaad
+Waqti
+La helay
+Ciyaartu way dhammaatay
+@29
+Halka aad ku khaldantay:
+Mar kale ciyaar
+Is dhiib
+Dir
+La magacaabay
+Dhiman
+Magac
+Qor magac
+Magacani kuma jiro kedisaha. Hubi higgaadda.
+Magacan hore ayaa loo qoray.
+Qor magac.
+Ciyaartu hore ayay u dhammaatay.
+Baro
+Macluumaadka dalalka
+Talooyin iyo farsamooyin xasuuseed
+Xaqiiqooyin
+Caqabad degdeg ah
+Weli waxba laguma darin.
+Dib-u-eegista maanta
+Maanta wax dib loo eego ma jiraan.
+@30
+Dalalka, caasimadaha iyo magaalooyinka aad kaga jawaabto kedisooyinka waxay halkan ugu soo noqdaan dib-u-eegis 1 ilaa 30 maalmood ka dib.
+Dib u eegid: {0}.
+{0}: gobolkee ayay tani ku taal?
+Calaamadda dal yar
+Yar
+Dhexe
+Weyn
+B
+G
+Aragtida khariidadda
+QM
+Cidda dhab ahaan maamusha
+Dalka luqadda
+Khariidad madhan oo aan magacyo lahayn
+Magaca dalka oo ku qoran luqaddiisa sidoo kale
+Goobtayda
+Goobtaada lama heli karin.
+cusub
+la baranayo
+la bartay
+@fim
+cagaar
+buluug
+Casaan:
+Oranji:
+gobollo, maamullo, deegaanno, degmooyin, waaxyo, kawntiyo, berfektuurro, guddoomiyenimo, baarishyo, dawlado hoose, kantonno, qaybo, imaaraado, voivodeship, atollo

@@ -1,0 +1,636 @@
+@1
+Id-data qed titgħabba…
+Id-data tal-mappa ma setgħetx titgħabba.
+Il-progress ma setax jiġi ssejvjat fuq dan l-apparat. Illibera l-ispazju jew esporta l-progress fis-settings.
+Erġa’ pprova
+Annimal nazzjonali
+Platt tradizzjonali
+Agħżel il-mod
+Ilgħab
+Tektek
+Ikteb
+Lura
+Merħba f’PeTerra!
+Tgħallem il-mappa tad-dinja billi tilgħab.
+Tektek fuq dan il-pajjiż: {0}
+X’hawn hawnhekk
+Kompli
+Aqbeż
+X’jismek?
+L-isem jiġi ssejvjat mar-rekords fuq dan l-apparat.
+Issejvja
+@2
+Ikteb isem.
+Dak l-isem diġà jeżisti.
+Utenti
+qed jilgħab issa
+Intlaħaq il-limitu ta’ 5 utenti.
+Żid utent
+L-aqwa 10 riżultati
+Tektek
+Ikteb
+Kontra l-ħin
+Kollox
+Għad m’hemmx riżultati f’dan il-mod.
+Bla isem
+Plejer
+Rekord
+Pajjiżi tal-Ewropa
+Pajjiżi tal-Amerka
+Stati tal-Istati Uniti
+Agħżel sottoreġjun jew il-kontinent kollu
+Id-dinja kollha
+@3
+il-kontinent kollu
+Id-dinja kollha
+L-Amerka
+L-Ewropa
+L-Afrika
+L-Asja
+L-Oċeanja
+L-Antartika
+L-Amerka t’Isfel
+L-Amerka Ċentrali (bil-Karibew)
+L-Amerka ta’ Fuq
+L-Ewropa tal-Punent
+L-Ewropa tal-Lvant
+L-Afrika (min-nofs lejn it-tramuntana)
+L-Afrika (min-nofs lejn in-nofsinhar)
+L-Asja Ċentrali
+L-Asja tal-Lvant
+L-Asja t’Isfel
+L-Asja tax-Xlokk
+L-Asja tal-Punent
+@4
+Aħkem l-Istati Uniti
+Aħkem l-Amerka
+Aħkem l-Ewropa
+Aħkem l-Afrika
+Aħkem l-Asja
+Aħkem l-Oċeanja
+Agħżel pajjiż. Il-kulur juri kemm ħakimt: griż mhux mibdi, isfar parzjalment, aħdar kollu.
+Kapitali: {0}
+Kwiżż: {0}
+Kwiżż tal-bliet
+Wieġeb sew mill-inqas 80% tal-kwiżż ta’ dan il-pajjiż ({0}) biex tiftaħ il-bliet. Jgħodd biss dan il-kwiżż, mhux dak tal-kapitali.
+Risposti tajbin li għad jonqsu: {0}.
+Magħluq: {0}. Wieġeb sew mill-inqas 80% tal-kwiżż tar-reġjuni biex tiftaħ il-bliet.
+Għad m’hemm l-ebda pajjiż b’bliet miftuħin f’dan il-kontinent. Wieġeb sew mill-inqas 80% tal-kwiżż tar-reġjuni biex tiftaħhom.
+Biex tilgħab dawn il-kwiżżijiet, ixgħel il-mod diffiċli fis-settings.
+Ixgħel issa
+Fhimt
+Mur fil-kwiżż tar-reġjuni
+Il-kwiżżijiet bil-gruppi huma biss għat-taħriġ. Biex tiftaħ il-bliet, ilgħab il-kwiżż bir-reġjuni kollha.
+Jinfetaħ bi 80% tar-reġjuni · jonqsu {0}
+@5
+Bliet
+Kompli: {0}
+Dawk li jonqsu biss
+Irrisettja l-progress ta’ dan il-pajjiż
+Id-data kollha tal-kwiżżijiet ta’ dan il-pajjiż se titħassar għal dejjem: {0}.
+Grupp {0}
+Ilgħab bi gruppi
+Żgur li trid tħassar id-data tiegħek?
+Ħassar
+Ikkanċella
+Data tal-bliet: GeoNames (CC BY 4.0).
+Xi bliet: © kontributuri ta’ OpenStreetMap (ODbL).
+Aktar kwiżżijiet
+Mapep u fruntieri
+Ġeografija fiżika
+Kapitali, bnadar u reġjuni
+Pajjiżi u gvern
+Kultura u kurżitajiet
+Storja
+Ġar komuni
+@6
+Erja simili
+Popolazzjoni simili
+Pajjiż bl-ogħla punt
+Direzzjoni bejn il-kapitali
+Il-kapitali barranija
+Emisferu tal-kapitali
+Fruntieri fit-triq
+Il-post barrani
+L-istess munita
+Kemm-il darba tidħol
+Indipendenti l-iktar żmien
+Pajjiż tal-belt
+Pajjiż tar-reġjun
+Belt bl-akbar popolazzjoni
+L-iktar kapitali fit-tramuntana
+Distanza bejn il-kapitali
+Isem fil-lingwa lokali
+L-Ekwatur
+It-Tropiku tal-Kankru
+It-Tropiku tal-Kaprikornu
+@7
+Il-Meridjan ta’ Greenwich
+Il-pajjiż mill-ġirien tiegħu
+Mhux ġar
+L-eqreb kapitali
+Ġirien
+Liema hu akbar
+Semmi fuq il-mappa
+Rotta bejn il-pajjiżi
+Irranġa skont il-popolazzjoni
+Irranġa skont l-erja
+Xmajjar
+Il-katini ewlenin tal-muntanji
+Deżerti
+Oċeani u ibħra
+Muniti
+Lingwi
+Postijiet turistiċi
+Lagi
+Katini tal-muntanji
+Peniżoli
+@8
+Golfi
+Gżejjer tal-Karibew
+Gżejjer tal-Paċifiku
+Gżejjer tal-Indoneżja
+Gżejjer tal-Greċja
+Vulkani
+Vulkani attivi (żbroffaw fl-2025 jew l-2026)
+Forma ta’ gvern
+Sena tat-twaqqif tal-pajjiż
+Sena tal-indipendenza tal-pajjiż
+Dominju tal-internet
+Kodiċi tat-telefon
+Kodiċi ISO tal-pajjiż
+Kemm għandu ġirien
+Liema għandu erja akbar
+Densità tal-popolazzjoni
+Liema hu iktar fit-tramuntana
+Kontinent tal-pajjiż
+Organizzazzjoni ta’ kull pajjiż
+Membri tal-Unjoni Ewropea
+@9
+Membri tal-Mercosur
+Membri tal-OPEC
+Pajjiżi bla baħar
+Reliġjon ewlenija
+Pajjiżi bl-iktar ġirien
+Pajjiżi b’żewġ lingwi uffiċjali
+Pajjiżi b’iktar minn tliet lingwi uffiċjali
+Il-Portugiż bħala lingwa uffiċjali
+Il-Franċiż bħala lingwa uffiċjali
+L-Għarbi bħala lingwa uffiċjali
+L-Ispanjol bħala lingwa uffiċjali
+Pajjiżi bl-iktar żoni tal-ħin
+L-ogħla muntanja ta’ kull pajjiż
+L-ogħla punt ta’ kull kontinent
+Kanali
+Platt tradizzjonali ta’ kull pajjiż
+Ferroviji famużi
+Stretti famużi
+Sport nazzjonali ta’ kull pajjiż
+Strument tradizzjonali ta’ kull pajjiż
+@10
+Żifna tradizzjonali ta’ kull pajjiż
+Munita antika ta’ kull pajjiż
+Isem antik tal-pajjiż
+Pajjiżi li bidlu isimhom
+Pajjiż li ħareġ minn ieħor
+Pajjiżi li m’għadhomx jeżistu
+Post famuż ta’ kull pajjiż
+Wirt Dinji ta’ kull pajjiż
+Annimal nazzjonali ta’ kull pajjiż
+Pajjiżi li jmissu mal-Brażil
+Pajjiżi li jmissu maċ-Ċina
+Pajjiżi li jmissu mar-Russja
+Pajjiżi li jmissu mal-Indja
+Pajjiżi li jmissu mal-Ġermanja
+Tektek il-pajjiżi mill-akbar għall-iżgħar popolazzjoni.
+Tektek il-pajjiżi mill-akbar għall-iżgħar erja.
+Ordni tajba!
+Għadu: dan mhuwiex li jmiss.
+F’liema pajjiż jinsab dan il-vulkan? {0}
+Liema minn dawn il-pajjiżi jmiss mat-tnejn? {0} – {1}
+@11
+{0}: liema minn dawn il-pajjiżi għandu l-iktar erja simili?
+{0}: liema minn dawn il-pajjiżi għandu l-iktar popolazzjoni simili?
+Liema minn dawn il-pajjiżi għandu l-ogħla punt?
+Mill-ewwel kapitali, f’liema direzzjoni tinsab it-tieni? {0} → {1}
+Tramuntana
+Nofsinhar
+Lvant
+Punent
+{0}: liema minn dawn il-kapitali mhijiex f’dan il-kontinent?
+F’liema emisferi tinsab din il-belt? {0}
+Tramuntana u lvant
+Tramuntana u punent
+Nofsinhar u lvant
+Nofsinhar u punent
+Mill-inqas kemm trid taqsam fruntieri bl-art bejn dawn iż-żewġ pajjiżi? {0} – {1}
+{0}: liema minn dawn il-postijiet mhuwiex f’dan il-pajjiż?
+{0}: liema minn dawn il-pajjiżi għandu l-istess munita?
+Kemm-il darba jidħol il-pajjiż iż-żgħir fl-erja tal-kbir? {0} – {1}
+Liema minn dawn il-pajjiżi ilu l-iktar indipendenti?
+Liema minn dawn il-bliet għandha l-akbar popolazzjoni?
+@12
+Liema minn dawn il-kapitali hija l-iktar fit-tramuntana?
+X’inhi d-distanza f’linja dritta? {0} – {1}
+Liema pajjiż jismu hekk fil-lingwa lokali? {0}
+Tektek fuq pajjiż li tgħaddi minnu din il-linja: {0}
+Liema pajjiż imiss ma’ dawn kollha? {0}
+{0}: ma’ liema minn dawn il-pajjiżi ma jmissx?
+Liema kapitali hija l-eqreb lejn din? {0}
+Tektek fuq pajjiż membru: {0}
+Liema minn dawn il-pajjiżi għandu l-iktar żoni tal-ħin?
+{0}: x’inhi l-ogħla muntanja?
+{0}: x’inhu l-ogħla punt?
+{0}: x’inhu l-platt tradizzjonali?
+{0}: x’inhu l-annimal nazzjonali?
+{0}: x’inhu l-isport nazzjonali?
+{0}: x’inhu l-istrument tradizzjonali?
+{0}: x’inhi ż-żifna tradizzjonali?
+{0}: x’kienet il-munita qabel dik ta’ issa?
+{0}: x’kien jismu dan il-pajjiż qabel?
+{0}: x’jismu dan il-pajjiż issa?
+{0}: minn liema pajjiż ħareġ?
+@13
+Liema minn dawn il-pajjiżi m’għadux jeżisti?
+Tektek fuq pajjiż li jmiss ma’ dan: {0}
+L-Unjoni Ewropea
+Mercosur
+OPEC
+Liema minn dawn il-pajjiżi jmiss mal-iktar pajjiżi?
+{0}: din hija lingwa uffiċjali? {1}
+{0}: hemm żewġ lingwi uffiċjali?
+{0}: hemm iktar minn tliet lingwi uffiċjali?
+{0}: x’inhi r-reliġjon ewlenija? (2010)
+Kristjaneżmu
+Iżlam
+Buddiżmu
+Induiżmu
+Ġudaiżmu
+Reliġjonijiet popolari
+Bla reliġjon
+Iva
+Le
+L-Unjoni Ewropea
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Il-Lega Għarbija
+L-Unjoni Afrikana
+Il-Commonwealth
+{0}: x’inhi l-forma ta’ gvern?
+Monarkija kostituzzjonali
+Monarkija assoluta
+Repubblika presidenzjali
+Repubblika semipresidenzjali
+Repubblika parlamentari
+{0}: f’liema sena twaqqaf il-pajjiż?
+{0}: f’liema sena sar indipendenti l-pajjiż?
+{0}: x’inhu d-dominju tal-internet?
+{0}: ma’ kemm pajjiżi jmiss?
+{0}: x’inhu l-kodiċi ISO b’żewġ ittri?
+{0}: f’liema kontinent jinsab?
+{0}: x’inhu l-kodiċi tat-telefon?
+@15
+{0}: dan huwa pajjiż bla baħar?
+F’liema minn dawn l-organizzazzjonijiet jinsab dan il-pajjiż?
+Liema xmara hi din?
+Liema katina tal-muntanji hi din?
+Liema deżert hu dan?
+Liema baħar jew oċean hu dan?
+Liema lag hu dan?
+Liema katina tal-muntanji hi din?
+Liema peniżola hi din?
+Liema golf hu dan?
+Liema gżira tal-Karibew hi din?
+Liema gżira tal-Paċifiku hi din?
+Liema gżira tal-Indoneżja hi din?
+Liema gżira tal-Greċja hi din?
+{0}: x’inhi l-munita?
+{0}: liema lingwa hija uffiċjali?
+F’liema pajjiż jinsab dan? {0}
+Ta’ liema reġjun hi din il-bandiera?
+Liema pajjiż imiss ma’ dan? {0}
+Liema għandu popolazzjoni akbar?
+@16
+Liema għandu erja akbar?
+Liema għandu iktar nies għal kull km²?
+Liema hu iktar fit-tramuntana?
+Liema pajjiż hu mmarkat?
+Mur mill-ewwel pajjiż għat-tieni permezz tal-ġirien: {0} → {1}
+Fruntieri fl-iqsar rotta: {0}.
+Jonqsu mill-inqas {0}.
+Wasalt! Passi: {0}
+Ħassar il-pass
+Kodiċijiet
+Ikteb kodiċi
+Kodiċi mhux magħruf.
+Uri l-FPS
+Liema pajjiż għandu din il-forma?
+Għajnuna
+Għajnuna
+Taħriġ
+Kwiżżijiet li tilgħabhom billi ttektek jew tikteb fuq il-mappa. Agħżel il-kwiżż u l-mod; ir-risposti tajbin jagħtu punti.
+Kontra l-ħin
+Jinfetaħ meta tlesti kwiżż. Tirbaħ jekk ittejjeb l-aħjar ħin tiegħek.
+@17
+Punti
+Kull risposta tajba tagħti 10 punti. Il-mod bil-fruntieri jnaqqas dan il-valur.
+X’ifissru l-kuluri
+Abjad: tajjeb mal-ewwel. Isfar: tajjeb wara żball. Aħmar: l-ebda risposta tajba.
+Kwiżżijiet żejda
+Ġirien, l-akbar, semmi fuq il-mappa, irranġa skont il-popolazzjoni, rotot, kapitali, bnadar, vulkani u iktar.
+Mappa
+Kabbar b’żewġt iswaba’ u kaxkar biex tiċċaqlaq. Fuq it-tastiera, uża l-vleġeġ u Enter.
+Progress u rekords
+Jiġu ssejvjati fuq dan l-apparat. Tista’ tħassar id-data fis-settings.
+Lingwi
+Agħżel il-lingwa tal-app fis-settings.
+Sorsi
+Is-sorsi tad-data u l-liċenzji jinsabu fl-iskrin “Dwar l-app” fis-settings.
+Sib il-kwiżż tiegħek
+Fittex post
+Tip ta’ kwiżż
+Post
+Kif twieġeb
+Agħżel pajjiż.
+@18
+Kwiżżijiet: {0}
+Mappa
+Kapitali → pajjiż
+Pajjiż → kapitali
+Bandiera → pajjiż
+Pajjiż → bandiera
+Forma tal-pajjiż
+Pajjiż
+Reġjun
+Belt
+Bla bliet fis-sors: {0} (mhux f’dan il-kwiżż).
+Territorji mbiegħda, bħall-Gujana Franċiża, mhumiex f’dan il-mod.
+Il-bliet kollha ({0})
+Reġjuni żgħar
+Bliet: {0}
+L-akbar bliet: {0}
+L-ebda progress
+l-aħjar ħin
+Sors: US Census Bureau (dominju pubbliku). Postijiet mill-Gazetteer, stima tal-popolazzjoni għal {0}. Il-postijiet miżjuda sa 50 ġejjin minn GeoNames (CC BY 4.0).
+Kapitali u bnadar
+@19
+Taħriġ
+Ħakma
+Pajjiżi
+Reġjuni
+Mapep
+Bnadar
+L-Amerka ta’ Fuq u Ċentrali
+L-Amerka t’Isfel
+Il-Karibew
+L-Ewropa
+L-Asja
+L-Oċeanja
+L-Afrika
+Kapitali
+Effetti tal-ħoss
+Il-jum lest
+Ix-xahar ta’ qabel
+Ix-xahar li jmiss
+Diffikultà
+bla kapitali
+@20
+Munita
+Tgħallem
+Għażliet
+Tema
+awtomatika
+ċara
+skura
+Kuluri għad-daltoniżmu
+Mappa realistika
+Mod diffiċli (reġjuni, gżejjer, territorji u kwiżżijiet oħra)
+Lenti: kabbar il-pajjiżi ż-żgħar
+Logħba
+Dehra
+Data
+Dwar l-app
+Daqs tat-test
+Normali
+Kbir
+Sfond skur tal-mapep
+Irrisettja l-progress ta’ kwiżż wieħed
+@21
+Iħassar biss ir-rekords u l-istatistika ta’ dan il-kwiżż. Dan ma jistax jitreġġa’ lura.
+Tirrisettja r-rekords u l-istatistika ta’ “{0}”? Dan ma jistax jitreġġa’ lura.
+Il-progress ta’ “{0}” ġie rrisettjat.
+Ivvibra meta tiżbalja
+Naqqas l-animazzjonijiet
+Kuntrast għoli
+Kulur tal-art fuq il-mappa
+Awtomatiku
+Bex
+Griż
+Niżżel l-istatistika
+Tipa għad-dislessija
+Xmajjar u lagi fuq il-mappa
+Sfumatura differenti għal kull pajjiż
+Lingwa
+Statistika
+Għad m’hemmx logħob.
+Logħbiet: {0}
+Logħbiet
+Preċiżjoni medja
+@22
+Il-kwiżżijiet tiegħek
+preċiżjoni
+Skrin
+Ħoss
+Sommarju
+Ara l-lista sħiħa
+Kwiżżijiet lesti
+Ħin tal-logħob
+Logħbiet perfetti
+Jiem wara xulxin bl-isfida tal-jum
+Lesti
+{0} minn {1}
+L-akbar bliet tad-dinja
+Popolazzjoni tal-belt u taż-żona urbana ta’ madwarha fl-2025. Sors: Ġnus Magħquda (World Urbanization Prospects 2025).
+Favoriti
+Żid mal-favoriti
+Tektek il-qalb fuq nett ta’ kwiżż biex iżżommu hawn.
+Kisbiet
+Perfett!
+Logħba mill-aqwa!
+@23
+Kważi!
+Kull rawnd jgħinek tiftakar.
+lest
+Pajjiż tal-jum
+Milgħub dan l-aħħar
+Il-livell tiegħek
+Livell ġdid
+Livell li jmiss
+Bronż
+Fidda
+Deheb
+Platinu
+Djamant
+Espert
+Kull kwiżż lest jagħti punt 1. Bla żbalji, jew billi tikteb l-ismijiet kollha, tieħu 2 oħra.
+L-ewwel logħba
+Logħba perfetta
+Preċiżjoni ta’ 90%
+Inqas minn minuta 1
+Sfida tal-jum lesta
+@24
+Esploratur
+Kollezzjonist
+Tlieta wara xulxin
+Velocista
+Daktilografu mgħaġġel
+Maratoneta
+Sensiela ta’ kuljum
+Ilgħab kwiżż
+Wieġeb kollox sew mal-ewwel fi kwiżż
+Lesti kwiżż b’90% tajbin mal-ewwel
+Lesti kwiżż f’inqas minn minuta 1
+Agħmel l-isfida tal-jum
+Ilgħab 3 kwiżżijiet differenti
+Lesti 5 kwiżżijiet differenti
+Ilgħab 3 logħbiet perfetti
+Lesti kwiżż f’inqas minn 30 sekonda
+Lesti kwiżż bil-kitba
+Ilgħab 50 logħba
+Agħmel l-isfida tal-jum 7 ijiem wara xulxin
+Ibda
+@25
+Fittex il-pajjiżi fuq il-mappa bil-pass tiegħek
+Tgħallem bil-kards u l-mapep
+Sfida ġdida kuljum
+Fittex
+Settings
+Settings
+Sfida tal-jum
+Sfida: {0}
+Kompli l-isfida
+Tajjeb
+Tajjeb, imma mhux mal-ewwel: bla punti.
+Reġjun {0}
+Kabbar
+Ċekken
+Ipprattika l-iżbalji
+Waqfa
+Lura għall-kwiżż
+Oħroġ mill-kwiżż
+Il-progress tiegħek se jintilef.
+Kontra l-ħin
+@26
+Punti
+Rebħa: lestejt fil-ħin rekord tiegħek.
+Telfa: il-ħin rekord tiegħek spiċċa.
+Verżjoni ġdida disponibbli: tektek biex taġġorna
+Verżjoni ġdida qed titniżżel: ħalli l-app miftuħa
+Dwar l-app
+Esporta l-progress
+Importa l-progress
+Tissostitwixxi l-progress fuq dan l-apparat b’dak tal-fajl?
+Dan il-fajl mhuwiex kopja tal-progress ta’ PeTerra.
+Jiem wara xulxin: {0}
+liċenzja għadha mhux ikkonfermata
+mapep
+bliet
+bliet u stati tal-Istati Uniti
+pajjiżi u muniti
+sottoreġjuni
+ismijiet
+bnadar
+tipi
+@27
+dominju pubbliku
+Popolazzjoni
+Erja
+Lingwi
+Ġirien
+L-ogħla punt: {0} ({1} m).
+Ibda l-isfida
+Diġà għamiltha llum: {0} minn {1}.
+Aqsam
+Ir-riżultat ġie kkupjat.
+Ma stajtx taqsam f’dan il-brawżer.
+PeTerra · {0} ({1}): {2} minn {3} fi {4}
+PeTerra · Sfida {0}: {1} minn {2} tajbin
+Ta’ liema pajjiż hi din il-kapitali? {0}
+{0}: x’inhi l-kapitali?
+Ta’ liema pajjiż hi din il-bandiera?
+{0}: liema hi l-bandiera?
+Bil-fruntieri
+Bla fruntieri
+Bla għajnuna
+@28
+Kapitali → pajjiż
+Pajjiż → kapitali
+Bandiera → pajjiż
+Pajjiż → bandiera
+Imħallat
+Forma tal-pajjiż
+Li jmiss
+Tajjeb!
+Ħażin.
+Risposta: {0}
+Risposti tajbin: {0} minn {1}.
+Rawnd ġdid
+Bandiera
+Mappa interattiva
+Irrisettja ż-żum
+Progress
+Żbalji
+Ħin
+Misjuba
+Il-logħba spiċċat
+@29
+Fejn żbaljajt:
+Erġa’ lgħab
+Ċedi
+Ibgħat
+Imsemmija
+Jonqsu
+Isem
+Ikteb isem
+Dan l-isem mhuwiex fil-kwiżż. Iċċekkja l-ortografija.
+Dan l-isem diġà nkiteb.
+Ikteb isem.
+Il-logħba diġà spiċċat.
+Tgħallem
+Profili tal-pajjiżi
+Suġġerimenti u trikki biex tiftakar
+Fatti
+Sfida ta’ malajr
+Il-kontenut għadu ma żdiedx.
+Reviżjoni tal-jum
+Illum m’hemm xejn x’tirrevedi.
+@30
+Il-pajjiżi, il-kapitali u l-bliet li twieġeb fil-kwiżżijiet jerġgħu lura hawn għar-reviżjoni wara 1 sa 30 jum.
+X’tirrevedi: {0}.
+{0}: f’liema reġjun jinsab dan?
+Marka ta’ pajjiż żgħir
+Żgħir
+Medju
+Kbir
+L
+P
+Perspettiva tal-mappa
+NU
+Min jikkontrolla tassew
+Pajjiż tal-lingwa
+Mappa vojta bla ismijiet
+Isem il-pajjiż anke fil-lingwa tiegħu
+Il-post tiegħi
+Il-post tiegħek ma setax jinstab.
+ġdid
+qed titgħallem
+maħkum
+@fim
+aħdar
+blu
+Aħmar:
+Oranġjo:
+stati, provinċji, reġjuni, distretti, dipartimenti, kontej, prefetturi, governorati, parroċċi, muniċipalitajiet, kantuni, diviżjonijiet, emirati, vojvodati, atolli
