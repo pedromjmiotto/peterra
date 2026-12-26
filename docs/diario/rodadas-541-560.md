@@ -33,3 +33,11 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em albanês e bielorrusso".
+
+### Rodada 545 — Textos em árabe e hindi
+
+- **Escritos:** árabe e hindi. São 29 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos. O árabe também espera a tela virada da direita para a esquerda.
+- **Setas do árabe:** já escritas como "←", no sentido da leitura.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em árabe e hindi".
