@@ -49,3 +49,11 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em persa e hebraico".
+
+### Rodada 547 — Textos em urdu e bengali
+
+- **Escritos:** urdu e bengali. São 33 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos. O urdu também espera a tela virada da direita para a esquerda.
+- **Números:** nos dois, os textos usam 0 a 9, como o resto do jogo.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em urdu e bengali".
