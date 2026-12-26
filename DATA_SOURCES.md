@@ -523,4 +523,10 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
   - "Mesma moeda": `src/data/paisesFonte.json`, só países de uma moeda.
   - "Quantas vezes cabe": áreas de `src/data/fichasPaises.json`; cada opção é o dobro da anterior.
   - "Independente há mais tempo": `src/data/independencia.json`, só datas sem ressalva, de 1800 em diante, com 15 anos de folga.
+- **Seis quizzes da rodada 530 (2026-12-26):** nada foi baixado; usam fontes já registradas acima.
+  - "Vizinho em comum": vizinhos de `src/data/fichasPaises.json`, com as mesmas ressalvas de "Fronteiras no caminho" e mais a ilha de São Martinho (França e Holanda).
+  - "Área parecida" e "População parecida": `src/data/fichasPaises.json`; a certa difere até 10%, as erradas ao menos 60%.
+  - "País com o ponto mais alto": `src/data/lote3.json`, com 15% de folga. Fora: Austrália e Dinamarca.
+  - "Direção entre capitais": coordenadas de `src/data/world.json`; só pares a até 22 graus do norte, sul, leste ou oeste, entre 500 e 4.000 km.
+  - "Capital intrusa": continente de cada país nos dados do projeto. Fora: países entre dois continentes, Timor-Leste, Israel e Palestina.
 - **Correções da rodada 524:** a cidade de Astana aparecia como "Nur-Sultã" (nome de 2019 a 2022) em 11 idiomas; agora usa o nome de `src/data/capitaisIdiomas.json`. Jerusalém saiu de `src/data/estadosDoQuiz.json`, por disputa.

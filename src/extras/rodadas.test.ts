@@ -11,7 +11,7 @@ import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import PAISES_APP from '../data/paisesFonte.json'
 import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
-import { BANDEIRA_COM_NOME, centroDoLugar, LUGARES as LUGARES_QUIZ, montar, TIPOS, trazerBandeiras } from './Extras'
+import { BANDEIRA_COM_NOME, centroDoLugar, direcaoEntre, LUGARES as LUGARES_QUIZ, montar, TIPOS, trazerBandeiras } from './Extras'
 import { PAISES } from '../data/paises'
 import FICHAS from '../data/fichasPaises.json'
 import INDEPENDENCIA from '../data/independencia.json'
@@ -597,4 +597,54 @@ it('rodada 524: as respostas batem com as fontes', () => {
       expect(p.detalhe).not.toMatch(/Indonésia|Papua|Polônia › Rússia|Rússia › Polônia|Turquia › Azerbaijão|Azerbaijão › Turquia|Angola › Congo|(?<!do )Congo › Angola/)
     }
   }
+})
+
+const NOVOS_530 = ['vizinhoComum', 'areaParecida', 'populacaoParecida', 'picoMaior', 'direcaoCapital', 'capitalIntrusa'] as const
+
+it('quizzes da rodada 530: rodada cheia, quatro opções diferentes e uma certa', () => {
+  for (let i = 0; i < 40; i++)
+    for (const tipo of NOVOS_530) {
+      const rodada = montar(tipo, new Map())
+      expect(rodada, tipo).toHaveLength(10)
+      expect(new Set(rodada.map((p) => p.texto + p.certo)).size, tipo).toBe(10)
+      for (const p of rodada) {
+        expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${tipo}: ${p.texto}`).toBe(4)
+        expect(p.opcoes.filter((o) => o.id === p.certo), p.texto).toHaveLength(1)
+      }
+    }
+})
+
+it('rodada 530: as respostas batem com as fontes', () => {
+  const fichas = FICHAS as unknown as Record<string, { populacao: number; vizinhos: string[] }>
+  const area = (a: string) => (PAISES_FONTE as unknown as { cca2: string; area: number }[]).find((p) => p.cca2 === a)!.area
+  const altura = (a: string) => LOTE3.altos.find((x) => x.iso === a)!.alt
+  const pais = (a: string) => PAISES.find((p) => p.alpha2 === a)!
+  const toca = (x: string, a: string) => fichas[x].vizinhos.includes(a) || fichas[a].vizinhos.includes(x)
+  const longe = (x: number, y: number) => Math.max(x, y) / Math.min(x, y)
+  for (let i = 0; i < 40; i++) {
+    for (const p of montar('vizinhoComum', new Map())) for (const o of p.opcoes) expect(toca(o.id, p.sobre![0]) && toca(o.id, p.sobre![1]), `${p.texto} ${o.rotulo}`).toBe(o.id === p.certo)
+    for (const [tipo, valor] of [['areaParecida', area], ['populacaoParecida', (a: string) => fichas[a].populacao]] as const)
+      for (const p of montar(tipo, new Map())) for (const o of p.opcoes) {
+        const r = longe(valor(p.sobre![0]), valor(o.id))
+        if (o.id === p.certo) expect(r, p.texto).toBeLessThanOrEqual(1.1)
+        else expect(r, `${p.texto} ${o.rotulo}`).toBeGreaterThanOrEqual(1.6)
+      }
+    for (const p of montar('picoMaior', new Map())) for (const o of p.opcoes) if (o.id !== p.certo) expect(altura(p.certo) / altura(o.id), o.rotulo).toBeGreaterThanOrEqual(1.15)
+    for (const p of montar('capitalIntrusa', new Map())) expect(new Set(p.opcoes.filter((o) => o.id !== p.certo).map((o) => pais(o.id).continente))).toEqual(new Set([pais(p.opcoes.find((o) => o.id !== p.certo)!.id).continente].filter((c) => c !== pais(p.certo).continente)))
+    for (const p of montar('direcaoCapital', new Map())) {
+      const [[x0, y0], [x1, y1]] = p.sobre!.map((a) => pais(a).posicao!)
+      const sinal = [y1 > y0, y1 < y0, x1 > x0, x1 < x0][Number(p.certo)]
+      expect(sinal || Math.abs(x1 - x0) > 180, p.texto).toBe(true)
+    }
+  }
+})
+
+it('direção entre dois pontos: clara, ambígua, longe demais e através da linha de data', () => {
+  expect(direcaoEntre([0, 0], [1, 20])).toBe(0)
+  expect(direcaoEntre([0, 0], [0, -20])).toBe(1)
+  expect(direcaoEntre([0, 0], [20, 0])).toBe(2)
+  expect(direcaoEntre([175, 0], [-170, 0])).toBe(2)
+  expect(direcaoEntre([20, 0], [0, 0])).toBe(3)
+  expect(direcaoEntre([0, 0], [15, 15])).toBe(-1)
+  expect(direcaoEntre([0, 0], [90, 0])).toBe(-1)
 })

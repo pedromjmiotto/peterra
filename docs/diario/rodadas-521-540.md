@@ -94,3 +94,14 @@ Os dois primeiros itens e a publicação foram pedidos pelo usuário em 2026-12-
 - **Arquivos:** `src/game/JogoTela.css`, `ferramentas/nomealvo.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; medidas acima e fotos em 320 px. Não testado num celular de verdade.
 - **Commit:** "Placar e nome cabem na tela nos quizzes de mapa".
+
+### Rodada 530 — Seis quizzes novos (versão 0.124.0)
+
+- **Conteúdo novo em "Mais quizzes", nos 19 idiomas:** "Vizinho em comum", "Área parecida", "População parecida", "País com o ponto mais alto", "Direção entre capitais" e "Capital intrusa".
+- **Sem dado novo:** tudo sai de fontes que o projeto já tinha (`DATA_SOURCES.md`). As folgas entre a certa e as erradas evitam pergunta que mude de resposta conforme a fonte.
+- **Troca no plano:** a ideia era "cidade intrusa", mas a lista de cidades grandes tem nomes só no idioma local ou em inglês. Com capitais, os nomes já existem em todos os idiomas.
+- **França e Holanda:** as duas se tocam na ilha de São Martinho; a França não sai mais como resposta errada nesse caso, e "Fronteiras no caminho" também evita esses pares.
+- **Tela:** a linha de explicação depois da resposta fica centralizada também quando ocupa duas linhas.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/tipos.ts`, `src/extras/rodadas.test.ts`, `src/i18n/*.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`; 40 rodadas de cada quiz conferidas contra as fontes; telas sem texto cortado em 8 idiomas (320 e 360 px) e fotos em português. As traduções não foram revisadas por falantes. Não testado num celular de verdade.
+- **Commit:** "Versão 0.124.0: seis quizzes novos".

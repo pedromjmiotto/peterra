@@ -37,4 +37,6 @@
 
 - Rodada 518: nomes e perguntas dos seis quizzes novos (`capitalNorte`, `distanciaCapitais`, `paisDaCidade`, `cidadeMaior`, `paisDoEstado`, `nomeLocal`), nos 18 idiomas fora o português, traduzidos pelo modelo. Hauçá e iorubá são os mais incertos.
 
+- Rodada 530: nomes, perguntas e as quatro direções dos seis quizzes novos (`vizinhoComum`, `areaParecida`, `populacaoParecida`, `picoMaior`, `direcaoCapital`, `capitalIntrusa`), nos 18 idiomas fora o português, traduzidos pelo modelo. Hauçá e iorubá são os mais incertos.
+
 - Rodada 524: nomes e perguntas dos seis quizzes novos (`hemisferioCapital`, `fronteirasCaminho`, `lugarIntruso`, `mesmaMoeda`, `vezesCabe`, `independenteAntes`), nos 18 idiomas fora o português, traduzidos pelo modelo. Hauçá e iorubá são os mais incertos.
