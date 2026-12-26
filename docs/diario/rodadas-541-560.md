@@ -26,3 +26,10 @@
 - **Arquivos:** `src/i18n/textos/`, `src/i18n/montar.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em letão e macedônio".
+
+### Rodada 544 — Textos em albanês e bielorrusso
+
+- **Escritos:** albanês e bielorrusso. São 27 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em albanês e bielorrusso".

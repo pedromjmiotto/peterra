@@ -1,0 +1,636 @@
+@1
+Po ngarkohen të dhënat…
+Të dhënat e hartës nuk u ngarkuan.
+Përparimi nuk u ruajt në këtë pajisje. Liro hapësirë ose eksporto përparimin te cilësimet.
+Provo përsëri
+Kafsha kombëtare
+Gatimi tradicional
+Zgjidh mënyrën
+Luaj
+Prekje
+Shkrim
+Prapa
+Mirë se erdhe te PeTerra!
+Mëso hartën e botës duke luajtur.
+Prek këtë vend: {0}
+Çfarë ka këtu
+Vazhdo
+Kapërce
+Si e ke emrin?
+Emri ruhet bashkë me rekordet në këtë pajisje.
+Ruaj
+@2
+Shkruaj një emër.
+Ky emër ekziston tashmë.
+Përdoruesit
+po luan tani
+U arrit kufiri prej 5 përdoruesish.
+Shto përdorues
+10 rezultatet më të mira
+Prekje
+Shkrim
+Kundër kohës
+Të gjitha
+Ende nuk ka rezultate në këtë mënyrë.
+Pa emër
+Lojtari
+Rekord
+Vendet e Evropës
+Vendet e Amerikës
+Shtetet e SHBA-së
+Zgjidh një nënrajon ose gjithë kontinentin
+E gjithë bota
+@3
+gjithë kontinenti
+E gjithë bota
+Amerika
+Evropa
+Afrika
+Azia
+Oqeania
+Antarktida
+Amerika e Jugut
+Amerika Qendrore (me Karaibet)
+Amerika e Veriut
+Evropa Perëndimore
+Evropa Lindore
+Afrika (nga mesi në veri)
+Afrika (nga mesi në jug)
+Azia Qendrore
+Azia Lindore
+Azia Jugore
+Azia Juglindore
+Azia Perëndimore
+@4
+Zotëro SHBA-në
+Zotëro Amerikën
+Zotëro Evropën
+Zotëro Afrikën
+Zotëro Azinë
+Zotëro Oqeaninë
+Zgjidh një vend. Ngjyra tregon sa e zotëron: gri pa filluar, verdhë pjesërisht, gjelbër plotësisht.
+Kryeqytetet: {0}
+Kuiz: {0}
+Kuizi i qyteteve
+Përgjigju saktë për të paktën 80% të kuizit të këtij vendi ({0}) që të zhbllokosh qytetet. Vlen vetëm ky kuiz, jo ai i kryeqyteteve.
+Edhe {0} {0|përgjigje e saktë|përgjigje të sakta}.
+E bllokuar: {0}. Përgjigju saktë për të paktën 80% të kuizit të rajoneve që të zhbllokosh qytetet.
+Në këtë kontinent ende nuk ka vend me qytete të zhbllokuara. Përgjigju saktë për të paktën 80% të kuizit të rajoneve që t’i zhbllokosh.
+Për të luajtur këto kuize, aktivizo mënyrën e avancuar te cilësimet.
+Aktivizoje tani
+E kuptova
+Shko te kuizi i rajoneve
+Kuizet me grupe janë vetëm për ushtrim. Për të zhbllokuar qytetet, luaj kuizin me të gjitha rajonet.
+Zhbllokohet me 80% të rajoneve · mbeten {0}
+@5
+Qytetet
+Vazhdo: {0}
+Vetëm ato që mungojnë
+Rivendos përparimin e këtij vendi
+Të gjitha të dhënat e kuizeve të këtij vendi do të fshihen përgjithmonë: {0}.
+Grupi {0}
+Luaj me grupe
+Je i sigurt që do të fshish të dhënat e tua?
+Fshi
+Anulo
+Të dhënat e qyteteve: GeoNames (CC BY 4.0).
+Disa qytete: © kontribuesit e OpenStreetMap (ODbL).
+Më shumë kuize
+Harta dhe kufij
+Gjeografi fizike
+Kryeqytete, flamuj dhe rajone
+Vende dhe qeverisje
+Kulturë dhe kuriozitete
+Histori
+Fqinji i përbashkët
+@6
+Sipërfaqe e ngjashme
+Popullsi e ngjashme
+Vendi me pikën më të lartë
+Drejtimi mes kryeqyteteve
+Kryeqyteti që nuk përshtatet
+Hemisfera e kryeqytetit
+Kufijtë gjatë rrugës
+Vendi që nuk përshtatet
+E njëjta monedhë
+Sa herë nxë
+I pavarur prej më shumë kohësh
+Vendi i qytetit
+Vendi i rajonit
+Qyteti me më shumë banorë
+Kryeqyteti më verior
+Largësia mes kryeqyteteve
+Emri në gjuhën vendase
+Ekuatori
+Tropiku i Gaforres
+Tropiku i Bricjapit
+@7
+Meridiani i Grinuiçit
+Vendi sipas fqinjëve
+Nuk është fqinj
+Kryeqyteti më i afërt
+Fqinjët
+Cili është më i madh
+Emërto në hartë
+Rruga mes vendeve
+Rendit sipas popullsisë
+Rendit sipas sipërfaqes
+Lumenjtë
+Vargmalet kryesore
+Shkretëtirat
+Oqeanet dhe detet
+Monedhat
+Gjuhët
+Vendet e famshme
+Liqenet
+Vargmalet
+Gadishujt
+@8
+Gjiret
+Ishujt e Karaibeve
+Ishujt e Paqësorit
+Ishujt e Indonezisë
+Ishujt e Greqisë
+Vullkanet
+Vullkanet aktive (shpërthim në 2025 ose 2026)
+Forma e qeverisjes
+Viti i themelimit të vendit
+Viti i pavarësisë së vendit
+Domeni i internetit
+Prefiksi telefonik
+Kodi ISO i vendit
+Sa fqinjë
+Cili ka sipërfaqe më të madhe
+Dendësia e popullsisë
+Cili është më në veri
+Kontinenti i vendit
+Organizata e çdo vendi
+Anëtarët e Bashkimit Evropian
+@9
+Anëtarët e Mercosur-it
+Anëtarët e OPEC-ut
+Vendet pa det
+Feja kryesore
+Vendet me më shumë fqinjë
+Vendet me dy gjuhë zyrtare
+Vendet me më shumë se tri gjuhë zyrtare
+Portugalishtja si gjuhë zyrtare
+Frëngjishtja si gjuhë zyrtare
+Arabishtja si gjuhë zyrtare
+Spanjishtja si gjuhë zyrtare
+Vendet me më shumë zona orare
+Mali më i lartë i çdo vendi
+Pika më e lartë e çdo kontinenti
+Kanalet
+Gatimi tradicional i çdo vendi
+Hekurudha të famshme
+Ngushtica të famshme
+Sporti kombëtar i çdo vendi
+Instrumenti tradicional i çdo vendi
+@10
+Vallja tradicionale e çdo vendi
+Ish-monedha e çdo vendi
+Emri i dikurshëm i vendit
+Vendet që ndryshuan emër
+Vendi i lindur nga një tjetër
+Vendet që nuk ekzistojnë më
+Vendi i famshëm i çdo shteti
+Trashëgimia Botërore e çdo vendi
+Kafsha kombëtare e çdo vendi
+Vendet që kufizohen me Brazilin
+Vendet që kufizohen me Kinën
+Vendet që kufizohen me Rusinë
+Vendet që kufizohen me Indinë
+Vendet që kufizohen me Gjermaninë
+Prek vendet nga ai me më shumë te ai me më pak banorë.
+Prek vendet nga sipërfaqja më e madhe te më e vogla.
+Renditje e saktë!
+Ende jo: ky nuk është i radhës.
+Në cilin vend është vullkani {0}?
+Cili nga këto vende kufizohet me të dy? {0} – {1}
+@11
+{0}: cili nga këto vende ka sipërfaqen më të ngjashme?
+{0}: cili nga këto vende ka popullsinë më të ngjashme?
+Cili nga këto vende ka pikën më të lartë?
+Nga kryeqyteti i parë, në cilin drejtim është i dyti? {0} → {1}
+Veri
+Jug
+Lindje
+Perëndim
+{0}: cili nga këto kryeqytete nuk është në këtë kontinent?
+Në cilat hemisfera është ky qytet? {0}
+Veriore dhe lindore
+Veriore dhe perëndimore
+Jugore dhe lindore
+Jugore dhe perëndimore
+Të paktën sa kufij duhen kaluar me tokë mes këtyre dy vendeve? {0} – {1}
+{0}: cili nga këto vende të famshme nuk është në këtë shtet?
+{0}: cili nga këto vende ka të njëjtën monedhë?
+Sa herë nxë vendi më i vogël në sipërfaqen e më të madhit? {0} – {1}
+Cili nga këto vende është i pavarur prej më shumë kohësh?
+Cili nga këto qytete ka më shumë banorë?
+@12
+Cili nga këto kryeqytete është më në veri?
+Sa është largësia në vijë të drejtë? {0} – {1}
+Cili vend quhet kështu në gjuhën vendase? {0}
+Prek një vend ku kalon kjo vijë: {0}
+Cili vend kufizohet me të gjitha këto? {0}
+{0}: me cilin nga këto vende nuk kufizohet?
+Cili kryeqytet është më afër këtij? {0}
+Prek një vend anëtar: {0}
+Cili nga këto vende ka më shumë zona orare?
+{0}: cili është mali më i lartë?
+{0}: cila është pika më e lartë?
+{0}: cili është gatimi tradicional?
+{0}: cila është kafsha kombëtare?
+{0}: cili është sporti kombëtar?
+{0}: cili është instrumenti tradicional?
+{0}: cila është vallja tradicionale?
+{0}: cila ishte monedha para asaj të sotmes?
+{0}: si quhej ky vend më parë?
+{0}: si quhet ky vend sot?
+{0}: nga cili vend lindi?
+@13
+Cili nga këto vende nuk ekziston më?
+Prek një vend që kufizohet me këtë: {0}
+Bashkimi Evropian
+Mercosur
+OPEC
+Cili nga këto vende kufizohet me më shumë vende?
+{0}: a është kjo gjuhë zyrtare? {1}
+{0}: a ka dy gjuhë zyrtare?
+{0}: a ka më shumë se tri gjuhë zyrtare?
+{0}: cila është feja kryesore? (2010)
+Krishterimi
+Islami
+Budizmi
+Hinduizmi
+Judaizmi
+Fetë popullore
+Pa fe
+Po
+Jo
+Bashkimi Evropian
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Lidhja Arabe
+Bashkimi Afrikan
+Komonuelthi
+{0}: cila është forma e qeverisjes?
+Monarki kushtetuese
+Monarki absolute
+Republikë presidenciale
+Republikë gjysmëpresidenciale
+Republikë parlamentare
+{0}: në cilin vit u themelua?
+{0}: në cilin vit u bë i pavarur?
+{0}: cili është domeni i internetit?
+{0}: me sa vende kufizohet?
+{0}: cili është kodi ISO me dy shkronja?
+{0}: në cilin kontinent është?
+{0}: cili është prefiksi telefonik?
+@15
+{0}: a është vend pa det?
+Në cilën nga këto organizata bën pjesë ky vend?
+Cili lumë është ky?
+Cili vargmal është ky?
+Cila shkretëtirë është kjo?
+Cili det ose oqean është ky?
+Cili liqen është ky?
+Cili vargmal është ky?
+Cili gadishull është ky?
+Cili gji është ky?
+Cili ishull i Karaibeve është ky?
+Cili ishull i Paqësorit është ky?
+Cili ishull i Indonezisë është ky?
+Cili ishull i Greqisë është ky?
+{0}: cila është monedha?
+{0}: cila gjuhë është zyrtare?
+Në cilin vend është: {0}?
+Cili rajon e ka këtë flamur?
+Cili vend kufizohet me këtë? {0}
+Cili ka më shumë banorë?
+@16
+Cili ka sipërfaqe më të madhe?
+Cili ka më shumë banorë për km²?
+Cili është më në veri?
+Cili vend është i theksuar?
+Shko nga vendi i parë te i dyti përmes fqinjëve: {0} → {1}
+Kufij në rrugën më të shkurtër: {0}.
+Mbeten të paktën {0}.
+Mbërrite! Hapa: {0}
+Zhbëj
+Kodet
+Shkruaj një kod
+Kod i panjohur.
+Shfaq FPS
+Cili vend e ka këtë formë?
+Ndihmë
+Ndihmë
+Ushtrim
+Kuize me prekje ose shkrim në hartë. Zgjidh kuizin dhe mënyrën; përgjigjet e sakta japin pikë.
+Kundër kohës
+Zhbllokohet kur përfundon një kuiz. Fiton nëse përmirëson kohën tënde më të mirë.
+@17
+Pikët
+Çdo përgjigje e saktë vlen 10 pikë. Mënyra me kufij e ul këtë vlerë.
+Kuptimi i ngjyrave
+E bardhë: saktë në provën e parë. E verdhë: saktë pas një gabimi. E kuqe: pa përgjigje të saktë.
+Kuize shtesë
+Fqinjët, më të mëdhenjtë, emërto në hartë, rendit sipas popullsisë, rrugët, kryeqytetet, flamujt, vullkanet dhe të tjera.
+Harta
+Zmadho me dy gishta dhe tërhiq për të lëvizur. Në tastierë përdor shigjetat dhe Enter.
+Përparimi dhe rekordet
+Ruhen në këtë pajisje. Mund t’i fshish të dhënat te cilësimet.
+Gjuhët
+Zgjidh gjuhën e aplikacionit te cilësimet.
+Burimet
+Burimet e të dhënave dhe licencat janë te “Rreth aplikacionit”, brenda cilësimeve.
+Gjej kuizin
+Kërko një vend
+Lloji i kuizit
+Vendi
+Si të përgjigjesh
+Zgjidh një vend.
+@18
+{0} {0|kuiz|kuize}
+Harta
+Kryeqyteti → vendi
+Vendi → kryeqyteti
+Flamuri → vendi
+Vendi → flamuri
+Forma e vendit
+Vendi
+Rajoni
+Qyteti
+Pa qytete në burim: {0} (jashtë këtij kuizi).
+Territoret e largëta, si Guajana Franceze, nuk përfshihen në këtë mënyrë.
+Të gjitha qytetet ({0})
+Rajonet e vogla
+Qytete: {0}
+Qytetet më të mëdha: {0}
+Pa përparim
+koha më e mirë
+Burimi: US Census Bureau (domen publik). Vendet janë nga Gazetteer dhe vlerësimet e popullsisë nga viti {0}. Vendet e shtuara për të arritur 50 janë nga GeoNames (CC BY 4.0).
+Kryeqytete dhe flamuj
+@19
+Ushtrim
+Zotërim
+Vendet
+Rajonet
+Hartat
+Flamujt
+Amerika e Veriut dhe Qendrore
+Amerika e Jugut
+Karaibet
+Evropa
+Azia
+Oqeania
+Afrika
+Kryeqytetet
+Efektet zanore
+Dita u krye
+Muaji i mëparshëm
+Muaji tjetër
+Vështirësia
+pa kryeqytet
+@20
+Monedha
+Mëso
+Opsionet
+Tema
+automatike
+e çelët
+e errët
+Ngjyra për daltonikët
+Hartë realiste
+Mënyra e avancuar (rajone, ishuj, territore dhe kuize të tjera)
+Lupë: zmadho vendet e vogla
+Loja
+Pamja
+Të dhënat
+Rreth aplikacionit
+Madhësia e tekstit
+Normale
+E madhe
+Sfond i errët i hartave
+Rivendos përparimin e një kuizi
+@21
+Fshin vetëm rekordet dhe statistikat e këtij kuizi. Kjo nuk mund të zhbëhet.
+Të rivendosen rekordet dhe statistikat e “{0}”? Kjo nuk mund të zhbëhet.
+Përparimi i “{0}” u rivendos.
+Dridhje kur gabon
+Më pak animacione
+Kontrast i lartë
+Ngjyra e tokës në hartë
+E parazgjedhur
+Bezhë
+Gri
+Shkarko statistikat
+Shkronja për disleksinë
+Lumenj dhe liqene në hartë
+Nuancë e ndryshme për çdo vend
+Gjuha
+Statistikat
+Ende nuk ka lojëra.
+{0} {0|lojë|lojëra}
+Lojëra
+Saktësia mesatare
+@22
+Kuizet e tua
+saktësi
+Ekrani
+Zëri
+Përmbledhje
+Shiko listën e plotë
+Kuize të përfunduara
+Koha e lojës
+Lojëra të përsosura
+Ditë radhazi me sfidën e ditës
+Përfundo
+{0} nga {1}
+Qytetet më të mëdha të botës
+Popullsia e qytetit dhe e zonës urbane përreth në vitin 2025. Burimi: Kombet e Bashkuara (World Urbanization Prospects 2025).
+Të preferuarat
+Shto te të preferuarat
+Prek zemrën në krye të një kuizi për ta pasur këtu.
+Arritjet
+Përsosur!
+Lojë e shkëlqyer!
+@23
+Gati ia dole!
+Çdo raund të ndihmon të mbash mend.
+përfunduar
+Vendi i ditës
+Luajtur së fundi
+Niveli yt
+Nivel i ri
+Niveli tjetër
+Bronz
+Argjend
+Ar
+Platin
+Diamant
+Mjeshtër
+Çdo kuiz i përfunduar vlen 1 pikë. Pa gabime ose duke shkruar të gjithë emrat, merr edhe 2 të tjera.
+Loja e parë
+Lojë e përsosur
+Saktësi 90%
+Nën 1 minutë
+Sfida e ditës u krye
+@24
+Eksploruesi
+Koleksionisti
+Tri radhazi
+Sprinteri
+Daktilografisti
+Maratonisti
+Seria ditore
+Luaj një kuiz
+Përgjigju saktë për gjithçka në provën e parë në një kuiz
+Përfundo një kuiz me 90% të sakta në provën e parë
+Përfundo një kuiz për më pak se 1 minutë
+Kryej sfidën e ditës
+Luaj 3 kuize të ndryshme
+Përfundo 5 kuize të ndryshme
+Arrij 3 lojëra të përsosura
+Përfundo një kuiz për më pak se 30 sekonda
+Përfundo një kuiz me shkrim
+Luaj 50 lojëra
+Kryej sfidën e ditës 7 ditë radhazi
+Fillo
+@25
+Kërko vendet në hartë me ritmin tënd
+Mëso me karta dhe harta
+Çdo ditë një sfidë e re
+Kërko
+Cilësimet
+Cilësimet
+Sfida e ditës
+Sfida: {0}
+Vazhdo sfidën
+Të sakta
+Saktë, por jo në provën e parë: pa pikë.
+Rajoni {0}
+Zmadho
+Zvogëlo
+Ushtro gabimet
+Pauzë
+Kthehu te kuizi
+Dil nga kuizi
+Përparimi yt do të humbasë.
+Kundër kohës
+@26
+Pikët
+Fitore: përfundove brenda kohës së rekordit tënd.
+Humbje: koha e rekordit tënd mbaroi.
+Ka version të ri: prek për ta përditësuar
+Po shkarkohet versioni i ri: mbaje aplikacionin hapur
+Rreth aplikacionit
+Eksporto përparimin
+Importo përparimin
+Të zëvendësohet përparimi në këtë pajisje me atë të skedarit?
+Ky skedar nuk është kopje e përparimit të PeTerra.
+{0} {0|ditë|ditë} radhazi
+licenca ende e pakonfirmuar
+harta
+qytete
+qytete dhe shtete të SHBA-së
+vende dhe monedha
+nënrajone
+emra
+flamuj
+shkronja
+@27
+domen publik
+Popullsia
+Sipërfaqja
+Gjuhët
+Fqinjët
+Pika më e lartë: {0} ({1} m).
+Fillo sfidën
+Sot e ke bërë tashmë: {0} nga {1}.
+Ndaj
+Rezultati u kopjua.
+Nuk u nda dot në këtë shfletues.
+PeTerra · {0} ({1}): {2} nga {3} në {4}
+PeTerra · sfida {0}: {1} nga {2} të sakta
+Cili vend e ka këtë kryeqytet? {0}
+{0}: cili është kryeqyteti?
+Cili vend e ka këtë flamur?
+{0}: cili është flamuri?
+Me kufij
+Pa kufij
+Pa ndihmë
+@28
+Kryeqyteti → vendi
+Vendi → kryeqyteti
+Flamuri → vendi
+Vendi → flamuri
+Të përziera
+Forma e vendit
+Tjetra
+Saktë!
+Gabim.
+Përgjigjja: {0}
+Përgjigje të sakta: {0} nga {1}.
+Raund i ri
+Flamuri
+Hartë ndërvepruese
+Rivendos zmadhimin
+Përparimi
+Gabime
+Koha
+Të gjetura
+Loja mbaroi
+@29
+Ku gabove:
+Luaj përsëri
+Dorëzohu
+Dërgo
+Të emërtuara
+Mungojnë
+Emri
+Shkruaj një emër
+Ky emër nuk është në kuiz. Kontrollo si është shkruar.
+Ky emër është shkruar tashmë.
+Shkruaj një emër.
+Loja ka mbaruar tashmë.
+Mëso
+Profilet e vendeve
+Këshilla dhe truke për të mbajtur mend
+Fakte
+Sfidë e shpejtë
+Përmbajtja ende nuk është shtuar.
+Përsëritja e ditës
+Sot nuk ka asgjë për të përsëritur.
+@30
+Vendet, kryeqytetet dhe qytetet që përgjigjesh në kuize kthehen këtu për përsëritje pas 1 deri në 30 ditësh.
+Për përsëritje: {0}.
+{0}: në cilin rajon është?
+Shenja e vendit të vogël
+E vogël
+Mesatare
+E madhe
+L
+P
+Këndvështrimi i hartës
+OKB
+Kush e kontrollon
+Vendi i gjuhës
+Hartë e pastër pa emra
+Emri i vendit edhe në gjuhën e tij
+Vendndodhja ime
+Vendndodhja jote nuk u përcaktua.
+e re
+po mësohet
+e zotëruar
+@fim
+gjelbër
+kaltër
+E kuqe:
+Portokalli:
+shtete, provinca, rajone, rrethe, departamente, konte, prefektura, guvernatorate, famulli, bashki, kantone, divizione, emirate, vojvodate, atole
