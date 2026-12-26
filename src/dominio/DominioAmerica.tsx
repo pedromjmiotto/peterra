@@ -1,4 +1,5 @@
 import { IconeInicio } from '../components/IconesInicio'
+import { NomeBotao } from '../components/NomeBotao'
 import { textoComCores } from '../daltonico'
 import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
@@ -181,9 +182,6 @@ interface DominioAmericaProps {
 }
 
 // "Maiores" só quando todas as do nível têm população na fonte.
-// "Osrednjeslovenska" não cabe na meia largura do celular e quebrava no meio: palavra longa sai em letra menor.
-const NomeBotao = ({ nome }: { nome: string }) => (/[^\s-]{14}/.test(nome) ? <span className="nome-longo">{nome}</span> : nome)
-
 function rotuloNivel(cidades: CidadeAm[], n: number): string {
   if (n < 50 && n === cidades.length) return TEXTOS.todasCidades(n)
   return cidades.slice(0, n).every((c) => c.pop > 0) ? TEXTOS.nivelCidades(n) : TEXTOS.nCidades(n)

@@ -1,4 +1,5 @@
 import { Reacao } from '../components/Reacao'
+import { NomeBotao } from '../components/NomeBotao'
 import { focar } from '../components/focar'
 import { Erros, type Erro } from '../perguntas/Erros'
 import ILHAS from '../data/ilhasOceania.json'
@@ -299,7 +300,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
           <li key={p.alpha2}>
             <button type="button" className="estudo-cartao-pais" onClick={() => setFicha(p.alpha2)}>
               <img loading="lazy" src={BANDEIRAS[p.alpha2]} alt="" />
-              <strong>{nomeDoPais(p.alpha2, p.nome)}</strong>
+              <strong><NomeBotao nome={nomeDoPais(p.alpha2, p.nome)} /></strong>
               <small>{nomesCapitais(p).join(', ') || TEXTOS.semCapital}</small>
               <CartaoNomes pais={p} />
             </button>

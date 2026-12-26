@@ -86,13 +86,6 @@
   }
 }
 
-/* Letra larga: um país por linha. "Turcomenistão" não cabe em meia tela. */
-@media (max-width: 420px) {
-  html[data-fonte='dislexia'] .estudo-grade {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .estudo-cartao-pais {
   display: flex;
   flex-direction: column;

@@ -62,3 +62,14 @@ Os dois primeiros itens e a publicação foram pedidos pelo usuário em 2026-12-
 - **Arquivos:** `src/components/{folga,folga.test,mapaGl}.ts`, `src/components/GeoMap.tsx`, `src/extras/Extras.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo. Não testado num celular de verdade.
 - **Commit:** "O mapa recém-aberto responde logo ao dedo".
+
+### Rodada 527 — Nomes de países inteiros com letra grande
+
+- **Modo domínio:** com letra grande em celular de até 420 px, a lista passa a ter um país por linha. Antes, com dois por linha, "Aserbaidschan", "Bangladesch" e outros eram partidos no meio, sem hífen. Com letra normal, continuam dois por linha, com menos margem dentro do botão ("Demokratyczna", em polonês, não cabia em 320 px).
+- **Modo estudo:** a mesma regra vale para os cartões. "Republika Środkowoafrykańska" saía pela borda da tela; nome com palavra de 14 letras ou mais agora sai menor, como o Modo domínio já fazia.
+- **Robô novo:** `textos.mjs` abre as telas sozinho e aponta texto cortado, fora da tela ou partido.
+- **Varredura em 320 e 360 px:** listas do estudo e do domínio em polonês, alemão, húngaro, usbeque, filipino e tcheco; os 89 botões de "Mais quizzes" em alemão, com letra grande. Só restam palavras divididas com hífen.
+- **Bornholm (Dinamarca):** saiu da lista do que falta. Fica fora da tela por escolha (`mapas/regras.md`).
+- **Arquivos:** `src/index.css`, `src/estudo/Estudo.{tsx,css}`, `src/dominio/DominioAmerica.tsx`, `src/components/NomeBotao.tsx`, `ferramentas/textos.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 320 px. Outros idiomas e as telas de fim de jogo não foram varridos.
+- **Commit:** "Nomes de países inteiros com letra grande".

@@ -650,7 +650,14 @@ button:active:not(:disabled) {
 }
 
 .grade-opcoes.grade-paises button {
-  padding-block: var(--espaco-2);
+  padding: var(--espaco-2);
+}
+
+/* Letra grande ou larga: um país por linha. "Turcomenistão" não cabe em meia tela. */
+@media (max-width: 420px) {
+  html:is([data-texto='grande'], [data-fonte='dislexia']) :is(.grade-opcoes.grade-paises, ul.estudo-grade) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .grade-paises .barra-desbloqueio {
