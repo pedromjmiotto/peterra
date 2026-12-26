@@ -129,3 +129,10 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; precisam de revisão, como o somali e o turcomeno.
 - **Commit:** "Textos em xhosa e zulu".
+
+### Rodada 558 — Textos em canarês e télugo
+
+- **Escritos:** canarês e télugo. São 54 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em canarês e télugo".
