@@ -1,0 +1,636 @@
+@1
+Ladataan tietoja…
+Kartan tietoja ei voitu ladata.
+Edistymistä ei voitu tallentaa tähän laitteeseen. Vapauta tilaa tai vie edistyminen asetuksista.
+Yritä uudelleen
+Kansalliseläin
+Perinneruoka
+Valitse pelitapa
+Pelaa
+Napautus
+Kirjoitus
+Takaisin
+Tervetuloa PeTerraan!
+Opi maailmankartta pelaamalla.
+Napauta tätä maata: {0}
+Mitä täältä löytyy
+Jatka
+Ohita
+Mikä on nimesi?
+Nimi tallennetaan ennätysten kanssa tähän laitteeseen.
+Tallenna
+@2
+Kirjoita nimi.
+Nimi on jo käytössä.
+Käyttäjät
+pelaa nyt
+Viiden käyttäjän raja on täynnä.
+Lisää käyttäjä
+10 parasta tulosta
+Napautus
+Kirjoitus
+Aikaa vastaan
+Kaikki
+Tässä pelitavassa ei ole vielä tuloksia.
+Nimetön
+Pelaaja
+Ennätys
+Euroopan maat
+Amerikan maat
+Yhdysvaltain osavaltiot
+Valitse osa-alue tai koko maanosa
+Koko maailma
+@3
+koko maanosa
+Koko maailma
+Amerikka
+Eurooppa
+Afrikka
+Aasia
+Oseania
+Etelämanner
+Etelä-Amerikka
+Väli-Amerikka (ja Karibia)
+Pohjois-Amerikka
+Länsi-Eurooppa
+Itä-Eurooppa
+Afrikka (keskeltä pohjoiseen)
+Afrikka (keskeltä etelään)
+Keski-Aasia
+Itä-Aasia
+Etelä-Aasia
+Kaakkois-Aasia
+Länsi-Aasia
+@4
+Yhdysvaltain hallinta
+Amerikan hallinta
+Euroopan hallinta
+Afrikan hallinta
+Aasian hallinta
+Oseanian hallinta
+Valitse maa. Väri näyttää, miten hyvin hallitset sen: harmaa aloittamatta, keltainen osittain, vihreä valmis.
+Pääkaupungit: {0}
+Visa: {0}
+Kaupunkivisa
+Vastaa oikein vähintään 80 %:iin maan visasta ({0}), niin kaupungit avautuvat. Vain tämä visa lasketaan, pääkaupunkivisaa ei.
+Vielä {0} {0|oikea vastaus|oikeaa vastausta}.
+Lukittu: {0}. Vastaa oikein vähintään 80 %:iin aluevisasta, niin kaupungit avautuvat.
+Yhdenkään tämän maanosan maan kaupungit eivät ole vielä auki. Vastaa oikein vähintään 80 %:iin aluevisasta, niin ne avautuvat.
+Ota laaja tila käyttöön asetuksista, niin voit pelata näitä visoja.
+Ota käyttöön nyt
+Selvä
+Siirry aluevisaan
+Ryhmävisat ovat vain harjoittelua varten. Kaupungit avautuvat, kun pelaat visan, jossa ovat kaikki alueet.
+Avautuu, kun 80 % alueista on oikein · jäljellä {0}
+@5
+Kaupungit
+Jatka: {0}
+Vain puuttuvat
+Nollaa tämän maan edistyminen
+Kaikki tämän maan visatiedot poistetaan pysyvästi: {0}.
+Ryhmä {0}
+Pelaa ryhmissä
+Haluatko varmasti poistaa tietosi?
+Poista
+Peruuta
+Kaupunkitiedot: GeoNames (CC BY 4.0).
+Osa kaupungeista: © OpenStreetMapin tekijät (ODbL).
+Lisää visoja
+Kartat ja rajat
+Luonnonmaantiede
+Pääkaupungit, liput ja alueet
+Maat ja hallinto
+Kulttuuri ja erikoisuudet
+Historia
+Yhteinen naapuri
+@6
+Samankokoinen pinta-ala
+Samankokoinen väkiluku
+Maa, jossa on korkein kohta
+Suunta pääkaupunkien välillä
+Joukkoon kuulumaton pääkaupunki
+Pääkaupungin pallonpuolisko
+Rajat matkan varrella
+Joukkoon kuulumaton paikka
+Sama valuutta
+Montako kertaa mahtuu
+Pisimpään itsenäinen
+Kaupungin maa
+Alueen maa
+Väkirikkain kaupunki
+Pohjoisin pääkaupunki
+Pääkaupunkien etäisyys
+Nimi paikallisella kielellä
+Päiväntasaaja
+Kravun kääntöpiiri
+Kauriin kääntöpiiri
+@7
+Greenwichin meridiaani
+Maa naapureidensa perusteella
+Ei ole naapuri
+Lähin pääkaupunki
+Naapurit
+Kumpi on suurempi
+Nimeä kartalla
+Reitti maiden välillä
+Järjestys väkiluvun mukaan
+Järjestys pinta-alan mukaan
+Joet
+Tärkeimmät vuoristot
+Aavikot
+Valtameret ja meret
+Valuutat
+Kielet
+Nähtävyydet
+Järvet
+Vuoristot
+Niemimaat
+@8
+Lahdet
+Karibian saaret
+Tyynenmeren saaret
+Indonesian saaret
+Kreikan saaret
+Tulivuoret
+Aktiiviset tulivuoret (purkaus vuonna 2025 tai 2026)
+Hallitusmuoto
+Maan perustamisvuosi
+Maan itsenäistymisvuosi
+Verkkotunnus
+Maan suuntanumero
+Maan ISO-koodi
+Montako naapuria
+Kummalla on suurempi pinta-ala
+Väestötiheys
+Kumpi on pohjoisempana
+Maan maanosa
+Kunkin maan järjestö
+Euroopan unionin jäsenet
+@9
+Mercosurin jäsenet
+OPECin jäsenet
+Sisämaavaltiot
+Yleisin uskonto
+Maat, joilla on eniten naapureita
+Maat, joissa on kaksi virallista kieltä
+Maat, joissa on yli kolme virallista kieltä
+Portugali virallisena kielenä
+Ranska virallisena kielenä
+Arabia virallisena kielenä
+Espanja virallisena kielenä
+Maat, joissa on eniten aikavyöhykkeitä
+Kunkin maan korkein vuori
+Kunkin maanosan korkein kohta
+Kanavat
+Kunkin maan perinneruoka
+Kuuluisat rautatiet
+Kuuluisat salmet
+Kunkin maan kansallislaji
+Kunkin maan perinnesoitin
+@10
+Kunkin maan perinnetanssi
+Kunkin maan entinen valuutta
+Maan entinen nimi
+Maat, joiden nimi on vaihtunut
+Toisesta maasta syntynyt maa
+Maat, joita ei enää ole
+Kunkin maan kuuluisa paikka
+Kunkin maan maailmanperintö
+Kunkin maan kansalliseläin
+Brasilian naapurimaat
+Kiinan naapurimaat
+Venäjän naapurimaat
+Intian naapurimaat
+Saksan naapurimaat
+Napauta maita väkirikkaimmasta vähäväkisimpään.
+Napauta maita pinta-alan mukaan suurimmasta pienimpään.
+Oikea järjestys!
+Ei vielä: tämä ei ole seuraava.
+Missä maassa tämä tulivuori on? {0}
+Mikä näistä maista on molempien naapuri? {0} – {1}
+@11
+{0}: minkä näistä maista pinta-ala on lähimpänä?
+{0}: minkä näistä maista väkiluku on lähimpänä?
+Missä näistä maista on korkein kohta?
+Missä suunnassa toinen pääkaupunki on ensimmäisestä katsottuna? {0} → {1}
+Pohjoinen
+Etelä
+Itä
+Länsi
+{0}: mikä näistä pääkaupungeista ei ole tässä maanosassa?
+Millä pallonpuoliskoilla tämä kaupunki on? {0}
+Pohjoisella ja itäisellä
+Pohjoisella ja läntisellä
+Eteläisellä ja itäisellä
+Eteläisellä ja läntisellä
+Montako rajaa vähintään on ylitettävä maitse näiden kahden maan välillä? {0} – {1}
+{0}: mikä näistä paikoista ei ole tässä maassa?
+{0}: missä näistä maista on sama valuutta?
+Montako kertaa pienempi maa mahtuu suuremman pinta-alaan? {0} – {1}
+Mikä näistä maista on ollut pisimpään itsenäinen?
+Missä näistä kaupungeista on eniten asukkaita?
+@12
+Mikä näistä pääkaupungeista on pohjoisin?
+Mikä on etäisyys linnuntietä? {0} – {1}
+Minkä maan nimi tämä on paikallisella kielellä? {0}
+Napauta maata, jonka läpi tämä viiva kulkee: {0}
+Mikä maa on kaikkien näiden naapuri? {0}
+{0}: mikä näistä maista ei ole sen naapuri?
+Mikä pääkaupunki on lähimpänä tätä? {0}
+Napauta maata, joka on jäsenenä: {0}
+Missä näistä maista on eniten aikavyöhykkeitä?
+{0}: mikä on korkein vuori?
+{0}: mikä on korkein kohta?
+{0}: mikä on perinneruoka?
+{0}: mikä on kansalliseläin?
+{0}: mikä on kansallislaji?
+{0}: mikä on perinnesoitin?
+{0}: mikä on perinnetanssi?
+{0}: mikä valuutta oli käytössä ennen nykyistä?
+{0}: mikä maan nimi oli ennen?
+{0}: mikä maan nimi on nykyään?
+{0}: mistä maasta se syntyi?
+@13
+Mitä näistä maista ei enää ole?
+Napauta tämän maan naapuria: {0}
+Euroopan unioni
+Mercosur
+OPEC
+Millä näistä maista on eniten naapurimaita?
+{0}: onko tämä virallinen kieli? {1}
+{0}: onko virallisia kieliä kaksi?
+{0}: onko virallisia kieliä yli kolme?
+{0}: mikä on yleisin uskonto? (2010)
+Kristinusko
+Islam
+Buddhalaisuus
+Hindulaisuus
+Juutalaisuus
+Kansanuskonnot
+Ei uskontoa
+Kyllä
+Ei
+Euroopan unioni
+@14
+Mercosur
+OPEC
+Nato
+ASEAN
+Arabiliitto
+Afrikan unioni
+Kansainyhteisö
+{0}: mikä on hallitusmuoto?
+Perustuslaillinen monarkia
+Yksinvaltainen monarkia
+Presidenttijohtoinen tasavalta
+Puolipresidentiaalinen tasavalta
+Parlamentaarinen tasavalta
+{0}: minä vuonna maa perustettiin?
+{0}: minä vuonna maa itsenäistyi?
+{0}: mikä on verkkotunnus?
+{0}: montako naapurimaata on?
+{0}: mikä on kaksikirjaiminen ISO-koodi?
+{0}: missä maanosassa maa on?
+{0}: mikä on maan suuntanumero?
+@15
+{0}: onko maa vailla rannikkoa?
+Mihin näistä järjestöistä tämä maa kuuluu?
+Mikä joki tämä on?
+Mikä vuoristo tämä on?
+Mikä aavikko tämä on?
+Mikä meri tai valtameri tämä on?
+Mikä järvi tämä on?
+Mikä vuoristo tämä on?
+Mikä niemimaa tämä on?
+Mikä lahti tämä on?
+Mikä Karibian saari tämä on?
+Mikä Tyynenmeren saari tämä on?
+Mikä Indonesian saari tämä on?
+Mikä Kreikan saari tämä on?
+{0}: mikä on valuutta?
+{0}: mikä kieli on virallinen?
+Missä maassa tämä on: {0}?
+Minkä alueen lippu tämä on?
+Mikä maa on tämän naapuri? {0}
+Kummassa on enemmän asukkaita?
+@16
+Kummalla on suurempi pinta-ala?
+Kummassa on enemmän asukkaita neliökilometrillä?
+Kumpi on pohjoisempana?
+Mikä maa on korostettu?
+Kulje naapurien kautta ensimmäisestä maasta toiseen: {0} → {1}
+Rajoja lyhimmällä reitillä: {0}.
+Jäljellä vähintään {0}.
+Perillä! Askelia: {0}
+Kumoa
+Koodit
+Kirjoita koodi
+Tuntematon koodi.
+Näytä FPS
+Minkä maan ääriviivat nämä ovat?
+Ohje
+Ohje
+Harjoittelu
+Visoja, joissa napautetaan tai kirjoitetaan kartalla. Valitse visa ja pelitapa; oikeista vastauksista saa pisteitä.
+Aikaa vastaan
+Avautuu, kun olet pelannut visan loppuun. Voitat, jos parannat omaa parasta aikaasi.
+@17
+Pisteet
+Jokaisesta oikeasta vastauksesta saa 10 pistettä. Rajojen näyttäminen pienentää pisteitä.
+Värien merkitys
+Valkoinen: oikein ensimmäisellä yrityksellä. Keltainen: oikein virheen jälkeen. Punainen: ei oikeaa vastausta.
+Lisävisat
+Naapurit, suurin, nimeä kartalla, järjestys väkiluvun mukaan, reitit, pääkaupungit, liput, tulivuoret ja muuta.
+Kartta
+Zoomaa kahdella sormella ja siirrä vetämällä. Näppäimistöllä käytä nuolia ja Enter-näppäintä.
+Edistyminen ja ennätykset
+Tallennetaan tähän laitteeseen. Voit poistaa tiedot asetuksista.
+Kielet
+Sovelluksen kieli valitaan asetuksista.
+Lähteet
+Tietolähteet ja lisenssit ovat asetusten Tietoja-näytössä.
+Etsi visa
+Etsi paikka
+Visan tyyppi
+Paikka
+Miten vastataan
+Valitse maa.
+@18
+{0} {0|visa|visaa}
+Kartta
+Pääkaupunki → maa
+Maa → pääkaupunki
+Lippu → maa
+Maa → lippu
+Maan ääriviivat
+Maa
+Alue
+Kaupunki
+Lähteessä ei ole kaupunkeja: {0} (ei mukana tässä visassa).
+Kaukaiset alueet, kuten Ranskan Guayana, eivät ole mukana tässä pelitavassa.
+Kaikki kaupungit ({0})
+Pienet alueet
+Kaupunkeja: {0}
+Suurimmat kaupungit: {0}
+Ei edistymistä
+paras aika
+Lähde: US Census Bureau (vapaasti käytettävä). Paikat ovat Gazetteer-luettelosta ja väkilukuarviot vuodelta {0}. Paikat, jotka on lisätty 50:n täyttämiseksi, ovat GeoNamesista (CC BY 4.0).
+Pääkaupungit ja liput
+@19
+Harjoittelu
+Hallinta
+Maat
+Alueet
+Kartat
+Liput
+Pohjois- ja Väli-Amerikka
+Etelä-Amerikka
+Karibia
+Eurooppa
+Aasia
+Oseania
+Afrikka
+Pääkaupungit
+Äänitehosteet
+Päivä suoritettu
+Edellinen kuukausi
+Seuraava kuukausi
+Vaikeus
+ei pääkaupunkia
+@20
+Valuutta
+Opiskelu
+Valinnat
+Teema
+automaattinen
+vaalea
+tumma
+Värit värisokeille
+Realistinen kartta
+Laaja tila (alueet, saaret, territoriot ja muut visat)
+Suurennuslasi: suurenna pienet maat
+Peli
+Ulkoasu
+Tiedot
+Tietoja
+Tekstin koko
+Tavallinen
+Suuri
+Karttojen tumma tausta
+Nollaa yhden visan edistyminen
+@21
+Poistaa vain tämän visan ennätykset ja tilastot. Tätä ei voi perua.
+Nollataanko visan ”{0}” ennätykset ja tilastot? Tätä ei voi perua.
+Visan ”{0}” edistyminen on nollattu.
+Värinä virheestä
+Vähemmän animaatioita
+Suuri kontrasti
+Maan väri kartalla
+Oletus
+Beige
+Harmaa
+Lataa tilastot
+Kirjasin lukihäiriöisille
+Joet ja järvet kartalla
+Oma sävy jokaiselle maalle
+Kieli
+Tilastot
+Ei vielä pelejä.
+{0} {0|peli|peliä}
+Pelit
+Keskimääräinen tarkkuus
+@22
+Omat visat
+tarkkuus
+Näyttö
+Ääni
+Yhteenveto
+Näytä koko luettelo
+Pelatut visat
+Peliaika
+Täydelliset pelit
+Päivän haaste peräkkäisinä päivinä
+Pelaa loppuun
+{0}/{1}
+Maailman suurimmat kaupungit
+Kaupungin ja sitä ympäröivän kaupunkialueen väkiluku vuonna 2025. Lähde: Yhdistyneet kansakunnat (World Urbanization Prospects 2025).
+Suosikit
+Lisää suosikkeihin
+Napauta visan yläosassa olevaa sydäntä, niin visa näkyy täällä.
+Saavutukset
+Täydellistä!
+Hienosti pelattu!
+@23
+Melkein!
+Jokainen kierros auttaa muistamaan.
+valmis
+Päivän maa
+Viimeksi pelatut
+Tasosi
+Uusi taso
+Seuraava taso
+Pronssi
+Hopea
+Kulta
+Platina
+Timantti
+Mestari
+Jokaisesta loppuun pelatusta visasta saa 1 pisteen. Ilman virheitä tai kaikki nimet kirjoittaen saat 2 lisää.
+Ensimmäinen peli
+Täydellinen peli
+90 %:n tarkkuus
+Alle 1 minuutti
+Päivän haaste tehty
+@24
+Tutkimusmatkailija
+Keräilijä
+Hattutemppu
+Pikajuoksija
+Konekirjoittaja
+Maratoonari
+Päiväputki
+Pelaa yksi visa
+Vastaa visassa kaikkeen oikein ensimmäisellä yrityksellä
+Pelaa visa niin, että 90 % on oikein ensimmäisellä yrityksellä
+Pelaa visa alle 1 minuutissa
+Tee päivän haaste
+Pelaa 3 eri visaa
+Pelaa 5 eri visaa loppuun
+Pelaa 3 täydellistä peliä
+Pelaa visa alle 30 sekunnissa
+Pelaa visa loppuun kirjoittaen
+Pelaa 50 peliä
+Tee päivän haaste 7 päivänä peräkkäin
+Aloita
+@25
+Etsi maita kartalta omaan tahtiisi
+Opi korttien ja karttojen avulla
+Uusi haaste joka päivä
+Haku
+Asetukset
+Asetukset
+Päivän haaste
+Haaste: {0}
+Jatka haastetta
+Oikein
+Oikein, mutta ei ensimmäisellä yrityksellä: ei pisteitä.
+Alue {0}
+Lähennä
+Loitonna
+Harjoittele virheitä
+Tauko
+Takaisin visaan
+Poistu visasta
+Menetät edistymisesi.
+Aikaa vastaan
+@26
+Pisteet
+Voitit: ehdit ennätysajassasi.
+Hävisit: ennätysaikasi täyttyi.
+Uusi versio saatavilla: päivitä napauttamalla
+Uutta versiota ladataan: pidä sovellus auki
+Tietoja
+Vie edistyminen
+Tuo edistyminen
+Korvataanko tämän laitteen edistyminen tiedoston sisällöllä?
+Tämä tiedosto ei ole PeTerran edistymisen varmuuskopio.
+{0} {0|päivä|päivää} peräkkäin
+lisenssi vahvistettavana
+kartat
+kaupungit
+Yhdysvaltain kaupungit ja osavaltiot
+maat ja valuutat
+osa-alueet
+nimet
+liput
+kirjasimet
+@27
+vapaasti käytettävä
+Väkiluku
+Pinta-ala
+Kielet
+Naapurit
+Korkein kohta: {0} ({1} m).
+Aloita haaste
+Olet jo tehnyt tämän päivän haasteen: {0}/{1}.
+Jaa
+Tulos kopioitiin leikepöydälle.
+Jakaminen ei onnistunut tässä selaimessa.
+PeTerra · {0} ({1}): {2}/{3} ajassa {4}
+PeTerra · haaste {0}: {1}/{2} oikein
+Minkä maan pääkaupunki tämä on? {0}
+{0}: mikä on pääkaupunki?
+Minkä maan lippu tämä on?
+{0}: mikä on lippu?
+Rajat näkyvissä
+Ilman rajoja
+Ilman vihjeitä
+@28
+Pääkaupunki → maa
+Maa → pääkaupunki
+Lippu → maa
+Maa → lippu
+Sekaisin
+Maan ääriviivat
+Seuraava
+Oikein!
+Väärin.
+Vastaus: {0}
+Oikeita vastauksia: {0}/{1}.
+Uusi kierros
+Lippu
+Vuorovaikutteinen kartta
+Palauta zoomaus
+Edistyminen
+Virheet
+Aika
+Löydetty
+Peli päättyi
+@29
+Kohdat, joissa oli virheitä:
+Pelaa uudelleen
+Luovuta
+Lähetä
+Nimetty
+Puuttuu
+Nimi
+Kirjoita nimi
+Tätä nimeä ei ole visassa. Tarkista kirjoitusasu.
+Tämä nimi on jo kirjoitettu.
+Kirjoita nimi.
+Peli on jo päättynyt.
+Opiskelu
+Maakortit
+Vihjeet ja muistisäännöt
+Tietoiskut
+Pikahaaste
+Sisältöä ei ole vielä lisätty.
+Päivän kertaus
+Tänään ei ole mitään kerrattavaa.
+@30
+Maat, pääkaupungit ja kaupungit, joihin vastaat visoissa, palaavat tänne kerrattaviksi 1–30 päivän kuluttua.
+Kerrattavana {0} {0|kohta|kohtaa}.
+{0}: millä alueella se on?
+Pienen maan merkki
+Pieni
+Keskikokoinen
+Suuri
+I
+L
+Kartan näkökulma
+YK
+Kenen hallinnassa
+Kielen maa
+Pelkkä kartta ilman nimiä
+Maan nimi myös sen omalla kielellä
+Oma sijainti
+Sijaintiasi ei voitu selvittää.
+uusi
+opettelussa
+hallussa
+@fim
+vihreä
+sininen
+Punainen:
+Oranssi:
+osavaltiot, maakunnat, alueet, piirikunnat, departementit, piirit, prefektuurit, kuvernoraatit, pitäjät, kunnat, kantonit, divisioonat, emiirikunnat, voivodikunnat, atollit

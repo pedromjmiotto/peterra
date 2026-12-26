@@ -1,0 +1,636 @@
+@1
+Andmete laadimine…
+Kaardi andmeid ei õnnestunud laadida.
+Edenemist ei õnnestunud sellesse seadmesse salvestada. Vabasta ruumi või ekspordi edenemine seadetest.
+Proovi uuesti
+Rahvusloom
+Tüüpiline roog
+Vali mänguviis
+Mängi
+Puudutamine
+Kirjutamine
+Tagasi
+Tere tulemast PeTerrasse!
+Õpi maailmakaarti mängides.
+Puuduta seda riiki: {0}
+Mida siit leiad
+Jätka
+Jäta vahele
+Mis su nimi on?
+Nimi salvestatakse koos rekorditega sellesse seadmesse.
+Salvesta
+@2
+Kirjuta nimi.
+See nimi on juba olemas.
+Kasutajad
+mängib praegu
+5 kasutaja piir on täis.
+Lisa kasutaja
+10 parimat tulemust
+Puudutamine
+Kirjutamine
+Aja peale
+Kõik
+Selles mänguviisis pole veel tulemusi.
+Nimeta
+Mängija
+Rekord
+Euroopa riigid
+Ameerika riigid
+USA osariigid
+Vali allpiirkond või terve maailmajagu
+Kogu maailm
+@3
+terve maailmajagu
+Kogu maailm
+Ameerika
+Euroopa
+Aafrika
+Aasia
+Okeaania
+Antarktis
+Lõuna-Ameerika
+Kesk-Ameerika (koos Kariibi piirkonnaga)
+Põhja-Ameerika
+Lääne-Euroopa
+Ida-Euroopa
+Aafrika (keskosast põhja)
+Aafrika (keskosast lõunasse)
+Kesk-Aasia
+Ida-Aasia
+Lõuna-Aasia
+Kagu-Aasia
+Lääne-Aasia
+@4
+USA vallutamine
+Ameerika vallutamine
+Euroopa vallutamine
+Aafrika vallutamine
+Aasia vallutamine
+Okeaania vallutamine
+Vali riik. Värv näitab, kui hästi sa seda tunned: hall alustamata, kollane osaliselt, roheline täielikult.
+Pealinnad: {0}
+Viktoriin: {0}
+Linnade viktoriin
+Vasta õigesti vähemalt 80 % selle riigi viktoriinist ({0}), et linnad avada. Arvesse läheb ainult see viktoriin, pealinnade oma mitte.
+Veel {0} {0|õige vastus|õiget vastust}.
+Lukus: {0}. Vasta õigesti vähemalt 80 % piirkondade viktoriinist, et linnad avada.
+Ühelgi selle maailmajao riigil pole veel linnad avatud. Vasta õigesti vähemalt 80 % piirkondade viktoriinist, et need avada.
+Nende viktoriinide mängimiseks lülita seadetes sisse keeruline režiim.
+Lülita kohe sisse
+Selge
+Ava piirkondade viktoriin
+Rühmade viktoriinid on ainult harjutamiseks. Linnade avamiseks mängi viktoriini, kus on kõik piirkonnad.
+Avaneb, kui 80 % piirkondadest on õiged · jäänud {0}
+@5
+Linnad
+Jätka: {0}
+Ainult puuduvad
+Lähtesta selle riigi edenemine
+Kõik selle riigi viktoriinide andmed kustutatakse jäädavalt: {0}.
+Rühm {0}
+Mängi rühmade kaupa
+Kas soovid kindlasti oma andmed kustutada?
+Kustuta
+Loobu
+Linnade andmed: GeoNames (CC BY 4.0).
+Osa linnu: © OpenStreetMapi kaastöölised (ODbL).
+Veel viktoriine
+Kaardid ja piirid
+Loodusgeograafia
+Pealinnad, lipud ja piirkonnad
+Riigid ja valitsemine
+Kultuur ja põnevad faktid
+Ajalugu
+Ühine naaber
+@6
+Sarnane pindala
+Sarnane rahvaarv
+Kõrgeima punktiga riik
+Suund pealinnade vahel
+Üleliigne pealinn
+Pealinna poolkera
+Piirid teel
+Üleliigne koht
+Sama vääring
+Mitu korda mahub
+Kõige kauem iseseisev
+Linna riik
+Piirkonna riik
+Suurima rahvaarvuga linn
+Põhjapoolseim pealinn
+Pealinnade vahemaa
+Nimi kohalikus keeles
+Ekvaator
+Vähi pöörijoon
+Kaljukitse pöörijoon
+@7
+Greenwichi meridiaan
+Riik naabrite järgi
+Ei ole naaber
+Lähim pealinn
+Naabrid
+Kumb on suurem
+Kirjuta nimi kaardile
+Teekond riikide vahel
+Järjesta rahvaarvu järgi
+Järjesta pindala järgi
+Jõed
+Peamised mäestikud
+Kõrbed
+Ookeanid ja mered
+Vääringud
+Keeled
+Vaatamisväärsused
+Järved
+Mäestikud
+Poolsaared
+@8
+Lahed
+Kariibi mere saared
+Vaikse ookeani saared
+Indoneesia saared
+Kreeka saared
+Vulkaanid
+Tegevvulkaanid (purse 2025. või 2026. aastal)
+Valitsemisvorm
+Riigi asutamise aasta
+Riigi iseseisvumise aasta
+Internetidomeen
+Telefoni suunakood
+Riigi ISO-kood
+Mitu naabrit
+Kumma pindala on suurem
+Rahvastiku tihedus
+Kumb asub põhja pool
+Riigi maailmajagu
+Iga riigi organisatsioon
+Euroopa Liidu liikmed
+@9
+Mercosuri liikmed
+OPECi liikmed
+Merepiirita riigid
+Levinuim usund
+Kõige rohkemate naabritega riigid
+Kahe ametliku keelega riigid
+Enam kui kolme ametliku keelega riigid
+Portugali keel ametliku keelena
+Prantsuse keel ametliku keelena
+Araabia keel ametliku keelena
+Hispaania keel ametliku keelena
+Kõige rohkemate ajavöönditega riigid
+Iga riigi kõrgeim mägi
+Iga maailmajao kõrgeim punkt
+Tehiskanalid
+Iga riigi tüüpiline roog
+Kuulsad raudteed
+Kuulsad väinad
+Iga riigi rahvussport
+Iga riigi rahvuspill
+@10
+Iga riigi rahvatants
+Iga riigi endine vääring
+Riigi endine nimi
+Riigid, mis on nime muutnud
+Teisest riigist tekkinud riik
+Riigid, mida enam pole
+Iga riigi kuulus koht
+Iga riigi maailmapärand
+Iga riigi rahvusloom
+Brasiiliaga piirnevad riigid
+Hiinaga piirnevad riigid
+Venemaaga piirnevad riigid
+Indiaga piirnevad riigid
+Saksamaaga piirnevad riigid
+Puuduta riike suurimast rahvaarvust väikseimani.
+Puuduta riike suurimast pindalast väikseimani.
+Õige järjekord!
+Veel mitte: see pole järgmine.
+Millises riigis see vulkaan asub? {0}
+Milline neist riikidest piirneb mõlemaga? {0} – {1}
+@11
+{0}: millise riigi pindala on kõige sarnasem?
+{0}: millise riigi rahvaarv on kõige sarnasem?
+Millises neist riikidest on kõrgeim punkt?
+Millises suunas on teine pealinn esimesest vaadates? {0} → {1}
+Põhi
+Lõuna
+Ida
+Lääs
+{0}: milline neist pealinnadest ei ole selles maailmajaos?
+Millistel poolkeradel see linn asub? {0}
+Põhja- ja idapoolkeral
+Põhja- ja läänepoolkeral
+Lõuna- ja idapoolkeral
+Lõuna- ja läänepoolkeral
+Mitu piiri tuleb maismaad mööda vähemalt ületada nende kahe riigi vahel? {0} – {1}
+{0}: milline neist kohtadest ei ole selles riigis?
+{0}: millises neist riikidest on sama vääring?
+Mitu korda mahub väiksem riik suurema pindalale? {0} – {1}
+Milline neist riikidest on kõige kauem iseseisev?
+Millises neist linnadest on kõige rohkem elanikke?
+@12
+Milline neist pealinnadest on kõige põhjapoolsem?
+Kui suur on vahemaa linnulennult? {0} – {1}
+Millise riigi nimi on see kohalikus keeles? {0}
+Puuduta riiki, mida see joon läbib: {0}
+Milline riik piirneb kõigi nendega? {0}
+{0}: millise riigiga see ei piirne?
+Milline pealinn on sellele kõige lähemal? {0}
+Puuduta riiki, mis on liige: {0}
+Millises neist riikidest on kõige rohkem ajavööndeid?
+{0}: milline on kõrgeim mägi?
+{0}: milline on kõrgeim punkt?
+{0}: milline on tüüpiline roog?
+{0}: milline on rahvusloom?
+{0}: milline on rahvussport?
+{0}: milline on rahvuspill?
+{0}: milline on rahvatants?
+{0}: milline vääring oli enne praegust?
+{0}: mis oli riigi nimi varem?
+{0}: mis on riigi nimi praegu?
+{0}: millisest riigist see tekkis?
+@13
+Millist neist riikidest enam pole?
+Puuduta riiki, mis piirneb sellega: {0}
+Euroopa Liit
+Mercosur
+OPEC
+Milline neist riikidest piirneb kõige rohkemate riikidega?
+{0}: kas see on ametlik keel? {1}
+{0}: kas ametlikke keeli on kaks?
+{0}: kas ametlikke keeli on üle kolme?
+{0}: milline usund on levinuim? (2010)
+Kristlus
+Islam
+Budism
+Hinduism
+Judaism
+Rahvausundid
+Usundita
+Jah
+Ei
+Euroopa Liit
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Araabia Liiga
+Aafrika Liit
+Rahvaste Ühendus
+{0}: milline on valitsemisvorm?
+Konstitutsiooniline monarhia
+Absoluutne monarhia
+Presidentaalne vabariik
+Poolpresidentaalne vabariik
+Parlamentaarne vabariik
+{0}: mis aastal riik asutati?
+{0}: mis aastal riik iseseisvus?
+{0}: milline on internetidomeen?
+{0}: mitme riigiga see piirneb?
+{0}: milline on kahetäheline ISO-kood?
+{0}: millises maailmajaos see asub?
+{0}: milline on telefoni suunakood?
+@15
+{0}: kas riigil puudub merepiir?
+Millisesse organisatsiooni see riik kuulub?
+Mis jõgi see on?
+Mis mäestik see on?
+Mis kõrb see on?
+Mis meri või ookean see on?
+Mis järv see on?
+Mis mäestik see on?
+Mis poolsaar see on?
+Mis laht see on?
+Mis Kariibi mere saar see on?
+Mis Vaikse ookeani saar see on?
+Mis Indoneesia saar see on?
+Mis Kreeka saar see on?
+{0}: mis on vääring?
+{0}: milline keel on ametlik?
+Millises riigis see asub: {0}?
+Millise piirkonna lipp see on?
+Milline riik piirneb sellega? {0}
+Kus on rohkem elanikke?
+@16
+Kumma pindala on suurem?
+Kus on rohkem elanikke ruutkilomeetri kohta?
+Kumb asub põhja pool?
+Milline riik on esile tõstetud?
+Liigu naabrite kaudu esimesest riigist teise: {0} → {1}
+Piire lühimal teel: {0}.
+Jäänud vähemalt {0}.
+Kohal! Samme: {0}
+Võta tagasi
+Koodid
+Kirjuta kood
+Tundmatu kood.
+Näita FPS-i
+Millise riigi piirjoon see on?
+Abi
+Abi
+Harjutamine
+Viktoriinid, kus puudutad kaarti või kirjutad nimesid. Vali viktoriin ja mänguviis; õiged vastused annavad punkte.
+Aja peale
+Avaneb, kui oled ühe viktoriini lõpetanud. Võidad, kui parandad oma parimat aega.
+@17
+Punktid
+Iga õige vastus annab 10 punkti. Piiride näitamine vähendab punkte.
+Värvide tähendus
+Valge: õige esimesel katsel. Kollane: õige pärast viga. Punane: õiget vastust ei tulnud.
+Lisaviktoriinid
+Naabrid, suurim, kirjuta nimi kaardile, järjesta rahvaarvu järgi, teekonnad, pealinnad, lipud, vulkaanid ja muud.
+Kaart
+Suumi kahe sõrmega ja liiguta lohistades. Klaviatuuril kasuta nooleklahve ja Enterit.
+Edenemine ja rekordid
+Salvestatakse sellesse seadmesse. Andmed saad kustutada seadetes.
+Keeled
+Rakenduse keele valid seadetes.
+Allikad
+Andmeallikad ja litsentsid on seadete lehel „Teave“.
+Leia viktoriin
+Otsi kohta
+Viktoriini liik
+Koht
+Kuidas vastata
+Vali riik.
+@18
+{0} {0|viktoriin|viktoriini}
+Kaart
+Pealinn → riik
+Riik → pealinn
+Lipp → riik
+Riik → lipp
+Riigi piirjoon
+Riik
+Piirkond
+Linn
+Allikas pole linnu: {0} (pole selles viktoriinis).
+Kauged alad, näiteks Prantsuse Guajaana, ei kuulu sellesse mänguviisi.
+Kõik linnad ({0})
+Väikesed piirkonnad
+Linnu: {0}
+Suurimad linnad: {0}
+Edenemist pole
+parim aeg
+Allikas: US Census Bureau (avalik omand). Kohad on Gazetteerist ja rahvaarvu hinnangud aastast {0}. 50-ni lisatud kohad on GeoNamesist (CC BY 4.0).
+Pealinnad ja lipud
+@19
+Harjutamine
+Vallutamine
+Riigid
+Piirkonnad
+Kaardid
+Lipud
+Põhja- ja Kesk-Ameerika
+Lõuna-Ameerika
+Kariibi piirkond
+Euroopa
+Aasia
+Okeaania
+Aafrika
+Pealinnad
+Heliefektid
+Päev on tehtud
+Eelmine kuu
+Järgmine kuu
+Raskusaste
+pealinn puudub
+@20
+Vääring
+Õppimine
+Valikud
+Teema
+automaatne
+hele
+tume
+Värvid värvipimedatele
+Realistlik kaart
+Keeruline režiim (piirkonnad, saared, territooriumid ja muud viktoriinid)
+Luup: suurenda väikseid riike
+Mäng
+Välimus
+Andmed
+Teave
+Teksti suurus
+Tavaline
+Suur
+Kaartide tume taust
+Lähtesta ühe viktoriini edenemine
+@21
+Kustutab ainult selle viktoriini rekordid ja statistika. Seda ei saa tagasi võtta.
+Kas lähtestada viktoriini „{0}“ rekordid ja statistika? Seda ei saa tagasi võtta.
+Viktoriini „{0}“ edenemine on lähtestatud.
+Värin vea korral
+Vähem animatsioone
+Suur kontrast
+Maismaa värv kaardil
+Vaikimisi
+Beež
+Hall
+Laadi statistika alla
+Kiri düsleksia korral
+Jõed ja järved kaardil
+Igal riigil oma toon
+Keel
+Statistika
+Mänge pole veel.
+{0} {0|mäng|mängu}
+Mängud
+Keskmine täpsus
+@22
+Sinu viktoriinid
+täpsus
+Ekraan
+Heli
+Kokkuvõte
+Vaata kogu loendit
+Lõpetatud viktoriinid
+Mänguaeg
+Veatud mängud
+Päevi järjest päeva väljakutset
+Lõpeta
+{0}/{1}
+Maailma suurimad linnad
+Linna ja seda ümbritseva linnapiirkonna rahvaarv 2025. aastal. Allikas: Ühinenud Rahvaste Organisatsioon (World Urbanization Prospects 2025).
+Lemmikud
+Lisa lemmikutesse
+Puuduta viktoriini ülaosas südant, siis on viktoriin siin.
+Saavutused
+Veatu!
+Väga hästi mängitud!
+@23
+Peaaegu!
+Iga ring aitab meelde jätta.
+tehtud
+Päeva riik
+Viimati mängitud
+Sinu tase
+Uus tase
+Järgmine tase
+Pronks
+Hõbe
+Kuld
+Plaatina
+Teemant
+Meister
+Iga lõpetatud viktoriin annab 1 punkti. Vigadeta või kõiki nimesid kirjutades saad veel 2.
+Esimene mäng
+Veatu mäng
+Täpsus 90 %
+Alla 1 minuti
+Päeva väljakutse tehtud
+@24
+Maadeavastaja
+Koguja
+Kübaratrikk
+Sprinter
+Masinakirjutaja
+Maratonijooksja
+Päevade seeria
+Mängi üht viktoriini
+Vasta viktoriinis kõigele õigesti esimesel katsel
+Lõpeta viktoriin nii, et 90 % on õige esimesel katsel
+Lõpeta viktoriin vähem kui 1 minutiga
+Tee ära päeva väljakutse
+Mängi 3 erinevat viktoriini
+Lõpeta 5 erinevat viktoriini
+Mängi 3 veatut mängu
+Lõpeta viktoriin vähem kui 30 sekundiga
+Lõpeta viktoriin nimesid kirjutades
+Mängi 50 mängu
+Tee päeva väljakutset 7 päeva järjest
+Alusta
+@25
+Otsi riike kaardilt omas tempos
+Õpi kaartide abil
+Iga päev uus väljakutse
+Otsing
+Seaded
+Seaded
+Päeva väljakutse
+Väljakutse: {0}
+Jätka väljakutset
+Õiged
+Õige, aga mitte esimesel katsel: punkte ei saa.
+Piirkond {0}
+Suurenda
+Vähenda
+Harjuta vigu
+Paus
+Tagasi viktoriini
+Lahku viktoriinist
+Sinu edenemine läheb kaotsi.
+Aja peale
+@26
+Punktid
+Võit: jõudsid oma rekordaja sees lõpule.
+Kaotus: sinu rekordaeg sai läbi.
+Uus versioon on saadaval: puuduta uuendamiseks
+Uue versiooni allalaadimine: hoia rakendus avatuna
+Teave
+Ekspordi edenemine
+Impordi edenemine
+Kas asendada selle seadme edenemine failis olevaga?
+See fail ei ole PeTerra edenemise varukoopia.
+{0} {0|päev|päeva} järjest
+litsents kinnitamisel
+kaardid
+linnad
+USA linnad ja osariigid
+riigid ja vääringud
+allpiirkonnad
+nimed
+lipud
+kirjatüübid
+@27
+avalik omand
+Rahvaarv
+Pindala
+Keeled
+Naabrid
+Kõrgeim punkt: {0} ({1} m).
+Alusta väljakutset
+Oled selle täna juba teinud: {0}/{1}.
+Jaga
+Tulemus kopeeriti lõikelauale.
+Selles brauseris ei õnnestunud jagada.
+PeTerra · {0} ({1}): {2}/{3} ajaga {4}
+PeTerra · väljakutse {0}: õigeid {1}/{2}
+Millise riigi pealinn see on? {0}
+{0}: mis on pealinn?
+Millise riigi lipp see on?
+{0}: milline on lipp?
+Piiridega
+Piirideta
+Vihjeteta
+@28
+Pealinn → riik
+Riik → pealinn
+Lipp → riik
+Riik → lipp
+Segamini
+Riigi piirjoon
+Edasi
+Õige!
+Vale.
+Vastus: {0}
+Õigeid vastuseid: {0}/{1}.
+Uus ring
+Lipp
+Interaktiivne kaart
+Lähtesta suum
+Edenemine
+Vead
+Aeg
+Leitud
+Mäng läbi
+@29
+Kus olid vead:
+Mängi uuesti
+Anna alla
+Saada
+Nimetatud
+Puudu
+Nimi
+Kirjuta nimi
+Seda nime pole viktoriinis. Kontrolli, kas see on õigesti kirjutatud.
+See nimi on juba kirjutatud.
+Kirjuta nimi.
+Mäng on juba läbi.
+Õppimine
+Riikide tutvustused
+Vihjed ja meeldejätmise nipid
+Faktid
+Kiire väljakutse
+Sisu pole veel lisatud.
+Päeva kordamine
+Täna pole midagi korrata.
+@30
+Riigid, pealinnad ja linnad, millele viktoriinides vastad, tulevad 1–30 päeva pärast siia kordamiseks tagasi.
+Kordamiseks on {0} {0|kirje|kirjet}.
+{0}: millises piirkonnas see on?
+Väikese riigi märk
+Väike
+Keskmine
+Suur
+I
+L
+Kaardi vaatepunkt
+ÜRO
+Kelle kontrolli all
+Keele riik
+Puhas kaart ilma nimedeta
+Riigi nimi ka selle enda keeles
+Minu asukoht
+Sinu asukohta ei õnnestunud määrata.
+uus
+õppimisel
+selge
+@fim
+roheline
+sinine
+Punane:
+Oranž:
+osariigid, provintsid, regioonid, ringkonnad, departemangud, maakonnad, prefektuurid, kubermangud, kihelkonnad, omavalitsused, kantonid, divisjonid, emiraadid, vojevoodkonnad, atollid

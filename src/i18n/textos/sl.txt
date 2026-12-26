@@ -1,0 +1,636 @@
+@1
+Nalaganje podatkov …
+Podatkov zemljevida ni bilo mogoče naložiti.
+Napredka ni bilo mogoče shraniti v to napravo. Sprosti prostor ali izvozi napredek v nastavitvah.
+Poskusi znova
+Narodna žival
+Tipična jed
+Izberi način
+Igraj
+Dotikanje
+Pisanje
+Nazaj
+Pozdrav v igri PeTerra!
+Z igro spoznaj zemljevid sveta.
+Dotakni se te države: {0}
+Kaj te čaka tukaj
+Nadaljuj
+Preskoči
+Kako ti je ime?
+Shrani se skupaj z rekordi v tej napravi.
+Shrani
+@2
+Vpiši ime.
+To ime že obstaja.
+Uporabniki
+zdaj igra
+Dosežena je omejitev 5 uporabnikov.
+Dodaj uporabnika
+10 najboljših rezultatov
+Dotikanje
+Pisanje
+Na čas
+Vse
+V tem načinu še ni rezultatov.
+Brez imena
+Igra
+Rekord
+Države Evrope
+Države Amerike
+Zvezne države ZDA
+Izberi podregijo ali celo celino
+Ves svet
+@3
+cela celina
+Ves svet
+Amerika
+Evropa
+Afrika
+Azija
+Oceanija
+Antarktika
+Južna Amerika
+Srednja Amerika (s Karibi)
+Severna Amerika
+Zahodna Evropa
+Vzhodna Evropa
+Afrika (od sredine proti severu)
+Afrika (od sredine proti jugu)
+Srednja Azija
+Vzhodna Azija
+Južna Azija
+Jugovzhodna Azija
+Zahodna Azija
+@4
+Obvladaj ZDA
+Obvladaj Ameriko
+Obvladaj Evropo
+Obvladaj Afriko
+Obvladaj Azijo
+Obvladaj Oceanijo
+Izberi državo. Barva kaže, kako jo obvladaš: siva še ni začeta, rumena delno, zelena v celoti.
+Glavna mesta: {0}
+Kviz: {0}
+Kviz o mestih
+Pravilno odgovori na vsaj 80 % kviza te države ({0}), da odkleneš mesta. Šteje samo ta kviz: kviz o glavnih mestih ne.
+Še {0} {0|pravilen odgovor|pravilna odgovora|pravilni odgovori|pravilnih odgovorov}.
+Zaklenjeno: {0}. Pravilno odgovori na vsaj 80 % kviza o pokrajinah, da odkleneš mesta.
+Nobena država na tej celini še nima odklenjenih mest. Pravilno odgovori na vsaj 80 % kviza o pokrajinah, da jih odkleneš.
+Za igranje teh kvizov v nastavitvah vklopi zahtevni način.
+Vklopi zdaj
+Razumem
+Pojdi na kviz o pokrajinah
+Kvizi po skupinah so samo za vajo. Za odklepanje mest igraj kviz z vsemi pokrajinami.
+Odklene se pri 80 % pokrajin · še {0}
+@5
+Mesta
+Nadaljuj: {0}
+Samo manjkajoče
+Ponastavi napredek te države
+Vsi podatki kvizov te države bodo trajno izbrisani: {0}.
+Skupina {0}
+Igraj po skupinah
+Res želiš izbrisati svoje podatke?
+Izbriši
+Prekliči
+Podatki o mestih: GeoNames (CC BY 4.0).
+Nekatera mesta: © sodelavci OpenStreetMap (ODbL).
+Več kvizov
+Zemljevidi in meje
+Fizična geografija
+Glavna mesta, zastave in pokrajine
+Države in vladavina
+Kultura in zanimivosti
+Zgodovina
+Skupna soseda
+@6
+Podobna površina
+Podobno število prebivalcev
+Država z najvišjo točko
+Smer med glavnima mestoma
+Vsiljeno glavno mesto
+Polobla glavnega mesta
+Meje na poti
+Vsiljen kraj
+Ista valuta
+Kolikokrat gre noter
+Najdlje neodvisna
+Država mesta
+Država pokrajine
+Mesto z največ prebivalci
+Najsevernejše glavno mesto
+Razdalja med glavnima mestoma
+Ime v krajevnem jeziku
+Ekvator
+Rakov povratnik
+Kozorogov povratnik
+@7
+Greenwiški poldnevnik
+Država po sosedah
+Ni soseda
+Najbližje glavno mesto
+Sosede
+Katera je večja
+Poimenuj na zemljevidu
+Pot med državama
+Vrstni red po prebivalcih
+Vrstni red po površini
+Reke
+Glavna gorovja
+Puščave
+Oceani in morja
+Valute
+Jeziki
+Znamenitosti
+Jezera
+Gorovja
+Polotoki
+@8
+Zalivi
+Karibski otoki
+Tihomorski otoki
+Indonezijski otoki
+Grški otoki
+Ognjeniki
+Dejavni ognjeniki (izbruh leta 2025 ali 2026)
+Oblika vladavine
+Leto ustanovitve države
+Leto neodvisnosti države
+Internetna domena
+Klicna koda
+Koda ISO države
+Koliko sosed
+Katera ima večjo površino
+Gostota prebivalstva
+Katera je severneje
+Celina države
+Organizacija vsake države
+Članice Evropske unije
+@9
+Članice Mercosurja
+Članice OPEC-a
+Države brez morja
+Najbolj razširjena vera
+Države z največ sosedami
+Države z dvema uradnima jezikoma
+Države z več kot tremi uradnimi jeziki
+Portugalščina kot uradni jezik
+Francoščina kot uradni jezik
+Arabščina kot uradni jezik
+Španščina kot uradni jezik
+Države z največ časovnimi pasovi
+Najvišja gora vsake države
+Najvišja točka vsake celine
+Umetni prekopi
+Tipična jed vsake države
+Znamenite železnice
+Znamenite morske ožine
+Narodni šport vsake države
+Tipično glasbilo vsake države
+@10
+Tipični ples vsake države
+Nekdanja valuta vsake države
+Nekdanje ime države
+Države, ki so spremenile ime
+Država, nastala iz druge
+Države, ki ne obstajajo več
+Znamenit kraj vsake države
+Svetovna dediščina vsake države
+Narodna žival vsake države
+Države, ki mejijo na Brazilijo
+Države, ki mejijo na Kitajsko
+Države, ki mejijo na Rusijo
+Države, ki mejijo na Indijo
+Države, ki mejijo na Nemčijo
+Dotikaj se držav od najbolj do najmanj obljudene.
+Dotikaj se držav od največje do najmanjše površine.
+Pravilen vrstni red!
+Še ne: to ni naslednja.
+V kateri državi je ognjenik {0}?
+Katera od teh držav meji na obe? {0} – {1}
+@11
+{0}: katera od teh držav ima najbolj podobno površino?
+{0}: katera od teh držav ima najbolj podobno število prebivalcev?
+Katera od teh držav ima najvišjo točko?
+V kateri smeri od prvega glavnega mesta je drugo? {0} → {1}
+Sever
+Jug
+Vzhod
+Zahod
+{0}: katero od teh glavnih mest ni na tej celini?
+Na katerih poloblah je to mesto? {0}
+Severna in vzhodna
+Severna in zahodna
+Južna in vzhodna
+Južna in zahodna
+Najmanj koliko mej je treba prečkati po kopnem med tema državama? {0} – {1}
+{0}: kateri od teh krajev ni v tej državi?
+{0}: katera od teh držav ima isto valuto?
+Kolikokrat gre površina manjše države v površino večje? {0} – {1}
+Katera od teh držav je najdlje neodvisna?
+Katero od teh mest ima največ prebivalcev?
+@12
+Katero od teh glavnih mest je najsevernejše?
+Kolikšna je zračna razdalja? {0} – {1}
+Katera država ima tako ime v krajevnem jeziku? {0}
+Dotakni se države, skozi katero poteka ta črta: {0}
+Katera država meji na vse te? {0}
+{0}: na katero od teh držav ne meji?
+Katero glavno mesto je najbližje temu? {0}
+Dotakni se države, ki je članica {0}
+Katera od teh držav ima največ časovnih pasov?
+{0}: katera je najvišja gora?
+{0}: katera je najvišja točka?
+{0}: katera je tipična jed?
+{0}: katera je narodna žival?
+{0}: kateri je narodni šport?
+{0}: katero je tipično glasbilo?
+{0}: kateri je tipični ples?
+{0}: katera valuta je bila pred sedanjo?
+{0}: kako se je država imenovala prej?
+{0}: kako se država imenuje danes?
+{0}: iz katere države je nastala?
+@13
+Katera od teh držav ne obstaja več?
+Dotakni se države, ki meji na to: {0}
+Evropske unije
+Mercosurja
+OPEC-a
+Katera od teh držav meji na največ držav?
+{0}: je to uradni jezik? {1}
+{0}: ima dva uradna jezika?
+{0}: ima več kot tri uradne jezike?
+{0}: katera vera je najbolj razširjena? (2010)
+Krščanstvo
+Islam
+Budizem
+Hinduizem
+Judovstvo
+Ljudska verovanja
+Brez vere
+Da
+Ne
+Evropska unija
+@14
+Mercosur
+OPEC
+Nato
+ASEAN
+Arabska liga
+Afriška unija
+Skupnost narodov
+{0}: kakšna je oblika vladavine?
+Ustavna monarhija
+Absolutna monarhija
+Predsedniška republika
+Polpredsedniška republika
+Parlamentarna republika
+{0}: katerega leta je bila ustanovljena?
+{0}: katerega leta je postala neodvisna?
+{0}: katera je internetna domena?
+{0}: na koliko držav meji?
+{0}: katera je dvočrkovna koda ISO?
+{0}: na kateri celini je?
+{0}: katera je klicna koda?
+@15
+{0}: je brez morja?
+Kateri od teh organizacij pripada ta država?
+Katera reka je to?
+Katero gorovje je to?
+Katera puščava je to?
+Katero morje ali ocean je to?
+Katero jezero je to?
+Katero gorovje je to?
+Kateri polotok je to?
+Kateri zaliv je to?
+Kateri karibski otok je to?
+Kateri tihomorski otok je to?
+Kateri indonezijski otok je to?
+Kateri grški otok je to?
+{0}: katera je valuta?
+{0}: kateri jezik je uradni?
+V kateri državi je to: {0}?
+Katera pokrajina ima to zastavo?
+Katera država meji na to? {0}
+Kje živi več ljudi?
+@16
+Katera ima večjo površino?
+Kje živi več ljudi na km²?
+Katera je severneje?
+Katera država je označena?
+Pojdi od prve do druge države prek sosed: {0} → {1}
+Število mej na najkrajši poti: {0}.
+Še vsaj {0}.
+Cilj! Število korakov: {0}
+Razveljavi
+Kode
+Vpiši kodo
+Neznana koda.
+Pokaži FPS
+Katera država ima ta obris?
+Pomoč
+Pomoč
+Vaja
+Kvizi z dotikanjem ali pisanjem na zemljevidu. Izberi kviz in način; pravilni odgovori prinašajo točke.
+Na čas
+Odklene se, ko končaš kviz. Zmagaš, če izboljšaš svoj najboljši čas.
+@17
+Točkovanje
+Vsak pravilen odgovor je vreden 10 točk. Način z mejami to vrednost zniža.
+Pomen barv
+Bela: pravilno v prvem poskusu. Rumena: pravilno po napaki. Rdeča: brez pravilnega odgovora.
+Dodatni kvizi
+Sosede, največje, poimenuj na zemljevidu, vrstni red po prebivalcih, poti, glavna mesta, zastave, ognjeniki in še več.
+Zemljevid
+Približaj z dvema prstoma in povleci za premik. Na tipkovnici uporabi puščice in Enter.
+Napredek in rekordi
+Shranjujejo se v tej napravi. Podatke lahko izbrišeš v Nastavitvah.
+Jeziki
+Jezik aplikacije izbereš v Nastavitvah.
+Viri
+Viri podatkov in licence so na zaslonu O aplikaciji v Nastavitvah.
+Najdi kviz
+Išči kraj
+Vrsta kviza
+Kraj
+Kako odgovoriti
+Izberi državo.
+@18
+{0} {0|kviz|kviza|kvizi|kvizov}
+Zemljevid
+Glavno mesto → država
+Država → glavno mesto
+Zastava → država
+Država → zastava
+Obris države
+Država
+Pokrajina
+Mesto
+Brez mest v viru: {0} (ni v tem kvizu).
+Oddaljena ozemlja, kot je Francoska Gvajana, niso del tega načina.
+Vsa mesta ({0})
+Majhne regije
+Mesta: {0}
+Največja mesta: {0}
+Brez napredka
+najboljši čas
+Vir: US Census Bureau (javna last). Kraji so iz zbirke Gazetteer, ocene prebivalstva pa za leto {0}. Kraji, dodani do 50, so iz zbirke GeoNames (CC BY 4.0).
+Glavna mesta in zastave
+@19
+Vaja
+Obvladovanje
+Države
+Pokrajine
+Zemljevidi
+Zastave
+Severna in Srednja Amerika
+Južna Amerika
+Karibi
+Evropa
+Azija
+Oceanija
+Afrika
+Glavna mesta
+Zvočni učinki
+Dan je opravljen
+Prejšnji mesec
+Naslednji mesec
+Težavnost
+brez glavnega mesta
+@20
+Valuta
+Učenje
+Možnosti
+Tema
+samodejno
+svetla
+temna
+Barve za barvno slepe
+Realističen zemljevid
+Zahtevni način (pokrajine, otoki, ozemlja in drugi kvizi)
+Lupa: povečaj majhne države
+Igra
+Videz
+Podatki
+O aplikaciji
+Velikost besedila
+Običajna
+Velika
+Temno ozadje zemljevidov
+Ponastavi napredek enega kviza
+@21
+Izbriše samo rekorde in statistiko tega kviza. Tega ni mogoče razveljaviti.
+Želiš ponastaviti rekorde in statistiko za »{0}«? Tega ni mogoče razveljaviti.
+Napredek za »{0}« je ponastavljen.
+Vibriranje ob napaki
+Manj animacij
+Visok kontrast
+Barva kopnega na zemljevidu
+Privzeto
+Bež
+Siva
+Prenesi statistiko
+Pisava za disleksijo
+Reke in jezera na zemljevidu
+Drugačen odtenek za vsako državo
+Jezik
+Statistika
+Ni še nobene igre.
+{0} {0|igra|igri|igre|iger}
+Igre
+Povprečna natančnost
+@22
+Tvoji kvizi
+natančnost
+Zaslon
+Zvok
+Povzetek
+Poglej ves seznam
+Končani kvizi
+Čas igranja
+Popolne igre
+Zaporedni dnevi dnevnega izziva
+Dokončaj
+{0} od {1}
+Največja mesta na svetu
+Prebivalstvo mesta in okoliškega mestnega območja leta 2025. Vir: Združeni narodi (World Urbanization Prospects 2025).
+Priljubljeni
+Dodaj med priljubljene
+Dotakni se srca na vrhu kviza in kviz se prikaže tukaj.
+Dosežki
+Popolno!
+Odlično odigrano!
+@23
+Skoraj!
+Vsak krog ti pomaga pri pomnjenju.
+končano
+Država dneva
+Nedavno igrano
+Tvoja raven
+Nova raven
+Naslednja raven
+Bron
+Srebro
+Zlato
+Platina
+Diamant
+Mojster
+Vsak končan kviz je vreden 1 točko. Brez napak ali z vpisanimi vsemi imeni dobiš še 2.
+Prva igra
+Popolna igra
+Natančnost 90 %
+Manj kot 1 minuta
+Dnevni izziv opravljen
+@24
+Raziskovalec
+Zbiralec
+Hat trick
+Šprinter
+Tipkar
+Maratonec
+Dnevni niz
+Odigraj kviz
+V enem kvizu na vse pravilno odgovori v prvem poskusu
+Končaj kviz z 90 % pravilnih odgovorov v prvem poskusu
+Končaj kviz v manj kot 1 minuti
+Opravi dnevni izziv
+Odigraj 3 različne kvize
+Dokončaj 5 različnih kvizov
+Doseži 3 popolne igre
+Končaj kviz v manj kot 30 sekundah
+Končaj kviz v načinu pisanja
+Odigraj 50 iger
+Opravi dnevni izziv 7 dni zapored
+Začni
+@25
+Išči države na zemljevidu v svojem ritmu
+Uči se s karticami in zemljevidi
+Vsak dan nov izziv
+Iskanje
+Nastavitve
+Nastavitve
+Dnevni izziv
+Izziv za {0}
+Nadaljuj izziv
+Pravilno
+Pravilno, a ne v prvem poskusu: brez točk.
+Regija {0}
+Približaj
+Oddalji
+Vadi napake
+Premor
+Nazaj na kviz
+Zapusti kviz
+Tvoj napredek bo izgubljen.
+Na čas
+@26
+Točke
+Zmaga: končano v času tvojega rekorda.
+Poraz: čas tvojega rekorda je potekel.
+Na voljo je nova različica: dotakni se za posodobitev
+Prenos nove različice: aplikacija naj ostane odprta
+O aplikaciji
+Izvozi napredek
+Uvozi napredek
+Želiš napredek v tej napravi zamenjati s tistim iz datoteke?
+Ta datoteka ni kopija napredka iz igre PeTerra.
+{0} {0|dan|dneva|dnevi|dni} zapored
+licenca še ni potrjena
+zemljevidi
+mesta
+mesta in zvezne države ZDA
+države in valute
+podregije
+imena
+zastave
+pisave
+@27
+javna last
+Prebivalstvo
+Površina
+Jeziki
+Sosede
+Najvišja točka: {0} ({1} m).
+Začni izziv
+Danes je že opravljen: {0} od {1}.
+Deli
+Rezultat je kopiran v odložišče.
+Deljenje v tem brskalniku ni uspelo.
+PeTerra · {0} ({1}): {2} od {3} v času {4}
+PeTerra · izziv {0}: {1} od {2} pravilno
+Katera država ima to glavno mesto? {0}
+{0}: katero je glavno mesto?
+Katera država ima to zastavo?
+{0}: katera je zastava?
+Z mejami
+Brez mej
+Brez namigov
+@28
+Glavno mesto → država
+Država → glavno mesto
+Zastava → država
+Država → zastava
+Mešano
+Obris države
+Naprej
+Pravilno!
+Napačno.
+Odgovor: {0}
+Pravilni odgovori: {0} od {1}.
+Nov krog
+Zastava
+Interaktivni zemljevid
+Ponastavi povečavo
+Napredek
+Napake
+Čas
+Najdeno
+Konec igre
+@29
+Kje so bile napake:
+Igraj znova
+Predaj se
+Pošlji
+Poimenovano
+Manjka
+Ime
+Vpiši ime
+Tega imena ni v kvizu. Preveri, ali je pravilno zapisano.
+To ime je že vpisano.
+Vpiši ime.
+Igra je že končana.
+Učenje
+Predstavitve držav
+Namigi in zvijače za pomnjenje
+Dejstva
+Hitri izziv
+Vsebina še ni dodana.
+Dnevno ponavljanje
+Danes ni ničesar za ponavljanje.
+@30
+Države, glavna mesta in mesta, na katera odgovarjaš v kvizih, se čez 1 do 30 dni vrnejo sem za ponavljanje.
+Za ponavljanje: {0} {0|element|elementa|elementi|elementov}.
+{0}: v kateri pokrajini je?
+Oznaka majhne države
+Majhna
+Srednja
+Velika
+V
+Z
+Pogled zemljevida
+OZN
+Kdo ima nadzor
+Država jezika
+Čist zemljevid brez imen
+Ime države tudi v njenem jeziku
+Moja lokacija
+Tvoje lokacije ni bilo mogoče določiti.
+novo
+se učim
+obvladano
+@fim
+zelena
+modra
+Rdeča:
+Oranžna:
+zvezne države, province, regije, okrožja, departmaji, grofije, prefekture, guvernorati, župnije, občine, kantoni, divizije, emirati, vojvodstva, atoli
