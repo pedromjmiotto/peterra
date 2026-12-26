@@ -42,7 +42,7 @@ const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, 
 // Primeira abertura: o idioma do aparelho, se o app tiver; se não, inglês.
 function idiomaDoAparelho(): Idioma {
   for (const l of navigator.languages ?? []) {
-    const i = l.toLowerCase().split('-')[0].replace(/^tl$/, 'fil') as Idioma
+    const i = l.toLowerCase().split('-')[0].replace(/^tl$/, 'fil').replace(/^no$/, 'nb').replace(/^iw$/, 'he') as Idioma
     if (IDIOMAS.includes(i)) return i
   }
   return 'en'

@@ -8,22 +8,28 @@ import '@fontsource/noto-sans/400.css'
 import './index.css'
 import './game/JogoTela.css'
 import { aplicarConfig, lerConfig } from './config'
+import { carregarIdioma } from './i18n/idiomas'
 import App from './App.tsx'
 import { Protecao } from './components/Protecao'
 import { TEXTOS } from './textos'
 
-// Aplica o tema antes da primeira pintura, para não piscar.
-aplicarConfig(lerConfig())
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Suspense>
-      <Protecao>
-        <App />
-      </Protecao>
-    </Suspense>
-  </StrictMode>,
-)
+const abrir = () => {
+  // Aplica o tema antes da primeira pintura, para não piscar.
+  aplicarConfig(lerConfig())
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <Suspense>
+        <Protecao>
+          <App />
+        </Protecao>
+      </Suspense>
+    </StrictMode>,
+  )
+}
+// Sem o arquivo do idioma, o app abre em inglês em vez de não abrir.
+const idiomaPronto = carregarIdioma(lerConfig().idioma)
+if (idiomaPronto) void idiomaPronto.catch(() => {}).then(abrir)
+else abrir()
 
 // Nova versão: o service worker novo assume sozinho; a tela só troca quando a pessoa tocar.
 if (navigator.serviceWorker?.controller) {

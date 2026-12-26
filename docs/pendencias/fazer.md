@@ -1,7 +1,7 @@
 # Ainda por fazer
 
 **Pequeno, pode entrar num ciclo**
-- **Rodada 535:** "Texto grande" não aumenta Ajustes, Modo estudo, os botões do Modo treino nem os títulos (visto na 534): esses textos têm tamanho fixo em vez das variáveis `--texto-*`.
+- **Depois dos idiomas:** "Texto grande" não aumenta Ajustes, Modo estudo, os botões do Modo treino nem os títulos (visto na 534): esses textos têm tamanho fixo em vez das variáveis `--texto-*`.
 - Abrir o mundo ainda prende a tela por 50 a 60 ms no toque em "Jogar" (4x mais lento, rodada 533): montar as formas (uns 30 ms) e o navegador calcular o estilo delas (uns 17). O que vinha depois, com a placa de vídeo, já está dividido.
 - Preparo dos mapas nos menus: a conta de cada mapa ainda segura a tela por 25 a 40 ms de uma vez (4x mais lento, rodada 532; eram até 94). O resto são pedaços de uns 30 ms, o tamanho escolhido na rodada 526.
 - Modo domínio e Estados: abrir a lista de um continente ainda para de 33 a 78 ms (4x mais lento, rodada 523; eram 146 a 210).
@@ -21,7 +21,7 @@
 - Testar em celular e tablet de verdade.
 
 **Parado**
-- 32 idiomas e escrita da direita para a esquerda.
+- Khmer, laosiano, armênio, georgiano e cingalês: falta a letra no jogo.
 - Capitais de Madagascar, mais perguntas em Estreitos, bandeiras das províncias da China (item 205).
 
 - Nomes na língua local em khmer, laosiano, armênio, georgiano, cingalês e taana usam a fonte do aparelho, porque o jogo não traz fonte para essas escritas. Precisa baixar os pacotes Noto (pede um sim do usuário).

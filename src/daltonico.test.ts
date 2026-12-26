@@ -4,7 +4,7 @@ import { definirIdioma, TEXTOS, type Idioma } from './i18n/idiomas'
 
 it('no modo daltonismo, os textos de cor trocam verde e vermelho em todos os idiomas', () => {
   for (const idioma of Object.keys(TROCAS) as Idioma[]) {
-    const [[verde, azul], [vermelho, laranja]] = TROCAS[idioma]
+    const [[verde, azul], [vermelho, laranja]] = TROCAS[idioma]!
     definirIdioma(idioma)
     const T = TEXTOS
     expect(T.dominioInstrucaoPais, idioma).toContain(verde)

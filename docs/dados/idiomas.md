@@ -6,4 +6,4 @@
 - Nome de país: `nomeDoPais` (`src/data/nomesPaises`). Cidade não se traduz.
 - Testes em `src/i18n/` pegam texto esquecido, cópia do inglês e plural errado.
 - Depois de mudar um texto, confira se cabe: `ferramentas/placar.mjs` e `resultado.mjs`.
-- 32 idiomas e a escrita da direita para a esquerda estão parados pela regra de não adicionar conteúdo.
+- Mais 60 idiomas em andamento: `docs/planos/IDIOMAS_60.md`. A lista é alfabética, e cada idioma é um arquivo trazido quando escolhido.

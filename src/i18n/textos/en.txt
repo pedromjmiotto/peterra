@@ -1,0 +1,636 @@
+@1
+Loading data…
+Could not load the map data.
+Could not save your progress on this device. Free up space or export your progress in settings.
+Try again
+National animal
+Typical dish
+Choose the mode
+Play
+Click
+Type
+Back
+Welcome to PeTerra!
+Learn the world map by playing.
+Tap this country: {0}
+What you will find here
+Continue
+Skip
+What is your name?
+It is saved with the records on this device.
+Save
+@2
+Type a name.
+This name already exists.
+Users
+playing now
+Limit of 5 users reached.
+Add user
+Top 10 results
+Click
+Type
+Countdown
+All
+No results in this mode yet.
+No name
+Playing as
+Best
+Countries of Europe
+Countries of the Americas
+US States
+Choose a sub-region or the whole continent
+Whole world
+@3
+whole continent
+Whole world
+Americas
+Europe
+Africa
+Asia
+Oceania
+Antarctica
+South America
+Central America (incl. Caribbean)
+North America
+Western Europe
+Eastern Europe
+Africa (central to north)
+Africa (central to south)
+Central Asia
+East Asia
+South Asia
+Southeast Asia
+Western Asia
+@4
+US mastery
+Americas mastery
+Europe mastery
+Africa mastery
+Asia mastery
+Oceania mastery
+Choose a country. The colour shows your mastery: grey not started, yellow partial, green complete.
+Capitals of the {0}
+{0} quiz
+Cities quiz
+Score at least 80% on the country’s {0} quiz to unlock the cities. Only that quiz counts: the capitals quiz doesn’t.
+{0} {0|correct answer to go.|correct answers to go.}
+{0} is locked. Score at least 80% on its states quiz to unlock its cities.
+No country in this continent has unlocked cities yet. Score at least 80% on a states quiz to unlock one.
+Turn on complex mode in the settings to play these quizzes.
+Turn on now
+Got it
+Go to the states quiz
+Group quizzes are practice only. To unlock the cities, play the all-states quiz.
+Unlocks at 80% of states · {0} to go
+@5
+Cities
+Continue: {0}
+Only what is left
+Reset this country’s progress
+All quiz data for {0} will be permanently deleted.
+Group {0}
+Play by groups
+Are you sure you want to delete your data?
+Delete
+Cancel
+City data: GeoNames (CC BY 4.0).
+Some cities: © OpenStreetMap contributors (ODbL).
+More quizzes
+Maps and borders
+Physical geography
+Capitals, flags and states
+Countries and government
+Culture and trivia
+History
+Shared neighbour
+@6
+Similar area
+Similar population
+Country with the highest point
+Direction between capitals
+Odd capital out
+Hemisphere of the capital
+Borders along the way
+Odd place out
+Same currency
+How many times it fits
+Independent the longest
+Country of the city
+Country of the state
+Most populous city
+Northernmost capital
+Distance between capitals
+Name in the local language
+Equator
+Tropic of Cancer
+Tropic of Capricorn
+@7
+Greenwich meridian
+Country by its neighbors
+Not a neighbor
+Nearest capital
+Neighbours
+Which is bigger
+Name it on the map
+Route between countries
+Population order
+Area order
+Rivers
+Main mountain ranges
+Deserts
+Oceans and seas
+Currencies
+Languages
+Landmarks
+Lakes
+Mountain ranges
+Peninsulas
+@8
+Gulfs and bays
+Caribbean islands
+Pacific islands
+Indonesian islands
+Greek islands
+Volcanoes
+Active volcanoes (erupted in 2025 or 2026)
+Form of government
+Year the country was founded
+Year the country became independent
+Internet domain
+Calling code
+Country ISO code
+How many neighbours
+Which is larger in area
+Population density
+Which is farther north
+Continent of the country
+Organization of each country
+European Union members
+@9
+Mercosur members
+OPEC members
+Landlocked countries
+Majority religion
+Countries with most neighbours
+Countries with two official languages
+Countries with more than three official languages
+Portuguese as official language
+French as official language
+Arabic as official language
+Spanish as official language
+Countries with the most time zones
+Highest mountain by country
+Highest point of each continent
+Artificial canals
+Typical dish by country
+Famous railways
+Famous straits
+National sport by country
+Typical instrument by country
+@10
+Typical dance by country
+Former currency by country
+Former name of a country
+Countries that changed their name
+Country that came from another
+Countries that no longer exist
+Famous landmark by country
+World Heritage site by country
+National animal by country
+Countries that border Brazil
+Countries that border China
+Countries that border Russia
+Countries that border India
+Countries that border Germany
+Tap the countries from the most populous to the least.
+Tap the countries from the largest area to the smallest.
+Right order!
+Not yet: that is not the next one.
+In which country is the volcano {0}?
+Which of these countries borders both? {0} – {1}
+@11
+{0}: which of these countries has the most similar area?
+{0}: which of these countries has the most similar population?
+Which of these countries has the highest point?
+Starting from the first capital, in which direction is the second? {0} → {1}
+North
+South
+East
+West
+{0}: which of these capitals is not on this continent?
+Which hemispheres is {0} in?
+North and East
+North and West
+South and East
+South and West
+By land, what is the smallest number of borders to cross between these two countries? {0} – {1}
+{0}: which of these places is not in this country?
+{0}: which of these countries uses the same currency?
+How many times does the smaller country's area fit into the larger one's? {0} – {1}
+Which of these countries has been independent the longest?
+Which of these cities has the most inhabitants?
+@12
+Which of these capitals is farthest north?
+What is the straight-line distance between {0} and {1}?
+Which country has this name in a local language? {0}
+Tap a country whose land is crossed by this line: {0}
+Which country borders all of these? {0}
+{0}: which of these countries does it not border?
+Which capital is closest to {0}?
+Tap a country that is a member {0}
+Which of these countries has the most time zones?
+What is the highest mountain in {0}?
+What is the highest point in {0}?
+What is the typical dish of {0}?
+What is the national animal of {0}?
+What is the national sport of {0}?
+What is the typical instrument of {0}?
+What is the typical dance of {0}?
+What currency did {0} use before its current one?
+What was the former name of {0}?
+What is the current name of {0}?
+From which country did {0} emerge?
+@13
+Which of these countries no longer exists?
+Tap a country that borders {0}
+of the European Union
+of Mercosur
+of OPEC
+Which of these countries borders the most countries?
+Is {1} an official language of {0}?
+Does {0} have two official languages?
+Does {0} have more than three official languages?
+What is the majority religion of {0}? (2010)
+Christianity
+Islam
+Buddhism
+Hinduism
+Judaism
+Folk religions
+No religion
+Yes
+No
+European Union
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Arab League
+African Union
+Commonwealth
+What is the form of government of {0}?
+Constitutional monarchy
+Absolute monarchy
+Presidential republic
+Semi-presidential republic
+Parliamentary republic
+In which year was {0} founded?
+In which year did {0} become independent?
+What is the internet domain of {0}?
+How many countries border {0}?
+What is the two-letter ISO code of {0}?
+On which continent is {0}?
+What is the calling code of {0}?
+@15
+Is {0} landlocked?
+Which of these organizations does this country belong to?
+Which river is this?
+Which mountain range is this?
+Which desert is this?
+Which sea or ocean is this?
+Which lake is this?
+Which mountain range is this?
+Which peninsula is this?
+Which gulf or bay is this?
+Which Caribbean island is this?
+Which Pacific island is this?
+Which Indonesian island is this?
+Which Greek island is this?
+What is the currency of {0}?
+Which language is official in {0}?
+Which country is this in: {0}?
+Which state has this flag?
+Which country borders {0}?
+Which has more people?
+@16
+Which has the larger area?
+Which has more people per km²?
+Which is farther north?
+Which country is highlighted?
+Go from {0} to {1} through neighbours
+The shortest way crosses {0} borders.
+At least {0} to go.
+You arrived in {0} steps!
+Undo
+Codes
+Type a code
+Unknown code.
+Show FPS
+Which country has this outline?
+Help
+Help
+Practice mode
+Click or type quizzes on the map. Pick the quiz and the mode; correct answers earn points.
+Countdown
+Unlocks after you finish a quiz. You win by beating your own best time.
+@17
+Scoring
+Each correct answer is worth 10 points. The borders mode reduces its value.
+Colour key
+White: right on the first try. Yellow: right after a mistake. Red: not answered correctly.
+Extra quizzes
+Neighbours, biggest, name it on the map, population order, routes, capitals, flags, volcanoes and more.
+Map
+Pinch to zoom and drag to move. With a keyboard, use the arrows and Enter.
+Progress and records
+Saved on this device. In Settings you can erase the data.
+Languages
+In Settings you choose the app language.
+Credits
+Data sources and licences are on the About screen, in Settings.
+Find a quiz
+Search place
+Quiz type
+Place
+How to answer
+Pick the country.
+@18
+{0} {0|quiz|quizzes}
+Map
+Capital → country
+Country → capital
+Flag → country
+Country → flag
+Country outline
+Country
+State
+City
+No cities in the source: {0} (left out of this quiz).
+Distant territories, such as French Guiana, are not part of this mode.
+All cities ({0})
+Small regions
+{0} cities
+Top {0} cities
+No progress
+best time
+Source: US Census Bureau (public domain). Gazetteer places and population estimates for {0}. Places added to reach 50 come from GeoNames (CC BY 4.0).
+Capitals and flags
+@19
+Practice mode
+Mastery mode
+Countries
+States
+Maps
+Flags
+North and Central America
+South America
+Caribbean
+Europe
+Asia
+Oceania
+Africa
+Capitals
+Sound effects
+Day completed
+Previous month
+Next month
+Difficulty
+no capital
+@20
+Currency
+Study mode
+Options
+Theme
+automatic
+light
+dark
+Colour-blind friendly colours
+Realistic map
+Complex mode (states, islands, territories and other quizzes)
+Magnifier: enlarge small countries
+Play
+Appearance
+Data
+About
+Text size
+Normal
+Large
+Dark background for maps
+Reset progress of one quiz
+@21
+Erases records and statistics of that quiz only. This cannot be undone.
+Reset records and statistics of "{0}"? This cannot be undone.
+Progress of "{0}" reset.
+Vibrate on mistake
+Reduce animations
+High contrast
+Land colour on map
+Default
+Beige
+Grey
+Download statistics
+Dyslexia-friendly font
+Rivers and lakes on the map
+A different shade for each country
+Language
+Statistics
+No games recorded yet.
+{0} {0|game|games}
+Games
+Average accuracy
+@22
+Your quizzes
+accuracy
+Display
+Audio
+Summary
+See the full list
+Quizzes done
+Time played
+Perfect games
+Daily challenge days in a row
+Complete
+{0} of {1}
+Largest cities in the world
+Population of the city and its surrounding urban area in 2025. Source: United Nations (World Urbanization Prospects 2025).
+Favorites
+Add to favorites
+Tap the heart at the top of a quiz to keep it here.
+Achievements
+Perfect!
+Well played!
+@23
+Almost there!
+Every round helps you remember.
+done
+Country of the day
+Recently played
+Your level
+New level
+Next level
+Bronze
+Silver
+Gold
+Platinum
+Diamond
+Master
+Each quiz you finish is worth 1 point. Finishing with no mistakes, or typing every name, is worth 2 more.
+First game
+Perfect game
+90% accuracy
+Under 1 minute
+Daily challenge done
+@24
+Explorer
+Collector
+Hat trick
+Speedster
+Typist
+Marathoner
+Daily streak
+Play a quiz
+Get everything right first try in a quiz
+Finish a quiz with 90% first-try accuracy
+Finish a quiz in under 1 minute
+Do the daily challenge
+Play 3 different quizzes
+Complete 5 different quizzes
+Get 3 perfect games
+Finish a quiz in under 30 seconds
+Finish a quiz in type mode
+Play 50 games
+Do the daily challenge 7 days in a row
+Start
+@25
+Find countries on the map, at your pace
+Learn with cards and maps
+A new challenge every day
+Search
+Settings
+Settings
+Daily challenge
+Challenge for {0}
+Continue challenge
+Correct
+Right, but not on the first try: no point.
+Region {0}
+Zoom in
+Zoom out
+Practice mistakes
+Paused
+Back to the quiz
+Leave the quiz
+Your progress will be lost.
+Countdown
+@26
+Points
+You won: finished within your record.
+You lost: your record time ran out.
+New version available: tap to update
+Downloading the new version: keep the app open
+About
+Export progress
+Import progress
+Replace this device's progress with the file?
+This file is not a PeTerra progress backup.
+{0}-day streak
+licence to be confirmed
+maps
+cities
+US cities and states
+countries and currencies
+subregions
+names
+flags
+typefaces
+@27
+public domain
+Population
+Area
+Languages
+Neighbours
+Highest point: {0} ({1} m).
+Start challenge
+You already did it today: {0} of {1}.
+Share
+Result copied to the clipboard.
+Could not share in this browser.
+PeTerra · {0} ({1}): {2} of {3} in {4}
+PeTerra · challenge {0}: {1} of {2} correct
+Which country has the capital {0}?
+What is the capital of {0}?
+Which country has this flag?
+What is the flag of {0}?
+With borders
+Without borders
+No hints
+@28
+Capital → country
+Country → capital
+Flag → country
+Country → flag
+Mixed
+Country outline
+Next
+Correct!
+Wrong.
+Answer: {0}
+You got {0} of {1}.
+New round
+Flag
+Interactive map
+Reset zoom
+Progress
+Mistakes
+Time
+Found
+Game over
+@29
+Items with mistakes:
+Play again
+Give up
+Submit
+Named
+Missing
+Name
+Type the name
+That name is not in this quiz. Check the full spelling.
+That name was already given.
+Type a name.
+The game is already over.
+Study mode
+Identities
+Clues and mnemonics
+Facts
+Quick challenge
+Content to be filled in.
+Daily review
+No items due today.
+@30
+The countries, capitals and cities you answer in the quizzes come back here for review, 1 to 30 days later.
+{0} {0|item due.|items due.}
+Which state is {0} in?
+Small country marker
+Small
+Medium
+Large
+E
+W
+Map point of view
+UN
+Who controls it
+Country of the language
+Clean map, no names
+Country name also in its own language
+My location
+Could not get your location.
+new
+learning
+mastered
+@fim
+green
+blue
+Red:
+Orange:
+states, provinces, regions, districts, departments, counties, prefectures, governorates, parishes, municipalities, cantons, divisions, emirates, voivodeships, atolls

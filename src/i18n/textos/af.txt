@@ -1,0 +1,636 @@
+@1
+Laai tans data…
+Kon nie die kaartdata laai nie.
+Kon nie jou vordering op hierdie toestel stoor nie. Maak plek oop of voer jou vordering uit in die instellings.
+Probeer weer
+Nasionale dier
+Tipiese gereg
+Kies die modus
+Speel
+Klik
+Tik
+Terug
+Welkom by PeTerra!
+Leer die wêreldkaart deur te speel.
+Tik op hierdie land: {0}
+Wat jy hier sal vind
+Gaan voort
+Slaan oor
+Wat is jou naam?
+Dit word saam met die rekords op hierdie toestel gestoor.
+Stoor
+@2
+Tik ’n naam.
+Hierdie naam bestaan reeds.
+Gebruikers
+speel nou
+Limiet van 5 gebruikers bereik.
+Voeg gebruiker by
+10 beste resultate
+Klik
+Tik
+Aftelling
+Alles
+Nog geen resultate in hierdie modus nie.
+Geen naam
+Speel as
+Beste
+Lande van Europa
+Lande van die Amerikas
+VSA-state
+Kies ’n substreek of die hele kontinent
+Hele wêreld
+@3
+hele kontinent
+Hele wêreld
+Amerikas
+Europa
+Afrika
+Asië
+Oseanië
+Antarktika
+Suid-Amerika
+Sentraal-Amerika (insl. Karibies)
+Noord-Amerika
+Wes-Europa
+Oos-Europa
+Afrika (sentraal tot noord)
+Afrika (sentraal tot suid)
+Sentraal-Asië
+Oos-Asië
+Suid-Asië
+Suidoos-Asië
+Wes-Asië
+@4
+Bemeester die VSA
+Bemeester die Amerikas
+Bemeester Europa
+Bemeester Afrika
+Bemeester Asië
+Bemeester Oseanië
+Kies ’n land. Die kleur wys jou vordering: grys nog nie begin nie, geel gedeeltelik, groen voltooi.
+Hoofstede: {0}
+Vasvra: {0}
+Vasvra oor stede
+Behaal minstens 80% in die land se vasvra ({0}) om die stede oop te sluit. Net daardie vasvra tel: die een oor hoofstede tel nie.
+Nog {0} {0|regte antwoord|regte antwoorde} nodig.
+{0} is gesluit. Behaal minstens 80% in sy vasvra oor state om sy stede oop te sluit.
+Geen land op hierdie kontinent het al oop stede nie. Behaal minstens 80% in ’n vasvra oor state om een oop te sluit.
+Skakel die komplekse modus in die instellings aan om hierdie vasvrae te speel.
+Skakel nou aan
+Reg so
+Gaan na die vasvra oor state
+Groepvasvrae is net vir oefening. Speel die vasvra oor al die state om die stede oop te sluit.
+Sluit oop by 80% van die state · nog {0}
+@5
+Stede
+Gaan voort: {0}
+Net wat oorbly
+Stel hierdie land se vordering terug
+Alle vasvradata van {0} sal permanent uitgevee word.
+Groep {0}
+Speel in groepe
+Is jy seker jy wil jou data uitvee?
+Vee uit
+Kanselleer
+Stadsdata: GeoNames (CC BY 4.0).
+Sommige stede: © OpenStreetMap-bydraers (ODbL).
+Meer vasvrae
+Kaarte en grense
+Fisiese geografie
+Hoofstede, vlae en state
+Lande en regering
+Kultuur en weetjies
+Geskiedenis
+Gemeenskaplike buurland
+@6
+Soortgelyke oppervlakte
+Soortgelyke bevolking
+Land met die hoogste punt
+Rigting tussen hoofstede
+Hoofstad wat nie pas nie
+Halfrond van die hoofstad
+Grense langs die pad
+Plek wat nie pas nie
+Dieselfde geldeenheid
+Hoeveel keer pas dit in
+Langste onafhanklik
+Land van die stad
+Land van die staat
+Stad met die meeste inwoners
+Noordelikste hoofstad
+Afstand tussen hoofstede
+Naam in die plaaslike taal
+Ewenaar
+Kreefskeerkring
+Steenbokskeerkring
+@7
+Greenwich-meridiaan
+Land volgens sy bure
+Nie ’n buurland nie
+Naaste hoofstad
+Buurlande
+Watter is groter
+Noem dit op die kaart
+Roete tussen lande
+Volgorde van bevolking
+Volgorde van oppervlakte
+Riviere
+Belangrikste bergreekse
+Woestyne
+Oseane en seë
+Geldeenhede
+Tale
+Bekende plekke
+Mere
+Bergreekse
+Skiereilande
+@8
+Golwe en baaie
+Karibiese eilande
+Stille Oseaan-eilande
+Indonesiese eilande
+Griekse eilande
+Vulkane
+Aktiewe vulkane (uitgebars in 2025 of 2026)
+Regeringsvorm
+Jaar waarin die land gestig is
+Jaar van onafhanklikheid
+Internetdomein
+Skakelkode
+ISO-kode van die land
+Hoeveel buurlande
+Watter een het die grootste oppervlakte
+Bevolkingsdigtheid
+Watter een is verder noord
+Kontinent van die land
+Organisasie van elke land
+Lede van die Europese Unie
+@9
+Lede van Mercosur
+Lede van OPEC
+Lande sonder kus
+Grootste godsdiens
+Lande met die meeste bure
+Lande met twee amptelike tale
+Lande met meer as drie amptelike tale
+Portugees as amptelike taal
+Frans as amptelike taal
+Arabies as amptelike taal
+Spaans as amptelike taal
+Lande met die meeste tydsones
+Hoogste berg per land
+Hoogste punt van elke kontinent
+Kunsmatige kanale
+Tipiese gereg per land
+Bekende spoorlyne
+Bekende seestrate
+Nasionale sport per land
+Tipiese instrument per land
+@10
+Tipiese dans per land
+Vorige geldeenheid per land
+Vorige naam van ’n land
+Lande wat van naam verander het
+Land wat uit ’n ander ontstaan het
+Lande wat nie meer bestaan nie
+Bekende besienswaardigheid per land
+Wêrelderfenisgebied per land
+Nasionale dier per land
+Lande wat aan Brasilië grens
+Lande wat aan China grens
+Lande wat aan Rusland grens
+Lande wat aan Indië grens
+Lande wat aan Duitsland grens
+Tik op die lande van die meeste na die minste inwoners.
+Tik op die lande van die grootste na die kleinste oppervlakte.
+Regte volgorde!
+Nog nie: dit is nie die volgende een nie.
+In watter land is die vulkaan {0}?
+Watter van hierdie lande grens aan albei? {0} – {1}
+@11
+{0}: watter van hierdie lande het die mees soortgelyke oppervlakte?
+{0}: watter van hierdie lande het die mees soortgelyke bevolking?
+Watter van hierdie lande het die hoogste punt?
+In watter rigting lê die tweede hoofstad van die eerste af? {0} → {1}
+Noord
+Suid
+Oos
+Wes
+{0}: watter van hierdie hoofstede is nie op hierdie kontinent nie?
+In watter halfronde lê {0}?
+Noord en oos
+Noord en wes
+Suid en oos
+Suid en wes
+Wat is die kleinste aantal grense wat jy oor land tussen hierdie twee lande moet oorsteek? {0} – {1}
+{0}: watter van hierdie plekke is nie in hierdie land nie?
+{0}: watter van hierdie lande gebruik dieselfde geldeenheid?
+Hoeveel keer pas die kleiner land se oppervlakte in die groter een s’n? {0} – {1}
+Watter van hierdie lande is die langste onafhanklik?
+Watter van hierdie stede het die meeste inwoners?
+@12
+Watter van hierdie hoofstede lê die verste noord?
+Wat is die reguitlynafstand tussen {0} en {1}?
+Watter land heet so in ’n plaaslike taal? {0}
+Tik op ’n land waardeur hierdie lyn loop: {0}
+Watter land grens aan almal van hierdie? {0}
+{0}: aan watter van hierdie lande grens dit nie?
+Watter hoofstad is die naaste aan {0}?
+Tik op ’n land wat lid is {0}
+Watter van hierdie lande het die meeste tydsones?
+Wat is die hoogste berg in {0}?
+Wat is die hoogste punt in {0}?
+Wat is die tipiese gereg van {0}?
+Wat is die nasionale dier van {0}?
+Wat is die nasionale sport van {0}?
+Wat is die tipiese instrument van {0}?
+Wat is die tipiese dans van {0}?
+Watter geldeenheid het {0} voor die huidige een gebruik?
+Wat was die vorige naam van {0}?
+Wat is die huidige naam van {0}?
+Uit watter land het {0} ontstaan?
+@13
+Watter van hierdie lande bestaan nie meer nie?
+Tik op ’n land wat aan {0} grens
+van die Europese Unie
+van Mercosur
+van OPEC
+Watter van hierdie lande grens aan die meeste lande?
+Is {1} ’n amptelike taal van {0}?
+Het {0} twee amptelike tale?
+Het {0} meer as drie amptelike tale?
+Wat is die grootste godsdiens van {0}? (2010)
+Christendom
+Islam
+Boeddhisme
+Hindoeïsme
+Judaïsme
+Volksgodsdienste
+Geen godsdiens
+Ja
+Nee
+Europese Unie
+@14
+Mercosur
+OPEC
+NAVO
+ASEAN
+Arabiese Liga
+Afrika-unie
+Statebond
+Wat is die regeringsvorm van {0}?
+Grondwetlike monargie
+Absolute monargie
+Presidensiële republiek
+Semi-presidensiële republiek
+Parlementêre republiek
+In watter jaar is {0} gestig?
+In watter jaar het {0} onafhanklik geword?
+Wat is die internetdomein van {0}?
+Aan hoeveel lande grens {0}?
+Wat is die tweeletter-ISO-kode van {0}?
+Op watter kontinent is {0}?
+Wat is die skakelkode van {0}?
+@15
+Is {0} ’n land sonder kus?
+Aan watter van hierdie organisasies behoort hierdie land?
+Watter rivier is dit?
+Watter bergreeks is dit?
+Watter woestyn is dit?
+Watter see of oseaan is dit?
+Watter meer is dit?
+Watter bergreeks is dit?
+Watter skiereiland is dit?
+Watter golf of baai is dit?
+Watter Karibiese eiland is dit?
+Watter Stille Oseaan-eiland is dit?
+Watter Indonesiese eiland is dit?
+Watter Griekse eiland is dit?
+Wat is die geldeenheid van {0}?
+Watter taal is amptelik in {0}?
+In watter land is dit: {0}?
+Watter staat het hierdie vlag?
+Watter land grens aan {0}?
+Watter een het meer mense?
+@16
+Watter een het die grootste oppervlakte?
+Watter een het meer mense per km²?
+Watter een is verder noord?
+Watter land is uitgelig?
+Gaan van {0} na {1} deur buurlande
+Die kortste pad kruis {0} grense.
+Nog minstens {0} oor.
+Jy het in {0} stappe aangekom!
+Ontdoen
+Kodes
+Tik ’n kode
+Onbekende kode.
+Wys FPS
+Watter land het hierdie omtrek?
+Hulp
+Hulp
+Oefenmodus
+Klik- of tikvasvrae op die kaart. Kies die vasvra en die modus; regte antwoorde verdien punte.
+Aftelling
+Sluit oop nadat jy ’n vasvra voltooi het. Jy wen deur jou eie beste tyd te klop.
+@17
+Puntetelling
+Elke regte antwoord is 10 punte werd. Die modus met grense verminder die waarde.
+Kleursleutel
+Wit: reg met die eerste probeerslag. Geel: reg ná ’n fout. Rooi: nie reg beantwoord nie.
+Ekstra vasvrae
+Buurlande, grootste, noem dit op die kaart, volgorde van bevolking, roetes, hoofstede, vlae, vulkane en meer.
+Kaart
+Knyp om te zoem en sleep om te beweeg. Met ’n sleutelbord, gebruik die pyltjies en Enter.
+Vordering en rekords
+Op hierdie toestel gestoor. In Instellings kan jy die data uitvee.
+Tale
+In Instellings kies jy die taal van die toep.
+Erkennings
+Databronne en lisensies is op die Oor-skerm, in Instellings.
+Soek ’n vasvra
+Soek plek
+Soort vasvra
+Plek
+Hoe om te antwoord
+Kies die land.
+@18
+{0} {0|vasvra|vasvrae}
+Kaart
+Hoofstad → land
+Land → hoofstad
+Vlag → land
+Land → vlag
+Omtrek van die land
+Land
+Staat
+Stad
+Geen stede in die bron nie: {0} (uit hierdie vasvra gelaat).
+Afgeleë gebiede, soos Frans-Guyana, is nie deel van hierdie modus nie.
+Alle stede ({0})
+Klein streke
+{0} stede
+{0} grootste stede
+Geen vordering
+beste tyd
+Bron: US Census Bureau (openbare domein). Plekke uit die Gazetteer en bevolkingskattings vir {0}. Plekke wat bygevoeg is om 50 te bereik, kom van GeoNames (CC BY 4.0).
+Hoofstede en vlae
+@19
+Oefenmodus
+Bemeesteringsmodus
+Lande
+State
+Kaarte
+Vlae
+Noord- en Sentraal-Amerika
+Suid-Amerika
+Karibies
+Europa
+Asië
+Oseanië
+Afrika
+Hoofstede
+Klankeffekte
+Dag voltooi
+Vorige maand
+Volgende maand
+Moeilikheidsgraad
+geen hoofstad
+@20
+Geldeenheid
+Studiemodus
+Opsies
+Tema
+outomaties
+lig
+donker
+Kleure vir kleurblindheid
+Realistiese kaart
+Komplekse modus (state, eilande, gebiede en ander vasvrae)
+Vergrootglas: vergroot klein lande
+Speel
+Voorkoms
+Data
+Oor
+Teksgrootte
+Normaal
+Groot
+Donker agtergrond vir kaarte
+Stel een vasvra se vordering terug
+@21
+Vee net daardie vasvra se rekords en statistiek uit. Dit kan nie ontdoen word nie.
+Stel die rekords en statistiek van “{0}” terug? Dit kan nie ontdoen word nie.
+Vordering van “{0}” teruggestel.
+Vibreer by ’n fout
+Verminder animasies
+Hoë kontras
+Landkleur op die kaart
+Verstek
+Beige
+Grys
+Laai statistiek af
+Lettertipe vir disleksie
+Riviere en mere op die kaart
+’n Ander skakering vir elke land
+Taal
+Statistiek
+Nog geen speletjies aangeteken nie.
+{0} {0|speletjie|speletjies}
+Speletjies
+Gemiddelde akkuraatheid
+@22
+Jou vasvrae
+akkuraatheid
+Skerm
+Klank
+Opsomming
+Sien die volledige lys
+Vasvrae voltooi
+Tyd gespeel
+Perfekte speletjies
+Dae van die daaglikse uitdaging agtereenvolgens
+Voltooi
+{0} van {1}
+Grootste stede in die wêreld
+Bevolking van die stad en die omliggende stedelike gebied in 2025. Bron: Verenigde Nasies (World Urbanization Prospects 2025).
+Gunstelinge
+Voeg by gunstelinge
+Tik op die hart bo-aan ’n vasvra om dit hier te hou.
+Prestasies
+Perfek!
+Goed gespeel!
+@23
+Amper daar!
+Elke rondte help jou onthou.
+voltooi
+Land van die dag
+Onlangs gespeel
+Jou vlak
+Nuwe vlak
+Volgende vlak
+Brons
+Silwer
+Goud
+Platinum
+Diamant
+Meester
+Elke vasvra wat jy voltooi, is 1 punt werd. Sonder foute, of deur elke naam te tik, kry jy nog 2.
+Eerste speletjie
+Perfekte speletjie
+90% akkuraatheid
+Onder 1 minuut
+Daaglikse uitdaging voltooi
+@24
+Ontdekker
+Versamelaar
+Driekuns
+Spoedvraat
+Tikker
+Maratonloper
+Daaglikse reeks
+Speel ’n vasvra
+Kry alles in ’n vasvra met die eerste probeerslag reg
+Voltooi ’n vasvra met 90% reg met die eerste probeerslag
+Voltooi ’n vasvra in minder as 1 minuut
+Doen die daaglikse uitdaging
+Speel 3 verskillende vasvrae
+Voltooi 5 verskillende vasvrae
+Speel 3 perfekte speletjies
+Voltooi ’n vasvra in minder as 30 sekondes
+Voltooi ’n vasvra in die tikmodus
+Speel 50 speletjies
+Doen die daaglikse uitdaging 7 dae agtereenvolgens
+Begin
+@25
+Vind lande op die kaart, teen jou eie pas
+Leer met kaartjies en kaarte
+Elke dag ’n nuwe uitdaging
+Soek
+Instellings
+Instellings
+Daaglikse uitdaging
+Uitdaging vir {0}
+Gaan voort met die uitdaging
+Reg
+Reg, maar nie met die eerste probeerslag nie: geen punt.
+Streek {0}
+Zoem in
+Zoem uit
+Oefen foute
+Onderbreek
+Terug na die vasvra
+Verlaat die vasvra
+Jou vordering sal verlore gaan.
+Aftelling
+@26
+Punte
+Jy het gewen: binne jou rekordtyd voltooi.
+Jy het verloor: jou rekordtyd is verby.
+Nuwe weergawe beskikbaar: tik om op te dateer
+Laai die nuwe weergawe af: hou die toep oop
+Oor
+Voer vordering uit
+Voer vordering in
+Vervang hierdie toestel se vordering met die lêer?
+Hierdie lêer is nie ’n rugsteun van PeTerra-vordering nie.
+{0} {0|dag|dae} agtereenvolgens
+lisensie moet nog bevestig word
+kaarte
+stede
+VSA-stede en -state
+lande en geldeenhede
+substreke
+name
+vlae
+lettertipes
+@27
+openbare domein
+Bevolking
+Oppervlakte
+Tale
+Buurlande
+Hoogste punt: {0} ({1} m).
+Begin uitdaging
+Jy het dit vandag reeds gedoen: {0} van {1}.
+Deel
+Resultaat na die knipbord gekopieer.
+Kon nie in hierdie blaaier deel nie.
+PeTerra · {0} ({1}): {2} van {3} in {4}
+PeTerra · uitdaging {0}: {1} van {2} reg
+Watter land se hoofstad is {0}?
+Wat is die hoofstad van {0}?
+Watter land het hierdie vlag?
+Wat is die vlag van {0}?
+Met grense
+Sonder grense
+Geen wenke
+@28
+Hoofstad → land
+Land → hoofstad
+Vlag → land
+Land → vlag
+Gemeng
+Omtrek van die land
+Volgende
+Reg!
+Verkeerd.
+Antwoord: {0}
+Jy het {0} van {1} reg gehad.
+Nuwe rondte
+Vlag
+Interaktiewe kaart
+Stel zoem terug
+Vordering
+Foute
+Tyd
+Gevind
+Spel verby
+@29
+Items met foute:
+Speel weer
+Gee op
+Stuur
+Genoem
+Ontbreek
+Naam
+Tik die naam
+Daardie naam is nie in hierdie vasvra nie. Kyk na die volledige spelling.
+Daardie naam is reeds gegee.
+Tik ’n naam.
+Die spel is reeds verby.
+Studiemodus
+Identiteite
+Leidrade en geheuehulpe
+Feite
+Vinnige uitdaging
+Inhoud moet nog ingevul word.
+Daaglikse hersiening
+Niks om vandag te hersien nie.
+@30
+Die lande, hoofstede en stede wat jy in die vasvrae beantwoord, kom 1 tot 30 dae later hierheen terug vir hersiening.
+{0} {0|item|items} om te hersien.
+In watter staat is {0}?
+Merker vir klein lande
+Klein
+Medium
+Groot
+O
+W
+Standpunt van die kaart
+VN
+Wie dit beheer
+Land van die taal
+Skoon kaart, sonder name
+Landnaam ook in sy eie taal
+My ligging
+Kon nie jou ligging kry nie.
+nuut
+leer tans
+bemeester
+@fim
+groen
+blou
+Rooi:
+Oranje:
+state, provinsies, streke, distrikte, departemente, graafskappe, prefekture, goewernemente, gemeentes, munisipaliteite, kantons, afdelings, emirate, woiwodskappe, atolle

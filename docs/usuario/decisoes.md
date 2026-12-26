@@ -68,6 +68,7 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: **no Modo estudo, o nível só sobe acertando no dia da revisão**; acertar várias vezes no mesmo dia não conta.
 
 ## Textos
+- 2026-12-26: **mais 60 idiomas**, com a lista em ordem alfabética e todos conferidos. Só publicar quando tudo isso acabar; o sim já foi dado para essa versão. Lista e andamento em `docs/planos/IDIOMAS_60.md`.
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.
 - Depois de pergunta sobre país em disputa, aparece a nota da disputa.
 

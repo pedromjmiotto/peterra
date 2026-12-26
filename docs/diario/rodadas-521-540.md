@@ -157,3 +157,15 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 a 18 ms por quadro
 - **Arquivos:** `src/fontes/letras.ts`, `src/fontes/letras.test.ts`, `src/App.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos das três telas comparadas com as de antes. Não testado num celular de verdade.
 - **Commit:** "Ajustes, Busca e Modo estudo abrem mais leves".
+
+### Rodada 535 — Base para mais 60 idiomas
+
+- **Pedido do usuário:** mais 60 idiomas, lista em ordem alfabética e todos conferidos. Plano em `docs/planos/IDIOMAS_60.md`.
+- **Lista de idiomas:** agora em ordem alfabética, pelo nome de cada idioma.
+- **App mais leve ao abrir:** cada idioma virou um arquivo à parte, trazido quando escolhido. O arquivo principal caiu de 1,93 para 1,52 MB.
+- **Aparelho em norueguês ou hebraico:** os códigos antigos `no` e `iw` já apontam para os novos `nb` e `he`.
+- **Formato novo:** os idiomas novos são uma linha por frase (`src/i18n/montar.ts`), com teste de linhas, encaixes, plurais e cores.
+- **Escritos:** africâner e dinamarquês. Ainda não aparecem na lista: faltam os nomes de países e capitais.
+- **Arquivos:** `src/i18n/`, `src/main.tsx`, `src/App.tsx`, `src/config.ts`, `src/daltonico.ts`, `src/dominio/divisoes.ts`, `vite.config.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Traduções feitas pelo modelo, sem revisão de falante nativo.
+- **Commit:** "Base para mais 60 idiomas e lista em ordem alfabética".

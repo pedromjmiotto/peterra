@@ -1,7 +1,7 @@
 // Nome certo da divisão de cada país (província, cantão...). O tipo vem do Natural Earth
 // (src/data/tiposDivisao.json); aqui só a tradução, com o gênero para a frase concordar.
 import TIPOS from '../data/tiposDivisao.json'
-import { porIdioma, type Idioma } from '../i18n/idiomas'
+import { extrasDe, porIdioma, type Idioma } from '../i18n/idiomas'
 
 type Termo = { um: string; varios: string; f: boolean }
 const t = (um: string, varios: string, f = false): Termo => ({ um, varios, f })
@@ -51,6 +51,6 @@ const IGUAIS: Record<string, string> = { 'Administrative State': 'State', 'Auton
 export function divisao(pais: string, idioma: Idioma): Termo {
   const lido = pais === 'US' ? 'State' : (TIPOS as Record<string, string>)[pais]
   const tipo = lido in TERMOS ? (IGUAIS[lido] ?? lido) : 'Region'
-  const plural = PLURAIS[idioma]?.split(', ')[ORDEM.indexOf(tipo)]
+  const plural = (PLURAIS[idioma] ?? extrasDe(idioma).divisoes)?.split(', ')[ORDEM.indexOf(tipo)]
   return plural ? t(plural, plural) : porIdioma(TERMOS[tipo], idioma)!
 }

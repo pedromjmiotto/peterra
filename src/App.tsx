@@ -83,7 +83,7 @@ import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
 import { prepararLetras } from './fontes/letras'
-import { IDIOMAS, NOMES_IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
+import { carregarIdioma, IDIOMAS, NOMES_IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
 import pacote from '../package.json'
 import type { TipoPergunta, TipoSessao } from './game/perguntas'
 import type { Tipo as TipoExtra } from './extras/Extras'
@@ -360,6 +360,8 @@ function Jogo() {
       </div>
     )
   const mudarConfig = (c: Config) => {
+    const trazendo = carregarIdioma(c.idioma)
+    if (trazendo) return void trazendo.then(() => mudarConfig(c), () => setErro(true))
     // Nomes de países vêm do dado no idioma: ao trocar, recarrega.
     if (c.idioma !== config.idioma || c.vista !== config.vista) setDados({})
     setConfig(c)

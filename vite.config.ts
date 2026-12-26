@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import type { Feature } from 'geojson'
 // @ts-expect-error: o pacote não traz tipos
 import { topology } from 'topojson-server'
-import { defineConfig, type Plugin } from 'vite'
+import type { Plugin } from 'vite'
+import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // Build do Electron: file:// não carrega módulos ES, então o HTML usa script clássico com defer.
@@ -92,6 +93,7 @@ export default defineConfig(({ mode }) => {
   const electron = mode === 'electron'
   return {
     base: './',
+    test: { setupFiles: './src/i18n/preparar-testes.ts' },
     // Dados como texto, e não como código: em código, o navegador guardava cada mapa duas vezes (quase 1 milhão de objetos a mais).
     json: { stringify: true, namedExports: false },
     plugins: [

@@ -1,9 +1,9 @@
 import { lerConfig } from './config'
 import { IDIOMA } from './textos'
-import type { Idioma } from './i18n/idiomas'
+import { extrasDe, type Idioma } from './i18n/idiomas'
 
 // No modo daltonismo o mapa troca verde por azul e vermelho por laranja (index.css): os textos que citam essas cores acompanham.
-export const TROCAS: Record<Idioma, [verde: [string, string], vermelho: [string, string]]> = {
+export const TROCAS: Partial<Record<Idioma, [verde: [string, string], vermelho: [string, string]]>> = {
   pt: [['verde', 'azul'], ['Vermelho:', 'Laranja:']],
   en: [['green', 'blue'], ['Red:', 'Orange:']],
   es: [['verde', 'azul'], ['Rojo:', 'Naranja:']],
@@ -25,6 +25,6 @@ export const TROCAS: Record<Idioma, [verde: [string, string], vermelho: [string,
   yo: [['aláwọ̀ ewé', 'búlúù'], ['Pupa:', 'Àwọ̀ ọsàn:']],
 }
 
-export const trocarCores = (texto: string, idioma: Idioma): string => TROCAS[idioma].reduce((t, [de, para]) => t.replace(de, para), texto)
+export const trocarCores = (texto: string, idioma: Idioma): string => (TROCAS[idioma] ?? extrasDe(idioma).cores ?? []).reduce((t, [de, para]) => t.replace(de, para), texto)
 
 export const textoComCores = (texto: string): string => (lerConfig().daltonico ? trocarCores(texto, IDIOMA) : texto)
