@@ -1,0 +1,636 @@
+@1
+Hleð gögnum…
+Ekki tókst að hlaða kortagögnum.
+Ekki tókst að vista framvinduna í þessu tæki. Losaðu um pláss eða flyttu framvinduna út í stillingum.
+Reyna aftur
+Þjóðardýr
+Hefðbundinn réttur
+Veldu leikham
+Spila
+Snerting
+Ritun
+Til baka
+Velkomin í PeTerra!
+Lærðu heimskortið með því að spila.
+Snertu þetta land: {0}
+Hvað er hér
+Halda áfram
+Sleppa
+Hvað heitir þú?
+Nafnið er vistað með metunum í þessu tæki.
+Vista
+@2
+Skrifaðu nafn.
+Þetta nafn er þegar til.
+Notendur
+spilar núna
+Hámarki 5 notenda er náð.
+Bæta við notanda
+10 bestu úrslitin
+Snerting
+Ritun
+Á móti klukkunni
+Allt
+Engin úrslit enn í þessum ham.
+Án nafns
+Leikmaður
+Met
+Lönd Evrópu
+Lönd Ameríku
+Ríki Bandaríkjanna
+Veldu undirsvæði eða alla álfuna
+Allur heimurinn
+@3
+öll álfan
+Allur heimurinn
+Ameríka
+Evrópa
+Afríka
+Asía
+Eyjaálfa
+Suðurskautslandið
+Suður-Ameríka
+Mið-Ameríka (með Karíbahafi)
+Norður-Ameríka
+Vestur-Evrópa
+Austur-Evrópa
+Afríka (frá miðju til norðurs)
+Afríka (frá miðju til suðurs)
+Mið-Asía
+Austur-Asía
+Suður-Asía
+Suðaustur-Asía
+Vestur-Asía
+@4
+Náðu tökum á Bandaríkjunum
+Náðu tökum á Ameríku
+Náðu tökum á Evrópu
+Náðu tökum á Afríku
+Náðu tökum á Asíu
+Náðu tökum á Eyjaálfu
+Veldu land. Liturinn sýnir hve vel þú kannt það: grátt ekki byrjað, gult að hluta, grænt að fullu.
+Höfuðborgir: {0}
+Spurningaleikur: {0}
+Borgaleikur
+Svaraðu rétt að minnsta kosti 80% af leik þessa lands ({0}) til að opna borgirnar. Aðeins þessi leikur telur, ekki höfuðborgaleikurinn.
+{0} {0|rétt svar|rétt svör} í viðbót.
+Læst: {0}. Svaraðu rétt að minnsta kosti 80% af svæðaleiknum til að opna borgirnar.
+Ekkert land í þessari álfu er enn með opnar borgir. Svaraðu rétt að minnsta kosti 80% af svæðaleiknum til að opna þær.
+Kveiktu á erfiða hamnum í stillingum til að spila þessa leiki.
+Kveikja núna
+Ég skil
+Fara í svæðaleikinn
+Hópaleikirnir eru aðeins til æfingar. Spilaðu leikinn með öllum svæðunum til að opna borgirnar.
+Opnast við 80% svæðanna · {0} eftir
+@5
+Borgir
+Halda áfram: {0}
+Aðeins það sem vantar
+Endurstilla framvindu þessa lands
+Öllum gögnum um leiki þessa lands verður eytt fyrir fullt og allt: {0}.
+Hópur {0}
+Spila í hópum
+Viltu örugglega eyða gögnunum þínum?
+Eyða
+Hætta við
+Borgagögn: GeoNames (CC BY 4.0).
+Sumar borgir: © þátttakendur í OpenStreetMap (ODbL).
+Fleiri leikir
+Kort og landamæri
+Náttúrulandafræði
+Höfuðborgir, fánar og svæði
+Lönd og stjórnarfar
+Menning og fróðleikur
+Saga
+Sameiginlegur nágranni
+@6
+Svipað flatarmál
+Svipaður íbúafjöldi
+Land með hæsta punktinn
+Átt milli höfuðborga
+Höfuðborgin sem passar ekki
+Hálfhvel höfuðborgarinnar
+Landamæri á leiðinni
+Staðurinn sem passar ekki
+Sami gjaldmiðill
+Hve oft kemst það fyrir
+Lengst sjálfstætt
+Land borgarinnar
+Land svæðisins
+Fjölmennasta borgin
+Nyrsta höfuðborgin
+Fjarlægð milli höfuðborga
+Nafnið á tungumáli heimamanna
+Miðbaugur
+Krabbabaugur
+Steingeitarbaugur
+@7
+Greenwich-baugur
+Land eftir nágrönnum
+Ekki nágranni
+Næsta höfuðborg
+Nágrannar
+Hvort er stærra
+Nefndu á kortinu
+Leið milli landa
+Raðaðu eftir íbúafjölda
+Raðaðu eftir flatarmáli
+Ár
+Helstu fjallgarðar
+Eyðimerkur
+Úthöf og höf
+Gjaldmiðlar
+Tungumál
+Kennileiti
+Stöðuvötn
+Fjallgarðar
+Skagar
+@8
+Flóar
+Eyjar í Karíbahafi
+Eyjar í Kyrrahafi
+Eyjar Indónesíu
+Eyjar Grikklands
+Eldfjöll
+Virk eldfjöll (gos 2025 eða 2026)
+Stjórnarfar
+Stofnár landsins
+Sjálfstæðisár landsins
+Netlén
+Símanúmer landsins
+ISO-kóði landsins
+Hve margir nágrannar
+Hvort er víðáttumeira
+Þéttleiki byggðar
+Hvort er norðar
+Heimsálfa landsins
+Samtök hvers lands
+Aðildarríki Evrópusambandsins
+@9
+Aðildarríki Mercosur
+Aðildarríki OPEC
+Lönd án sjávar
+Helstu trúarbrögð
+Lönd með flesta nágranna
+Lönd með tvö opinber tungumál
+Lönd með fleiri en þrjú opinber tungumál
+Portúgalska sem opinbert mál
+Franska sem opinbert mál
+Arabíska sem opinbert mál
+Spænska sem opinbert mál
+Lönd með flest tímabelti
+Hæsta fjall hvers lands
+Hæsti punktur hverrar álfu
+Skurðir
+Hefðbundinn réttur hvers lands
+Frægar járnbrautir
+Fræg sund
+Þjóðaríþrótt hvers lands
+Hefðbundið hljóðfæri hvers lands
+@10
+Hefðbundinn dans hvers lands
+Fyrri gjaldmiðill hvers lands
+Fyrra nafn landsins
+Lönd sem skiptu um nafn
+Land sem varð til úr öðru
+Lönd sem eru ekki lengur til
+Frægur staður í hverju landi
+Heimsminjar hvers lands
+Þjóðardýr hvers lands
+Lönd sem liggja að Brasilíu
+Lönd sem liggja að Kína
+Lönd sem liggja að Rússlandi
+Lönd sem liggja að Indlandi
+Lönd sem liggja að Þýskalandi
+Snertu löndin frá því fjölmennasta til þess fámennasta.
+Snertu löndin frá því stærsta til þess minnsta.
+Rétt röð!
+Ekki enn: þetta er ekki það næsta.
+Í hvaða landi er þetta eldfjall? {0}
+Hvert þessara landa liggur að báðum? {0} – {1}
+@11
+{0}: hvert þessara landa er líkast að flatarmáli?
+{0}: hvert þessara landa er líkast að íbúafjölda?
+Hvert þessara landa er með hæsta punktinn?
+Í hvaða átt er seinni höfuðborgin frá þeirri fyrri? {0} → {1}
+Norður
+Suður
+Austur
+Vestur
+{0}: hver þessara höfuðborga er ekki í þessari álfu?
+Á hvaða hálfhvelum er þessi borg? {0}
+Norður og austur
+Norður og vestur
+Suður og austur
+Suður og vestur
+Hve mörg landamæri þarf að minnsta kosti að fara yfir á landi milli þessara landa? {0} – {1}
+{0}: hver þessara staða er ekki í þessu landi?
+{0}: hvert þessara landa er með sama gjaldmiðil?
+Hve oft kemst minna landið fyrir í því stærra? {0} – {1}
+Hvert þessara landa hefur lengst verið sjálfstætt?
+Hver þessara borga er fjölmennust?
+@12
+Hver þessara höfuðborga er nyrst?
+Hver er fjarlægðin í beinni línu? {0} – {1}
+Hvaða land heitir þetta á tungumáli heimamanna? {0}
+Snertu land sem þessi lína liggur um: {0}
+Hvaða land liggur að öllum þessum? {0}
+{0}: að hverju þessara landa liggur það ekki?
+Hvaða höfuðborg er næst þessari? {0}
+Snertu aðildarland: {0}
+Hvert þessara landa er með flest tímabelti?
+{0}: hvert er hæsta fjallið?
+{0}: hver er hæsti punkturinn?
+{0}: hver er hefðbundni rétturinn?
+{0}: hvert er þjóðardýrið?
+{0}: hver er þjóðaríþróttin?
+{0}: hvert er hefðbundna hljóðfærið?
+{0}: hver er hefðbundni dansinn?
+{0}: hver var gjaldmiðillinn á undan þeim núverandi?
+{0}: hvað hét þetta land áður?
+{0}: hvað heitir þetta land núna?
+{0}: úr hvaða landi varð það til?
+@13
+Hvert þessara landa er ekki lengur til?
+Snertu land sem liggur að þessu: {0}
+Evrópusambandið
+Mercosur
+OPEC
+Hvert þessara landa liggur að flestum löndum?
+{0}: er þetta opinbert tungumál? {1}
+{0}: eru opinberu tungumálin tvö?
+{0}: eru opinberu tungumálin fleiri en þrjú?
+{0}: hver eru helstu trúarbrögðin? (2010)
+Kristni
+Íslam
+Búddismi
+Hindúismi
+Gyðingdómur
+Þjóðtrúarbrögð
+Án trúar
+Já
+Nei
+Evrópusambandið
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Arababandalagið
+Afríkusambandið
+Breska samveldið
+{0}: hvert er stjórnarfarið?
+Þingbundin konungsstjórn
+Einveldi
+Forsetaræði
+Hálfforsetaræði
+Þingræðislýðveldi
+{0}: hvaða ár var landið stofnað?
+{0}: hvaða ár varð landið sjálfstætt?
+{0}: hvert er netlénið?
+{0}: að hve mörgum löndum liggur það?
+{0}: hver er tveggja stafa ISO-kóðinn?
+{0}: í hvaða heimsálfu er það?
+{0}: hvert er símanúmer landsins?
+@15
+{0}: er þetta land án sjávar?
+Hvaða samtökum af þessum tilheyrir landið?
+Hvaða á er þetta?
+Hvaða fjallgarður er þetta?
+Hvaða eyðimörk er þetta?
+Hvaða haf er þetta?
+Hvaða stöðuvatn er þetta?
+Hvaða fjallgarður er þetta?
+Hvaða skagi er þetta?
+Hvaða flói er þetta?
+Hvaða eyja í Karíbahafi er þetta?
+Hvaða eyja í Kyrrahafi er þetta?
+Hvaða eyja í Indónesíu er þetta?
+Hvaða eyja á Grikklandi er þetta?
+{0}: hver er gjaldmiðillinn?
+{0}: hvaða tungumál er opinbert?
+Í hvaða landi er þetta? {0}
+Hvaða svæði á þennan fána?
+Hvaða land liggur að þessu? {0}
+Hvort er fjölmennara?
+@16
+Hvort er víðáttumeira?
+Hvort er með fleiri íbúa á km²?
+Hvort er norðar?
+Hvaða land er auðkennt?
+Farðu frá fyrra landinu til þess seinna um nágrannana: {0} → {1}
+Landamæri á stystu leið: {0}.
+Að minnsta kosti {0} eftir.
+Komið! Skref: {0}
+Afturkalla
+Kóðar
+Skrifaðu kóða
+Óþekktur kóði.
+Sýna FPS
+Hvaða land er svona í laginu?
+Hjálp
+Hjálp
+Æfing
+Leikir þar sem þú snertir kortið eða skrifar nöfn. Veldu leik og ham; rétt svör gefa stig.
+Á móti klukkunni
+Opnast þegar þú lýkur leik. Þú vinnur ef þú bætir besta tímann þinn.
+@17
+Stig
+Hvert rétt svar gefur 10 stig. Hamurinn með landamærum lækkar það gildi.
+Hvað litirnir þýða
+Hvítt: rétt í fyrstu tilraun. Gult: rétt eftir villu. Rautt: ekkert rétt svar.
+Aukaleikir
+Nágrannar, stærstu, nefndu á kortinu, raðaðu eftir íbúafjölda, leiðir, höfuðborgir, fánar, eldfjöll og fleira.
+Kort
+Stækkaðu með tveimur fingrum og dragðu til að færa. Á lyklaborði notar þú örvarnar og Enter.
+Framvinda og met
+Vistað í þessu tæki. Þú getur eytt gögnunum í stillingum.
+Tungumál
+Veldu tungumál forritsins í stillingum.
+Heimildir
+Heimildir gagna og leyfi eru á skjánum „Um forritið“ í stillingum.
+Finndu leikinn
+Leita að stað
+Tegund leiks
+Staður
+Hvernig á að svara
+Veldu land.
+@18
+{0} {0|leikur|leikir}
+Kort
+Höfuðborg → land
+Land → höfuðborg
+Fáni → land
+Land → fáni
+Lögun landsins
+Land
+Svæði
+Borg
+Engar borgir í heimildinni: {0} (ekki í þessum leik).
+Fjarlæg svæði, eins og Franska Gvæjana, eru ekki með í þessum ham.
+Allar borgir ({0})
+Lítil svæði
+Borgir: {0}
+Stærstu borgirnar: {0}
+Engin framvinda
+besti tími
+Heimild: US Census Bureau (í almannaeigu). Staðirnir eru úr Gazetteer og mat á íbúafjölda frá árinu {0}. Staðir sem bætt var við upp í 50 eru frá GeoNames (CC BY 4.0).
+Höfuðborgir og fánar
+@19
+Æfing
+Færni
+Lönd
+Svæði
+Kort
+Fánar
+Norður- og Mið-Ameríka
+Suður-Ameríka
+Karíbahaf
+Evrópa
+Asía
+Eyjaálfa
+Afríka
+Höfuðborgir
+Hljóðbrellur
+Degi lokið
+Fyrri mánuður
+Næsti mánuður
+Erfiðleikastig
+engin höfuðborg
+@20
+Gjaldmiðill
+Læra
+Valkostir
+Þema
+sjálfvirkt
+ljóst
+dökkt
+Litir fyrir litblinda
+Raunsætt kort
+Erfiður hamur (svæði, eyjar, yfirráðasvæði og fleiri leikir)
+Stækkunargler: stækka lítil lönd
+Leikur
+Útlit
+Gögn
+Um forritið
+Textastærð
+Venjuleg
+Stór
+Dökkur bakgrunnur korta
+Endurstilla framvindu eins leiks
+@21
+Eyðir aðeins metum og tölfræði þessa leiks. Ekki er hægt að afturkalla þetta.
+Endurstilla met og tölfræði fyrir „{0}“? Ekki er hægt að afturkalla þetta.
+Framvinda „{0}“ var endurstillt.
+Titra við villu
+Færri hreyfimyndir
+Mikil birtuskil
+Litur lands á kortinu
+Sjálfgefinn
+Drapplitaður
+Grár
+Sækja tölfræði
+Letur fyrir lesblinda
+Ár og vötn á kortinu
+Ólíkur litblær fyrir hvert land
+Tungumál
+Tölfræði
+Engir leikir enn.
+{0} {0|spilaður leikur|spilaðir leikir}
+Leikir
+Meðalnákvæmni
+@22
+Leikirnir þínir
+nákvæmni
+Skjár
+Hljóð
+Yfirlit
+Sjá allan listann
+Leikir sem er lokið
+Spilatími
+Villulausir leikir
+Dagar í röð með áskorun dagsins
+Ljúka
+{0} af {1}
+Stærstu borgir heims
+Íbúafjöldi borgarinnar og þéttbýlisins í kring árið 2025. Heimild: Sameinuðu þjóðirnar (World Urbanization Prospects 2025).
+Uppáhald
+Bæta við uppáhald
+Snertu hjartað efst í leik til að hafa hann hér.
+Afrek
+Fullkomið!
+Frábærlega spilað!
+@23
+Næstum því!
+Hver umferð hjálpar þér að muna.
+lokið
+Land dagsins
+Nýlega spilað
+Þrepið þitt
+Nýtt þrep
+Næsta þrep
+Brons
+Silfur
+Gull
+Platína
+Demantur
+Meistari
+Hver leikur sem þú lýkur gefur 1 stig. Án villna eða með því að skrifa öll nöfnin færðu 2 í viðbót.
+Fyrsti leikurinn
+Villulaus leikur
+90% nákvæmni
+Undir 1 mínútu
+Áskorun dagsins lokið
+@24
+Landkönnuður
+Safnari
+Þrenna
+Spretthlaupari
+Vélritari
+Maraþonhlaupari
+Dagleg runa
+Spilaðu einn leik
+Svaraðu öllu rétt í fyrstu tilraun í einum leik
+Ljúktu leik með 90% rétt í fyrstu tilraun
+Ljúktu leik á innan við 1 mínútu
+Ljúktu áskorun dagsins
+Spilaðu 3 mismunandi leiki
+Ljúktu 5 mismunandi leikjum
+Náðu 3 villulausum leikjum
+Ljúktu leik á innan við 30 sekúndum
+Ljúktu leik með ritun
+Spilaðu 50 sinnum
+Ljúktu áskorun dagsins 7 daga í röð
+Byrja
+@25
+Leitaðu að löndum á kortinu á þínum hraða
+Lærðu með spjöldum og kortum
+Ný áskorun á hverjum degi
+Leita
+Stillingar
+Stillingar
+Áskorun dagsins
+Áskorun: {0}
+Halda áskorun áfram
+Rétt
+Rétt, en ekki í fyrstu tilraun: engin stig.
+Svæði {0}
+Stækka
+Minnka
+Æfa villurnar
+Hlé
+Aftur í leikinn
+Hætta í leiknum
+Framvindan þín glatast.
+Á móti klukkunni
+@26
+Stig
+Sigur: þú laukst innan mettímans þíns.
+Tap: mettíminn þinn rann út.
+Ný útgáfa er til: snertu til að uppfæra
+Sæki nýju útgáfuna: hafðu forritið opið
+Um forritið
+Flytja framvindu út
+Flytja framvindu inn
+Skipta framvindunni í þessu tæki út fyrir þá sem er í skránni?
+Þessi skrá er ekki afrit af framvindu úr PeTerra.
+{0} {0|dagur|dagar} í röð
+leyfi enn óstaðfest
+kort
+borgir
+borgir og ríki Bandaríkjanna
+lönd og gjaldmiðlar
+undirsvæði
+nöfn
+fánar
+letur
+@27
+í almannaeigu
+Íbúafjöldi
+Flatarmál
+Tungumál
+Nágrannar
+Hæsti punktur: {0} ({1} m).
+Hefja áskorun
+Þú hefur þegar lokið þessu í dag: {0} af {1}.
+Deila
+Úrslitin voru afrituð á klippispjaldið.
+Ekki tókst að deila í þessum vafra.
+PeTerra · {0} ({1}): {2} af {3} á {4}
+PeTerra · áskorun {0}: {1} af {2} rétt
+Hvaða land á þessa höfuðborg? {0}
+{0}: hver er höfuðborgin?
+Hvaða land á þennan fána?
+{0}: hver er fáninn?
+Með landamærum
+Án landamæra
+Án hjálpar
+@28
+Höfuðborg → land
+Land → höfuðborg
+Fáni → land
+Land → fáni
+Blandað
+Lögun landsins
+Næsta
+Rétt!
+Rangt.
+Svar: {0}
+Rétt svör: {0} af {1}.
+Ný umferð
+Fáni
+Gagnvirkt kort
+Endurstilla stækkun
+Framvinda
+Villur
+Tími
+Fundið
+Leik lokið
+@29
+Hvar villurnar voru:
+Spila aftur
+Gefast upp
+Senda
+Nefnt
+Vantar
+Nafn
+Skrifaðu nafn
+Þetta nafn er ekki í leiknum. Athugaðu stafsetninguna.
+Þetta nafn hefur þegar verið skrifað.
+Skrifaðu nafn.
+Leiknum er þegar lokið.
+Læra
+Lýsing landa
+Vísbendingar og minnisráð
+Staðreyndir
+Hröð áskorun
+Efninu hefur ekki enn verið bætt við.
+Upprifjun dagsins
+Ekkert til að rifja upp í dag.
+@30
+Lönd, höfuðborgir og borgir sem þú svarar í leikjunum koma aftur hingað til upprifjunar eftir 1 til 30 daga.
+Til upprifjunar: {0}.
+{0}: á hvaða svæði er það?
+Merki fyrir lítið land
+Lítið
+Miðlungs
+Stórt
+A
+V
+Sjónarhorn kortsins
+SÞ
+Hver ræður
+Land tungumálsins
+Autt kort án nafna
+Nafn landsins líka á eigin tungumáli
+Staðsetning mín
+Ekki tókst að finna staðsetningu þína.
+nýtt
+í námi
+kann vel
+@fim
+grænt
+blátt
+Rautt:
+Appelsínugult:
+ríki, fylki, svæði, umdæmi, sýslur, greifadæmi, héruð, landstjóraumdæmi, sóknir, sveitarfélög, kantónur, deildir, furstadæmi, vojvodaumdæmi, hringrif

@@ -1,0 +1,636 @@
+@1
+Datuak kargatzen…
+Ezin izan dira maparen datuak kargatu.
+Ezin izan da aurrerapena gailu honetan gorde. Egin lekua edo esportatu aurrerapena ezarpenetan.
+Saiatu berriro
+Animalia nazionala
+Plater tradizionala
+Aukeratu modua
+Jokatu
+Ukituz
+Idatziz
+Atzera
+Ongi etorri PeTerrara!
+Ikasi munduko mapa jolasean.
+Ukitu herrialde hau: {0}
+Zer dago hemen
+Jarraitu
+Saltatu
+Nola duzu izena?
+Izena errekorrekin batera gordetzen da gailu honetan.
+Gorde
+@2
+Idatzi izen bat.
+Izen hori badago lehendik ere.
+Erabiltzaileak
+orain jokatzen
+5 erabiltzaileko mugara iritsi zara.
+Gehitu erabiltzailea
+10 emaitza onenak
+Ukituz
+Idatziz
+Erlojuaren aurka
+Guztiak
+Oraindik ez dago emaitzarik modu honetan.
+Izenik gabe
+Jokalaria
+Errekorra
+Europako herrialdeak
+Amerikako herrialdeak
+AEBko estatuak
+Aukeratu azpieskualde bat edo kontinente osoa
+Mundu osoa
+@3
+kontinente osoa
+Mundu osoa
+Amerika
+Europa
+Afrika
+Asia
+Ozeania
+Antartika
+Hego Amerika
+Erdialdeko Amerika (Karibearekin)
+Ipar Amerika
+Mendebaldeko Europa
+Ekialdeko Europa
+Afrika (erditik iparraldera)
+Afrika (erditik hegoaldera)
+Erdialdeko Asia
+Ekialdeko Asia
+Hegoaldeko Asia
+Asiako hego-ekialdea
+Mendebaldeko Asia
+@4
+Menderatu AEB
+Menderatu Amerika
+Menderatu Europa
+Menderatu Afrika
+Menderatu Asia
+Menderatu Ozeania
+Aukeratu herrialde bat. Koloreak erakusten du zenbat menderatzen duzun: grisa hasi gabe, horia zati bat, berdea osorik.
+Hiriburuak: {0}
+Galdetegia: {0}
+Hirien galdetegia
+Erantzun ondo herrialde honen galdetegiaren ({0}) % 80 gutxienez hiriak irekitzeko. Galdetegi hau bakarrik hartzen da kontuan, ez hiriburuena.
+Falta diren erantzun zuzenak: {0}
+Blokeatuta: {0}. Erantzun ondo eskualdeen galdetegiaren % 80 gutxienez hiriak irekitzeko.
+Kontinente honetan oraindik ez dago hiriak irekita dituen herrialderik. Erantzun ondo eskualdeen galdetegiaren % 80 gutxienez irekitzeko.
+Galdetegi hauek jokatzeko, aktibatu modu aurreratua ezarpenetan.
+Aktibatu orain
+Ulertuta
+Joan eskualdeen galdetegira
+Taldekako galdetegiak entrenatzeko baino ez dira. Hiriak irekitzeko, jokatu eskualde guztien galdetegia.
+Eskualdeen % 80rekin irekitzen da · {0} falta
+@5
+Hiriak
+Jarraitu: {0}
+Falta dena bakarrik
+Berrezarri herrialde honen aurrerapena
+Herrialde honetako galdetegien datu guztiak betiko ezabatuko dira: {0}.
+{0}. taldea
+Jokatu taldeka
+Ziur zaude zure datuak ezabatu nahi dituzula?
+Ezabatu
+Utzi
+Hirien datuak: GeoNames (CC BY 4.0).
+Hiri batzuk: © OpenStreetMap-eko laguntzaileak (ODbL).
+Galdetegi gehiago
+Mapak eta mugak
+Geografia fisikoa
+Hiriburuak, banderak eta eskualdeak
+Herrialdeak eta gobernua
+Kultura eta bitxikeriak
+Historia
+Bizilagun komuna
+@6
+Antzeko azalera
+Antzeko biztanleria
+Punturik garaiena duen herrialdea
+Hiriburuen arteko norabidea
+Sobera dagoen hiriburua
+Hiriburuaren hemisferioa
+Bideko mugak
+Sobera dagoen lekua
+Txanpon bera
+Zenbat aldiz sartzen den
+Aspalditik independente
+Hiriaren herrialdea
+Eskualdearen herrialdea
+Biztanle gehien dituen hiria
+Iparralderen dagoen hiriburua
+Hiriburuen arteko distantzia
+Izena bertako hizkuntzan
+Ekuatorea
+Kantzerraren tropikoa
+Kaprikornioaren tropikoa
+@7
+Greenwicheko meridianoa
+Herrialdea bizilagunen arabera
+Ez da bizilaguna
+Hiriburu hurbilena
+Bizilagunak
+Zein da handiagoa
+Izendatu mapan
+Herrialdeen arteko ibilbidea
+Ordenatu biztanleen arabera
+Ordenatu azaleraren arabera
+Ibaiak
+Mendikate nagusiak
+Basamortuak
+Ozeanoak eta itsasoak
+Txanponak
+Hizkuntzak
+Leku ezagunak
+Lakuak
+Mendikateak
+Penintsulak
+@8
+Golkoak
+Karibeko uharteak
+Ozeano Bareko uharteak
+Indonesiako uharteak
+Greziako uharteak
+Sumendiak
+Sumendi aktiboak (2025ean edo 2026an erupzioan)
+Gobernu mota
+Herrialdearen sorrera-urtea
+Herrialdearen independentzia-urtea
+Interneteko domeinua
+Telefono-aurrizkia
+Herrialdearen ISO kodea
+Zenbat bizilagun
+Zeinek du azalera handiagoa
+Biztanle-dentsitatea
+Zein dago iparralderago
+Herrialdearen kontinentea
+Herrialde bakoitzaren erakundea
+Europar Batasuneko kideak
+@9
+Mercosurreko kideak
+LPEEko kideak
+Itsasorik gabeko herrialdeak
+Erlijio nagusia
+Bizilagun gehien dituzten herrialdeak
+Bi hizkuntza ofizial dituzten herrialdeak
+Hiru hizkuntza ofizial baino gehiago dituztenak
+Portugesa hizkuntza ofizial
+Frantsesa hizkuntza ofizial
+Arabiera hizkuntza ofizial
+Gaztelania hizkuntza ofizial
+Ordu-eremu gehien dituzten herrialdeak
+Herrialde bakoitzeko mendirik garaiena
+Kontinente bakoitzeko punturik garaiena
+Kanalak
+Herrialde bakoitzaren plater tradizionala
+Trenbide ospetsuak
+Itsasarte ospetsuak
+Herrialde bakoitzaren kirol nazionala
+Herrialde bakoitzaren musika-tresna tradizionala
+@10
+Herrialde bakoitzaren dantza tradizionala
+Herrialde bakoitzaren lehengo txanpona
+Herrialdearen lehengo izena
+Izena aldatu zuten herrialdeak
+Beste batetik sortutako herrialdea
+Jada existitzen ez diren herrialdeak
+Herrialde bakoitzeko leku ospetsua
+Herrialde bakoitzeko gizateriaren ondarea
+Herrialde bakoitzaren animalia nazionala
+Brasilekin muga duten herrialdeak
+Txinarekin muga duten herrialdeak
+Errusiarekin muga duten herrialdeak
+Indiarekin muga duten herrialdeak
+Alemaniarekin muga duten herrialdeak
+Ukitu herrialdeak, biztanle gehien dituenetik gutxien dituenera.
+Ukitu herrialdeak, azalera handienetik txikienera.
+Orden zuzena!
+Oraindik ez: hau ez da hurrengoa.
+Zein herrialdetan dago sumendi hau? {0}
+Herrialde hauetako zeinek du muga biekin? {0} – {1}
+@11
+{0}: herrialde hauetako zeinek du azalera antzekoena?
+{0}: herrialde hauetako zeinek du biztanleria antzekoena?
+Herrialde hauetako zeinek du punturik garaiena?
+Lehen hiriburutik, zein norabidetan dago bigarrena? {0} → {1}
+Iparraldea
+Hegoaldea
+Ekialdea
+Mendebaldea
+{0}: hiriburu hauetako zein ez dago kontinente honetan?
+Zein hemisferiotan dago hiri hau? {0}
+Iparraldekoa eta ekialdekoa
+Iparraldekoa eta mendebaldekoa
+Hegoaldekoa eta ekialdekoa
+Hegoaldekoa eta mendebaldekoa
+Gutxienez zenbat muga zeharkatu behar dira lehorrez bi herrialde hauen artean? {0} – {1}
+{0}: leku hauetako zein ez dago herrialde honetan?
+{0}: herrialde hauetako zeinek du txanpon bera?
+Zenbat aldiz sartzen da herrialde txikia handiaren azaleran? {0} – {1}
+Herrialde hauetako zein da aspalditik independentea?
+Hiri hauetako zeinek ditu biztanle gehien?
+@12
+Hiriburu hauetako zein dago iparralderen?
+Zein da distantzia lerro zuzenean? {0} – {1}
+Zein herrialdek du izen hau bertako hizkuntzan? {0}
+Ukitu lerro hau igarotzen den herrialde bat: {0}
+Zein herrialdek du muga hauekin guztiekin? {0}
+{0}: herrialde hauetako zeinekin ez du mugarik?
+Zein hiriburu dago honetatik hurbilen? {0}
+Ukitu herrialde kide bat: {0}
+Herrialde hauetako zeinek ditu ordu-eremu gehien?
+{0}: zein da mendirik garaiena?
+{0}: zein da punturik garaiena?
+{0}: zein da plater tradizionala?
+{0}: zein da animalia nazionala?
+{0}: zein da kirol nazionala?
+{0}: zein da musika-tresna tradizionala?
+{0}: zein da dantza tradizionala?
+{0}: zein zen txanpona oraingoaren aurretik?
+{0}: nola zuen izena lehen?
+{0}: nola du izena orain?
+{0}: zein herrialdetatik sortu zen?
+@13
+Herrialde hauetako zein ez da jada existitzen?
+Ukitu honekin muga duen herrialde bat: {0}
+Europar Batasuna
+Mercosur
+LPEE
+Herrialde hauetako zeinek du muga herrialde gehienekin?
+{0}: hizkuntza ofiziala al da hau? {1}
+{0}: bi hizkuntza ofizial al ditu?
+{0}: hiru hizkuntza ofizial baino gehiago al ditu?
+{0}: zein da erlijio nagusia? (2010)
+Kristautasuna
+Islama
+Budismoa
+Hinduismoa
+Judaismoa
+Herri-erlijioak
+Erlijiorik ez
+Bai
+Ez
+Europar Batasuna
+@14
+Mercosur
+LPEE
+NATO
+ASEAN
+Arabiar Liga
+Afrikar Batasuna
+Commonwealth
+{0}: zein da gobernu mota?
+Monarkia konstituzionala
+Monarkia absolutua
+Errepublika presidentziala
+Errepublika erdipresidentziala
+Errepublika parlamentarioa
+{0}: zein urtetan sortu zen?
+{0}: zein urtetan lortu zuen independentzia?
+{0}: zein da Interneteko domeinua?
+{0}: zenbat herrialderekin du muga?
+{0}: zein da bi letrako ISO kodea?
+{0}: zein kontinentetan dago?
+{0}: zein da telefono-aurrizkia?
+@15
+{0}: itsasorik gabeko herrialdea al da?
+Erakunde hauetako zeinetan dago herrialde hau?
+Zein ibai da hau?
+Zein mendikate da hau?
+Zein basamortu da hau?
+Zein itsaso edo ozeano da hau?
+Zein laku da hau?
+Zein mendikate da hau?
+Zein penintsula da hau?
+Zein golko da hau?
+Karibeko zein uharte da hau?
+Ozeano Bareko zein uharte da hau?
+Indonesiako zein uharte da hau?
+Greziako zein uharte da hau?
+{0}: zein da txanpona?
+{0}: zein hizkuntza da ofiziala?
+Zein herrialdetan dago hau? {0}
+Zein eskualdek du bandera hau?
+Zein herrialdek du muga honekin? {0}
+Zeinek ditu biztanle gehiago?
+@16
+Zeinek du azalera handiagoa?
+Zeinek ditu biztanle gehiago km² bakoitzeko?
+Zein dago iparralderago?
+Zein herrialde dago nabarmenduta?
+Joan lehen herrialdetik bigarrenera bizilagunen bidez: {0} → {1}
+Mugak biderik laburrenean: {0}.
+Gutxienez {0} falta.
+Iritsi zara! Urratsak: {0}
+Desegin
+Kodeak
+Idatzi kode bat
+Kode ezezaguna.
+Erakutsi FPS
+Zein herrialdek du forma hau?
+Laguntza
+Laguntza
+Entrenamendua
+Mapan ukituz edo idatziz egiten diren galdetegiak. Aukeratu galdetegia eta modua; erantzun zuzenek puntuak ematen dituzte.
+Erlojuaren aurka
+Galdetegi bat amaitzean irekitzen da. Zure denborarik onena hobetzen baduzu, irabazi egiten duzu.
+@17
+Puntuak
+Erantzun zuzen bakoitzak 10 puntu balio du. Mugak dituen moduak balio hori jaisten du.
+Koloreen esanahia
+Zuria: zuzen lehen saiakeran. Horia: zuzen akats baten ondoren. Gorria: erantzun zuzenik gabe.
+Galdetegi gehigarriak
+Bizilagunak, handienak, izendatu mapan, ordenatu biztanleen arabera, ibilbideak, hiriburuak, banderak, sumendiak eta gehiago.
+Mapa
+Handitu bi hatzekin eta arrastatu mugitzeko. Teklatuan, erabili geziak eta Enter.
+Aurrerapena eta errekorrak
+Gailu honetan gordetzen dira. Datuak ezarpenetan ezaba ditzakezu.
+Hizkuntzak
+Aukeratu aplikazioaren hizkuntza ezarpenetan.
+Iturriak
+Datuen iturriak eta lizentziak ezarpenetako “Honi buruz” pantailan daude.
+Aurkitu galdetegia
+Bilatu leku bat
+Galdetegi mota
+Lekua
+Nola erantzun
+Aukeratu herrialde bat.
+@18
+{0} galdetegi
+Mapa
+Hiriburua → herrialdea
+Herrialdea → hiriburua
+Bandera → herrialdea
+Herrialdea → bandera
+Herrialdearen forma
+Herrialdea
+Eskualdea
+Hiria
+Iturrian hiririk gabe: {0} (galdetegi honetatik kanpo).
+Urruneko lurraldeak, Guyana Frantsesa adibidez, ez daude modu honetan.
+Hiri guztiak ({0})
+Eskualde txikiak
+Hiriak: {0}
+Hiri handienak: {0}
+Aurrerapenik gabe
+denborarik onena
+Iturria: US Census Bureau (jabari publikoa). Lekuak Gazetteer-ekoak dira, eta biztanleriaren estimazioak {0} urtekoak. 50era iristeko gehitutako lekuak GeoNames-ekoak dira (CC BY 4.0).
+Hiriburuak eta banderak
+@19
+Entrenamendua
+Menderatzea
+Herrialdeak
+Eskualdeak
+Mapak
+Banderak
+Ipar eta Erdialdeko Amerika
+Hego Amerika
+Karibea
+Europa
+Asia
+Ozeania
+Afrika
+Hiriburuak
+Soinu-efektuak
+Eguna osatuta
+Aurreko hilabetea
+Hurrengo hilabetea
+Zailtasuna
+hiribururik gabe
+@20
+Txanpona
+Ikasi
+Aukerak
+Gaia
+automatikoa
+argia
+iluna
+Daltonismorako koloreak
+Mapa errealista
+Modu aurreratua (eskualdeak, uharteak, lurraldeak eta beste galdetegi batzuk)
+Lupa: handitu herrialde txikiak
+Jokoa
+Itxura
+Datuak
+Honi buruz
+Testuaren tamaina
+Arrunta
+Handia
+Mapen hondo iluna
+Berrezarri galdetegi baten aurrerapena
+@21
+Galdetegi honen errekorrak eta estatistikak bakarrik ezabatzen ditu. Ezin da desegin.
+“{0}” galdetegiaren errekorrak eta estatistikak berrezarri? Ezin da desegin.
+“{0}” galdetegiaren aurrerapena berrezarri da.
+Dardara akatsa egitean
+Animazio gutxiago
+Kontraste handia
+Lehorraren kolorea mapan
+Lehenetsia
+Beixa
+Grisa
+Deskargatu estatistikak
+Dislexiarako letra-tipoa
+Ibaiak eta lakuak mapan
+Tonu desberdina herrialde bakoitzari
+Hizkuntza
+Estatistikak
+Oraindik ez dago jokaldirik.
+{0} jokaldi
+Jokaldiak
+Batez besteko zehaztasuna
+@22
+Zure galdetegiak
+zehaztasuna
+Pantaila
+Soinua
+Laburpena
+Ikusi zerrenda osoa
+Amaitutako galdetegiak
+Jokatzeko denbora
+Jokaldi perfektuak
+Eguneko erronkaren egunak jarraian
+Amaitu
+{0} / {1}
+Munduko hiririk handienak
+Hiriaren eta inguruko hirigunearen biztanleria 2025ean. Iturria: Nazio Batuak (World Urbanization Prospects 2025).
+Gogokoak
+Gehitu gogokoetara
+Ukitu galdetegiaren goialdeko bihotza hemen edukitzeko.
+Lorpenak
+Bikain!
+Oso jokaldi ona!
+@23
+Ia-ia!
+Txanda bakoitzak gogoratzen laguntzen dizu.
+osatuta
+Eguneko herrialdea
+Duela gutxi jokatuta
+Zure maila
+Maila berria
+Hurrengo maila
+Brontzea
+Zilarra
+Urrea
+Platinoa
+Diamantea
+Maisua
+Amaitutako galdetegi bakoitzak 1 puntu balio du. Akatsik gabe edo izen guztiak idatziz, beste 2 lortzen dituzu.
+Lehen jokaldia
+Jokaldi perfektua
+% 90eko zehaztasuna
+1 minutu baino gutxiago
+Eguneko erronka eginda
+@24
+Esploratzailea
+Bildumagilea
+Hiru jarraian
+Esprinterra
+Idazlari azkarra
+Maratoilaria
+Eguneroko segida
+Jokatu galdetegi bat
+Erantzun dena ondo lehen saiakeran galdetegi batean
+Amaitu galdetegi bat lehen saiakeran % 90 zuzen eginda
+Amaitu galdetegi bat 1 minutu baino gutxiagoan
+Egin eguneko erronka
+Jokatu 3 galdetegi desberdin
+Amaitu 5 galdetegi desberdin
+Lortu 3 jokaldi perfektu
+Amaitu galdetegi bat 30 segundo baino gutxiagoan
+Amaitu galdetegi bat idatziz
+Jokatu 50 jokaldi
+Egin eguneko erronka 7 egunez jarraian
+Hasi
+@25
+Bilatu herrialdeak mapan zure erritmoan
+Ikasi fitxekin eta mapekin
+Egunero erronka berri bat
+Bilatu
+Ezarpenak
+Ezarpenak
+Eguneko erronka
+Erronka: {0}
+Jarraitu erronka
+Zuzenak
+Zuzen, baina ez lehen saiakeran: punturik ez.
+{0}. eskualdea
+Handitu
+Txikitu
+Entrenatu akatsak
+Etenaldia
+Itzuli galdetegira
+Irten galdetegitik
+Zure aurrerapena galduko da.
+Erlojuaren aurka
+@26
+Puntuak
+Garaipena: zure errekorraren denboran amaitu duzu.
+Porrota: zure errekorraren denbora agortu da.
+Bertsio berria dago: ukitu eguneratzeko
+Bertsio berria deskargatzen: utzi aplikazioa irekita
+Honi buruz
+Esportatu aurrerapena
+Inportatu aurrerapena
+Gailu honetako aurrerapena fitxategikoarekin ordeztu?
+Fitxategi hau ez da PeTerrako aurrerapenaren kopia bat.
+{0} egun jarraian
+lizentzia oraindik berretsi gabe
+mapak
+hiriak
+AEBko hiriak eta estatuak
+herrialdeak eta txanponak
+azpieskualdeak
+izenak
+banderak
+letra-tipoak
+@27
+jabari publikoa
+Biztanleria
+Azalera
+Hizkuntzak
+Bizilagunak
+Punturik garaiena: {0} ({1} m).
+Hasi erronka
+Gaur egin duzu jada: {0} / {1}.
+Partekatu
+Emaitza arbelean kopiatu da.
+Ezin izan da nabigatzaile honetan partekatu.
+PeTerra · {0} ({1}): {2} / {3}, denbora: {4}
+PeTerra · {0} erronka: {1} / {2} zuzen
+Zein herrialdek du hiriburu hau? {0}
+{0}: zein da hiriburua?
+Zein herrialdek du bandera hau?
+{0}: zein da bandera?
+Mugekin
+Mugarik gabe
+Laguntzarik gabe
+@28
+Hiriburua → herrialdea
+Herrialdea → hiriburua
+Bandera → herrialdea
+Herrialdea → bandera
+Nahasian
+Herrialdearen forma
+Hurrengoa
+Zuzen!
+Oker.
+Erantzuna: {0}
+Erantzun zuzenak: {0} / {1}.
+Txanda berria
+Bandera
+Mapa interaktiboa
+Berrezarri zooma
+Aurrerapena
+Akatsak
+Denbora
+Aurkituta
+Jokaldia amaitu da
+@29
+Non egin duzu huts:
+Jokatu berriro
+Amore eman
+Bidali
+Izendatuta
+Falta dira
+Izena
+Idatzi izen bat
+Izen hori ez dago galdetegian. Begiratu ondo idatzita dagoen.
+Izen hori idatzi duzu jada.
+Idatzi izen bat.
+Jokaldia amaituta dago jada.
+Ikasi
+Herrialdeen fitxak
+Gogoratzeko pistak eta trikimailuak
+Datu bitxiak
+Erronka azkarra
+Edukia oraindik ez da gehitu.
+Eguneko errepasoa
+Gaur ez dago ezer errepasatzeko.
+@30
+Galdetegietan erantzuten dituzun herrialdeak, hiriburuak eta hiriak hona itzultzen dira errepasatzeko, 1 eta 30 egun artean.
+Errepasatzeko: {0}.
+{0}: zein eskualdetan dago?
+Herrialde txikiaren marka
+Txikia
+Ertaina
+Handia
+E
+M
+Maparen ikuspuntua
+NBE
+Nork kontrolatzen duen
+Hizkuntzaren herrialdea
+Mapa mutua, izenik gabe
+Herrialdearen izena bere hizkuntzan ere bai
+Nire kokapena
+Ezin izan da zure kokapena zehaztu.
+berria
+ikasten
+menderatuta
+@fim
+berdea
+urdina
+Gorria:
+Laranja:
+estatuak, probintziak, eskualdeak, barrutiak, departamenduak, konderriak, prefekturak, gobernazioak, parrokiak, udalerriak, kantonamenduak, dibisioak, emirerriak, voivoderriak, atoloiak

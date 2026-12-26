@@ -57,3 +57,11 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em urdu e bengali".
+
+### Rodada 548 — Textos em islandês e basco
+
+- **Escritos:** islandês e basco. São 35 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Plural do islandês:** usa a regra do inglês, como o macedônio (21, 31... saem no plural).
+- **Arquivos:** `src/i18n/textos/`, `src/i18n/montar.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em islandês e basco".
