@@ -200,3 +200,11 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 a 18 ms por quadro
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Não vistos nas telas nem lidos por falante nativo; a letra dessas escritas ainda precisa ser conferida no app.
 - **Commit:** "Textos em chinês, japonês e coreano".
+
+### Rodada 540 — Textos em vietnamita e grego, e versão 0.124.1
+
+- **Escritos:** vietnamita e grego. São 18 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Versão 0.124.1:** APK e exe da rodada 540, com as melhorias das rodadas 531 a 535. Não publicada no site.
+- **Arquivos:** `src/i18n/textos/`, `package.json`, `android/app/build.gradle`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em vietnamita e grego; versão 0.124.1".

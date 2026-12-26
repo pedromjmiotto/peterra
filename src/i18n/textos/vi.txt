@@ -1,0 +1,636 @@
+@1
+Đang tải dữ liệu…
+Không tải được dữ liệu bản đồ.
+Không lưu được tiến độ trên thiết bị này. Hãy giải phóng dung lượng hoặc xuất tiến độ trong phần cài đặt.
+Thử lại
+Động vật biểu tượng
+Món ăn tiêu biểu
+Chọn chế độ
+Chơi
+Chạm
+Gõ
+Quay lại
+Chào mừng bạn đến với PeTerra!
+Vừa chơi vừa học bản đồ thế giới.
+Hãy chạm vào quốc gia này: {0}
+Ở đây có những gì
+Tiếp tục
+Bỏ qua
+Bạn tên là gì?
+Tên được lưu cùng các kỷ lục trên thiết bị này.
+Lưu
+@2
+Hãy nhập tên.
+Tên này đã có.
+Người dùng
+đang chơi
+Đã đạt giới hạn 5 người dùng.
+Thêm người dùng
+10 kết quả tốt nhất
+Chạm
+Gõ
+Tính giờ
+Tất cả
+Chế độ này chưa có kết quả.
+Chưa có tên
+Đang chơi với tên
+Kỷ lục
+Các nước châu Âu
+Các nước châu Mỹ
+Các bang của Hoa Kỳ
+Chọn một tiểu vùng hoặc cả châu lục
+Toàn thế giới
+@3
+cả châu lục
+Toàn thế giới
+Châu Mỹ
+Châu Âu
+Châu Phi
+Châu Á
+Châu Đại Dương
+Châu Nam Cực
+Nam Mỹ
+Trung Mỹ (gồm cả Caribe)
+Bắc Mỹ
+Tây Âu
+Đông Âu
+Châu Phi (từ giữa lên phía bắc)
+Châu Phi (từ giữa xuống phía nam)
+Trung Á
+Đông Á
+Nam Á
+Đông Nam Á
+Tây Á
+@4
+Làm chủ Hoa Kỳ
+Làm chủ châu Mỹ
+Làm chủ châu Âu
+Làm chủ châu Phi
+Làm chủ châu Á
+Làm chủ châu Đại Dương
+Chọn một quốc gia. Màu cho biết mức độ thành thạo: xám là chưa bắt đầu, vàng là một phần, xanh lá là hoàn thành.
+Thủ đô: {0}
+Câu đố: {0}
+Câu đố về thành phố
+Trả lời đúng ít nhất 80% câu đố của quốc gia ({0}) để mở khóa các thành phố. Chỉ câu đố đó được tính, câu đố về thủ đô thì không.
+Còn thiếu {0} câu trả lời đúng.
+{0} đang bị khóa. Trả lời đúng ít nhất 80% câu đố về các bang, tỉnh để mở khóa thành phố.
+Chưa có quốc gia nào ở châu lục này được mở khóa thành phố. Trả lời đúng ít nhất 80% một câu đố về các bang, tỉnh để mở khóa.
+Hãy bật chế độ phức tạp trong phần cài đặt để chơi các câu đố này.
+Bật ngay
+Đã hiểu
+Đến câu đố về các bang, tỉnh
+Câu đố theo nhóm chỉ để luyện tập. Để mở khóa thành phố, hãy chơi câu đố có tất cả các bang, tỉnh.
+Mở khóa khi đạt 80% số bang, tỉnh · còn {0}
+@5
+Thành phố
+Tiếp tục: {0}
+Chỉ phần còn thiếu
+Đặt lại tiến độ của quốc gia này
+Toàn bộ dữ liệu câu đố của {0} sẽ bị xóa vĩnh viễn.
+Nhóm {0}
+Chơi theo nhóm
+Bạn có chắc muốn xóa dữ liệu của mình không?
+Xóa
+Hủy
+Dữ liệu thành phố: GeoNames (CC BY 4.0).
+Một số thành phố: © những người đóng góp cho OpenStreetMap (ODbL).
+Thêm câu đố
+Bản đồ và biên giới
+Địa lý tự nhiên
+Thủ đô, cờ và các bang, tỉnh
+Quốc gia và chính quyền
+Văn hóa và điều thú vị
+Lịch sử
+Láng giềng chung
+@6
+Diện tích tương tự
+Dân số tương tự
+Quốc gia có điểm cao nhất
+Hướng giữa các thủ đô
+Thủ đô lạc loài
+Bán cầu của thủ đô
+Biên giới trên đường đi
+Địa điểm lạc loài
+Cùng loại tiền tệ
+Chứa được bao nhiêu lần
+Độc lập lâu nhất
+Quốc gia của thành phố
+Quốc gia của bang, tỉnh
+Thành phố đông dân nhất
+Thủ đô ở xa nhất về phía bắc
+Khoảng cách giữa các thủ đô
+Tên trong ngôn ngữ địa phương
+Xích đạo
+Chí tuyến Bắc
+Chí tuyến Nam
+@7
+Kinh tuyến gốc
+Đoán quốc gia qua láng giềng
+Không phải láng giềng
+Thủ đô gần nhất
+Láng giềng
+Nơi nào lớn hơn
+Gõ tên trên bản đồ
+Lộ trình giữa các quốc gia
+Xếp theo dân số
+Xếp theo diện tích
+Sông
+Các dãy núi chính
+Sa mạc
+Đại dương và biển
+Tiền tệ
+Ngôn ngữ
+Địa danh nổi bật
+Hồ
+Dãy núi
+Bán đảo
+@8
+Vịnh
+Các đảo Caribe
+Các đảo Thái Bình Dương
+Các đảo Indonesia
+Các đảo Hy Lạp
+Núi lửa
+Núi lửa đang hoạt động (phun trào năm 2025 hoặc 2026)
+Thể chế nhà nước
+Năm thành lập quốc gia
+Năm độc lập của quốc gia
+Tên miền internet
+Mã điện thoại
+Mã ISO của quốc gia
+Có bao nhiêu láng giềng
+Nơi nào có diện tích lớn hơn
+Mật độ dân số
+Nơi nào ở xa hơn về phía bắc
+Châu lục của quốc gia
+Tổ chức của mỗi quốc gia
+Thành viên Liên minh châu Âu
+@9
+Thành viên Mercosur
+Thành viên OPEC
+Quốc gia không giáp biển
+Tôn giáo phổ biến nhất
+Quốc gia có nhiều láng giềng nhất
+Quốc gia có hai ngôn ngữ chính thức
+Quốc gia có hơn ba ngôn ngữ chính thức
+Tiếng Bồ Đào Nha là ngôn ngữ chính thức
+Tiếng Pháp là ngôn ngữ chính thức
+Tiếng Ả Rập là ngôn ngữ chính thức
+Tiếng Tây Ban Nha là ngôn ngữ chính thức
+Quốc gia có nhiều múi giờ nhất
+Núi cao nhất của mỗi quốc gia
+Điểm cao nhất của mỗi châu lục
+Kênh đào nhân tạo
+Món ăn tiêu biểu của mỗi quốc gia
+Tuyến đường sắt nổi tiếng
+Eo biển nổi tiếng
+Môn thể thao quốc gia
+Nhạc cụ tiêu biểu của mỗi quốc gia
+@10
+Điệu múa tiêu biểu của mỗi quốc gia
+Tiền tệ cũ của mỗi quốc gia
+Tên cũ của một quốc gia
+Các quốc gia đã đổi tên
+Quốc gia tách ra từ nước khác
+Các quốc gia không còn tồn tại
+Địa điểm nổi tiếng của mỗi quốc gia
+Di sản thế giới của mỗi quốc gia
+Động vật biểu tượng của mỗi quốc gia
+Các nước giáp Brazil
+Các nước giáp Trung Quốc
+Các nước giáp Nga
+Các nước giáp Ấn Độ
+Các nước giáp Đức
+Chạm vào các quốc gia từ đông dân nhất đến ít dân nhất.
+Chạm vào các quốc gia từ diện tích lớn nhất đến nhỏ nhất.
+Đúng thứ tự!
+Chưa đúng: đó không phải nước tiếp theo.
+Núi lửa {0} ở quốc gia nào?
+Quốc gia nào sau đây giáp cả hai nước? {0} – {1}
+@11
+{0}: quốc gia nào sau đây có diện tích gần bằng nhất?
+{0}: quốc gia nào sau đây có dân số gần bằng nhất?
+Quốc gia nào sau đây có điểm cao nhất?
+Từ thủ đô thứ nhất, thủ đô thứ hai nằm về hướng nào? {0} → {1}
+Bắc
+Nam
+Đông
+Tây
+{0}: thủ đô nào sau đây không thuộc châu lục này?
+{0} nằm ở những bán cầu nào?
+Bắc và Đông
+Bắc và Tây
+Nam và Đông
+Nam và Tây
+Đi đường bộ giữa hai quốc gia này phải qua ít nhất bao nhiêu biên giới? {0} – {1}
+{0}: địa điểm nào sau đây không ở quốc gia này?
+{0}: quốc gia nào sau đây dùng cùng loại tiền tệ?
+Diện tích nước lớn hơn chứa được nước nhỏ hơn bao nhiêu lần? {0} – {1}
+Quốc gia nào sau đây độc lập lâu nhất?
+Thành phố nào sau đây đông dân nhất?
+@12
+Thủ đô nào sau đây ở xa nhất về phía bắc?
+Khoảng cách đường chim bay giữa {0} và {1} là bao nhiêu?
+Quốc gia nào có tên này trong ngôn ngữ địa phương? {0}
+Chạm vào một quốc gia mà đường này đi qua: {0}
+Quốc gia nào giáp tất cả các nước này? {0}
+{0}: nước này không giáp quốc gia nào sau đây?
+Thủ đô nào gần {0} nhất?
+Chạm vào một quốc gia là thành viên {0}
+Quốc gia nào sau đây có nhiều múi giờ nhất?
+{0}: núi nào cao nhất?
+{0}: điểm nào cao nhất?
+{0}: món ăn tiêu biểu là gì?
+{0}: động vật biểu tượng là gì?
+{0}: môn thể thao quốc gia là gì?
+{0}: nhạc cụ tiêu biểu là gì?
+{0}: điệu múa tiêu biểu là gì?
+{0}: trước tiền tệ hiện nay, nước này dùng tiền gì?
+{0}: trước đây nước này tên là gì?
+{0}: ngày nay nước này tên là gì?
+{0}: nước này tách ra từ quốc gia nào?
+@13
+Quốc gia nào sau đây không còn tồn tại?
+Chạm vào một quốc gia giáp với {0}
+Liên minh châu Âu
+Mercosur
+OPEC
+Quốc gia nào sau đây giáp nhiều nước nhất?
+{0}: {1} có phải là ngôn ngữ chính thức không?
+{0}: có hai ngôn ngữ chính thức không?
+{0}: có hơn ba ngôn ngữ chính thức không?
+{0}: tôn giáo nào phổ biến nhất? (2010)
+Kitô giáo
+Hồi giáo
+Phật giáo
+Ấn Độ giáo
+Do Thái giáo
+Tín ngưỡng dân gian
+Không tôn giáo
+Có
+Không
+Liên minh châu Âu
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Liên đoàn Ả Rập
+Liên minh châu Phi
+Khối Thịnh vượng chung
+{0}: thể chế nhà nước là gì?
+Quân chủ lập hiến
+Quân chủ chuyên chế
+Cộng hòa tổng thống
+Cộng hòa bán tổng thống
+Cộng hòa nghị viện
+{0}: được thành lập năm nào?
+{0}: giành độc lập năm nào?
+{0}: tên miền internet là gì?
+{0}: giáp bao nhiêu quốc gia?
+{0}: mã ISO hai chữ cái là gì?
+{0}: ở châu lục nào?
+{0}: mã điện thoại là gì?
+@15
+{0}: có phải nước không giáp biển không?
+Quốc gia này thuộc tổ chức nào sau đây?
+Đây là sông nào?
+Đây là dãy núi nào?
+Đây là sa mạc nào?
+Đây là biển hay đại dương nào?
+Đây là hồ nào?
+Đây là dãy núi nào?
+Đây là bán đảo nào?
+Đây là vịnh nào?
+Đây là đảo Caribe nào?
+Đây là đảo Thái Bình Dương nào?
+Đây là đảo nào của Indonesia?
+Đây là đảo nào của Hy Lạp?
+{0}: tiền tệ là gì?
+{0}: ngôn ngữ nào là chính thức?
+{0} ở quốc gia nào?
+Lá cờ này của bang, tỉnh nào?
+Quốc gia nào giáp với {0}?
+Nơi nào đông dân hơn?
+@16
+Nơi nào có diện tích lớn hơn?
+Nơi nào có nhiều người hơn trên mỗi km²?
+Nơi nào ở xa hơn về phía bắc?
+Quốc gia nào đang được tô sáng?
+Đi từ {0} đến {1} qua các nước láng giềng
+Đường ngắn nhất đi qua {0} biên giới.
+Còn ít nhất {0}.
+Bạn đã đến nơi sau {0} bước!
+Hoàn tác
+Mã
+Nhập mã
+Mã không hợp lệ.
+Hiện FPS
+Quốc gia nào có hình dạng này?
+Trợ giúp
+Trợ giúp
+Chế độ luyện tập
+Câu đố chạm hoặc gõ tên trên bản đồ. Chọn câu đố và chế độ; trả lời đúng sẽ được điểm.
+Tính giờ
+Mở khóa khi bạn hoàn thành một câu đố. Bạn thắng nếu phá được thời gian tốt nhất của mình.
+@17
+Tính điểm
+Mỗi câu đúng được 10 điểm. Chế độ hiện biên giới có điểm thấp hơn.
+Ý nghĩa màu sắc
+Trắng: đúng ngay lần đầu. Vàng: đúng sau khi sai. Đỏ: không trả lời đúng.
+Câu đố bổ sung
+Láng giềng, nơi lớn nhất, gõ tên trên bản đồ, xếp theo dân số, lộ trình, thủ đô, cờ, núi lửa và nhiều nữa.
+Bản đồ
+Chụm hoặc mở hai ngón tay để thu phóng, kéo để di chuyển. Với bàn phím, dùng các phím mũi tên và Enter.
+Tiến độ và kỷ lục
+Được lưu trên thiết bị này. Bạn có thể xóa dữ liệu trong phần Cài đặt.
+Ngôn ngữ
+Chọn ngôn ngữ của ứng dụng trong phần Cài đặt.
+Nguồn
+Nguồn dữ liệu và giấy phép nằm ở màn hình Giới thiệu, trong phần Cài đặt.
+Tìm câu đố
+Tìm địa điểm
+Loại câu đố
+Địa điểm
+Cách trả lời
+Hãy chọn quốc gia.
+@18
+{0} câu đố
+Bản đồ
+Thủ đô → quốc gia
+Quốc gia → thủ đô
+Cờ → quốc gia
+Quốc gia → cờ
+Hình dạng quốc gia
+Quốc gia
+Bang, tỉnh
+Thành phố
+Không có thành phố trong nguồn: {0} (không có trong câu đố này).
+Các lãnh thổ xa xôi, như Guyane thuộc Pháp, không có trong chế độ này.
+Tất cả thành phố ({0})
+Vùng nhỏ
+{0} thành phố
+{0} thành phố lớn nhất
+Chưa có tiến độ
+thời gian tốt nhất
+Nguồn: US Census Bureau (phạm vi công cộng). Địa điểm lấy từ Gazetteer và ước tính dân số năm {0}. Các địa điểm thêm vào cho đủ 50 lấy từ GeoNames (CC BY 4.0).
+Thủ đô và cờ
+@19
+Chế độ luyện tập
+Chế độ làm chủ
+Quốc gia
+Bang, tỉnh
+Bản đồ
+Cờ
+Bắc Mỹ và Trung Mỹ
+Nam Mỹ
+Caribe
+Châu Âu
+Châu Á
+Châu Đại Dương
+Châu Phi
+Thủ đô
+Hiệu ứng âm thanh
+Đã hoàn thành ngày này
+Tháng trước
+Tháng sau
+Độ khó
+không có thủ đô
+@20
+Tiền tệ
+Chế độ học
+Tùy chọn
+Giao diện
+tự động
+sáng
+tối
+Màu cho người mù màu
+Bản đồ chân thực
+Chế độ phức tạp (bang, tỉnh, đảo, lãnh thổ và các câu đố khác)
+Kính lúp: phóng to các nước nhỏ
+Trò chơi
+Hiển thị
+Dữ liệu
+Giới thiệu
+Cỡ chữ
+Bình thường
+Lớn
+Nền tối cho bản đồ
+Đặt lại tiến độ của một câu đố
+@21
+Chỉ xóa kỷ lục và thống kê của câu đố đó. Không thể hoàn tác.
+Đặt lại kỷ lục và thống kê của “{0}”? Không thể hoàn tác.
+Đã đặt lại tiến độ của “{0}”.
+Rung khi trả lời sai
+Giảm hiệu ứng chuyển động
+Độ tương phản cao
+Màu đất liền trên bản đồ
+Mặc định
+Be
+Xám
+Tải thống kê về
+Phông chữ cho người khó đọc
+Sông và hồ trên bản đồ
+Mỗi quốc gia một sắc độ riêng
+Ngôn ngữ
+Thống kê
+Chưa có lượt chơi nào.
+{0} lượt chơi
+Lượt chơi
+Độ chính xác trung bình
+@22
+Câu đố của bạn
+độ chính xác
+Màn hình
+Âm thanh
+Tóm tắt
+Xem toàn bộ danh sách
+Câu đố đã hoàn thành
+Thời gian chơi
+Lượt chơi hoàn hảo
+Số ngày liên tiếp làm thử thách hằng ngày
+Hoàn thành
+{0} trên {1}
+Các thành phố lớn nhất thế giới
+Dân số của thành phố và vùng đô thị xung quanh năm 2025. Nguồn: Liên Hợp Quốc (World Urbanization Prospects 2025).
+Yêu thích
+Thêm vào yêu thích
+Chạm vào trái tim ở đầu câu đố để lưu câu đố tại đây.
+Thành tích
+Hoàn hảo!
+Chơi rất hay!
+@23
+Suýt nữa thì được!
+Mỗi lượt chơi giúp bạn nhớ lâu hơn.
+đã xong
+Quốc gia của ngày
+Mới chơi gần đây
+Cấp độ của bạn
+Cấp độ mới
+Cấp độ tiếp theo
+Đồng
+Bạc
+Vàng
+Bạch kim
+Kim cương
+Bậc thầy
+Mỗi câu đố hoàn thành được 1 điểm. Hoàn thành không sai, hoặc gõ đủ mọi tên, được thêm 2 điểm.
+Lượt chơi đầu tiên
+Lượt chơi hoàn hảo
+Chính xác 90%
+Dưới 1 phút
+Đã làm thử thách hằng ngày
+@24
+Nhà thám hiểm
+Nhà sưu tầm
+Cú ăn ba
+Người chạy nước rút
+Người gõ phím
+Người chạy marathon
+Chuỗi hằng ngày
+Chơi một câu đố
+Trả lời đúng tất cả ngay lần đầu trong một câu đố
+Hoàn thành một câu đố với 90% câu đúng ngay lần đầu
+Hoàn thành một câu đố trong chưa đầy 1 phút
+Làm thử thách hằng ngày
+Chơi 3 câu đố khác nhau
+Hoàn thành 5 câu đố khác nhau
+Đạt 3 lượt chơi hoàn hảo
+Hoàn thành một câu đố trong chưa đầy 30 giây
+Hoàn thành một câu đố ở chế độ gõ
+Chơi 50 lượt
+Làm thử thách hằng ngày 7 ngày liên tiếp
+Bắt đầu
+@25
+Tìm các quốc gia trên bản đồ theo nhịp của bạn
+Học bằng thẻ và bản đồ
+Mỗi ngày một thử thách mới
+Tìm kiếm
+Cài đặt
+Cài đặt
+Thử thách hằng ngày
+Thử thách ngày {0}
+Tiếp tục thử thách
+Câu đúng
+Đúng, nhưng không phải lần đầu: không được điểm.
+Vùng {0}
+Phóng to
+Thu nhỏ
+Luyện các câu sai
+Tạm dừng
+Trở lại câu đố
+Thoát câu đố
+Tiến độ của bạn sẽ bị mất.
+Tính giờ
+@26
+Điểm
+Bạn thắng: đã hoàn thành trong thời gian kỷ lục.
+Bạn thua: đã hết thời gian kỷ lục.
+Có phiên bản mới: chạm để cập nhật
+Đang tải phiên bản mới: hãy để ứng dụng mở
+Giới thiệu
+Xuất tiến độ
+Nhập tiến độ
+Thay tiến độ trên thiết bị này bằng tiến độ trong tệp?
+Tệp này không phải bản sao lưu tiến độ của PeTerra.
+{0} ngày liên tiếp
+giấy phép đang được xác nhận
+bản đồ
+thành phố
+thành phố và bang của Hoa Kỳ
+quốc gia và tiền tệ
+tiểu vùng
+tên gọi
+cờ
+phông chữ
+@27
+phạm vi công cộng
+Dân số
+Diện tích
+Ngôn ngữ
+Láng giềng
+Điểm cao nhất: {0} ({1} m).
+Bắt đầu thử thách
+Hôm nay bạn đã làm rồi: {0} trên {1}.
+Chia sẻ
+Đã sao chép kết quả vào bộ nhớ tạm.
+Không chia sẻ được trong trình duyệt này.
+PeTerra · {0} ({1}): {2} trên {3} trong {4}
+PeTerra · thử thách {0}: đúng {1} trên {2}
+Quốc gia nào có thủ đô là {0}?
+{0}: thủ đô là gì?
+Lá cờ này của quốc gia nào?
+{0}: lá cờ nào là đúng?
+Có biên giới
+Không có biên giới
+Không gợi ý
+@28
+Thủ đô → quốc gia
+Quốc gia → thủ đô
+Cờ → quốc gia
+Quốc gia → cờ
+Hỗn hợp
+Hình dạng quốc gia
+Tiếp theo
+Đúng!
+Sai.
+Đáp án: {0}
+Bạn trả lời đúng {0} trên {1}.
+Lượt mới
+Cờ
+Bản đồ tương tác
+Đặt lại mức thu phóng
+Tiến độ
+Lỗi
+Thời gian
+Đã tìm thấy
+Kết thúc trò chơi
+@29
+Những mục trả lời sai:
+Chơi lại
+Bỏ cuộc
+Gửi
+Đã gõ
+Còn thiếu
+Tên
+Gõ tên
+Tên này không có trong câu đố. Hãy kiểm tra lại cách viết.
+Bạn đã gõ tên này rồi.
+Hãy nhập tên.
+Trò chơi đã kết thúc.
+Chế độ học
+Hồ sơ quốc gia
+Gợi ý và mẹo ghi nhớ
+Thông tin
+Thử thách nhanh
+Nội dung chưa được bổ sung.
+Ôn tập hằng ngày
+Hôm nay không có gì để ôn.
+@30
+Các quốc gia, thủ đô và thành phố bạn trả lời trong câu đố sẽ trở lại đây để ôn tập sau 1 đến 30 ngày.
+Có {0} mục cần ôn.
+{0}: ở bang, tỉnh nào?
+Dấu cho nước nhỏ
+Nhỏ
+Vừa
+Lớn
+Đ
+T
+Quan điểm của bản đồ
+LHQ
+Bên đang kiểm soát
+Quốc gia của ngôn ngữ
+Bản đồ trống, không có tên
+Hiện cả tên quốc gia bằng ngôn ngữ của nước đó
+Vị trí của tôi
+Không xác định được vị trí của bạn.
+mới
+đang học
+đã thành thạo
+@fim
+xanh lá
+xanh dương
+Đỏ:
+Cam:
+bang, tỉnh, vùng, quận, tỉnh, hạt, tỉnh, tỉnh, giáo xứ, đô thị tự trị, bang, phân khu, tiểu vương quốc, tỉnh, đảo san hô vòng
