@@ -1,3 +1,4 @@
+import { IconeInicio } from './IconesInicio'
 import { useState, type FormEvent } from 'react'
 import { TEXTOS } from '../textos'
 import { CabecalhoTela } from './Cabecalho'
@@ -53,7 +54,7 @@ export function Codigos({ onVoltar, onFps }: { onVoltar: () => void; onFps: () =
   }
   return (
     <section className="codigos">
-      <CabecalhoTela titulo={TEXTOS.codigos} icone="🔑" onVoltar={onVoltar} />
+      <CabecalhoTela titulo={TEXTOS.codigos} icone={<IconeInicio nome="cadeado" />} onVoltar={onVoltar} />
       <form className="digitar-form" onSubmit={enviar}>
         <input type="text" value={texto} onChange={(e) => setTexto(e.target.value)} aria-label={TEXTOS.campoCodigo} placeholder={TEXTOS.campoCodigo} autoComplete="off" />
         <button type="submit">{TEXTOS.enviar}</button>

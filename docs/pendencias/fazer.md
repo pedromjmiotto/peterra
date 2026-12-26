@@ -2,6 +2,7 @@
 
 **Pequeno, pode entrar num ciclo**
 - Abrir o mundo ainda prende a tela por uns 100 ms (4x mais lento): criar as formas (45 ms) e medi-las (35 ms). Medir com `abertura.mjs`.
+- Preparo dos mapas nos menus: a conta de cada mapa ainda segura a tela por uns 45 a 60 ms de uma vez (4x mais lento, rodada 531; eram até 94). Uns 18 são `larguraDoQuiz`, que mede a área de cada parte; guardar a área na escala padrão, junto das caixas de `medidorDoCentro`, tiraria isso. Não use `geoArea` no lugar: a projeção (Patterson) não mantém as áreas.
 - Modo domínio e Estados: abrir a lista de um continente ainda para de 33 a 78 ms (4x mais lento, rodada 523; eram 146 a 210).
 - Modo estudo: abrir uma região ainda para de 26 a 48 ms (4x mais lento, rodada 506; eram 50 a 75). Na América Central, o que sobra vem nos quadros em que os cartões entram; a causa não foi medida.
 - Mais quizzes: os 83 abertos na rodada 523 (4x mais lento) param no máximo 64 ms; os piores são os trópicos, o Equador e a OPEP (51 a 64).

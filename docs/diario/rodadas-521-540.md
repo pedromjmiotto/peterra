@@ -105,3 +105,19 @@ Os dois primeiros itens e a publicação foram pedidos pelo usuário em 2026-12-
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/tipos.ts`, `src/extras/rodadas.test.ts`, `src/i18n/*.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`; 40 rodadas de cada quiz conferidas contra as fontes; telas sem texto cortado em 8 idiomas (320 e 360 px) e fotos em português. As traduções não foram revisadas por falantes. Não testado num celular de verdade.
 - **Commit:** "Versão 0.124.0: seis quizzes novos".
+
+### Rodada 531 — O primeiro toque do app responde melhor
+
+Medidas 4x mais lentas, como num celular fraco; o ideal é 16 ms.
+
+- **"Modo treino":** a pior parada caiu de cerca de 40 para 28 ms (média de 8 aberturas). O carregamento de "Mais quizzes", que acontecia logo depois do toque, passou de um bloco de 52 ms para 18.
+- **Lista "Mais quizzes":** de 28 para 18 ms. Os grupos entram um por quadro, em vez de 95 botões de uma vez.
+- **Preparo dos mapas nos menus:** medir os países e calcular o mapa rodavam juntos e seguravam o dedo por até 94 ms; separados, até 60.
+- **Mapas:** tocando rápido, abrem no mesmo tempo ou um pouco antes.
+- **Códigos:** o emoji de chave virou um cadeado do próprio jogo; o emoji fazia o navegador procurar outra fonte.
+- **Fontes:** nas telas olhadas, em português e mais oito idiomas, nenhum texto usa fonte de fora do jogo.
+- **Tentado e desfeito:** pular o desenho dos botões fora da tela (sem ganho).
+- **Robôs novos:** `tarefas.mjs` e `fontes.mjs`.
+- **Arquivos:** `src/App.tsx`, `src/components/GeoMap.tsx`, `src/components/Codigos.tsx`, `src/extras/Extras.tsx`, `ferramentas/tarefas.mjs`, `ferramentas/fontes.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; medidas antes e depois, alternadas; fotos em 360 px. Não testado num celular de verdade.
+- **Commit:** "O primeiro toque do app responde melhor".

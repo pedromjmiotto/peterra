@@ -57,7 +57,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Estados Unidos e ilhas em quadro (rodada 516):** `medidorDosEua` mede cada parte uma vez, nas folgas; a caixa das ilhas em quadro fica guardada.
 - **Ainda lento:** a primeira abertura depois de ligar o navegador (até 91 ms).
 
-- **Símbolo fora da fonte do jogo para a tela (rodada 517):** o "⟲" do mapa custava uns 20 ms na primeira abertura, porque o navegador procurava outra fonte no aparelho. Símbolo novo: use um desenho de `IconesInicio.tsx`. Ainda há um: 🔑, em Códigos.
+- **Símbolo fora da fonte do jogo para a tela (rodada 517):** o "⟲" do mapa custava uns 20 ms na primeira abertura, porque o navegador procurava outra fonte no aparelho. Símbolo novo: use um desenho de `IconesInicio.tsx`. `fontes.mjs` acha os que faltam; na rodada 531, nenhum nas telas olhadas.
 - **Testado e sem ganho (rodada 517):** desenhar 300 formas escondidas antes, para aquecer o navegador (cerca de 10%).
 
 - **Quadro isolado de 42 a 54 ms ao mexer no mapa (rodada 519):** é a limpeza de memória do navegador, sem código do jogo no quadro; a memória cai na mesma hora (71 para 47 MB). Diminui se os contornos ocuparem menos memória (ver "Limpeza de memória" em `docs/pendencias/fazer.md`).
@@ -65,5 +65,9 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Contornos da placa de vídeo em fatias (rodada 522):** `criarMapaGl` calculava o `dLeve` de todas as peças de uma vez antes de mandar ao trabalhador, uns 50 ms (4x mais lento) no país que ainda não tinha aberto. Agora são fatias de 6 ms, em `juntar`. O destaque do mini-mapa também saiu da montagem.
 
 - **Medir abertura sem atrapalhar (rodada 523):** um laço de `requestAnimationFrame` ligado entre os toques acaba com as folgas, e o app não se adianta. Ligue-o só durante a medida (`primeiro-toque.mjs`). Tela com mapa montada direto precisa de `ComMapaPronto`: quem toca rápido chega antes de o adiantamento terminar.
+
+- **Primeiro toque do app (rodada 531):** "Mais quizzes" carrega quando a pessoa entra em "Modo treino", e tudo rodava num bloco só de uns 50 ms (4x mais lento). Agora os dados pesados vêm antes, um arquivo por vez (`trazerExtras`, em `App.tsx`). Dado grande novo de "Mais quizzes" entra nessa lista.
+- **Testado e sem ganho (rodada 531):** `content-visibility: auto` nos botões de "Mais quizzes" e da Busca.
+- **Para achar a causa de uma parada:** `tarefas.mjs` mostra cada tarefa longa depois do toque e do que ela é feita.
 
 - **Preparo com o mapa aberto (rodada 526):** use `fatiaDaFolga` de `folga.ts` dentro do `requestIdleCallback`; a folga chega a 50 ms e segura o dedo. No preparo feito nos menus (`comTelaParada`), não: fatiado, ele não termina a tempo e o mapa abre mais tarde.

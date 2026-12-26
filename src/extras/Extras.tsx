@@ -1,3 +1,4 @@
+import { AosPoucos } from '../components/AosPoucos'
 import { Reacao } from '../components/Reacao'
 import { marcas } from '../components/Marca'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
@@ -1375,7 +1376,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
         <input type="search" maxLength={60} value={busca} placeholder={TEXTOS.rotuloBusca} aria-label={TEXTOS.rotuloBusca} onChange={(ev) => setBusca(ev.target.value)} />
       </div>
       {busca.trim() && <p role="status">{TEXTOS.busca.resultados(grupos.reduce((n, { lista }) => n + lista.length, 0))}</p>}
-      {grupos.map(({ g, lista }) => (
+      <AosPoucos porVez={1}>{grupos.map(({ g, lista }) => (
         <div key={g}>
           <h3 className="grupo-titulo">{TEXTOS.extras.grupos[g]}</h3>
           <div className="lista-botoes lista-quizzes">
@@ -1387,7 +1388,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
             ))}
           </div>
         </div>
-      ))}
+      ))}</AosPoucos>
     </section>
   )
 }

@@ -19,8 +19,18 @@ import type { Tela as TelaDominio } from './dominio/DominioAmerica'
 const DominioAmerica = telaAdiada(() => import('./dominio/DominioAmerica').then((m) => m.DominioAmerica))
 const MaioresCidades = telaAdiada(() => import('./maiores/MaioresCidades').then((m) => m.MaioresCidades))
 const Perguntas = telaAdiada(() => import('./perguntas/Perguntas').then((m) => m.Perguntas))
-const Extras = telaAdiada(() => import('./extras/Extras').then((m) => m.Extras))
-const BandeirasEstados = telaAdiada(() => import('./extras/Extras').then((m) => m.BandeirasEstados))
+// Os dados que mais demoram vêm antes, um arquivo por vez: tudo junto parava a tela por 40 ms num celular fraco.
+const trazerExtras = async () => {
+  await import('./data/lugares.json')
+  await import('./data/fisica.json')
+  await import('./data/rios.json')
+  await import('./data/nomesVias.json')
+  await import('./data/nomesLugares.json')
+  await import('./data/centrosLugares.json')
+  return import('./extras/Extras')
+}
+const Extras = telaAdiada(() => trazerExtras().then((m) => m.Extras))
+const BandeirasEstados = telaAdiada(() => trazerExtras().then((m) => m.BandeirasEstados))
 const Estudo = telaAdiada(() => import('./estudo/Estudo').then((m) => m.Estudo))
 const Diario = telaAdiada(() => import('./diario/Diario').then((m) => m.Diario))
 const Sobre = telaAdiada(() => import('./components/Sobre').then((m) => m.Sobre))
@@ -464,7 +474,7 @@ function Jogo() {
     if (familia === 'extra') return setTela({ tipo: 'extras', direto: qual as TipoExtra, pai })
     if (familia === 'perg') return setTela({ tipo: qual as 'bandeiras' | 'capitais', grupo: Number(lugar), pai })
     // O pacote de bandeiras do país vem antes de abrir, como na lista.
-    if (familia === 'bandeiras') return void import('./extras/Extras').then((m) => m.trazerBandeiras(qual)).then(() => setTela({ tipo: 'bandeirasEstados', pais: qual, pai }), () => setErro(true))
+    if (familia === 'bandeiras') return void trazerExtras().then((m) => m.trazerBandeiras(qual)).then(() => setTela({ tipo: 'bandeirasEstados', pais: qual, pai }), () => setErro(true))
     if (familia !== 'dom') return setTela({ tipo: 'modo', quizId: id, pai })
     const cidades = qual === 'am' || qual === 'eua'
     const pais = qual === 'eua' ? 'US' : cidades ? paisDaCidade(lugar)! : lugar

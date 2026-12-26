@@ -344,8 +344,10 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
   let medidas: (() => unknown)[] | undefined
   let cancelar = quando(function medir(prazo) {
     medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : enquadramento === 'pais' ? medidasDoPaisAdiantadas(features, contorno, fundoLeve(features.length ? features : contorno, contexto), centro, pontos) : medidasDosEuaAdiantadas([...features, ...contorno, ...contexto])
+    // Terminou de medir: a conta do mapa fica para a folga seguinte. Juntas, seguravam o dedo por até 90 ms num celular fraco.
+    const haviaMedida = medidas.length > 0
     while (medidas.length && prazo.timeRemaining() > FOLGA_PARADA) medidas.pop()!()
-    if (medidas.length) {
+    if (haviaMedida) {
       cancelar = quando(medir)
       return
     }

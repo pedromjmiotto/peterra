@@ -80,3 +80,6 @@ Mapa do Modo estudo: o caminho precisa da sub-região, `["Modo estudo","Europa",
 - `album.mjs Europa/Portugal`: as cidades de cada estado de um país (só os países que o robô desbloqueia: US, IN, CA, GR, VU, ID, PT, ES, MH, CN, NL). `arrastar.mjs`: quiz de estados com o mapa arrastado até a borda.
 
 Cada página abre sem a partida guardada. Para testar a volta ao quiz depois de recarregar, faça antes `sessionStorage.partida = 1`.
+
+- `tarefas.mjs` (rodada 531): as tarefas longas depois do último toque de um caminho, e o que cada uma fez.
+- `fontes.mjs` (rodada 531): textos desenhados com fonte do aparelho em vez da do jogo. `TESTE=1` confere o próprio robô.
