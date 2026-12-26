@@ -1,0 +1,636 @@
+@1
+Memuatkan data…
+Data peta tidak dapat dimuatkan.
+Kemajuan tidak dapat disimpan pada peranti ini. Kosongkan ruang atau eksport kemajuan dalam tetapan.
+Cuba lagi
+Haiwan kebangsaan
+Hidangan tradisional
+Pilih mod
+Main
+Sentuh
+Taip
+Kembali
+Selamat datang ke PeTerra!
+Pelajari peta dunia sambil bermain.
+Sentuh negara ini: {0}
+Apa yang ada di sini
+Teruskan
+Langkau
+Siapa nama anda?
+Nama disimpan bersama rekod pada peranti ini.
+Simpan
+@2
+Taip nama.
+Nama ini sudah wujud.
+Pengguna
+sedang bermain
+Had 5 pengguna telah dicapai.
+Tambah pengguna
+10 keputusan terbaik
+Sentuh
+Taip
+Lawan masa
+Semua
+Belum ada keputusan dalam mod ini.
+Tanpa nama
+Pemain
+Rekod
+Negara Eropah
+Negara Amerika
+Negeri Amerika Syarikat
+Pilih subrantau atau seluruh benua
+Seluruh dunia
+@3
+seluruh benua
+Seluruh dunia
+Amerika
+Eropah
+Afrika
+Asia
+Oceania
+Antartika
+Amerika Selatan
+Amerika Tengah (termasuk Caribbean)
+Amerika Utara
+Eropah Barat
+Eropah Timur
+Afrika (dari tengah ke utara)
+Afrika (dari tengah ke selatan)
+Asia Tengah
+Asia Timur
+Asia Selatan
+Asia Tenggara
+Asia Barat
+@4
+Penguasaan Amerika Syarikat
+Penguasaan Amerika
+Penguasaan Eropah
+Penguasaan Afrika
+Penguasaan Asia
+Penguasaan Oceania
+Pilih negara. Warna menunjukkan tahap penguasaan: kelabu belum bermula, kuning sebahagian, hijau lengkap.
+Ibu kota: {0}
+Kuiz: {0}
+Kuiz bandar
+Jawab dengan betul sekurang-kurangnya 80% kuiz negara ini ({0}) untuk membuka bandar. Hanya kuiz ini dikira, bukan kuiz ibu kota.
+{0} jawapan betul lagi.
+Berkunci: {0}. Jawab dengan betul sekurang-kurangnya 80% kuiz wilayah untuk membuka bandar.
+Belum ada negara di benua ini yang bandarnya terbuka. Jawab dengan betul sekurang-kurangnya 80% kuiz wilayah untuk membukanya.
+Hidupkan mod lengkap dalam tetapan untuk bermain kuiz ini.
+Hidupkan sekarang
+Faham
+Pergi ke kuiz wilayah
+Kuiz kumpulan hanya untuk latihan. Untuk membuka bandar, main kuiz dengan semua wilayah.
+Terbuka pada 80% wilayah · tinggal {0}
+@5
+Bandar
+Teruskan: {0}
+Hanya yang belum selesai
+Tetapkan semula kemajuan negara ini
+Semua data kuiz negara ini akan dipadamkan selama-lamanya: {0}.
+Kumpulan {0}
+Main mengikut kumpulan
+Adakah anda pasti mahu memadamkan data anda?
+Padam
+Batal
+Data bandar: GeoNames (CC BY 4.0).
+Sebahagian bandar: © penyumbang OpenStreetMap (ODbL).
+Kuiz lain
+Peta dan sempadan
+Geografi fizikal
+Ibu kota, bendera dan wilayah
+Negara dan pemerintahan
+Budaya dan fakta menarik
+Sejarah
+Jiran bersama
+@6
+Keluasan yang serupa
+Penduduk yang serupa
+Negara dengan titik tertinggi
+Arah antara ibu kota
+Ibu kota yang tidak sepadan
+Hemisfera ibu kota
+Sempadan di sepanjang jalan
+Tempat yang tidak sepadan
+Mata wang yang sama
+Berapa kali muat
+Paling lama merdeka
+Negara bagi bandar
+Negara bagi wilayah
+Bandar dengan penduduk terbanyak
+Ibu kota paling utara
+Jarak antara ibu kota
+Nama dalam bahasa tempatan
+Khatulistiwa
+Garisan Sartan
+Garisan Jadi
+@7
+Meridian Greenwich
+Negara berdasarkan jiran
+Bukan jiran
+Ibu kota terdekat
+Jiran
+Mana lebih besar
+Namakan pada peta
+Laluan antara negara
+Susun mengikut penduduk
+Susun mengikut keluasan
+Sungai
+Banjaran gunung utama
+Gurun
+Lautan dan laut
+Mata wang
+Bahasa
+Mercu tanda
+Tasik
+Banjaran gunung
+Semenanjung
+@8
+Teluk
+Pulau Caribbean
+Pulau Pasifik
+Pulau Indonesia
+Pulau Yunani
+Gunung berapi
+Gunung berapi aktif (letusan pada 2025 atau 2026)
+Bentuk pemerintahan
+Tahun negara ditubuhkan
+Tahun negara merdeka
+Domain internet
+Kod panggilan
+Kod ISO negara
+Berapa jiran
+Mana lebih luas
+Kepadatan penduduk
+Mana lebih ke utara
+Benua bagi negara
+Organisasi setiap negara
+Ahli Kesatuan Eropah
+@9
+Ahli Mercosur
+Ahli OPEC
+Negara tanpa laut
+Agama utama
+Negara dengan jiran terbanyak
+Negara dengan dua bahasa rasmi
+Negara dengan lebih tiga bahasa rasmi
+Bahasa Portugis sebagai bahasa rasmi
+Bahasa Perancis sebagai bahasa rasmi
+Bahasa Arab sebagai bahasa rasmi
+Bahasa Sepanyol sebagai bahasa rasmi
+Negara dengan zon waktu terbanyak
+Gunung tertinggi setiap negara
+Titik tertinggi setiap benua
+Terusan
+Hidangan tradisional setiap negara
+Kereta api terkenal
+Selat terkenal
+Sukan kebangsaan setiap negara
+Alat muzik tradisional setiap negara
+@10
+Tarian tradisional setiap negara
+Mata wang lama setiap negara
+Nama lama negara
+Negara yang bertukar nama
+Negara yang lahir daripada negara lain
+Negara yang tidak wujud lagi
+Tempat terkenal setiap negara
+Warisan Dunia setiap negara
+Haiwan kebangsaan setiap negara
+Negara yang bersempadan dengan Brazil
+Negara yang bersempadan dengan China
+Negara yang bersempadan dengan Rusia
+Negara yang bersempadan dengan India
+Negara yang bersempadan dengan Jerman
+Sentuh negara daripada penduduk terbanyak hingga paling sedikit.
+Sentuh negara daripada yang paling luas hingga paling kecil.
+Susunan betul!
+Belum lagi: ini bukan yang seterusnya.
+Di negara manakah gunung berapi {0}?
+Negara manakah yang bersempadan dengan kedua-duanya? {0} – {1}
+@11
+{0}: negara manakah yang paling serupa keluasannya?
+{0}: negara manakah yang paling serupa bilangan penduduknya?
+Negara manakah yang mempunyai titik tertinggi?
+Dari ibu kota pertama, di arah manakah ibu kota kedua? {0} → {1}
+Utara
+Selatan
+Timur
+Barat
+{0}: ibu kota manakah yang bukan di benua ini?
+Di hemisfera manakah bandar ini? {0}
+Utara dan timur
+Utara dan barat
+Selatan dan timur
+Selatan dan barat
+Sekurang-kurangnya berapa sempadan perlu dilintasi melalui darat antara dua negara ini? {0} – {1}
+{0}: tempat manakah yang bukan di negara ini?
+{0}: negara manakah yang menggunakan mata wang yang sama?
+Berapa kali negara yang lebih kecil muat dalam keluasan negara yang lebih besar? {0} – {1}
+Negara manakah yang paling lama merdeka?
+Bandar manakah yang mempunyai penduduk terbanyak?
+@12
+Ibu kota manakah yang paling utara?
+Berapakah jarak lurus? {0} – {1}
+Negara manakah yang bernama begini dalam bahasa tempatan? {0}
+Sentuh negara yang dilalui garisan ini: {0}
+Negara manakah yang bersempadan dengan semua ini? {0}
+{0}: negara manakah yang tidak bersempadan dengannya?
+Ibu kota manakah yang paling dekat dengan ini? {0}
+Sentuh negara ahli {0}
+Negara manakah yang mempunyai zon waktu terbanyak?
+{0}: apakah gunung tertingginya?
+{0}: apakah titik tertingginya?
+{0}: apakah hidangan tradisionalnya?
+{0}: apakah haiwan kebangsaannya?
+{0}: apakah sukan kebangsaannya?
+{0}: apakah alat muzik tradisionalnya?
+{0}: apakah tarian tradisionalnya?
+{0}: apakah mata wangnya sebelum yang sekarang?
+{0}: apakah nama negara ini dahulu?
+{0}: apakah nama negara ini sekarang?
+{0}: daripada negara manakah ia lahir?
+@13
+Negara manakah yang tidak wujud lagi?
+Sentuh negara yang bersempadan dengan {0}
+Kesatuan Eropah
+Mercosur
+OPEC
+Negara manakah yang bersempadan dengan paling banyak negara?
+{0}: adakah ini bahasa rasminya? {1}
+{0}: adakah bahasa rasminya dua?
+{0}: adakah bahasa rasminya lebih daripada tiga?
+{0}: apakah agama utamanya? (2010)
+Kristian
+Islam
+Buddha
+Hindu
+Yahudi
+Agama rakyat
+Tiada agama
+Ya
+Tidak
+Kesatuan Eropah
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Liga Arab
+Kesatuan Afrika
+Komanwel
+{0}: apakah bentuk pemerintahannya?
+Raja berperlembagaan
+Raja mutlak
+Republik berpresiden
+Republik separa presiden
+Republik berparlimen
+{0}: pada tahun berapakah negara ini ditubuhkan?
+{0}: pada tahun berapakah negara ini merdeka?
+{0}: apakah domain internetnya?
+{0}: dengan berapa negarakah ia bersempadan?
+{0}: apakah kod ISO dua hurufnya?
+{0}: di benua manakah negara ini?
+{0}: apakah kod panggilannya?
+@15
+{0}: adakah negara ini tanpa laut?
+Organisasi manakah yang disertai negara ini?
+Sungai apakah ini?
+Banjaran gunung apakah ini?
+Gurun apakah ini?
+Laut atau lautan apakah ini?
+Tasik apakah ini?
+Banjaran gunung apakah ini?
+Semenanjung apakah ini?
+Teluk apakah ini?
+Pulau Caribbean apakah ini?
+Pulau Pasifik apakah ini?
+Pulau Indonesia apakah ini?
+Pulau Yunani apakah ini?
+{0}: apakah mata wangnya?
+{0}: bahasa manakah yang rasmi?
+Di negara manakah {0}?
+Wilayah manakah yang mempunyai bendera ini?
+Negara manakah yang bersempadan dengan {0}?
+Mana lebih ramai penduduk?
+@16
+Mana lebih luas?
+Mana lebih ramai penduduk bagi setiap km²?
+Mana lebih ke utara?
+Negara manakah yang diserlahkan?
+Pergi dari negara pertama ke negara kedua melalui jirannya: {0} → {1}
+Sempadan pada laluan terpendek: {0}.
+Tinggal sekurang-kurangnya {0}.
+Sampai! Langkah: {0}
+Buat asal
+Kod
+Taip kod
+Kod tidak dikenali.
+Tunjukkan FPS
+Negara manakah yang berbentuk begini?
+Bantuan
+Bantuan
+Latihan
+Kuiz dengan menyentuh atau menaip pada peta. Pilih kuiz dan mod; jawapan betul memberi mata.
+Lawan masa
+Terbuka selepas anda menamatkan kuiz. Anda menang jika memperbaiki masa terbaik sendiri.
+@17
+Mata
+Setiap jawapan betul bernilai 10 mata. Mod dengan sempadan mengurangkan nilai itu.
+Maksud warna
+Putih: betul pada cubaan pertama. Kuning: betul selepas tersilap. Merah: tiada jawapan betul.
+Kuiz tambahan
+Jiran, terbesar, namakan pada peta, susun mengikut penduduk, laluan, ibu kota, bendera, gunung berapi dan lain-lain.
+Peta
+Zum dengan dua jari dan seret untuk bergerak. Pada papan kekunci, gunakan anak panah dan Enter.
+Kemajuan dan rekod
+Disimpan pada peranti ini. Anda boleh memadamkan data dalam Tetapan.
+Bahasa
+Pilih bahasa aplikasi dalam Tetapan.
+Sumber
+Sumber data dan lesen ada pada skrin Perihal dalam Tetapan.
+Cari kuiz
+Cari tempat
+Jenis kuiz
+Tempat
+Cara menjawab
+Pilih negara.
+@18
+{0} kuiz
+Peta
+Ibu kota → negara
+Negara → ibu kota
+Bendera → negara
+Negara → bendera
+Bentuk negara
+Negara
+Wilayah
+Bandar
+Tiada bandar dalam sumber: {0} (tidak termasuk dalam kuiz ini).
+Wilayah jauh, seperti Guyana Perancis, tidak termasuk dalam mod ini.
+Semua bandar ({0})
+Wilayah kecil
+Bandar: {0}
+Bandar terbesar: {0}
+Tiada kemajuan
+masa terbaik
+Sumber: US Census Bureau (domain awam). Tempat daripada Gazetteer dan anggaran penduduk tahun {0}. Tempat yang ditambah untuk mencukupkan 50 datang daripada GeoNames (CC BY 4.0).
+Ibu kota dan bendera
+@19
+Latihan
+Penguasaan
+Negara
+Wilayah
+Peta
+Bendera
+Amerika Utara dan Tengah
+Amerika Selatan
+Caribbean
+Eropah
+Asia
+Oceania
+Afrika
+Ibu kota
+Kesan bunyi
+Hari selesai
+Bulan sebelumnya
+Bulan seterusnya
+Kesukaran
+tiada ibu kota
+@20
+Mata wang
+Belajar
+Pilihan
+Tema
+automatik
+cerah
+gelap
+Warna untuk buta warna
+Peta realistik
+Mod lengkap (wilayah, pulau, jajahan dan kuiz lain)
+Kanta pembesar: besarkan negara kecil
+Permainan
+Paparan
+Data
+Perihal
+Saiz teks
+Biasa
+Besar
+Latar belakang peta gelap
+Tetapkan semula kemajuan satu kuiz
+@21
+Memadamkan rekod dan statistik kuiz ini sahaja. Tindakan ini tidak boleh dibuat asal.
+Tetapkan semula rekod dan statistik “{0}”? Tindakan ini tidak boleh dibuat asal.
+Kemajuan “{0}” telah ditetapkan semula.
+Bergetar apabila salah
+Kurangkan animasi
+Kontras tinggi
+Warna daratan pada peta
+Lalai
+Kuning air
+Kelabu
+Muat turun statistik
+Fon untuk disleksia
+Sungai dan tasik pada peta
+Rona berbeza bagi setiap negara
+Bahasa
+Statistik
+Belum ada permainan.
+{0} permainan
+Permainan
+Purata ketepatan
+@22
+Kuiz anda
+ketepatan
+Skrin
+Bunyi
+Ringkasan
+Lihat senarai penuh
+Kuiz selesai
+Masa bermain
+Permainan sempurna
+Hari berturut-turut cabaran harian
+Selesaikan
+{0} daripada {1}
+Bandar terbesar di dunia
+Penduduk bandar dan kawasan bandar di sekelilingnya pada 2025. Sumber: Pertubuhan Bangsa-Bangsa Bersatu (World Urbanization Prospects 2025).
+Kegemaran
+Tambah kepada kegemaran
+Sentuh hati di bahagian atas kuiz untuk menyimpannya di sini.
+Pencapaian
+Sempurna!
+Permainan yang hebat!
+@23
+Hampir!
+Setiap pusingan membantu anda mengingat.
+selesai
+Negara hari ini
+Baru dimainkan
+Tahap anda
+Tahap baharu
+Tahap seterusnya
+Gangsa
+Perak
+Emas
+Platinum
+Berlian
+Pakar
+Setiap kuiz yang selesai bernilai 1 mata. Tanpa kesilapan atau dengan menaip semua nama, anda mendapat 2 lagi.
+Permainan pertama
+Permainan sempurna
+Ketepatan 90%
+Bawah 1 minit
+Cabaran harian selesai
+@24
+Penjelajah
+Pengumpul
+Hatrik
+Pelari pecut
+Juru taip
+Pelari maraton
+Rentetan harian
+Main satu kuiz
+Jawab semua dengan betul pada cubaan pertama dalam satu kuiz
+Tamatkan kuiz dengan 90% betul pada cubaan pertama
+Tamatkan kuiz dalam masa kurang daripada 1 minit
+Selesaikan cabaran harian
+Main 3 kuiz berbeza
+Tamatkan 5 kuiz berbeza
+Capai 3 permainan sempurna
+Tamatkan kuiz dalam masa kurang daripada 30 saat
+Tamatkan kuiz dalam mod taip
+Main 50 permainan
+Selesaikan cabaran harian 7 hari berturut-turut
+Mula
+@25
+Cari negara pada peta mengikut rentak anda
+Belajar dengan kad dan peta
+Cabaran baharu setiap hari
+Cari
+Tetapan
+Tetapan
+Cabaran harian
+Cabaran {0}
+Teruskan cabaran
+Betul
+Betul, tetapi bukan pada cubaan pertama: tiada mata.
+Rantau {0}
+Zum masuk
+Zum keluar
+Latih kesilapan
+Jeda
+Kembali ke kuiz
+Keluar dari kuiz
+Kemajuan anda akan hilang.
+Lawan masa
+@26
+Mata
+Menang: anda selesai dalam masa rekod anda.
+Kalah: masa rekod anda telah tamat.
+Versi baharu tersedia: sentuh untuk mengemas kini
+Memuat turun versi baharu: biarkan aplikasi terbuka
+Perihal
+Eksport kemajuan
+Import kemajuan
+Gantikan kemajuan pada peranti ini dengan yang ada dalam fail?
+Fail ini bukan salinan kemajuan PeTerra.
+{0} hari berturut-turut
+lesen belum disahkan
+peta
+bandar
+bandar dan negeri Amerika Syarikat
+negara dan mata wang
+subrantau
+nama
+bendera
+fon
+@27
+domain awam
+Penduduk
+Keluasan
+Bahasa
+Jiran
+Titik tertinggi: {0} ({1} m).
+Mulakan cabaran
+Anda sudah melakukannya hari ini: {0} daripada {1}.
+Kongsi
+Keputusan disalin ke papan keratan.
+Tidak dapat berkongsi dalam pelayar ini.
+PeTerra · {0} ({1}): {2} daripada {3} dalam {4}
+PeTerra · cabaran {0}: {1} daripada {2} betul
+Negara manakah yang beribu kota {0}?
+{0}: apakah ibu kotanya?
+Negara manakah yang mempunyai bendera ini?
+{0}: yang manakah benderanya?
+Dengan sempadan
+Tanpa sempadan
+Tanpa petunjuk
+@28
+Ibu kota → negara
+Negara → ibu kota
+Bendera → negara
+Negara → bendera
+Campuran
+Bentuk negara
+Seterusnya
+Betul!
+Salah.
+Jawapan: {0}
+Jawapan betul: {0} daripada {1}.
+Pusingan baharu
+Bendera
+Peta interaktif
+Tetapkan semula zum
+Kemajuan
+Kesilapan
+Masa
+Ditemui
+Permainan tamat
+@29
+Di mana anda tersilap:
+Main lagi
+Mengalah
+Hantar
+Dinamakan
+Tinggal
+Nama
+Taip nama
+Nama ini tiada dalam kuiz. Semak ejaannya.
+Nama ini sudah ditaip.
+Taip nama.
+Permainan sudah tamat.
+Belajar
+Profil negara
+Petunjuk dan petua mengingat
+Fakta
+Cabaran pantas
+Kandungan belum ditambah.
+Ulang kaji hari ini
+Tiada apa-apa untuk diulang kaji hari ini.
+@30
+Negara, ibu kota dan bandar yang anda jawab dalam kuiz kembali ke sini untuk diulang kaji selepas 1 hingga 30 hari.
+Untuk diulang kaji: {0}.
+{0}: di wilayah manakah ia?
+Penanda negara kecil
+Kecil
+Sederhana
+Besar
+T
+B
+Sudut pandangan peta
+PBB
+Siapa yang menguasai
+Negara bagi bahasa
+Peta kosong tanpa nama
+Nama negara juga dalam bahasanya sendiri
+Lokasi saya
+Lokasi anda tidak dapat ditentukan.
+baharu
+sedang belajar
+dikuasai
+@fim
+hijau
+biru
+Merah:
+Jingga:
+negeri, provinsi, wilayah, daerah, departmen, kaunti, prefektur, kegabenoran, mukim, majlis perbandaran, kanton, bahagian, emiriah, voivodeship, atol

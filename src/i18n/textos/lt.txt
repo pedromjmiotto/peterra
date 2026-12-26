@@ -1,0 +1,636 @@
+@1
+Įkeliami duomenys…
+Nepavyko įkelti žemėlapio duomenų.
+Nepavyko išsaugoti pažangos šiame įrenginyje. Atlaisvinkite vietos arba eksportuokite pažangą nustatymuose.
+Bandyti dar kartą
+Nacionalinis gyvūnas
+Tradicinis patiekalas
+Pasirinkite režimą
+Žaisti
+Lietimas
+Rašymas
+Atgal
+Sveiki atvykę į PeTerra!
+Mokykitės pasaulio žemėlapio žaisdami.
+Palieskite šią šalį: {0}
+Ką čia rasite
+Tęsti
+Praleisti
+Koks jūsų vardas?
+Vardas išsaugomas kartu su rekordais šiame įrenginyje.
+Išsaugoti
+@2
+Įrašykite vardą.
+Toks vardas jau yra.
+Naudotojai
+dabar žaidžia
+Pasiekta 5 naudotojų riba.
+Pridėti naudotoją
+10 geriausių rezultatų
+Lietimas
+Rašymas
+Prieš laikrodį
+Visi
+Šiame režime rezultatų dar nėra.
+Be vardo
+Žaidėjas
+Rekordas
+Europos šalys
+Amerikos šalys
+JAV valstijos
+Pasirinkite subregioną arba visą žemyną
+Visas pasaulis
+@3
+visas žemynas
+Visas pasaulis
+Amerika
+Europa
+Afrika
+Azija
+Okeanija
+Antarktida
+Pietų Amerika
+Centrinė Amerika (su Karibais)
+Šiaurės Amerika
+Vakarų Europa
+Rytų Europa
+Afrika (nuo vidurio į šiaurę)
+Afrika (nuo vidurio į pietus)
+Vidurinė Azija
+Rytų Azija
+Pietų Azija
+Pietryčių Azija
+Vakarų Azija
+@4
+JAV įvaldymas
+Amerikos įvaldymas
+Europos įvaldymas
+Afrikos įvaldymas
+Azijos įvaldymas
+Okeanijos įvaldymas
+Pasirinkite šalį. Spalva rodo, kaip ją įvaldėte: pilka – nepradėta, geltona – iš dalies, žalia – visiškai.
+Sostinės: {0}
+Viktorina: {0}
+Miestų viktorina
+Teisingai atsakykite bent 80 % šios šalies viktorinos ({0}), kad atrakintumėte miestus. Skaičiuojama tik ši viktorina, sostinių – ne.
+Dar {0} {0|teisingas atsakymas|teisingi atsakymai|teisingo atsakymo|teisingų atsakymų}.
+Užrakinta: {0}. Teisingai atsakykite bent 80 % regionų viktorinos, kad atrakintumėte miestus.
+Šiame žemyne dar nėra šalies su atrakintais miestais. Teisingai atsakykite bent 80 % regionų viktorinos, kad juos atrakintumėte.
+Kad galėtumėte žaisti šias viktorinas, nustatymuose įjunkite sudėtingą režimą.
+Įjungti dabar
+Supratau
+Eiti į regionų viktoriną
+Grupių viktorinos skirtos tik treniruotis. Kad atrakintumėte miestus, žaiskite viktoriną su visais regionais.
+Atsirakina pasiekus 80 % regionų · liko {0}
+@5
+Miestai
+Tęsti: {0}
+Tik trūkstami
+Iš naujo nustatyti šios šalies pažangą
+Visi šios šalies viktorinų duomenys bus ištrinti visam laikui: {0}.
+{0} grupė
+Žaisti grupėmis
+Ar tikrai norite ištrinti savo duomenis?
+Ištrinti
+Atšaukti
+Miestų duomenys: GeoNames (CC BY 4.0).
+Kai kurie miestai: © OpenStreetMap bendradarbiai (ODbL).
+Daugiau viktorinų
+Žemėlapiai ir sienos
+Fizinė geografija
+Sostinės, vėliavos ir regionai
+Šalys ir valdymas
+Kultūra ir įdomybės
+Istorija
+Bendras kaimynas
+@6
+Panašus plotas
+Panašus gyventojų skaičius
+Šalis su aukščiausiu tašku
+Kryptis tarp sostinių
+Netinkanti sostinė
+Sostinės pusrutulis
+Sienos pakeliui
+Netinkanti vieta
+Ta pati valiuta
+Kiek kartų telpa
+Seniausiai nepriklausoma
+Miesto šalis
+Regiono šalis
+Daugiausia gyventojų turintis miestas
+Šiauriausia sostinė
+Atstumas tarp sostinių
+Pavadinimas vietos kalba
+Pusiaujas
+Vėžio atogrąža
+Ožiaragio atogrąža
+@7
+Grinvičo dienovidinis
+Šalis pagal kaimynes
+Ne kaimynė
+Artimiausia sostinė
+Kaimynės
+Kuri didesnė
+Įvardykite žemėlapyje
+Maršrutas tarp šalių
+Rikiavimas pagal gyventojus
+Rikiavimas pagal plotą
+Upės
+Pagrindiniai kalnynai
+Dykumos
+Vandenynai ir jūros
+Valiutos
+Kalbos
+Lankytinos vietos
+Ežerai
+Kalnynai
+Pusiasaliai
+@8
+Įlankos
+Karibų salos
+Ramiojo vandenyno salos
+Indonezijos salos
+Graikijos salos
+Ugnikalniai
+Veikiantys ugnikalniai (išsiveržę 2025 arba 2026 m.)
+Valdymo forma
+Šalies įkūrimo metai
+Šalies nepriklausomybės metai
+Interneto domenas
+Telefono kodas
+Šalies ISO kodas
+Kiek kaimynių
+Kurios plotas didesnis
+Gyventojų tankis
+Kuri šiauriau
+Šalies žemynas
+Kiekvienos šalies organizacija
+Europos Sąjungos narės
+@9
+MERCOSUR narės
+OPEC narės
+Šalys be jūros
+Labiausiai paplitusi religija
+Daugiausia kaimynių turinčios šalys
+Šalys su dviem valstybinėmis kalbomis
+Šalys su daugiau nei trimis valstybinėmis kalbomis
+Portugalų kalba kaip valstybinė
+Prancūzų kalba kaip valstybinė
+Arabų kalba kaip valstybinė
+Ispanų kalba kaip valstybinė
+Šalys su daugiausia laiko juostų
+Aukščiausias kiekvienos šalies kalnas
+Aukščiausias kiekvieno žemyno taškas
+Kanalai
+Tradicinis kiekvienos šalies patiekalas
+Garsūs geležinkeliai
+Garsūs sąsiauriai
+Nacionalinis kiekvienos šalies sportas
+Tradicinis kiekvienos šalies instrumentas
+@10
+Tradicinis kiekvienos šalies šokis
+Buvusi kiekvienos šalies valiuta
+Buvęs šalies pavadinimas
+Pavadinimą pakeitusios šalys
+Iš kitos šalies atsiradusi šalis
+Nebeegzistuojančios šalys
+Garsi kiekvienos šalies vieta
+Kiekvienos šalies pasaulio paveldas
+Nacionalinis kiekvienos šalies gyvūnas
+Su Brazilija besiribojančios šalys
+Su Kinija besiribojančios šalys
+Su Rusija besiribojančios šalys
+Su Indija besiribojančios šalys
+Su Vokietija besiribojančios šalys
+Lieskite šalis nuo turinčios daugiausia gyventojų iki turinčios mažiausiai.
+Lieskite šalis nuo didžiausio ploto iki mažiausio.
+Teisinga tvarka!
+Dar ne: tai ne kita iš eilės.
+Kurioje šalyje yra šis ugnikalnis? {0}
+Kuri iš šių šalių ribojasi su abiem? {0} – {1}
+@11
+{0}: kurios iš šių šalių plotas panašiausias?
+{0}: kurios iš šių šalių gyventojų skaičius panašiausias?
+Kurioje iš šių šalių yra aukščiausias taškas?
+Kuria kryptimi nuo pirmosios sostinės yra antroji? {0} → {1}
+Šiaurė
+Pietūs
+Rytai
+Vakarai
+{0}: kuri iš šių sostinių nėra šiame žemyne?
+Kuriuose pusrutuliuose yra šis miestas? {0}
+Šiaurės ir rytų
+Šiaurės ir vakarų
+Pietų ir rytų
+Pietų ir vakarų
+Kiek mažiausiai sienų reikia kirsti sausuma tarp šių dviejų šalių? {0} – {1}
+{0}: kuri iš šių vietų nėra šioje šalyje?
+{0}: kurioje iš šių šalių ta pati valiuta?
+Kiek kartų mažesnė šalis telpa didesnės plote? {0} – {1}
+Kuri iš šių šalių seniausiai nepriklausoma?
+Kuriame iš šių miestų daugiausia gyventojų?
+@12
+Kuri iš šių sostinių yra šiauriausia?
+Koks atstumas tiesia linija? {0} – {1}
+Kuri šalis taip vadinasi vietos kalba? {0}
+Palieskite šalį, kurią kerta ši linija: {0}
+Kuri šalis ribojasi su visomis šiomis? {0}
+{0}: su kuria iš šių šalių ji nesiriboja?
+Kuri sostinė arčiausiai šios? {0}
+Palieskite šalį, kuri yra narė: {0}
+Kurioje iš šių šalių daugiausia laiko juostų?
+{0}: koks aukščiausias kalnas?
+{0}: koks aukščiausias taškas?
+{0}: koks tradicinis patiekalas?
+{0}: koks nacionalinis gyvūnas?
+{0}: koks nacionalinis sportas?
+{0}: koks tradicinis instrumentas?
+{0}: koks tradicinis šokis?
+{0}: kokia valiuta buvo prieš dabartinę?
+{0}: kaip ši šalis vadinosi anksčiau?
+{0}: kaip ši šalis vadinasi dabar?
+{0}: iš kurios šalies ji atsirado?
+@13
+Kurios iš šių šalių nebėra?
+Palieskite šalį, kuri ribojasi su šia: {0}
+Europos Sąjunga
+MERCOSUR
+OPEC
+Kuri iš šių šalių ribojasi su daugiausia šalių?
+{0}: ar tai valstybinė kalba? {1}
+{0}: ar valstybinės kalbos yra dvi?
+{0}: ar valstybinių kalbų yra daugiau nei trys?
+{0}: kuri religija labiausiai paplitusi? (2010)
+Krikščionybė
+Islamas
+Budizmas
+Hinduizmas
+Judaizmas
+Liaudies religijos
+Be religijos
+Taip
+Ne
+Europos Sąjunga
+@14
+MERCOSUR
+OPEC
+NATO
+ASEAN
+Arabų Lyga
+Afrikos Sąjunga
+Tautų Sandrauga
+{0}: kokia valdymo forma?
+Konstitucinė monarchija
+Absoliuti monarchija
+Prezidentinė respublika
+Pusiau prezidentinė respublika
+Parlamentinė respublika
+{0}: kuriais metais šalis įkurta?
+{0}: kuriais metais šalis tapo nepriklausoma?
+{0}: koks interneto domenas?
+{0}: su keliomis šalimis ji ribojasi?
+{0}: koks dviejų raidžių ISO kodas?
+{0}: kuriame žemyne ji yra?
+{0}: koks telefono kodas?
+@15
+{0}: ar ši šalis neturi jūros?
+Kuriai iš šių organizacijų priklauso ši šalis?
+Kokia tai upė?
+Koks tai kalnynas?
+Kokia tai dykuma?
+Kokia tai jūra ar vandenynas?
+Koks tai ežeras?
+Koks tai kalnynas?
+Koks tai pusiasalis?
+Kokia tai įlanka?
+Kokia tai Karibų sala?
+Kokia tai Ramiojo vandenyno sala?
+Kokia tai Indonezijos sala?
+Kokia tai Graikijos sala?
+{0}: kokia valiuta?
+{0}: kuri kalba valstybinė?
+Kurioje šalyje tai yra: {0}?
+Kurio regiono ši vėliava?
+Kuri šalis ribojasi su šia? {0}
+Kur daugiau gyventojų?
+@16
+Kurios plotas didesnis?
+Kur daugiau gyventojų viename km²?
+Kuri yra šiauriau?
+Kuri šalis paryškinta?
+Eikite iš pirmosios šalies į antrąją per kaimynes: {0} → {1}
+Sienų trumpiausiame kelyje: {0}.
+Liko bent {0}.
+Pasiekta! Žingsnių: {0}
+Anuliuoti
+Kodai
+Įrašykite kodą
+Nežinomas kodas.
+Rodyti FPS
+Kurios šalies šis kontūras?
+Pagalba
+Pagalba
+Treniruotė
+Viktorinos, kuriose liečiate žemėlapį arba rašote pavadinimus. Pasirinkite viktoriną ir režimą; už teisingus atsakymus gaunate taškų.
+Prieš laikrodį
+Atsirakina užbaigus viktoriną. Laimite, jei pagerinate savo geriausią laiką.
+@17
+Taškai
+Kiekvienas teisingas atsakymas vertas 10 taškų. Režimas su sienomis šią vertę sumažina.
+Spalvų reikšmė
+Balta: teisingai iš pirmo karto. Geltona: teisingai po klaidos. Raudona: be teisingo atsakymo.
+Papildomos viktorinos
+Kaimynės, didžiausios, įvardykite žemėlapyje, rikiavimas pagal gyventojus, maršrutai, sostinės, vėliavos, ugnikalniai ir kita.
+Žemėlapis
+Artinkite dviem pirštais ir vilkite, kad pajudintumėte. Klaviatūroje naudokite rodykles ir „Enter“.
+Pažanga ir rekordai
+Saugoma šiame įrenginyje. Duomenis galite ištrinti nustatymuose.
+Kalbos
+Programėlės kalbą pasirinkite nustatymuose.
+Šaltiniai
+Duomenų šaltiniai ir licencijos yra nustatymų ekrane „Apie“.
+Raskite viktoriną
+Ieškoti vietos
+Viktorinos tipas
+Vieta
+Kaip atsakyti
+Pasirinkite šalį.
+@18
+{0} {0|viktorina|viktorinos|viktorinos|viktorinų}
+Žemėlapis
+Sostinė → šalis
+Šalis → sostinė
+Vėliava → šalis
+Šalis → vėliava
+Šalies kontūras
+Šalis
+Regionas
+Miestas
+Šaltinyje nėra miestų: {0} (neįtraukta į šią viktoriną).
+Tolimos teritorijos, pavyzdžiui, Prancūzijos Gviana, į šį režimą neįtrauktos.
+Visi miestai ({0})
+Maži regionai
+Miestų: {0}
+Didžiausi miestai: {0}
+Pažangos nėra
+geriausias laikas
+Šaltinis: US Census Bureau (viešoji nuosavybė). Vietos iš „Gazetteer“, gyventojų skaičiaus vertinimai – {0} m. Vietos, pridėtos iki 50, yra iš „GeoNames“ (CC BY 4.0).
+Sostinės ir vėliavos
+@19
+Treniruotė
+Įvaldymas
+Šalys
+Regionai
+Žemėlapiai
+Vėliavos
+Šiaurės ir Centrinė Amerika
+Pietų Amerika
+Karibai
+Europa
+Azija
+Okeanija
+Afrika
+Sostinės
+Garso efektai
+Diena atlikta
+Ankstesnis mėnuo
+Kitas mėnuo
+Sunkumas
+be sostinės
+@20
+Valiuta
+Mokymasis
+Parinktys
+Tema
+automatinė
+šviesi
+tamsi
+Spalvos neskiriantiems spalvų
+Tikroviškas žemėlapis
+Sudėtingas režimas (regionai, salos, teritorijos ir kitos viktorinos)
+Didinamasis stiklas: padidinti mažas šalis
+Žaidimas
+Išvaizda
+Duomenys
+Apie
+Teksto dydis
+Įprastas
+Didelis
+Tamsus žemėlapių fonas
+Iš naujo nustatyti vienos viktorinos pažangą
+@21
+Ištrinami tik šios viktorinos rekordai ir statistika. To anuliuoti negalima.
+Iš naujo nustatyti „{0}“ rekordus ir statistiką? To anuliuoti negalima.
+„{0}“ pažanga nustatyta iš naujo.
+Vibruoti suklydus
+Mažiau animacijų
+Didelis kontrastas
+Sausumos spalva žemėlapyje
+Numatytoji
+Smėlio
+Pilka
+Atsisiųsti statistiką
+Šriftas sergantiems disleksija
+Upės ir ežerai žemėlapyje
+Kiekvienai šaliai kitas atspalvis
+Kalba
+Statistika
+Žaidimų dar nėra.
+{0} {0|žaidimas|žaidimai|žaidimo|žaidimų}
+Žaidimai
+Vidutinis tikslumas
+@22
+Jūsų viktorinos
+tikslumas
+Ekranas
+Garsas
+Suvestinė
+Žiūrėti visą sąrašą
+Užbaigtos viktorinos
+Žaidimo laikas
+Žaidimai be klaidų
+Dienos iššūkio dienos iš eilės
+Užbaigti
+{0} iš {1}
+Didžiausi pasaulio miestai
+Miesto ir jį supančios miesto teritorijos gyventojų skaičius 2025 m. Šaltinis: Jungtinės Tautos (World Urbanization Prospects 2025).
+Mėgstamiausi
+Pridėti prie mėgstamiausių
+Palieskite širdelę viktorinos viršuje, kad ji būtų čia.
+Pasiekimai
+Tobula!
+Puikiai sužaista!
+@23
+Beveik!
+Kiekvienas ratas padeda įsiminti.
+atlikta
+Dienos šalis
+Neseniai žaista
+Jūsų lygis
+Naujas lygis
+Kitas lygis
+Bronza
+Sidabras
+Auksas
+Platina
+Deimantas
+Meistras
+Kiekviena užbaigta viktorina verta 1 taško. Be klaidų arba įrašius visus pavadinimus gaunate dar 2.
+Pirmasis žaidimas
+Žaidimas be klaidų
+90 % tikslumas
+Greičiau nei per 1 minutę
+Dienos iššūkis atliktas
+@24
+Tyrinėtojas
+Kolekcininkas
+Trys iš eilės
+Sprinteris
+Greitas rašytojas
+Maratonininkas
+Dienų serija
+Sužaiskite viktoriną
+Vienoje viktorinoje į viską atsakykite teisingai iš pirmo karto
+Užbaikite viktoriną, 90 % atsakę teisingai iš pirmo karto
+Užbaikite viktoriną greičiau nei per 1 minutę
+Atlikite dienos iššūkį
+Sužaiskite 3 skirtingas viktorinas
+Užbaikite 5 skirtingas viktorinas
+Sužaiskite 3 žaidimus be klaidų
+Užbaikite viktoriną greičiau nei per 30 sekundžių
+Užbaikite viktoriną rašymo režimu
+Sužaiskite 50 žaidimų
+Atlikite dienos iššūkį 7 dienas iš eilės
+Pradėti
+@25
+Ieškokite šalių žemėlapyje savo tempu
+Mokykitės su kortelėmis ir žemėlapiais
+Kasdien naujas iššūkis
+Paieška
+Nustatymai
+Nustatymai
+Dienos iššūkis
+Iššūkis: {0}
+Tęsti iššūkį
+Teisingi
+Teisingai, bet ne iš pirmo karto: taškų nėra.
+Regionas {0}
+Priartinti
+Atitolinti
+Treniruoti klaidas
+Pauzė
+Grįžti į viktoriną
+Išeiti iš viktorinos
+Jūsų pažanga bus prarasta.
+Prieš laikrodį
+@26
+Taškai
+Pergalė: spėjote per savo rekordinį laiką.
+Pralaimėjimas: jūsų rekordinis laikas baigėsi.
+Yra nauja versija: palieskite, kad atnaujintumėte
+Atsisiunčiama nauja versija: neuždarykite programėlės
+Apie
+Eksportuoti pažangą
+Importuoti pažangą
+Pakeisti šio įrenginio pažangą ta, kuri yra faile?
+Šis failas nėra PeTerra pažangos kopija.
+{0} {0|diena|dienos|dienos|dienų} iš eilės
+licencija dar nepatvirtinta
+žemėlapiai
+miestai
+JAV miestai ir valstijos
+šalys ir valiutos
+subregionai
+pavadinimai
+vėliavos
+šriftai
+@27
+viešoji nuosavybė
+Gyventojai
+Plotas
+Kalbos
+Kaimynės
+Aukščiausias taškas: {0} ({1} m).
+Pradėti iššūkį
+Šiandien jau atlikote: {0} iš {1}.
+Dalytis
+Rezultatas nukopijuotas į iškarpinę.
+Šioje naršyklėje pasidalyti nepavyko.
+PeTerra · {0} ({1}): {2} iš {3} per {4}
+PeTerra · iššūkis {0}: teisingai {1} iš {2}
+Kurios šalies ši sostinė? {0}
+{0}: kokia sostinė?
+Kurios šalies ši vėliava?
+{0}: kuri vėliava?
+Su sienomis
+Be sienų
+Be užuominų
+@28
+Sostinė → šalis
+Šalis → sostinė
+Vėliava → šalis
+Šalis → vėliava
+Mišriai
+Šalies kontūras
+Toliau
+Teisingai!
+Neteisingai.
+Atsakymas: {0}
+Teisingi atsakymai: {0} iš {1}.
+Naujas ratas
+Vėliava
+Interaktyvus žemėlapis
+Atkurti mastelį
+Pažanga
+Klaidos
+Laikas
+Rasta
+Žaidimas baigtas
+@29
+Kur suklydote:
+Žaisti dar kartą
+Pasiduoti
+Siųsti
+Įvardyta
+Trūksta
+Pavadinimas
+Įrašykite pavadinimą
+Šio pavadinimo viktorinoje nėra. Patikrinkite, ar gerai parašyta.
+Šis pavadinimas jau įrašytas.
+Įrašykite pavadinimą.
+Žaidimas jau baigtas.
+Mokymasis
+Šalių aprašai
+Užuominos ir įsiminimo gudrybės
+Faktai
+Greitas iššūkis
+Turinys dar nepridėtas.
+Dienos kartojimas
+Šiandien nėra ko kartoti.
+@30
+Šalys, sostinės ir miestai, apie kuriuos atsakote viktorinose, po 1–30 dienų grįžta čia pakartoti.
+Kartoti: {0}.
+{0}: kuriame regione tai yra?
+Mažos šalies ženklas
+Mažas
+Vidutinis
+Didelis
+R
+V
+Žemėlapio požiūris
+JT
+Kas valdo
+Kalbos šalis
+Švarus žemėlapis be pavadinimų
+Šalies pavadinimas ir jos pačios kalba
+Mano vieta
+Jūsų vietos nustatyti nepavyko.
+nauja
+mokomasi
+įvaldyta
+@fim
+žalia
+mėlyna
+Raudona:
+Oranžinė:
+valstijos, provincijos, regionai, rajonai, departamentai, grafystės, prefektūros, gubernijos, parapijos, savivaldybės, kantonai, padaliniai, emyratai, vaivadijos, atolai

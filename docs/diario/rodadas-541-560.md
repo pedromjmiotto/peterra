@@ -11,3 +11,10 @@
 - **Arquivos:** `src/components/ListaPaises.tsx`, `src/dominio/{PaisesDominio,DominioAmerica,paises}`, `src/data/bandeirasEstados.ts`, `src/App.tsx`, `src/extras/Extras.tsx`, `src/index.css`, `vite.config.ts`, `ferramentas/`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com testes novos; fotos em 320, 360, 412 e 1366 px, no claro, no escuro, com texto grande e em alemão. Não testado num celular de verdade. Os três textos novos não foram lidos por falante nativo.
 - **Commit:** "Listas de países com bandeira em Capitais, Estados e Modo domínio".
+
+### Rodada 542 — Textos em malaio e lituano
+
+- **Escritos:** malaio e lituano. São 23 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em malaio e lituano".
