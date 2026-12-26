@@ -73,3 +73,14 @@ Os dois primeiros itens e a publicação foram pedidos pelo usuário em 2026-12-
 - **Arquivos:** `src/index.css`, `src/estudo/Estudo.{tsx,css}`, `src/dominio/DominioAmerica.tsx`, `src/components/NomeBotao.tsx`, `ferramentas/textos.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 320 px. Outros idiomas e as telas de fim de jogo não foram varridos.
 - **Commit:** "Nomes de países inteiros com letra grande".
+
+### Rodada 528 — O placar não fica mais embaixo do botão de pausa
+
+- **Placar das perguntas:** no celular, o "10/10" ficava sob o botão de pausa quando a palavra para "Acertos" era comprida. Em 320 px, acontecia em 13 dos 19 idiomas com letra normal (menos de 2 px de folga ou por cima) e em 15 com letra grande; em 360 px com letra grande, em 10. Agora sempre sobra espaço. Com a letra para dislexia, o placar passa para duas linhas em quase todos os idiomas.
+- **Fim do Digitar com a tela deitada:** o botão de recentralizar aparecia cortado; os três de zoom agora ficam lado a lado. Só vale no navegador, porque o app instalado não vira.
+- **Varredura (320 px, letra grande):** telas de menu nos 15 idiomas que não tinham sido vistos na rodada 527, uns dois toques de fundo, e pausa, perguntas e fim de jogo em oito. Nenhum texto cortado nem fora da tela.
+- **Robô:** `textos.mjs` agora também aponta texto coberto por outra coisa, e aceita a altura da tela em `H`.
+- **Cuidado:** trocar o idioma pelo `localStorage` depois de abrir não funciona nos robôs, porque o `CFG` é regravado a cada abertura. Uma primeira medida saiu toda em português por isso e foi refeita.
+- **Arquivos:** `src/perguntas/Perguntas.css`, `src/game/JogoTela.css`, `ferramentas/textos.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; medida do pior caso ("10/10" e 10 acertos) com o texto dos 19 idiomas; fotos em 320 px. Não testado num celular de verdade.
+- **Commit:** "O placar não fica mais embaixo do botão de pausa".

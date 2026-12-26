@@ -40,6 +40,27 @@
   margin: 0;
 }
 
+/* Celular: "Poprawne odpowiedzi: 10" empurrava o "10/10" para baixo do botão de pausa. */
+@media (max-width: 420px) {
+  .perg-barra {
+    gap: 12px;
+  }
+
+  html:is([data-texto='grande'], [data-fonte='dislexia']) .perg-barra:has(> .voltar-topo) {
+    padding-left: 52px;
+  }
+}
+
+@media (max-width: 340px) {
+  .perg-barra:has(> .voltar-topo) {
+    padding-left: 52px;
+  }
+
+  html[data-texto='grande'] .perg-barra {
+    font-size: 0.82em;
+  }
+}
+
 .perg-bandeira-grande {
   /* Bandeira em pé (Liechtenstein) não empurra as respostas para fora da tela. */
   max-height: 32vh;

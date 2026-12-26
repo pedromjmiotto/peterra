@@ -388,6 +388,13 @@
   }
 }
 
+/* Tela deitada: sobra pouco mapa acima do resultado, e em coluna o último botão saía cortado. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .jogo-tela > .digitar:has(.digitar-fim) .geomap-zoom {
+    flex-direction: row;
+  }
+}
+
 @media (max-width: 600px) and (max-height: 520px) {
   .jogo-tela.ajustada:has(> .digitar) .mini-mapa {
     display: none;
