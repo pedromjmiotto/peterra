@@ -25,7 +25,8 @@ import st from '../data/estadosAmerica/ST.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { caberNaFaixa, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { PAISES } from '../data/paises'
+import { medidasAdiantadas, caberNaFaixa, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -126,6 +127,16 @@ describe('largura que tem de caber na tela ao abrir', () => {
     }
     const [[, leste], [, russia]] = medir(itens, 'RU')
     expect(russia).toBeGreaterThan(leste)
+  })
+
+  it('a conta adiantada nas folgas dá a mesma largura da conta feita na hora', () => {
+    for (const id of new Set(PAISES.map((p) => p.continente))) {
+      const itens = paises.filter((f) => PAISES.some((p) => p.alpha2 === f.id && p.continente === id))
+      medidasAdiantadas(itens, [], undefined, true).reverse().forEach((medir) => medir())
+      const { projecao, partes, grandes } = enquadrarMapa(itens, 'continente')
+      expect(itens.filter((f) => grandes!(f)).length, id).toBeGreaterThan(9)
+      expect(larguraDoQuiz(itens, projecao, (f) => partes!.get(f)!, grandes), id).toEqual(larguraDoQuiz(itens, projecao, (f) => partes!.get(f)!))
+    }
   })
 
   it('América Central: o México é grande, mas cabe inteiro', () => {

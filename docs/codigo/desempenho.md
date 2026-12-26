@@ -66,6 +66,8 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 
 - **Medir abertura sem atrapalhar (rodada 523):** um laço de `requestAnimationFrame` ligado entre os toques acaba com as folgas, e o app não se adianta. Ligue-o só durante a medida (`primeiro-toque.mjs`). Tela com mapa montada direto precisa de `ComMapaPronto`: quem toca rápido chega antes de o adiantamento terminar.
 
+- **Partes grandes de cada país (rodada 532):** `medirGrandes` descobre nas folgas quais partes contam na largura do continente; `larguraDoQuiz` só lê. Não troque a conta por `geoArea`: a projeção (Patterson) não mantém as áreas, e o enquadramento mudaria.
+- **Busca (rodada 532):** sem texto, `resultadosBusca` não traduz países nem apelidos. O que resta ao abrir é o navegador arrumando os textos dos filtros (20 a 25 ms).
 - **Primeiro toque do app (rodada 531):** "Mais quizzes" carrega quando a pessoa entra em "Modo treino", e tudo rodava num bloco só de uns 50 ms (4x mais lento). Agora os dados pesados vêm antes, um arquivo por vez (`trazerExtras`, em `App.tsx`). Dado grande novo de "Mais quizzes" entra nessa lista.
 - **Testado e sem ganho (rodada 531):** `content-visibility: auto` nos botões de "Mais quizzes" e da Busca.
 - **Para achar a causa de uma parada:** `tarefas.mjs` mostra cada tarefa longa depois do toque e do que ela é feita.

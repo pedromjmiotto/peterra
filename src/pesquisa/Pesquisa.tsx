@@ -1,3 +1,4 @@
+import { AosPoucos } from '../components/AosPoucos'
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { divisao } from '../dominio/divisoes'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -70,17 +71,19 @@ export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificul
       {modo === 'mapa' && <Escolha titulo={TEXTOS.dificuldade} valor={dificuldade} onEscolher={onDificuldade} opcoes={(['fronteiras', 'sem-fronteiras', 'sem-pistas'] as const).map((v) => ({ v, rotulo: TEXTOS.dificuldades[v] }))} />}
     </>
   )
+  const botoes = achados.map((r) => (
+    <button key={r.id} type="button" onClick={r.abrir}>
+      {r.nome}
+      {!!r.achou?.length && <small className="busca-achou">{r.achou.slice(0, 3).join(', ')}{r.achou.length > 3 && '…'}</small>}
+    </button>
+  ))
   const lista = (
     <>
       <h2>{T.resultados(achados.length)}</h2>
       {lugar !== 'pais' && <p className="dominio-aviso">{lugar === 'cidade' ? TEXTOS.desbloqueioCidades(divisao('US', IDIOMA)) : T.escolhaPais}</p>}
       <div className="grade-opcoes">
-        {achados.map((r) => (
-          <button key={r.id} type="button" onClick={r.abrir}>
-            {r.nome}
-            {!!r.achou?.length && <small className="busca-achou">{r.achou.slice(0, 3).join(', ')}{r.achou.length > 3 && '…'}</small>}
-          </button>
-        ))}
+        {/* Com texto, de uma vez: em pedaços, a lista piscava vazia na primeira letra. */}
+        {texto.trim() ? botoes : <AosPoucos>{botoes}</AosPoucos>}
       </div>
       {achados.length === 0 && todos.length > 0 && chaveComplexo}
     </>

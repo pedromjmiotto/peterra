@@ -123,7 +123,7 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
 function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [number, number] | undefined, faixaLat: [number, number] | undefined, pontos: Ponto[], contorno: Item[], fundo: Item[], lupa: boolean) {
   const contexto = enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo
   // Mundo só com cidades: os países são fundo, mas é por eles que o mapa se enquadra.
-  const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas, medir } = enquadrarMapa(features.length || enquadramento !== 'mundo' ? features : fundo, enquadramento, contorno, centro, pontos)
+  const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas, medir, grandes } = enquadrarMapa(features.length || enquadramento !== 'mundo' ? features : fundo, enquadramento, contorno, centro, pontos)
   const caminho = geoPath(projecao)
   const caminhos = new Map(quadros.flatMap((q) => q.ids.map((id) => [id, geoPath(q.projecao)] as const)))
   const desenho = (id: string) => caminhos.get(id) ?? caminho
@@ -227,7 +227,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     const lon = -(projecao as { rotate(): number[] }).rotate()[0]
     const y0 = projecao([lon, faixa[0]])![1]
     const y1 = projecao([lon, faixa[1]])![1]
-    faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, lados: larguraDoQuiz(features, projecao, partes) }
+    faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, lados: larguraDoQuiz(features, projecao, partes, grandes) }
     // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
     // Na vertical, o meio do desenho, e não a latitude média: a projeção achata perto do polo, e o sul da Europa abria embaixo da resposta.
     foco = [(qx0 + qx1) / 2, (y0 + y1) / 2]
@@ -343,7 +343,7 @@ const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramen
 export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void, quando: typeof umPorQuadro = comTelaParada): () => void {
   let medidas: (() => unknown)[] | undefined
   let cancelar = quando(function medir(prazo) {
-    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : enquadramento === 'pais' ? medidasDoPaisAdiantadas(features, contorno, fundoLeve(features.length ? features : contorno, contexto), centro, pontos) : medidasDosEuaAdiantadas([...features, ...contorno, ...contexto])
+    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro, enquadramento === 'continente') : enquadramento === 'pais' ? medidasDoPaisAdiantadas(features, contorno, fundoLeve(features.length ? features : contorno, contexto), centro, pontos) : medidasDosEuaAdiantadas([...features, ...contorno, ...contexto])
     // Terminou de medir: a conta do mapa fica para a folga seguinte. Juntas, seguravam o dedo por até 90 ms num celular fraco.
     const haviaMedida = medidas.length > 0
     while (medidas.length && prazo.timeRemaining() > FOLGA_PARADA) medidas.pop()!()

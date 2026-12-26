@@ -32,6 +32,8 @@ export interface Enquadrado {
   partes?: Map<Item, Caixa[]>
   // Mede outra parte (país de fundo) na mesma conta, aproveitando o que já foi medido nas folgas.
   medir?: (coordinates: Position[][]) => Caixa
+  // Quais partes do país são grandes, se isso já foi medido nas folgas.
+  grandes?: (f: Item) => boolean[] | undefined
 }
 
 const FIPS_ALASCA = '02'
@@ -341,26 +343,33 @@ export function pertoDoQuadro(projecao: GeoProjection, largura: number, altura: 
   }
 }
 
+// As partes de um país com 20% ou mais da área da maior, no desenho.
+function partesGrandes(caminho: GeoPath, f: Item, caixas: Caixa[]): boolean[] {
+  const partes = poligonos(f).map((coordinates) => ({ type: 'Polygon' as const, coordinates }))
+  // A área nunca passa da caixa: ilhota com caixa pequena sai sem medir a área, que é a conta cara. Parte única nem precisa dela.
+  const daCaixa = caixas.map(([[x0, y0], [x1, y1]]) => (x1 - x0) * (y1 - y0))
+  const areas = partes.map(() => 0)
+  let maior = 0
+  if (partes.length > 1)
+    for (const i of [...partes.keys()].sort((a, b) => daCaixa[b] - daCaixa[a])) {
+      if (daCaixa[i] < maior * 0.2) break
+      areas[i] = semCorte(caminho, partes[i], () => caminho.area(partes[i]))
+      maior = Math.max(maior, areas[i])
+    }
+  return areas.map((a) => a >= maior * 0.2)
+}
+
 // Oeste e leste do quiz no desenho: o que tem de caber na largura da tela ao abrir.
 // De cada país contam as partes grandes (a Guiana Francesa e os Açores não puxam a tela). Um país que sozinho
 // ocupa mais da metade da largura e esticaria muito a dos outros (a Rússia, na Europa) aparece só em parte.
 // medidas: caixa de cada parte de um país no desenho, quando já calculada.
-export function larguraDoQuiz(features: Item[], projecao: GeoProjection, medidas?: (f: Item) => Caixa[]): [number, number] {
+// grandes: quais partes contam, quando já se sabe.
+export function larguraDoQuiz(features: Item[], projecao: GeoProjection, medidas?: (f: Item) => Caixa[], grandes?: Enquadrado['grandes']): [number, number] {
   const caminho = geoPath(projecao)
   const lados = features.flatMap((f) => {
-    const partes = poligonos(f).map((coordinates) => ({ type: 'Polygon' as const, coordinates }))
-    const caixas = medidas?.(f) ?? partes.map((p) => caminho.bounds(p))
-    // A área nunca passa da caixa: ilhota com caixa pequena sai sem medir a área, que é a conta cara. Parte única nem precisa dela.
-    const daCaixa = caixas.map(([[x0, y0], [x1, y1]]) => (x1 - x0) * (y1 - y0))
-    const areas = partes.map(() => 0)
-    let maior = 0
-    if (partes.length > 1)
-      for (const i of [...partes.keys()].sort((a, b) => daCaixa[b] - daCaixa[a])) {
-        if (daCaixa[i] < maior * 0.2) break
-        areas[i] = semCorte(caminho, partes[i], () => caminho.area(partes[i]))
-        maior = Math.max(maior, areas[i])
-      }
-    const xs = caixas.filter((_, i) => areas[i] >= maior * 0.2).flatMap((c) => c.map((p) => p[0])).filter(Number.isFinite)
+    const caixas = medidas?.(f) ?? poligonos(f).map((coordinates) => caminho.bounds({ type: 'Polygon', coordinates }))
+    const conta = grandes?.(f) ?? partesGrandes(caminho, f, caixas)
+    const xs = caixas.filter((_, i) => conta[i]).flatMap((c) => c.map((p) => p[0])).filter(Number.isFinite)
     return xs.length ? [[Math.min(...xs), Math.max(...xs)] as [number, number]] : []
   })
   const unir = (l: [number, number][]): [number, number] => [Math.min(...l.map((a) => a[0])), Math.max(...l.map((a) => a[1]))]
@@ -707,10 +716,10 @@ export function medidasDoPaisAdiantadas(features: Item[], contorno: Item[], cont
 }
 
 // Caixa de cada parte de país na escala padrão, guardada para o último centro usado: o mapa adiantado mede aos poucos e o cálculo só junta.
-let medidasDoCentro = { lon: NaN, caixas: new WeakMap<object, Caixa>() }
+let medidasDoCentro = { lon: NaN, caixas: new WeakMap<object, Caixa>(), grandes: new WeakMap<object, boolean[]>() }
 function medidorDoCentro(lon: number) {
-  if (medidasDoCentro.lon !== lon) medidasDoCentro = { lon, caixas: new WeakMap() }
-  const { caixas } = medidasDoCentro
+  if (medidasDoCentro.lon !== lon) medidasDoCentro = { lon, caixas: new WeakMap(), grandes: new WeakMap() }
+  const { caixas, grandes } = medidasDoCentro
   const projecao = projecaoDoMundo().rotate([-lon, 0]).translate([0, 0])
   DIRETAS.set(projecao, 0)
   const caminho = geoPath(projecao)
@@ -719,7 +728,7 @@ function medidorDoCentro(lon: number) {
     if (!caixa) caixas.set(coordinates, (caixa = caixaDaParte(caminho, coordinates)))
     return caixa
   }
-  return { projecao, medir }
+  return { projecao, medir, grandes, medirGrandes: (f: Item) => grandes.set(chaveDe(f), partesGrandes(caminho, f, poligonos(f).map(medir))) }
 }
 // O geoCentroid do D3 (média dos lados na esfera, com o peso da área), sem criar números na memória a cada ponto: eram 20 MB ao abrir o jogo.
 function centroNaEsfera(g: Item['geometry']): [number, number] | undefined {
@@ -764,9 +773,10 @@ export function centroDe(f: Item): [number, number] {
 const lonDoCentro = (features: Item[], centro?: [number, number]) => (centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map(centroDe) }))[0]
 
 // As medidas do mapa do mundo ou de um continente, uma a uma, para fazer nas folgas do celular.
-export function medidasAdiantadas(features: Item[], contorno: Item[], centro?: [number, number]): (() => unknown)[] {
-  const { medir } = medidorDoCentro(lonDoCentro(features, centro))
-  return [...features, ...contorno].flatMap((f) => poligonos(f).map((c) => () => medir(c)))
+export function medidasAdiantadas(features: Item[], contorno: Item[], centro?: [number, number], comGrandes = false): (() => unknown)[] {
+  const { medir, medirGrandes } = medidorDoCentro(lonDoCentro(features, centro))
+  // Quem usa tira do fim: as caixas saem antes das partes grandes, que precisam delas.
+  return [...(comGrandes ? features.map((f) => () => medirGrandes(f)) : []), ...[...features, ...contorno].flatMap((f) => poligonos(f).map((c) => () => medir(c)))]
 }
 
 export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
@@ -774,7 +784,7 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
   const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
   if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
   if (enquadramento === 'pais') return enquadrarPais([...features, ...contorno], centro, pontos)
-  const { projecao, medir } = medidorDoCentro(lonDoCentro(features, centro))
+  const { projecao, medir, grandes } = medidorDoCentro(lonDoCentro(features, centro))
   // Cada parte de cada país é medida uma vez só, na escala padrão; o resto é conta. Projetar tudo três vezes era quase metade da espera ao abrir o mundo.
   const medidas = new Map([...features, ...contorno].map((f) => [f, poligonos(f).map(medir)] as const))
   // Polo Norte entra no enquadramento do mundo e dos continentes (só para medir a tela, não é desenhado).
@@ -799,6 +809,7 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
     limites: [[0, 0], [vbW, vbH]],
     partes,
     medir: (c) => noDesenho(medir(c)),
+    grandes: (f) => grandes.get(chaveDe(f)),
   }
 }
 

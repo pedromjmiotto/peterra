@@ -412,7 +412,9 @@ function Jogo() {
     const { modo, lugar, resposta } = filtros
     // Apelidos e nome em inglês também acham ("EUA", "Germany"), como valem no modo digitar.
     const apelidos = new Map<string, [string, string][]>()
-    for (const [apelido, id] of Object.entries(aliasesDe(idioma))) {
+    // Sem texto, a lista vem inteira e só o nome do quiz aparece: traduzir todos os países atrasava a abertura da Busca.
+    const comTexto = filtros.texto !== ''
+    for (const [apelido, id] of comTexto ? Object.entries(aliasesDe(idioma)) : []) {
       const doPais = apelidos.get(id) ?? []
       doPais.push([apelido, doPais[0]?.[1] ?? nomeDoPais(id, PAISES.find((p) => p.alpha2 === id)?.nome ?? apelido, idioma)])
       apelidos.set(id, doPais)
@@ -420,7 +422,7 @@ function Jogo() {
     const apelidosDe = (ids: string[]) => ids.flatMap((id) => apelidos.get(id) ?? [])
     const quizzesMundo = (comCapitais = false) =>
       QUIZZES_MUNDO.filter((q) => q.id !== 'sub:Oceania').map((q) => {
-        const paises = PAISES.filter((p) => q.itens.includes(p.alpha2))
+        const paises = comTexto ? PAISES.filter((p) => q.itens.includes(p.alpha2)) : []
         return {
           id: q.id,
           nome: infoQuiz(q.id).titulo,
@@ -440,7 +442,7 @@ function Jogo() {
         id: a,
         nome,
         paises: lugar === 'cidade' ? (CIDADES_GRANDES as Record<string, string[]>)[a] : undefined,
-        apelidos: [...((estados ??= nomesEstados?.estadosPorPais(idioma) ?? {})[a] ?? []), ...apelidosDe([a])],
+        apelidos: comTexto ? [...((estados ??= nomesEstados?.estadosPorPais(idioma) ?? {})[a] ?? []), ...apelidosDe([a])] : [],
         abrir: () => {
           setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(a), modo: lugar === 'cidade' ? 'cidades' : 'estados', pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
         },

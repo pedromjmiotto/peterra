@@ -121,3 +121,15 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 ms.
 - **Arquivos:** `src/App.tsx`, `src/components/GeoMap.tsx`, `src/components/Codigos.tsx`, `src/extras/Extras.tsx`, `ferramentas/tarefas.mjs`, `ferramentas/fontes.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; medidas antes e depois, alternadas; fotos em 360 px. Não testado num celular de verdade.
 - **Commit:** "O primeiro toque do app responde melhor".
+
+### Rodada 532 — Menus seguram menos o dedo
+
+Medidas 4x mais lentas, como num celular fraco; o ideal é 16 ms.
+
+- **Preparo dos mapas nos menus:** descobrir as partes grandes de cada país (para a Guiana Francesa não esticar a Europa, por exemplo) era feito de uma vez, junto com a conta do mapa. Agora vai país por país, nas folgas. A conta caiu de uns 45 para 25 a 38 ms.
+- **Busca:** ao abrir, o app traduzia nomes e apelidos de todos os países, que só servem depois de digitar. Agora espera o texto, e a lista de resultados entra em pedaços. A pior parada caiu de cerca de 36 para 30 ms (3 aberturas de cada).
+- **Enquadramento:** igual ao de antes nos cinco continentes, em 360 px e no computador. Um teste novo compara a conta adiantada com a direta.
+- **Robô novo:** `blocos.mjs`.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`, `src/components/GeoMap.tsx`, `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, `ferramentas/blocos.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; medidas antes e depois. Não testado num celular de verdade.
+- **Commit:** "Menus seguram menos o dedo".

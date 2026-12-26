@@ -83,3 +83,5 @@ Cada página abre sem a partida guardada. Para testar a volta ao quiz depois de 
 
 - `tarefas.mjs` (rodada 531): as tarefas longas depois do último toque de um caminho, e o que cada uma fez.
 - `fontes.mjs` (rodada 531): textos desenhados com fonte do aparelho em vez da do jogo. `TESTE=1` confere o próprio robô.
+
+- `blocos.mjs` (rodada 532): o que rodou em cada bloco longo depois de um toque, por função. Precisa de um build com nomes (`--minify false`).
