@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo, lerProgresso, registrarProgresso, fracao, porcento, faltamParaLiberar, medalha, dominioRegiao } from './dominio'
+import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo, lerProgresso, registrarProgresso, fracao, porcento, faltamParaLiberar, medalha, fracaoCapitais } from './dominio'
 import { indiceNomes, normalizar } from './typeMode'
 
 describe('opcoesNivel', () => {
@@ -95,11 +95,10 @@ it('progresso estragado conta como não jogado', () => {
   vi.unstubAllGlobals()
 })
 
-it('país de uma região só não segura a porcentagem do continente no modo Estados', () => {
+it('porcentagem das capitais soma clicar e digitar', () => {
   const m = new Map<string, string>()
   vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) })
-  for (const quiz of ['estados:NR', 'estados:NR:digitar', 'capitais:NR', 'capitais:NR:digitar']) registrarProgresso(quiz, 0, { acertos: 5, total: 5, tempoMs: 1, completo: true })
-  expect(dominioRegiao(['NR'], false)).toBe(1)
-  expect(dominioRegiao(['NR', 'KI'], false)).toBe(1)
+  registrarProgresso('capitais:NR', 0, { acertos: 5, total: 5, tempoMs: 1, completo: true })
+  expect(fracaoCapitais('NR')).toBe(0.5)
   vi.unstubAllGlobals()
 })

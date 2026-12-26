@@ -646,7 +646,7 @@ button:active:not(:disabled) {
 
 /* Lista de países do Domínio América: sempre dois por linha. */
 .grade-opcoes.grade-paises {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(max(150px, 22%), 1fr));
 }
 
 .grade-opcoes.grade-paises button {
@@ -1129,29 +1129,48 @@ button {
 }
 
 /* Bandeiras de estados: título do continente e botões com a bandeira do país. */
-.bandeiras-estados h2 {
+/* Países e estados com a bandeira. */
+.grade-paises h2 {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: var(--espaco-2);
-  margin: var(--espaco-4) 0 var(--espaco-2);
+  margin: var(--espaco-3) 0 0;
   font-size: 1.1rem;
 }
 
-.bandeiras-estados h2 .icone-continente {
+.grade-paises h2 .icone-continente {
   width: 32px;
   height: 32px;
 }
 
-.bandeiras-estados button {
+.grade-opcoes.grade-paises button {
   display: flex;
-  text-align: left;
   align-items: center;
-  gap: var(--espaco-3);
+  gap: var(--espaco-2);
+  text-align: left;
 }
 
-.bandeiras-estados img {
-  width: 40px;
-  border: 1px solid var(--cor-borda);
+.bandeirinha {
+  flex: none;
+  width: 34px;
+}
+
+.bandeirinha img {
+  display: block;
+  width: 100%;
+  max-height: 34px;
+  object-fit: contain;
+}
+
+.bandeira-nome {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.bandeira-nome small {
+  display: block;
 }
 
 /* Todo ícone de lista ocupa a mesma largura: os nomes começam na mesma coluna. */

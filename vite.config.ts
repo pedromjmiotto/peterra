@@ -96,6 +96,8 @@ export default defineConfig(({ mode }) => {
     test: { setupFiles: './src/i18n/preparar-testes.ts' },
     // Dados como texto, e não como código: em código, o navegador guardava cada mapa duas vezes (quase 1 milhão de objetos a mais).
     json: { stringify: true, namedExports: false },
+    // O OneDrive marca as pastas como "arquivos sob demanda", e o Vite tomava a marca por atalho quebrado: não achava nenhum pacote.
+    resolve: { preserveSymlinks: true },
     plugins: [
       react(),
       estadosCompactos,

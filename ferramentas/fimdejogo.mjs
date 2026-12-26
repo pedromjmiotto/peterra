@@ -1,5 +1,5 @@
 // Quadros longos ao terminar um quiz de mapa (o resultado e o mapa verde), 4x mais lento.
-// node ferramentas/fimdejogo.mjs '[["ocidental",["Modo treino","Mapas","Estados","Domínio Europa","Alemanha","Quiz d"]]]'
+// node ferramentas/fimdejogo.mjs '[["ocidental",["Modo treino","Mapas","Estados","Alemanha","Quiz d"]]]'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 await c('Emulation.setDeviceMetricsOverride', { width: 411, height: 870, deviceScaleFactor: 2.6, mobile: true })
 await c('Emulation.setEmulatedMedia', { features: [{ name: 'hover', value: 'none' }, { name: 'pointer', value: 'coarse' }] })

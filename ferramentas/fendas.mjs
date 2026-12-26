@@ -1,6 +1,6 @@
 // Fendas de mar na fronteira dos mapas de estados: pontos sem desenho a até RAIO pontos de um estado e de um vizinho ao mesmo tempo.
 // Duas contas: ao abrir e aproximado 4 vezes, já com o contorno detalhado (o traço da borda, que tapa fendas, não cresce com o zoom). Boca de rio e baía na fronteira também contam.
-// LIMITE=300 node ferramentas/fendas.mjs '[["Domínio Europa",["Portugal","França"]],["Domínio África"]]'   (sem a lista, todos os países; FOTO=1 pinta os vãos de vermelho em capturas/robo/)
+// LIMITE=300 node ferramentas/fendas.mjs '[["Europa",["Portugal","França"]],["África"]]'   (sem a lista, todos os países; FOTO=1 pinta os vãos de vermelho em capturas/robo/)
 import { writeFileSync } from 'node:fs'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 for (const [regiao, lista] of JSON.parse(process.argv[2])) {
@@ -8,13 +8,12 @@ let paises = lista
 if (!paises) {
   await c('Page.navigate', { url: URL_SITE })
   await z(500)
-  const textos = await ev(`for(const p of ${JSON.stringify(['Modo treino', 'Mapas', 'Estados', regiao])}){for(let i=0;i<100&&!b(p);i++)await z(40);b(p).click();await z(700)}return [...document.querySelectorAll('button')].map(x=>x.innerText)`)
-  paises = textos.filter((t) => /\s—\s\d+/.test(t)).map((t) => t.split(/\s—\s/)[0])
+  paises = await ev(`for(const p of ${JSON.stringify(['Modo treino', 'Mapas', 'Estados'])}){for(let i=0;i<100&&!b(p);i++)await z(40);b(p).click();await z(700)}return (await lista(${JSON.stringify(regiao)})).map(nomeDe)`)
 }
 for (const pais of paises) try {
   await c('Page.navigate', { url: URL_SITE })
   await z(500)
-  const [r, foto] = await ev(`for(const p of ${JSON.stringify(['Modo treino', 'Mapas', 'Estados', regiao, pais, 'Clicar'])}){for(let i=0;i<100&&!b(p);i++)await z(40);if(!b(p))throw Error('sem '+p);b(p).click();await z(150)}
+  const [r, foto] = await ev(`for(const p of ${JSON.stringify(['Modo treino', 'Mapas', 'Estados', pais, 'Clicar'])}){for(let i=0;i<100&&!b(p);i++)await z(40);if(!b(p))throw Error('sem '+p);b(p).click();await z(150)}
 for(let i=0;i<100&&!document.querySelector('path[data-id]');i++)await z(40);await z(900)
 const g=document.querySelector('path[data-id]').parentNode.parentNode,E=[...g.querySelectorAll('path[data-id]')].filter(p=>!p.style.transform),V=[...g.querySelectorAll('path.contexto')]
 let a=1/0,t=1/0,d=-1/0,f=-1/0;for(const p of E){const k=p.getBBox();a=Math.min(a,k.x);t=Math.min(t,k.y);d=Math.max(d,k.x+k.width);f=Math.max(f,k.y+k.height)}

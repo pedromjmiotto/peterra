@@ -1,6 +1,5 @@
 import { temProgresso, zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, Fragment, type ReactNode } from 'react'
-import { IconeContinente } from './components/IconeContinente'
 import { marcas } from './components/Marca'
 import { MedidorFps } from './components/MedidorFps'
 import { Medalha, nomeDoNivel, SubiuNivel } from './components/Nivel'
@@ -14,7 +13,8 @@ import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, QUIZZES_MU
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
-import { mapaDoDominio, REGIOES, type Regiao } from './dominio/mapaDoDominio'
+import { PaisesDominio } from './dominio/PaisesDominio'
+import type { Alcance, Regiao } from './dominio/paises'
 import type { Tela as TelaDominio } from './dominio/DominioAmerica'
 const DominioAmerica = telaAdiada(() => import('./dominio/DominioAmerica').then((m) => m.DominioAmerica))
 const MaioresCidades = telaAdiada(() => import('./maiores/MaioresCidades').then((m) => m.MaioresCidades))
@@ -58,7 +58,7 @@ import { nomeRegiao } from './data/nomesRegioes'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import CIDADES_GRANDES from './data/cidadesGrandes.json'
 import { divisao } from './dominio/divisoes'
-import { dominioRegiao, fracao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
+import { fracao, temQuizEstados } from './game/dominio'
 import { Chave } from './components/Chave'
 import { Ajustes } from './components/usePausa'
 import { TelaComPausa } from './components/TelaComPausa'
@@ -93,13 +93,13 @@ const TIPOS_BANDEIRA: TipoSessao[] = ['bandeira-pais', 'pais-bandeira']
 const TIPOS_CAPITAL: TipoSessao[] = ['capital-pais', 'pais-capital']
 
 // Países: quizzes de mapa. Estados: quiz de estados por país. Domínio: cidades, liberadas pelos estados.
-// Aba de bandeiras: países (grupos de região) ou estados, províncias e regiões.
-const seletorBandeiras = (ativo: 'paises' | 'estados', mudar: (t: Tela) => void) => (
+// Bandeiras e capitais: países (grupos de região) ou estados, províncias e regiões.
+const seletorEstados = (tipo: 'bandeiras' | 'capitais', ativo: 'paises' | 'estados', mudar: (t: Tela) => void) => (
   <div className="seletor-modo">
-    <button type="button" aria-pressed={ativo === 'paises'} className={ativo === 'paises' ? 'ativo' : ''} onClick={() => mudar({ tipo: 'bandeiras' })}>
+    <button type="button" aria-pressed={ativo === 'paises'} className={ativo === 'paises' ? 'ativo' : ''} onClick={() => mudar({ tipo })}>
       {TEXTOS.modoPaises}
     </button>
-    <button type="button" aria-pressed={ativo === 'estados'} className={ativo === 'estados' ? 'ativo' : ''} onClick={() => mudar({ tipo: 'bandeirasEstados' })}>
+    <button type="button" aria-pressed={ativo === 'estados'} className={ativo === 'estados' ? 'ativo' : ''} onClick={() => mudar({ tipo: `${tipo}Estados` })}>
       {TEXTOS.modoEstados}
     </button>
   </div>
@@ -115,7 +115,8 @@ type Tela =
   | { tipo: 'maiores'; pai: Tela }
   | { tipo: 'ajuda' }
   | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
-  | { tipo: 'dominioAmerica'; regiao: Regiao; modo: 'estados' | 'cidades'; pai?: Tela; inicial?: TelaDominio }
+  | { tipo: 'dominioAmerica'; regiao: Regiao; modo: Alcance; pai?: Tela; inicial: TelaDominio }
+  | { tipo: 'capitaisEstados' }
   | { tipo: 'perguntas' }
   | { tipo: 'mapas' }
   | { tipo: 'treino' }
@@ -175,7 +176,7 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
 // Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
 const existeQuiz = (id: string) => CATEGORIAS.some((c) => CATALOGO[c].includes(id))
 // Menus que, no computador, têm o painel ao lado. As telas de jogo usam a largura toda.
-const COM_PAINEL = new Set<Tela['tipo']>(['inicio', 'treino', 'mapas', 'continente', 'modo', 'favoritos', 'bandeiras', 'capitais', 'bandeirasEstados', 'extras', 'estudo', 'diario', 'configuracoes', 'ajuda', 'usuarios'])
+const COM_PAINEL = new Set<Tela['tipo']>(['inicio', 'treino', 'mapas', 'continente', 'modo', 'favoritos', 'bandeiras', 'capitais', 'bandeirasEstados', 'capitaisEstados', 'extras', 'estudo', 'diario', 'configuracoes', 'ajuda', 'usuarios'])
 
 function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): string {
   // Progresso importado de outra versão pode trazer um quiz que esta não tem: fica o nome guardado no id.
@@ -196,16 +197,6 @@ function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): st
   }
   const d = divisao(lugar, idioma)
   return `${tipo === 'capitais' ? TEXTOS.quizCapitais(d) : TEXTOS.quizEstados(d)} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}${g ? ` · ${TEXTOS.grupo(Number(g.slice(1)))}` : ''}`
-}
-
-const paisesDoContinente = (continente: string): string[] =>
-  (CONTINENTES.find((c) => c.nome === continente)?.quiz.itens ?? []).filter((a) => a in NOMES_AMERICA || a === 'US')
-// Motivo do bloqueio do continente, ou undefined quando algum país dele está liberado.
-const motivoContinente = (continente: string) => (paisesDoContinente(continente).some((a) => paisLiberado(a)) ? undefined : TEXTOS.bloqueadoContinente)
-
-// Nome do botão com a porcentagem de domínio da região.
-function comDominio(nome: string, continente: string, cidades: boolean): string {
-  return `${nome} — ${porcento(dominioRegiao(paisesDoContinente(continente), cidades))}`
 }
 
 const regiaoDe = (a: string) => MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
@@ -337,13 +328,6 @@ function Jogo() {
     if (quizEscolhido && dados.paises && (dados.estadosLonLat || !infoQuiz(quizEscolhido).estados)) return adiantarMapa(mapaDoQuiz(quizEscolhido, dados))
   }, [quizEscolhido, dados])
 
-  // Na lista de continentes do Modo domínio, os mapas deles também. Já na aba dos países: começando só na lista, quem tocava logo pegava 0,2 s de trava.
-  const listaDominio = tela.tipo === 'mapas' && config.modoComplexo ? (modoMapas === 'estados' ? 'estados' : 'dominio') : undefined
-  useEffect(() => {
-    const { paises } = dados
-    if (listaDominio && paises) return adiantarMapas(REGIOES.map((r) => () => mapaDoDominio(r, listaDominio === 'dominio', paises)))
-  }, [listaDominio, dados])
-
   // Em Buscar, dali o quiz abre direto, sem a escolha do modo: prepara os mais prováveis, o mundo e os continentes na frente. Só 6 ficam guardados.
   const adiantarBusca = useCallback((ids: string[]) => {
     const doMundo = dados.paises && filtros.modo === 'mapa' ? ids.filter((id) => QUIZZES_MUNDO.some((q) => q.id === id)) : []
@@ -473,6 +457,8 @@ function Jogo() {
 
   // Favorito de outra versão, com um quiz que esta não tem, fica fora da lista.
   const favoritos = tela.tipo === 'favoritos' ? lerFavoritos().filter(existeQuiz) : []
+  const abrirDominio = (pais: string, modo: Alcance, pai?: Tela) =>
+    setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(pais), modo, pai, inicial: modo === 'cidades' ? { t: 'cidades', pais } : { t: 'pais', pais } })
   // Abre a tela de começo de um quiz pelo id das estatísticas; o voltar vem para a tela de onde saiu.
   const abrirQuiz = (id: string, pai: Tela) => {
     const [familia, qual, lugar] = id.split(':')
@@ -663,23 +649,13 @@ function Jogo() {
           </div>
           {(config.modoComplexo ? modoMapas : 'paises') === 'paises' ? (
             listaContinentes(tela)
-          ) : modoMapas === 'estados' ? (
-            <div className="lista-botoes">
-              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'estados' }), <IconeContinente nome="Américas" />)}
-              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'estados' }), <IconeContinente nome="Europa" />)}
-              {botao(comDominio(TEXTOS.dominioAfrica, 'África', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'estados' }), <IconeContinente nome="África" />)}
-              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'estados' }), <IconeContinente nome="Ásia" />)}
-              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'estados' }), <IconeContinente nome="Oceania" />)}
-            </div>
           ) : (
-            <div className="lista-botoes">
-              {/* Continente bloqueado enquanto nenhum país dele tiver cidades liberadas. */}
-              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'cidades' }), <IconeContinente nome="Américas" />, undefined, motivoContinente('Américas'))}
-              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'cidades' }), <IconeContinente nome="Europa" />, undefined, motivoContinente('Europa'))}
-              {botao(comDominio(TEXTOS.dominioAfrica, 'África', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'cidades' }), <IconeContinente nome="África" />, undefined, motivoContinente('África'))}
-              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'cidades' }), <IconeContinente nome="Ásia" />, undefined, motivoContinente('Ásia'))}
-              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), <IconeContinente nome="Oceania" />, undefined, motivoContinente('Oceania'))}
-            </div>
+            <PaisesDominio
+              key={modoMapas}
+              alcance={modoMapas === 'estados' ? 'estados' : 'cidades'}
+              onEscolher={(pais) => abrirDominio(pais, modoMapas === 'estados' ? 'estados' : 'cidades')}
+              onLiberar={(pais) => setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(pais), modo: 'estados', inicial: { t: 'quizEstados', pais, modo: 'clicar' } })}
+            />
           )}
           {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} acao={avisos.acao} onFechar={avisos.fechar} />}
         </>
@@ -707,7 +683,7 @@ function Jogo() {
           icone={tela.tipo === 'bandeiras' ? 'bandeira' : 'predio'}
           onVoltar={() => setTela({ tipo: 'treino' })}
           onEscolher={(grupo) => setTela({ tipo: tela.tipo, grupo })}
-          topo={tela.tipo === 'bandeiras' ? seletorBandeiras('paises', setTela) : undefined}
+          topo={seletorEstados(tela.tipo, 'paises', setTela)}
         />
       )}
       {tela.tipo === 'bandeirasEstados' && (
@@ -724,10 +700,17 @@ function Jogo() {
         ) : (
           <>
             <CabecalhoTela titulo={TEXTOS.treinoBandeiras} icone={<IconeInicio nome="bandeira" />} onVoltar={() => setTela(tela.pai ?? { tipo: 'treino' })} />
-            {seletorBandeiras('estados', setTela)}
+            {seletorEstados('bandeiras', 'estados', setTela)}
             <BandeirasEstados onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais })} />
           </>
         )
+      )}
+      {tela.tipo === 'capitaisEstados' && (
+        <>
+          <CabecalhoTela titulo={TEXTOS.treinoCapitais} icone={<IconeInicio nome="predio" />} onVoltar={() => setTela({ tipo: 'treino' })} />
+          {seletorEstados('capitais', 'estados', setTela)}
+          <PaisesDominio alcance="capitais" onEscolher={(pais) => abrirDominio(pais, 'capitais', tela)} />
+        </>
       )}
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (
         <Perguntas
@@ -742,7 +725,7 @@ function Jogo() {
 
 
       {tela.tipo === 'dominioAmerica' && (
-        <DominioAmerica key={`${tela.regiao}-${tela.modo}`} regiao={tela.regiao} alcance={tela.modo} inicial={tela.inicial} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
+        <DominioAmerica key={`${tela.inicial.pais}-${tela.modo}`} regiao={tela.regiao} alcance={tela.modo} inicial={tela.inicial} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
       )}
 
       {tela.tipo === 'maiores' && <MaioresCidades paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai)} />}

@@ -84,7 +84,7 @@ async function naLista(texto: string) {
 describe('telas', { timeout: 30_000 }, () => {
   it('joga um quiz de mapa até o fim', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/50')
     for (let i = 0; i < 50; i++) {
       const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
@@ -97,7 +97,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('o erro que era o começo de um toque duplo (zoom) é desfeito', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('Erros: 0')
     const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
     const errado = [...tela.querySelectorAll<HTMLButtonElement>('.mapa-falso button')].find((x) => x.textContent !== alvo)!
@@ -169,9 +169,9 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(porTexto('Modo domínio').className).toBe('bloqueado')
     await act(async () => porTexto('Estados').click())
     expect(tela.querySelector('[role=dialog]')!.textContent).toContain('Ative o modo complexo nas configurações')
-    expect(botao('Domínio Europa')).toBeUndefined()
+    expect(botao('Alemanha')).toBeUndefined()
     await tocar('Ativar agora')
-    expect(botao('Domínio Europa')).toBeTruthy()
+    await ver('Alemanha')
     expect(tela.querySelector('.seletor-modo .bloqueado')).toBeNull()
   })
 
@@ -298,7 +298,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('digitar capitais diz que é para escrever a capital', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)
     await ver('0/50')
     expect(tela.querySelector<HTMLInputElement>('.digitar-form input')!.placeholder).toBe('Capitais dos estados')
   })
@@ -409,6 +409,14 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(localStorage.getItem('seterra:diario')).toBe(nota)
   })
 
+  it('abre só as capitais dos estados pelo seletor da aba Capitais', async () => {
+    for (const t of ['Modo treino', 'Capitais', 'Estados', 'Brasil']) await tocar(t)
+    await ver('Capitais dos estados')
+    expect(botao('Quiz dos estados')).toBeUndefined()
+    await tocar('Capitais dos estados · Clicar')
+    await ver('0/27')
+  })
+
   it('abre as bandeiras de estados pelo seletor da aba Bandeiras', async () => {
     for (const t of ['Modo treino', 'Bandeiras', 'Estados']) await tocar(t)
     // Primeiro escolhe o país; nada de quiz aleatório.
@@ -442,7 +450,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('abre os dois modos: estados e domínio (cidades)', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/27')
     // Pausa: abre ao sair do app e pelo voltar do Android, que não sai do quiz; só o botão vermelho sai.
     const pausa = () => tela.querySelector('.menu-pausa')
@@ -468,15 +476,14 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(tela.querySelector('.jogo-tela')).toBeNull()
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
-    // Sem nenhum país com 80%, a América está bloqueada.
-    expect(botao('Domínio América')!.classList.contains('bloqueado')).toBe(true)
-    // Toque em bloqueado: aviso curto explicando o motivo, e o botão não abre.
-    await act(async () => botao('Domínio América')!.click())
-    expect(tela.querySelector('.bloqueio-caixa')?.textContent).toContain('Nenhum país deste continente')
+    // Sem 80% nos estados, o Brasil está bloqueado; o toque explica o motivo e não abre.
+    const preso = await naLista('Brasil')
+    await act(async () => preso.click())
+    expect(tela.querySelector('.bloqueio-caixa')?.textContent).toContain('Brasil está bloqueado')
     await act(async () => tela.querySelector<HTMLButtonElement>('.bloqueio-caixa button')!.click())
     localStorage.setItem('seterra:dominio:estados:US:0', JSON.stringify({ acertos: 40, total: 50 }))
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio América']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
     // Os EUA estão liberados e vão para o topo; o Brasil segue com cadeado.
     await vi.waitFor(async () => {
       await act(async () => {})
@@ -495,7 +502,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('país de uma região só abre direto na quantidade de cidades, e o voltar não para no meio', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio Oceania', 'Kiribati', 'Top 5']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Kiribati', 'Top 5']) await tocar(t)
     await ver('Kiribati · ')
     const voltar = () => act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
     await voltar()

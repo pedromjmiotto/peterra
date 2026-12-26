@@ -1,0 +1,48 @@
+import { useState } from 'react'
+import { AvisoBloqueio, useBloqueio } from '../components/Bloqueado'
+import { ListaPaises } from '../components/ListaPaises'
+import { nomeDoPais } from '../data/nomesPaises'
+import { faltamParaLiberar, fracaoCapitais, fracaoCidades, fracaoEstados, fracaoPais, paisLiberado, porcento, progressoEstados, totalEstados } from '../game/dominio'
+import { TEXTOS } from '../textos'
+import { PAISES, paisesDo, type Alcance } from './paises'
+
+const FEITO = { estados: (a: string) => fracaoPais(a, false), capitais: fracaoCapitais, cidades: fracaoCidades }
+const nome = (a: string) => nomeDoPais(a, PAISES[a])
+
+// Componente à parte: a conta de cada país, que soma todos os quizzes dele, só roda quando o botão entra na tela.
+function Feito({ parte, pais, barra }: { parte: (pais: string) => number; pais: string; barra: boolean }) {
+  const [feito] = useState(() => parte(pais))
+  if (feito <= 0) return null
+  return barra ? <span className="barra-desbloqueio" aria-hidden="true"><span style={{ width: `${feito * 100}%` }} /></span> : <small>{porcento(feito)}</small>
+}
+
+// Escolha do país nos quizzes de estados, de capitais dos estados e de cidades. No de cidades, o país abre com 80% dos estados.
+export function PaisesDominio({ alcance, onEscolher, onLiberar }: { alcance: Alcance; onEscolher: (pais: string) => void; onLiberar?: (pais: string) => void }) {
+  const [soFalta, setSoFalta] = useState(false)
+  const bloqueio = useBloqueio()
+  const paises = paisesDo(alcance)
+  const [presos] = useState(() => new Set(alcance === 'cidades' ? paises.filter((a) => !paisLiberado(a)) : []))
+  const ultimo = localStorage.getItem(`seterra:ultimoPais:${alcance}`)
+  const escolher = (a: string) =>
+    presos.has(a)
+      ? bloqueio.tocar(a, `${TEXTOS.bloqueadoPais(nome(a))} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}`, onLiberar && { rotulo: TEXTOS.irQuiz, fazer: () => onLiberar(a) })
+      : onEscolher(a)
+  return (
+    <section className="paises-dominio">
+      {ultimo && paises.includes(ultimo) && !presos.has(ultimo) && (
+        <button type="button" onClick={() => onEscolher(ultimo)}>{TEXTOS.continuarPais(nome(ultimo))}</button>
+      )}
+      <label className="filtro-falta">
+        <input type="checkbox" className="chave" checked={soFalta} onChange={(e) => setSoFalta(e.target.checked)} /> {TEXTOS.soFalta}
+      </label>
+      <ListaPaises
+        paises={soFalta ? paises.filter((a) => FEITO[alcance](a) < 1) : paises}
+        onEscolher={escolher}
+        travado={(a) => presos.has(a)}
+        piscando={bloqueio.piscando}
+        detalhe={(a) => <Feito parte={presos.has(a) ? fracaoEstados : FEITO[alcance]} pais={a} barra={presos.has(a)} />}
+      />
+      {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
+    </section>
+  )
+}

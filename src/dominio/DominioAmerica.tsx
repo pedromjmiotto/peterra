@@ -1,23 +1,21 @@
-import { IconeInicio } from '../components/IconesInicio'
-import { NomeBotao } from '../components/NomeBotao'
-import { textoComCores } from '../daltonico'
 import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { IconeContinente } from '../components/IconeContinente'
 import { CabecalhoTela } from '../components/Cabecalho'
-import { adiantarMapa, ComMapaPronto, GeoMap, type Ponto } from '../components/GeoMap'
+import { adiantarMapa, type Ponto } from '../components/GeoMap'
 import { ListaItens } from '../components/ListaItens'
 import { emFatias } from '../components/folga'
 import { AosPoucos } from '../components/AosPoucos'
-import { usePintou } from '../components/usePintou'
 import { anotarDominio } from '../game/guardada'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
-import { mapaDoDominio, PAISES, paisesDaRegiao, type Regiao } from './mapaDoDominio'
+import { PAISES, type Alcance, type Regiao } from './paises'
+import { bandeiraDoEstado, COM_BANDEIRAS, trazerBandeiras } from '../data/bandeirasEstados'
+import { BotaoBandeira } from '../components/ListaPaises'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import { carregarEstadosLonLat, nomeEstado, type Item } from '../data/geo'
 import { APELIDOS_EUA } from '../data/siglasEua'
@@ -25,7 +23,7 @@ import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
 import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, podemSeTocar, poligonos, pontosDe } from '../components/mapaGeometria'
-import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, semRepetidos, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -152,7 +150,6 @@ const chavePais = (alpha2: string) => `estados:${alpha2}`
 const liberadas = (alpha2: string) => cidadesLiberadas(alpha2, POR_PAIS.get(alpha2)!.map((e) => e.estado.id))
 
 export type Tela =
-  | { t: 'paises' }
   // 'grupo': em país grande, um dos grupos de 10 a 15 estados.
   | { t: 'pais'; pais: string; grupo?: number }
   | { t: 'quizEstados'; pais: string; modo: Modo; capitais?: boolean; grupo?: number }
@@ -161,24 +158,13 @@ export type Tela =
   | { t: 'modo'; pais: string; id: string; pedido: number }
   | { t: 'jogo'; pais: string; id: string; pedido: number; modo: Modo }
 
-// Continentes como em world.json.
-const TELAS = {
-  Américas: { titulo: () => TEXTOS.dominioAmerica },
-  Europa: { titulo: () => TEXTOS.dominioEuropa },
-  Ásia: { titulo: () => TEXTOS.dominioAsia },
-  África: { titulo: () => TEXTOS.dominioAfrica },
-  Oceania: { titulo: () => TEXTOS.dominioOceania },
-}
-
 interface DominioAmericaProps {
   regiao: Regiao
-  // 'estados': quizzes de estados por país. 'cidades': só cidades, liberadas pelos estados.
-  alcance: 'estados' | 'cidades'
-  // Países do mundo (geometria): os da América são clicáveis; os demais aparecem em verde escuro.
+  alcance: Alcance
+  // Países do mundo (geometria): os vizinhos aparecem em verde escuro.
   paises: Item[]
   onVoltar: () => void
-  // Vindo da pesquisa: abre direto numa tela do país.
-  inicial?: Tela
+  inicial: Tela
 }
 
 // "Maiores" só quando todas as do nível têm população na fonte.
@@ -273,38 +259,36 @@ function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number
 
 export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: DominioAmericaProps) {
   const soCidades = alcance === 'cidades'
-  const pintou = usePintou()
-  const daRegiao = paisesDaRegiao(regiao, soCidades)
-  // Guardado: uma faixa nova a cada mudança da tela reposicionaria o mapa.
-  const mapaPaises = useMemo(() => mapaDoDominio(regiao, soCidades, paises), [regiao, soCidades, paises])
-  const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
+  const soCapitais = alcance === 'capitais'
+  const [tela, setTela] = useState<Tela>(inicial)
   useEffect(() => {
     anotarDominio(tela)
     return () => anotarDominio()
   }, [tela])
   useVoltaAndroid(tela, setTela)
-  // Aberto direto nesta tela, pelos favoritos: o voltar sai daqui.
-  const abriuAqui = inicial?.t === tela.t
+  // Aberto direto nesta tela, pela lista ou pelos favoritos: o voltar sai daqui.
+  const abriuAqui = inicial.t === tela.t
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
-  const paisAberto = tela.t === 'paises' ? null : tela.pais
+  const paisAberto = tela.pais
   const [falhou, setFalhou] = useState(false)
   const [soFalta, setSoFalta] = useState(false)
   const bloqueio = useBloqueio()
   // Aviso de país bloqueado: o botão leva ao quiz de estados dele, que é o que libera.
   const irQuizEstados = (pais: string): Acao => ({ rotulo: TEXTOS.irQuiz, fazer: () => setTela({ t: 'quizEstados', pais, modo: 'clicar' }) })
-  const chaveUltimo = `seterra:ultimoPais:${regiao}`
-  useEffect(() => {
-    if (paisAberto) salvar(chaveUltimo, paisAberto)
-  }, [paisAberto, chaveUltimo])
+  useEffect(() => salvar(`seterra:ultimoPais:${alcance}`, paisAberto), [paisAberto, alcance])
   const filtro = (
     <label className="filtro-falta">
       <input type="checkbox" className="chave" checked={soFalta} onChange={(e) => setSoFalta(e.target.checked)} /> {TEXTOS.soFalta}
     </label>
   )
   useEffect(() => {
-    if (paisAberto && !POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => emFatias(prepararVizinhos(paises, paisAberto))).then(() => setVersao((v) => v + 1), () => setFalhou(true))
+    if (!POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => emFatias(prepararVizinhos(paises, paisAberto))).then(() => setVersao((v) => v + 1), () => setFalhou(true))
   }, [paisAberto, paises])
+  // Sem as bandeiras a lista continua servindo: fica só o nome.
+  useEffect(() => {
+    if (soCidades) trazerBandeiras(paisAberto).then(() => setVersao((v) => v + 1), () => {})
+  }, [soCidades, paisAberto])
 
   // Na tela do país, o mapa do quiz de estados já vai sendo calculado.
   const naTelaDe = tela.t === 'pais' && POR_PAIS.has(tela.pais) ? tela.pais : undefined
@@ -320,14 +304,13 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   const cidadesDe = tela.t === 'modo' && POR_PAIS.has(tela.pais) ? tela.id : undefined
   const pedidoAberto = tela.t === 'modo' ? tela.pedido : 0
   useEffect(() => {
-    if (cidadesDe && paisAberto) return adiantarMapa(mapaDasCidades(paises, paisAberto, cidadesDe, pedidoAberto).mapa)
+    if (cidadesDe) return adiantarMapa(mapaDasCidades(paises, paisAberto, cidadesDe, pedidoAberto).mapa)
   }, [cidadesDe, paisAberto, pedidoAberto, paises])
 
-  const paisesOrdenados = [...daRegiao].sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
   // Credita o OpenStreetMap só onde há cidade dele.
-  const usaOsm = tela.t !== 'paises' && POR_PAIS.get(tela.pais)?.some((e) => e.estado.cidades.some((c) => c.o))
+  const usaOsm = POR_PAIS.get(tela.pais)?.some((e) => e.estado.cidades.some((c) => c.o))
   // As cidades do Havaí vêm do GeoNames; as dos outros estados dos EUA, do Census.
-  const doCensus = tela.t !== 'paises' && tela.pais === 'US' && !('id' in tela && tela.id === '15')
+  const doCensus = tela.pais === 'US' && !('id' in tela && tela.id === '15')
   const rodape = (
     <p className="dominio-rodape">
       {doCensus ? TEXTOS.fonteCidades(anoCidadesEua) : TEXTOS.fonteCidadesGeoNames}
@@ -335,72 +318,10 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     </p>
   )
 
-  // O mapa e a lista levam mais de meio segundo em celular lento: o título aparece antes, e o toque responde na hora.
-  if (tela.t === 'paises' && !pintou)
-    return (
-      <section className="dominio">
-        <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={<IconeContinente nome={regiao} />} onVoltar={onVoltar} />
-      </section>
-    )
-  if (tela.t === 'paises') {
-    const cores: Record<string, string> = {}
-    // Lidas uma vez por desenho: cada uma soma o progresso de todas as cidades do país.
-    const feito = new Map(daRegiao.map((a) => [a, fracaoPais(a, soCidades)]))
-    for (const [id, f] of feito) cores[id] = corDominio(f)
-    // No modo cidades, país sem nenhuma cidade liberada fica bloqueado: não abre e vai para o fim da lista.
-    const livres = new Set(soCidades ? daRegiao.filter(paisLiberado) : daRegiao)
-    const liberado = (a: string) => livres.has(a)
-    const abrir = (pais: string) => {
-      if (liberado(pais)) setTela(soCidades ? { t: 'cidades', pais } : { t: 'pais', pais })
-    }
-    const ordenados = [...paisesOrdenados].sort((a, b) => Number(liberado(b)) - Number(liberado(a)))
-    const ultimo = localStorage.getItem(chaveUltimo)
-    return (
-      <section className="dominio">
-        <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={<IconeContinente nome={regiao} />} onVoltar={onVoltar} />
-        {/* Tocando rápido, o mapa ainda não está calculado: de uma vez, parava a tela por 0,2 s num celular lento. */}
-        <ComMapaPronto mapa={mapaPaises}>
-          <p>{textoComCores(TEXTOS.dominioInstrucaoPais)}</p>
-          {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
-          <GeoMap {...mapaPaises} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
-          {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
-          {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
-            <button type="button" onClick={() => abrir(ultimo)}>
-              {TEXTOS.continuarPais(nomePais(ultimo))}
-            </button>
-          )}
-          {filtro}
-          <div className="grade-opcoes grade-paises">
-            <AosPoucos>
-            {ordenados.filter((a) => !soFalta || feito.get(a)! < 1).map((a) => (
-              <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
-                {!liberado(a) && <><IconeInicio nome="cadeado" /> </>}
-                <NomeBotao nome={nomePais(a)} />{soCidades ? <br /> : " "}
-                {soCidades ? (
-                  <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
-                ) : (
-                  <small>{porcento(feito.get(a)!)}</small>
-                )}
-                {soCidades && (
-                  <span className={liberado(a) ? "barra-desbloqueio sem-marca" : "barra-desbloqueio"} aria-hidden="true">
-                    <span style={{ width: `${(liberado(a) ? fracaoCidades(a) : fracaoEstados(a)) * 100}%` }} />
-                  </span>
-                )}
-              </button>
-            ))}
-            </AosPoucos>
-          </div>
-          {rodape}
-          {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
-        </ComMapaPronto>
-      </section>
-    )
-  }
-
   if (!POR_PAIS.has(tela.pais))
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={nomePais(tela.pais)} icone={<IconeContinente nome={regiao} />} onVoltar={() => { setFalhou(false); setTela({ t: 'paises' }) }} />
+        <CabecalhoTela titulo={nomePais(tela.pais)} icone={<IconeContinente nome={regiao} />} onVoltar={onVoltar} />
         <p>{falhou ? TEXTOS.erroDados : TEXTOS.carregando}</p>
         {falhou && <button type="button" onClick={() => location.reload()}>{TEXTOS.tentarDeNovo}</button>}
       </section>
@@ -411,7 +332,6 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   const termo = divisao(tela.pais, IDIOMA)
   const eua = tela.pais === 'US'
   const mapa = mapaDe(tela.pais)
-  const deFora = vizinhosDe(paises, tela.pais)
 
   if (tela.t === 'pais') {
     const { pais } = tela
@@ -424,14 +344,15 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return (
       <section className="dominio">
         <CabecalhoTela
-          favorito={grupo === undefined && doPais.length > 1 ? `dom:estados:${pais}` : undefined}
+          favorito={grupo === undefined && !soCapitais && doPais.length > 1 ? `dom:estados:${pais}` : undefined}
           titulo={nomePais(pais) + (grupo === undefined ? '' : ` · ${TEXTOS.grupo(grupo + 1)}`)}
           icone={<IconeContinente nome={regiao} />}
-          onVoltar={() => (grupo !== undefined ? setTela({ t: 'pais', pais }) : abriuAqui ? onVoltar() : setTela({ t: 'paises' }))}
+          onVoltar={() => (grupo !== undefined ? setTela({ t: 'pais', pais }) : onVoltar())}
         />
-        <ListaItens key={grupo ?? 'todos'} nomes={doGrupo.map((e) => nomeDe(e.estado.id))} />
+        {pais === 'FR' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
+        <ListaItens key={grupo ?? 'todos'} nomes={soCapitais ? comCapitais.map((i) => i.properties.name) : doGrupo.map((e) => nomeDe(e.estado.id))} />
         <div className="lista-botoes">
-          {(doGrupo.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
+          {(soCapitais || doGrupo.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...noGrupo })}>
               {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>—&nbsp;{porcento(fracaoNoGrupo(chavePais(pais), modo, grupo))}</small>
             </button>
@@ -449,15 +370,15 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             <div className="lista-botoes">
               {grupos.map((ids, i) => (
                 <button key={i} type="button" onClick={() => setTela({ t: 'pais', pais, grupo: i })}>
-                  {TEXTOS.grupo(i + 1)} <small>—&nbsp;{porcento(fracaoGrupo(pais, i))}</small>
+                  {TEXTOS.grupo(i + 1)} {!soCapitais && <small>—&nbsp;{porcento(fracaoGrupo(pais, i))}</small>}
                   <br />
-                  <small>{ids.map((i) => nomeDe(i)).join(', ')}</small>
+                  <small>{(soCapitais ? comCapitais.filter((c) => ids.includes(c.id)).map((c) => c.properties.name) : ids.map((i) => nomeDe(i))).join(', ')}</small>
                 </button>
               ))}
             </div>
           </>
         )}
-        {grupo === undefined && (
+        {grupo === undefined && !soCapitais && (
           <ApagarDados
             nome={nomePais(pais)}
             onApagar={() => {
@@ -506,46 +427,39 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   if (tela.t === 'cidades' && !unica) {
     const { pais } = tela
     const comCidades = doPais.map((e) => e.estado).filter((e) => e.cidades.length > 0).sort(porNome)
-    const cores: Record<string, string> = {}
     const juntas = PEQUENAS.get(pais) ?? []
-    const alvo = (id: string) => (juntas.includes(id) ? idPequenas(pais) : id)
     const abertas = liberadas(pais)
     const aberta = (id: string) => (id === idPequenas(pais) ? juntas.some((j) => abertas.has(j)) : abertas.has(id))
-    for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(alvo(e.id)))
     // Desbloqueadas primeiro; dentro de cada grupo, a ordem do alfabeto.
     const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])].sort((a, b) => Number(aberta(b)) - Number(aberta(a)))
-    const itens = doPais.filter((e) => e.estado.cidades.length > 0).map((e) => comNome(e.item))
     const semCidades = doPais.filter((e) => e.estado.cidades.length === 0).map((e) => nomeDe(e.estado.id))
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TEXTOS.quizCidades} icone={<IconeContinente nome={regiao} />} onVoltar={() => setTela(soCidades ? { t: 'paises' } : { t: 'pais', pais })} />
+        <CabecalhoTela titulo={`${nomePais(pais)} · ${TEXTOS.quizCidades}`} icone={<IconeContinente nome={regiao} />} onVoltar={onVoltar} />
         {!abertas.size && (
           <p className="dominio-aviso">
             {TEXTOS.desbloqueioCidades(termo)} {TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}
           </p>
         )}
         {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(', ')}</p>}
-        <ComMapaPronto key={pais} mapa={{ features: itens, contexto: deFora, ...mapa }}>
         {filtro}
-        <GeoMap features={itens} contexto={deFora} {...mapa} cores={cores} onClique={(id) => aberta(alvo(id)) && setTela({ t: 'niveis', pais, id: alvo(id) })} />
         <div className="grade-opcoes grade-paises">
           <AosPoucos>
           {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
-            <button
+            <BotaoBandeira
               key={id}
-              type="button"
-              className={aberta(id) ? undefined : bloqueio.piscando === id ? 'bloqueado piscar' : 'bloqueado'}
+              nome={nomeDe(id)}
+              bandeira={COM_BANDEIRAS.has(pais) ? (bandeiraDoEstado(pais, id, nomeDe(id, 'en'), nomeDe(id, 'pt')) ?? null) : undefined}
+              travado={!aberta(id)}
+              piscar={bloqueio.piscando === id}
+              detalhe={dominioEstado(id) > 0 && <small>{porcento(dominioEstado(id))}</small>}
               onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`, irQuizEstados(pais)))}
-            >
-              {!aberta(id) && <><IconeInicio nome="cadeado" /> </>}
-              <NomeBotao nome={nomeDe(id)} /> <small>{porcento(dominioEstado(id))}</small>
-            </button>
+            />
           ))}
           </AosPoucos>
         </div>
         {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
         {rodape}
-        </ComMapaPronto>
       </section>
     )
   }
@@ -562,7 +476,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     if (juntas.length && disponiveis > 50) opcoes.push({ pedido: disponiveis, efetivo: disponiveis })
     return (
       <section className="dominio">
-        <CabecalhoTela favorito={`dom:${eua ? 'eua' : 'am'}:${id}`} titulo={unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`} icone={<IconeContinente nome={regiao} />} onVoltar={() => (abriuAqui ? onVoltar() : setTela(unica ? { t: 'paises' } : { t: 'cidades', pais }))} />
+        <CabecalhoTela favorito={`dom:${eua ? 'eua' : 'am'}:${id}`} titulo={unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`} icone={<IconeContinente nome={regiao} />} onVoltar={() => (abriuAqui || unica ? onVoltar() : setTela({ t: 'cidades', pais }))} />
         {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(', ')}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (

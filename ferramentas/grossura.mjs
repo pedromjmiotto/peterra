@@ -12,10 +12,10 @@ const [pedido, parte = '1/1'] = process.argv.slice(2)
 let mapas
 if (pedido.startsWith('[')) mapas = JSON.parse(pedido)
 else {
-  const base = ['Modo treino', 'Mapas', 'Estados', 'Domínio ' + pedido]
+  const base = ['Modo treino', 'Mapas', 'Estados']
   await c('Page.navigate', { url: URL_SITE })
   await z(600)
-  const paises = await ev(`for(const p of ${JSON.stringify(base)}){for(let i=0;i<150&&!b(p);i++)await z(40);b(p).click();await z(200)}const l=()=>[...document.querySelectorAll('button')].map(x=>x.innerText).filter(t=>/\\s—\\s\\d+%/.test(t)).map(t=>t.split(/\\s—\\s/)[0].trim());let n=-1;for(let i=0;i<40&&n!==l().length;i++){n=l().length;await z(150)}return l()`)
+  const paises = await ev(`for(const p of ${JSON.stringify(base)}){for(let i=0;i<150&&!b(p);i++)await z(40);b(p).click();await z(200)}return (await lista(${JSON.stringify(pedido)})).map(nomeDe)`)
   const [k, de] = parte.split('/').map(Number)
   mapas = paises.filter((_, i) => i % de === k - 1).map((p) => [p, [...base, p, 'Quiz d']])
 }

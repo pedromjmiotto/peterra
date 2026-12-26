@@ -9,6 +9,7 @@ type Parte = { estados: boolean; total: number; capitais: boolean; cidades: stri
 type Partes = Record<string, Parte>
 // País de uma região só não tem quiz de estados: haveria uma resposta única.
 export const temQuizEstados = (pais: string): boolean => (PARTES as Partes)[pais]?.estados ?? false
+export const temQuizCapitais = (pais: string): boolean => (PARTES as Partes)[pais]?.capitais ?? false
 export const paisDaCidade = (unidade: string) => Object.keys(PARTES).find((a) => a !== 'US' && (PARTES as Partes)[a].cidades.includes(unidade))
 export const gruposDe = (pais: string): string[][] => (PARTES as Partes)[pais]?.grupos ?? []
 // Quiz de um grupo de estados: 'estados:BR:g1'.
@@ -160,12 +161,6 @@ export function placarTexto(id: string): string {
   return `— ${porcento(p ? fracao(p) : 0)}`
 }
 
-// Cor pelo domínio: cinza sem progresso, amarelo parcial, verde completo (azul no modo daltonismo).
-export function corDominio(fracao: number): string {
-  if (fracao <= 0) return 'var(--dominio-nenhum)'
-  return fracao >= 1 ? 'var(--dominio-completo)' : 'var(--dominio-parcial)'
-}
-
 // Desbloqueio do quiz das cidades: fração de acertos no quiz dos estados do país.
 export const LIMITE_DESBLOQUEIO = 0.8
 
@@ -245,5 +240,4 @@ export function fracaoPais(pais: string, cidades = true): number {
   return media([...quizzes.flatMap(([q, pesos]) => ['clicar', 'digitar'].map((m) => feitoQuiz(q, m, pesos))), ...(cidades && p.cidades.length ? [fracaoCidades(pais)] : [])])
 }
 
-// No modo Estados, país de uma região só fica fora da média: sem quiz, ele contaria 0% para sempre.
-export const dominioRegiao = (paises: string[], cidades = true) => media(paises.filter((a) => cidades || temQuizEstados(a)).map((a) => fracaoPais(a, cidades)))
+export const fracaoCapitais = (pais: string) => media(['clicar', 'digitar'].map((m) => feitoQuiz(`capitais:${pais}`, m, (PARTES as Partes)[pais]?.gruposCapitais ?? [])))

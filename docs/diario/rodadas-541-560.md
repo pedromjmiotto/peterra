@@ -1,0 +1,13 @@
+# Rodadas 541 a 560
+
+### Rodada 541 — Listas de países com bandeira no lugar dos mapas, e mais três idiomas
+
+- **Pedido do usuário:** a lista com bandeiras de Bandeiras > Estados também em Capitais, em Mapas > Estados e no Modo domínio, com dois países por linha; no domínio, o país abre a lista dos estados com a bandeira de cada um.
+- **O que mudou:** Capitais ganhou a aba Estados (167 países). Estados (193) e Modo domínio (196) trocaram a lista de continentes e o mapa de cada um por uma lista só. No domínio, os travados ficam no fim do continente, com cadeado. Dois por linha no celular, até quatro no computador; um por linha com texto grande ou tela de 320 px.
+- **Saiu:** o mapa colorido de escolha e a porcentagem de cada continente. A de cada país continua, quando passa de 0%.
+- **Fluidez** (4 vezes mais lento): pior quadro ao abrir a lista, 33 ms (a primeira tentativa tinha 100; o mapa antigo, até 78). Rolar: 17 ms.
+- **Montagem do app:** o OneDrive passou a marcar a pasta como "arquivos sob demanda", e o Vite não achava nenhum pacote; `preserveSymlinks` em `vite.config.ts` resolve.
+- **Textos:** finlandês, esloveno e estoniano. São 21 de 60, fora da lista até os nomes de países ficarem prontos.
+- **Arquivos:** `src/components/ListaPaises.tsx`, `src/dominio/{PaisesDominio,DominioAmerica,paises}`, `src/data/bandeirasEstados.ts`, `src/App.tsx`, `src/extras/Extras.tsx`, `src/index.css`, `vite.config.ts`, `ferramentas/`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com testes novos; fotos em 320, 360, 412 e 1366 px, no claro, no escuro, com texto grande e em alemão. Não testado num celular de verdade. Os três textos novos não foram lidos por falante nativo.
+- **Commit:** "Listas de países com bandeira em Capitais, Estados e Modo domínio".

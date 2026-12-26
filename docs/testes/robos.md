@@ -45,7 +45,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 ```bash
 # mapas: lista de [nome, caminho de botões] e telas [largura, altura, celular?]
 node ferramentas/enquadramento.mjs '[["europa",["Modo treino","Mapas","Europa","Europa · continente inteiro","Clicar","Jogar"]]]' '[[360,740,1],[768,1024,1]]'
-node ferramentas/teclado.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"]]]' '[[360,440,1]]'
+node ferramentas/teclado.mjs '[["suecia",["Modo treino","Mapas","Estados","Suécia","Digitar"]]]' '[[360,440,1]]'
 # varredura: continente, modo, tela, parte (1/2 e 2/2 ao mesmo tempo; Europa, Ásia e África em duas partes)
 LIMITE=72 node ferramentas/varredura.mjs Ásia Clicar '[360,740,1]' 1/2
 # várias telas numa visita só: '[[320,568,1],[768,1024,1],[1366,768]]'
@@ -58,7 +58,7 @@ node ferramentas/gestos.mjs '[["mundo",["Modo treino","Mapas","Mundo inteiro","C
 # passeio: semente e, se quiser, onde começar (sementes diferentes, caminhos diferentes)
 LIMITE=75 node ferramentas/passeio.mjs 3 '["Modo treino"]'
 # digitação: [nome, caminho, palavras certas]
-node ferramentas/digitacao.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"],["Dalarna"]]]'
+node ferramentas/digitacao.mjs '[["suecia",["Modo treino","Mapas","Estados","Suécia","Digitar"],["Dalarna"]]]'
 node ferramentas/resultado.mjs pt,de,hu
 node ferramentas/folha.mjs capturas/robo capturas/robo/folha.png europa-360 europa-768
 ```
