@@ -177,3 +177,11 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 a 18 ms por quadro
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Sem revisão de falante nativo.
 - **Commit:** "Textos em croata e bósnio".
+
+### Rodada 537 — Textos em russo, turco e ucraniano
+
+- **Escritos:** russo, turco e ucraniano. São 10 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Corrigido na releitura:** em russo, a conquista de digitar tinha saído como "maquinista"; em turco, "capital intrusa" parecia "capital estrangeira", e "divisões" era o termo militar.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em russo, turco e ucraniano".

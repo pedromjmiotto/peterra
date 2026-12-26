@@ -1,0 +1,636 @@
+@1
+Veriler yükleniyor…
+Harita verileri yüklenemedi.
+İlerlemen bu cihaza kaydedilemedi. Yer aç ya da ilerlemeni ayarlardan dışa aktar.
+Yeniden dene
+Ulusal hayvan
+Geleneksel yemek
+Modu seç
+Oyna
+Dokunma
+Yazma
+Geri
+PeTerra’ya hoş geldin!
+Dünya haritasını oynayarak öğren.
+Bu ülkeye dokun: {0}
+Burada neler var
+Devam et
+Atla
+Adın ne?
+Rekorlarla birlikte bu cihaza kaydedilir.
+Kaydet
+@2
+Bir ad yaz.
+Bu ad zaten var.
+Kullanıcılar
+şu an oynuyor
+5 kullanıcı sınırına ulaşıldı.
+Kullanıcı ekle
+En iyi 10 sonuç
+Dokunma
+Yazma
+Zamana karşı
+Tümü
+Bu modda henüz sonuç yok.
+Adsız
+Oynayan
+Rekor
+Avrupa ülkeleri
+Amerika ülkeleri
+ABD eyaletleri
+Bir alt bölge ya da kıtanın tamamını seç
+Tüm dünya
+@3
+kıtanın tamamı
+Tüm dünya
+Amerika
+Avrupa
+Afrika
+Asya
+Okyanusya
+Antarktika
+Güney Amerika
+Orta Amerika (Karayipler dahil)
+Kuzey Amerika
+Batı Avrupa
+Doğu Avrupa
+Afrika (ortadan kuzeye)
+Afrika (ortadan güneye)
+Orta Asya
+Doğu Asya
+Güney Asya
+Güneydoğu Asya
+Batı Asya
+@4
+ABD ustalığı
+Amerika ustalığı
+Avrupa ustalığı
+Afrika ustalığı
+Asya ustalığı
+Okyanusya ustalığı
+Bir ülke seç. Renk ustalığını gösterir: gri başlanmadı, sarı kısmen, yeşil tamamlandı.
+Başkentler: {0}
+Test: {0}
+Şehir testi
+Şehirlerin kilidini açmak için ülkenin testinde ({0}) en az %80 başar. Yalnızca bu test sayılır: başkent testi sayılmaz.
+{0} {0|doğru yanıt|doğru yanıt} daha gerekiyor.
+Kilitli: {0}. Şehirlerin kilidini açmak için bölge testinde en az %80 başar.
+Bu kıtada henüz şehirleri açılmış ülke yok. Birini açmak için bir bölge testinde en az %80 başar.
+Bu testleri oynamak için ayarlardan karmaşık modu aç.
+Şimdi aç
+Anladım
+Bölge testine git
+Grup testleri yalnızca alıştırma içindir. Şehirlerin kilidini açmak için tüm bölgelerin olduğu testi oyna.
+Bölgelerin %80’iyle açılır · kalan: {0}
+@5
+Şehirler
+Devam et: {0}
+Yalnızca kalanlar
+Bu ülkenin ilerlemesini sıfırla
+Bu ülkenin tüm test verileri kalıcı olarak silinecek: {0}.
+Grup {0}
+Gruplar hâlinde oyna
+Verilerini silmek istediğinden emin misin?
+Sil
+Vazgeç
+Şehir verileri: GeoNames (CC BY 4.0).
+Bazı şehirler: © OpenStreetMap katkıcıları (ODbL).
+Daha fazla test
+Haritalar ve sınırlar
+Fiziki coğrafya
+Başkentler, bayraklar ve bölgeler
+Ülkeler ve yönetim
+Kültür ve ilginç bilgiler
+Tarih
+Ortak komşu
+@6
+Benzer yüzölçümü
+Benzer nüfus
+En yüksek noktanın olduğu ülke
+Başkentler arası yön
+Uymayan başkent
+Başkentin yarım küresi
+Yoldaki sınırlar
+Uymayan yer
+Aynı para birimi
+Kaç kez sığar
+En uzun süredir bağımsız
+Şehrin ülkesi
+Bölgenin ülkesi
+En kalabalık şehir
+En kuzeydeki başkent
+Başkentler arası uzaklık
+Yerel dildeki ad
+Ekvator
+Yengeç Dönencesi
+Oğlak Dönencesi
+@7
+Greenwich meridyeni
+Komşularından ülke
+Komşu değil
+En yakın başkent
+Komşular
+Hangisi daha büyük
+Haritada adını yaz
+Ülkeler arası rota
+Nüfus sıralaması
+Yüzölçümü sıralaması
+Nehirler
+Başlıca sıradağlar
+Çöller
+Okyanuslar ve denizler
+Para birimleri
+Diller
+Simge yapılar ve yerler
+Göller
+Sıradağlar
+Yarımadalar
+@8
+Körfezler ve koylar
+Karayip adaları
+Pasifik adaları
+Endonezya adaları
+Yunan adaları
+Yanardağlar
+Etkin yanardağlar (2025 veya 2026’da patlayanlar)
+Yönetim biçimi
+Ülkenin kuruluş yılı
+Ülkenin bağımsızlık yılı
+İnternet alan adı
+Telefon kodu
+Ülkenin ISO kodu
+Kaç komşusu var
+Hangisinin yüzölçümü daha büyük
+Nüfus yoğunluğu
+Hangisi daha kuzeyde
+Ülkenin kıtası
+Her ülkenin örgütü
+Avrupa Birliği üyeleri
+@9
+Mercosur üyeleri
+OPEC üyeleri
+Denize kıyısı olmayan ülkeler
+En yaygın din
+En çok komşusu olan ülkeler
+İki resmî dili olan ülkeler
+Üçten fazla resmî dili olan ülkeler
+Resmî dil olarak Portekizce
+Resmî dil olarak Fransızca
+Resmî dil olarak Arapça
+Resmî dil olarak İspanyolca
+En çok saat dilimi olan ülkeler
+Her ülkenin en yüksek dağı
+Her kıtanın en yüksek noktası
+Yapay kanallar
+Her ülkenin geleneksel yemeği
+Ünlü demir yolları
+Ünlü boğazlar
+Her ülkenin ulusal sporu
+Her ülkenin geleneksel çalgısı
+@10
+Her ülkenin geleneksel dansı
+Her ülkenin eski para birimi
+Bir ülkenin eski adı
+Adını değiştiren ülkeler
+Başka bir ülkeden doğan ülke
+Artık var olmayan ülkeler
+Her ülkenin ünlü yeri
+Her ülkenin Dünya Mirası
+Her ülkenin ulusal hayvanı
+Brezilya’ya komşu ülkeler
+Çin’e komşu ülkeler
+Rusya’ya komşu ülkeler
+Hindistan’a komşu ülkeler
+Almanya’ya komşu ülkeler
+Ülkelere en kalabalıktan en az nüfusluya doğru dokun.
+Ülkelere yüzölçümü en büyükten en küçüğe doğru dokun.
+Sıralama doğru!
+Henüz değil: sıradaki bu değil.
+{0} yanardağı hangi ülkede?
+Bu ülkelerden hangisi ikisine de komşu? {0} – {1}
+@11
+{0}: bu ülkelerden hangisinin yüzölçümü en yakın?
+{0}: bu ülkelerden hangisinin nüfusu en yakın?
+En yüksek nokta bu ülkelerden hangisinde?
+İkinci başkent birincisine göre hangi yönde? {0} → {1}
+Kuzey
+Güney
+Doğu
+Batı
+{0}: bu başkentlerden hangisi bu kıtada değil?
+Bu şehir hangi yarım kürelerde? {0}
+Kuzey ve doğu
+Kuzey ve batı
+Güney ve doğu
+Güney ve batı
+Bu iki ülke arasında karadan en az kaç sınır geçilir? {0} – {1}
+{0}: bu yerlerden hangisi bu ülkede değil?
+{0}: bu ülkelerden hangisi aynı para birimini kullanıyor?
+Küçük ülkenin yüzölçümü büyüğünkine kaç kez sığar? {0} – {1}
+Bu ülkelerden hangisi en uzun süredir bağımsız?
+Bu şehirlerden hangisinin nüfusu en fazla?
+@12
+Bu başkentlerden hangisi en kuzeyde?
+Kuş uçuşu uzaklık ne kadar? {0} – {1}
+Yerel dilde adı bu olan ülke hangisi? {0}
+Bu çizginin geçtiği bir ülkeye dokun: {0}
+Hangi ülke bunların hepsine komşu? {0}
+{0}: bu ülkelerden hangisine komşu değil?
+Buna en yakın başkent hangisi? {0}
+Üye bir ülkeye dokun: {0}
+Bu ülkelerden hangisinde en çok saat dilimi var?
+{0}: en yüksek dağ hangisi?
+{0}: en yüksek nokta neresi?
+{0}: geleneksel yemek hangisi?
+{0}: ulusal hayvan hangisi?
+{0}: ulusal spor hangisi?
+{0}: geleneksel çalgı hangisi?
+{0}: geleneksel dans hangisi?
+{0}: bugünkünden önceki para birimi neydi?
+{0}: eski adı neydi?
+{0}: bugünkü adı ne?
+{0}: hangi ülkeden doğdu?
+@13
+Bu ülkelerden hangisi artık yok?
+Buna komşu bir ülkeye dokun: {0}
+Avrupa Birliği
+Mercosur
+OPEC
+Bu ülkelerden hangisi en çok ülkeye komşu?
+{0}: bu dil resmî mi? {1}
+{0}: iki resmî dili var mı?
+{0}: üçten fazla resmî dili var mı?
+{0}: en yaygın din hangisi? (2010)
+Hristiyanlık
+İslam
+Budizm
+Hinduizm
+Yahudilik
+Halk dinleri
+Dinsiz
+Evet
+Hayır
+Avrupa Birliği
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Arap Birliği
+Afrika Birliği
+Milletler Topluluğu
+{0}: yönetim biçimi nedir?
+Anayasal monarşi
+Mutlak monarşi
+Başkanlık cumhuriyeti
+Yarı başkanlık cumhuriyeti
+Parlamenter cumhuriyet
+{0}: hangi yıl kuruldu?
+{0}: hangi yıl bağımsız oldu?
+{0}: internet alan adı nedir?
+{0}: kaç ülkeye komşu?
+{0}: iki harfli ISO kodu nedir?
+{0}: hangi kıtada?
+{0}: telefon kodu nedir?
+@15
+{0}: denize kıyısı yok mu?
+Bu ülke bu örgütlerden hangisine üye?
+Bu hangi nehir?
+Bu hangi sıradağ?
+Bu hangi çöl?
+Bu hangi deniz veya okyanus?
+Bu hangi göl?
+Bu hangi sıradağ?
+Bu hangi yarımada?
+Bu hangi körfez veya koy?
+Bu hangi Karayip adası?
+Bu hangi Pasifik adası?
+Bu hangi Endonezya adası?
+Bu hangi Yunan adası?
+{0}: para birimi nedir?
+{0}: hangi dil resmî?
+Burası hangi ülkede: {0}?
+Bu bayrak hangi bölgenin?
+Hangi ülke buna komşu? {0}
+Hangisinin nüfusu daha fazla?
+@16
+Hangisinin yüzölçümü daha büyük?
+Hangisinde km² başına daha çok kişi yaşıyor?
+Hangisi daha kuzeyde?
+Hangi ülke işaretli?
+Komşulardan geçerek ilk ülkeden ikincisine git: {0} → {1}
+En kısa yol {0} sınır geçiyor.
+En az {0} kaldı.
+{0} adımda vardın!
+Geri al
+Kodlar
+Bir kod yaz
+Bilinmeyen kod.
+FPS’yi göster
+Bu sınır çizgisi hangi ülkenin?
+Yardım
+Yardım
+Alıştırma modu
+Haritada dokunma ya da yazma testleri. Testi ve modu seç; doğru yanıtlar puan kazandırır.
+Zamana karşı
+Bir testi bitirince açılır. En iyi süreni geçersen kazanırsın.
+@17
+Puanlama
+Her doğru yanıt 10 puandır. Sınırlı mod bu değeri düşürür.
+Renklerin anlamı
+Beyaz: ilk denemede doğru. Sarı: bir hatadan sonra doğru. Kırmızı: doğru yanıtlanmadı.
+Ek testler
+Komşular, en büyüğü, haritada adını yaz, nüfus sıralaması, rotalar, başkentler, bayraklar, yanardağlar ve daha fazlası.
+Harita
+Yakınlaştırmak için iki parmağını aç, gezinmek için sürükle. Klavyede ok tuşlarını ve Enter’ı kullan.
+İlerleme ve rekorlar
+Bu cihazda saklanır. Verileri Ayarlar’dan silebilirsin.
+Diller
+Uygulamanın dilini Ayarlar’dan seçersin.
+Kaynaklar
+Veri kaynakları ve lisanslar, Ayarlar’daki Hakkında ekranındadır.
+Test bul
+Yer ara
+Test türü
+Yer
+Nasıl yanıtlanır
+Ülkeyi seç.
+@18
+{0} {0|test|test}
+Harita
+Başkent → ülke
+Ülke → başkent
+Bayrak → ülke
+Ülke → bayrak
+Ülkenin sınır çizgisi
+Ülke
+Bölge
+Şehir
+Kaynakta şehri olmayanlar: {0} (bu testte yok).
+Fransız Guyanası gibi uzak topraklar bu modda yer almaz.
+Tüm şehirler ({0})
+Küçük bölgeler
+{0} şehir
+En büyük {0} şehir
+İlerleme yok
+en iyi süre
+Kaynak: US Census Bureau (kamu malı). Yerler Gazetteer’dan, nüfus tahminleri {0} yılından. 50’ye tamamlamak için eklenen yerler GeoNames’ten (CC BY 4.0).
+Başkentler ve bayraklar
+@19
+Alıştırma modu
+Ustalık modu
+Ülkeler
+Bölgeler
+Haritalar
+Bayraklar
+Kuzey ve Orta Amerika
+Güney Amerika
+Karayipler
+Avrupa
+Asya
+Okyanusya
+Afrika
+Başkentler
+Ses efektleri
+Gün tamamlandı
+Önceki ay
+Sonraki ay
+Zorluk
+başkenti yok
+@20
+Para birimi
+Çalışma modu
+Seçenekler
+Tema
+otomatik
+açık
+koyu
+Renk körlüğüne uygun renkler
+Gerçekçi harita
+Karmaşık mod (bölgeler, adalar, topraklar ve diğer testler)
+Büyüteç: küçük ülkeleri büyüt
+Oyun
+Görünüm
+Veriler
+Hakkında
+Yazı boyutu
+Normal
+Büyük
+Haritalarda koyu arka plan
+Bir testin ilerlemesini sıfırla
+@21
+Yalnızca o testin rekorlarını ve istatistiklerini siler. Geri alınamaz.
+“{0}” testinin rekorları ve istatistikleri sıfırlansın mı? Geri alınamaz.
+“{0}” testinin ilerlemesi sıfırlandı.
+Hatada titreşim
+Animasyonları azalt
+Yüksek kontrast
+Haritada kara rengi
+Varsayılan
+Bej
+Gri
+İstatistikleri indir
+Disleksi dostu yazı tipi
+Haritada nehirler ve göller
+Her ülkeye ayrı bir ton
+Dil
+İstatistikler
+Henüz kayıtlı oyun yok.
+{0} {0|oyun|oyun}
+Oyunlar
+Ortalama doğruluk
+@22
+Testlerin
+doğruluk
+Ekran
+Ses
+Özet
+Tüm listeyi gör
+Biten testler
+Oynama süresi
+Kusursuz oyunlar
+Üst üste günlük meydan okuma günleri
+Tamamla
+{0} / {1}
+Dünyanın en büyük şehirleri
+Şehrin ve çevresindeki kentsel alanın 2025 nüfusu. Kaynak: Birleşmiş Milletler (World Urbanization Prospects 2025).
+Favoriler
+Favorilere ekle
+Bir testin burada durması için üstündeki kalbe dokun.
+Başarılar
+Kusursuz!
+Çok iyi oynadın!
+@23
+Az kaldı!
+Her tur hatırlamana yardım eder.
+bitti
+Günün ülkesi
+Son oynananlar
+Seviyen
+Yeni seviye
+Sonraki seviye
+Bronz
+Gümüş
+Altın
+Platin
+Elmas
+Usta
+Bitirdiğin her test 1 puandır. Hatasız bitirmek ya da tüm adları yazmak 2 puan daha kazandırır.
+İlk oyun
+Kusursuz oyun
+%90 doğruluk
+1 dakikadan kısa
+Günlük meydan okuma tamam
+@24
+Kâşif
+Koleksiyoncu
+Üçleme
+Hızlı koşucu
+Daktilocu
+Maratoncu
+Günlük seri
+Bir test oyna
+Bir testte her şeyi ilk denemede bil
+Bir testi ilk denemede %90 doğrulukla bitir
+Bir testi 1 dakikadan kısa sürede bitir
+Günlük meydan okumayı yap
+3 farklı test oyna
+5 farklı testi tamamla
+3 kusursuz oyun çıkar
+Bir testi 30 saniyeden kısa sürede bitir
+Bir testi yazma modunda bitir
+50 oyun oyna
+Günlük meydan okumayı 7 gün üst üste yap
+Başla
+@25
+Ülkeleri haritada kendi hızında bul
+Kartlar ve haritalarla öğren
+Her gün yeni bir meydan okuma
+Ara
+Ayarlar
+Ayarlar
+Günlük meydan okuma
+Meydan okuma: {0}
+Meydan okumaya devam et
+Doğrular
+Doğru ama ilk denemede değil: puan yok.
+Bölge {0}
+Yakınlaştır
+Uzaklaştır
+Hatalarına çalış
+Duraklatıldı
+Teste dön
+Testten çık
+İlerlemen kaybolacak.
+Zamana karşı
+@26
+Puan
+Kazandın: rekor süren dolmadan bitirdin.
+Kaybettin: rekor süren doldu.
+Yeni sürüm var: güncellemek için dokun
+Yeni sürüm indiriliyor: uygulamayı açık tut
+Hakkında
+İlerlemeyi dışa aktar
+İlerlemeyi içe aktar
+Bu cihazdaki ilerleme dosyadakiyle değiştirilsin mi?
+Bu dosya bir PeTerra ilerleme yedeği değil.
+Üst üste {0} {0|gün|gün}
+lisans doğrulanacak
+haritalar
+şehirler
+ABD şehirleri ve eyaletleri
+ülkeler ve para birimleri
+alt bölgeler
+adlar
+bayraklar
+yazı tipleri
+@27
+kamu malı
+Nüfus
+Yüzölçümü
+Diller
+Komşular
+En yüksek nokta: {0} ({1} m).
+Meydan okumaya başla
+Bugün zaten yaptın: {0} / {1}.
+Paylaş
+Sonuç panoya kopyalandı.
+Bu tarayıcıda paylaşılamadı.
+PeTerra · {0} ({1}): {2} / {3}, süre {4}
+PeTerra · meydan okuma {0}: {1} / {2} doğru
+Başkenti bu olan ülke hangisi? {0}
+{0}: başkenti neresi?
+Bu bayrak hangi ülkenin?
+{0}: bayrağı hangisi?
+Sınırlarla
+Sınırlar olmadan
+İpucu yok
+@28
+Başkent → ülke
+Ülke → başkent
+Bayrak → ülke
+Ülke → bayrak
+Karışık
+Ülkenin sınır çizgisi
+Sonraki
+Doğru!
+Yanlış.
+Yanıt: {0}
+Doğru sayısı: {0} / {1}.
+Yeni tur
+Bayrak
+Etkileşimli harita
+Yakınlaştırmayı sıfırla
+İlerleme
+Hatalar
+Süre
+Bulunan
+Oyun bitti
+@29
+Hata yaptıkların:
+Yeniden oyna
+Pes et
+Gönder
+Yazılan
+Kalan
+Ad
+Adı yaz
+Bu ad bu testte yok. Doğru yazıldığından emin ol.
+Bu adı zaten yazdın.
+Bir ad yaz.
+Oyun zaten bitti.
+Çalışma modu
+Kimlikler
+İpuçları ve hatırlama yöntemleri
+Bilgiler
+Hızlı meydan okuma
+İçerik henüz eklenmedi.
+Günlük tekrar
+Bugün tekrar edilecek bir şey yok.
+@30
+Testlerde yanıtladığın ülkeler, başkentler ve şehirler 1 ila 30 gün sonra tekrar için buraya döner.
+Tekrar edilecek {0} {0|öğe|öğe} var.
+{0}: hangi bölgede?
+Küçük ülke işareti
+Küçük
+Orta
+Büyük
+D
+B
+Haritanın bakış açısı
+BM
+Denetimi elinde tutan
+Dilin ülkesi
+Adların olmadığı sade harita
+Ülkenin adı kendi dilinde de
+Konumum
+Konumun alınamadı.
+yeni
+öğreniliyor
+öğrenildi
+@fim
+yeşil
+mavi
+Kırmızı:
+Turuncu:
+eyaletler, iller, bölgeler, ilçeler, departmanlar, kontluklar, prefektörlükler, valilikler, bucaklar, belediyeler, kantonlar, bölümler, emirlikler, voyvodalıklar, atoller
