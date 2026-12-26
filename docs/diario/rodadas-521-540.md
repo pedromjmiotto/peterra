@@ -145,3 +145,15 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 ms.
 - **Arquivos:** `src/components/mapaGl.ts`, `src/components/GeoMap.tsx`, `ferramentas/blocos.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; medidas antes e depois, alternadas. Não testado num celular de verdade.
 - **Commit:** "O mapa do mundo abre com menos paradas".
+
+### Rodada 534 — Ajustes, Busca e Modo estudo abrem mais leves
+
+Medidas 4x mais lentas, como num celular fraco; o ideal é 16 a 18 ms por quadro.
+
+- **Letras prontas:** na primeira vez que um tamanho de letra aparece, o navegador precisa prepará-lo, e isso caía no toque. Agora o app prepara as letras das próximas telas com a tela inicial parada. O arranjo do texto caiu pela metade.
+- **Pior quadro ao abrir (4 medidas de cada, alternadas):** Ajustes de 35 a 39 para 18 a 21 ms; Modo estudo de 21 a 30 para 18 a 23; Busca de 37 a 44 para 25 a 31.
+- **Seletor de idioma:** era o mais pesado de Ajustes (até 17 ms), por medir os nomes dos 19 idiomas. Agora leva 1 a 2 ms.
+- **Medido e sem mexer:** arrastar e aproximar o mundo já está em 17 ms por quadro (6x mais lento), com o pior em 21.
+- **Arquivos:** `src/fontes/letras.ts`, `src/fontes/letras.test.ts`, `src/App.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos das três telas comparadas com as de antes. Não testado num celular de verdade.
+- **Commit:** "Ajustes, Busca e Modo estudo abrem mais leves".

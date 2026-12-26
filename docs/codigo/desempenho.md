@@ -66,6 +66,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 
 - **Medir abertura sem atrapalhar (rodada 523):** um laço de `requestAnimationFrame` ligado entre os toques acaba com as folgas, e o app não se adianta. Ligue-o só durante a medida (`primeiro-toque.mjs`). Tela com mapa montada direto precisa de `ComMapaPronto`: quem toca rápido chega antes de o adiantamento terminar.
 
+- **Letras prontas (rodada 534):** o navegador prepara cada combinação de peso, tamanho e fonte na primeira vez que ela aparece. `src/fontes/letras.ts` deixa amostras invisíveis na página, uma por folga. Precisam ficar: retiradas, o ganho cai para um terço ou some. Tela nova com letra de tamanho diferente entra na lista `LETRAS`.
 - **Entrada da placa de vídeo em passos (rodada 533):** conferir cada programa, guardar os contornos, ler as cores e desenhar vão em tarefas separadas (`trabalhador.onmessage` e `aoFicarPronto`). Juntos, eram 45 ms; o maior agora fica em até 20. O mapa já aparece pelo SVG enquanto isso.
 - **Já tentado (rodada 533):** esconder as formas (`display: none`) até o mapa tomar posição, para o navegador não calcular o estilo duas vezes. Sem ganho.
 - **Partes grandes de cada país (rodada 532):** `medirGrandes` descobre nas folgas quais partes contam na largura do continente; `larguraDoQuiz` só lê. Não troque a conta por `geoArea`: a projeção (Patterson) não mantém as áreas, e o enquadramento mudaria.
