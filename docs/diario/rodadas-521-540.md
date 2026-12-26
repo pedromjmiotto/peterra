@@ -84,3 +84,13 @@ Os dois primeiros itens e a publicação foram pedidos pelo usuário em 2026-12-
 - **Arquivos:** `src/perguntas/Perguntas.css`, `src/game/JogoTela.css`, `ferramentas/textos.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; medida do pior caso ("10/10" e 10 acertos) com o texto dos 19 idiomas; fotos em 320 px. Não testado num celular de verdade.
 - **Commit:** "O placar não fica mais embaixo do botão de pausa".
+
+### Rodada 529 — Placar e nome cabem na tela nos quizzes de mapa
+
+- **Placar do alto (Clicar):** com muitos erros e tempo longo, o fim do placar saía da tela. No pior caso (198/198, 100 erros, 100 minutos), em 320 px com letra grande, isso acontecia em 12 dos 19 idiomas, com o português no limite. A letra agora acompanha a largura da tela, e cabe em todos.
+- **Nome perguntado:** com a letra para dislexia em 320 px, 4.928 dos 13.504 nomes de países e estados subiam para trás dos botões de zoom, e 55 saíam da tela. Agora nenhum. Parte da causa era uma regra antiga de 320 px que aumentava a letra de novo. Com letra normal, 3 nomes encostavam; agora nenhum.
+- **Sobra:** com a letra para dislexia, 9 nomes em 360 px e 8 em 411 px (como "Archipiélago de San Andrés, Providencia y Santa Catalina") ainda encostam nos botões.
+- **Robô novo:** `nomealvo.mjs`.
+- **Arquivos:** `src/game/JogoTela.css`, `ferramentas/nomealvo.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; medidas acima e fotos em 320 px. Não testado num celular de verdade.
+- **Commit:** "Placar e nome cabem na tela nos quizzes de mapa".

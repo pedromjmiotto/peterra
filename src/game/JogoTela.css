@@ -179,10 +179,12 @@
     gap: 6px;
     justify-content: space-evenly;
     padding-inline: 60px 4px;
+    /* "Kesalahan: 100", em indonésio, saía da tela em 320 px com letra grande. */
+    font-size: min(var(--texto-s), 4.2vw);
   }
 
   [data-fonte='dislexia'] .jogo-tela .clicar-barra {
-    font-size: min(var(--texto-s), 3.5vw);
+    font-size: min(var(--texto-s), 3.1vw);
   }
 }
 
@@ -226,8 +228,15 @@
 
   [data-fonte='dislexia'] .jogo-tela .clicar-alvo,
   .jogo-tela .clicar-alvo.longo {
-    font-size: 1.2rem;
+    font-size: min(1.2rem, 5.3vw);
     line-height: 1.2;
+  }
+
+  /* Letra larga: em 320 px, o nome comprido passava de duas linhas e subia para trás dos botões de zoom. */
+  [data-fonte='dislexia'] .jogo-tela .clicar-alvo.longo {
+    font-size: min(1.2rem, 4.2vw);
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -235,6 +244,10 @@
 @media (max-width: 340px) {
   .jogo-tela .clicar-alvo:not(.longo) {
     font-size: 1.5rem;
+  }
+
+  [data-fonte='dislexia'] .jogo-tela .clicar-alvo:not(.longo) {
+    font-size: 1.1rem;
   }
 }
 
