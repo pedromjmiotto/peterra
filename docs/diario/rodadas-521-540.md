@@ -169,3 +169,11 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 a 18 ms por quadro
 - **Arquivos:** `src/i18n/`, `src/main.tsx`, `src/App.tsx`, `src/config.ts`, `src/daltonico.ts`, `src/dominio/divisoes.ts`, `vite.config.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Traduções feitas pelo modelo, sem revisão de falante nativo.
 - **Commit:** "Base para mais 60 idiomas e lista em ordem alfabética".
+
+### Rodada 536 — Textos de mais cinco idiomas
+
+- **Escritos:** norueguês, catalão, galego, croata e bósnio. São 7 de 60. Ainda não aparecem na lista: faltam os nomes de países e capitais.
+- **Bósnio:** adaptado do croata por troca de vocabulário; o resultado foi lido, e uma troca errada ("Istačna") foi corrigida.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Sem revisão de falante nativo.
+- **Commit:** "Textos em croata e bósnio".

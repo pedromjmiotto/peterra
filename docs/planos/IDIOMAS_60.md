@@ -26,7 +26,7 @@ Fora por falta de letra no jogo: khmer, laosiano, armênio, georgiano e cingalê
 - [ ] Versão única, APK, exe e publicação
 
 ## Textos prontos
-af, ca, da, gl, nb (5 de 60)
+af, bs, ca, da, gl, hr, nb (7 de 60)
 
 ## Como escrever um idioma
 1. Um arquivo `src/i18n/textos/<código>.txt`, uma linha por frase, na ordem de `textos/en.txt`, com os mesmos blocos "@". `{0}` é o valor; `{0|uma|várias}` tem uma forma para cada categoria de plural do idioma.
@@ -34,6 +34,7 @@ af, ca, da, gl, nb (5 de 60)
 3. Fim do arquivo: verde, azul, "Vermelho:", "Laranja:" (iguais aos usados nas frases) e os 15 nomes de divisões.
    No terminal, encerre o texto com `FIM_TXT`: a linha "E" (Leste) já cortou um arquivo.
 4. `npx vitest run src/i18n/montar.test.ts` confere linhas, encaixes, plurais e cores.
+   Línguas próximas (hr e bs, por exemplo): dá para adaptar por troca de palavras, mas leia o resultado; "točna" trocou também "Istočna".
 5. Só entra em `NOMES_IDIOMAS` (`idiomas.ts`), e portanto na lista, depois de ter os nomes de países, capitais etc.
 
 ## Falta decidir ou lembrar
