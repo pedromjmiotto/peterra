@@ -1,0 +1,636 @@
+@1
+Načítavajú sa údaje…
+Údaje mapy sa nepodarilo načítať.
+Postup sa v tomto zariadení nepodarilo uložiť. Uvoľni miesto alebo exportuj postup v nastaveniach.
+Skúsiť znova
+Národné zviera
+Typické jedlo
+Vyber režim
+Hrať
+Klikanie
+Písanie
+Späť
+Vitaj v PeTerra!
+Spoznávaj mapu sveta hrou.
+Ťukni na túto krajinu: {0}
+Čo tu nájdeš
+Pokračovať
+Preskočiť
+Ako sa voláš?
+Uloží sa spolu s rekordmi v tomto zariadení.
+Uložiť
+@2
+Napíš meno.
+Toto meno už existuje.
+Používatelia
+teraz hrá
+Dosiahnutý limit 5 používateľov.
+Pridať používateľa
+10 najlepších výsledkov
+Klikanie
+Písanie
+Na čas
+Všetko
+V tomto režime zatiaľ nie sú výsledky.
+Bez mena
+Hrá
+Rekord
+Krajiny Európy
+Krajiny Ameriky
+Štáty USA
+Vyber podoblasť alebo celý kontinent
+Celý svet
+@3
+celý kontinent
+Celý svet
+Amerika
+Európa
+Afrika
+Ázia
+Oceánia
+Antarktída
+Južná Amerika
+Stredná Amerika (vrát. Karibiku)
+Severná Amerika
+Západná Európa
+Východná Európa
+Afrika (od stredu na sever)
+Afrika (od stredu na juh)
+Stredná Ázia
+Východná Ázia
+Južná Ázia
+Juhovýchodná Ázia
+Západná Ázia
+@4
+Zvládnutie USA
+Zvládnutie Ameriky
+Zvládnutie Európy
+Zvládnutie Afriky
+Zvládnutie Ázie
+Zvládnutie Oceánie
+Vyber krajinu. Farba ukazuje, ako ju ovládaš: sivá nezačatá, žltá čiastočne, zelená úplne.
+Hlavné mestá: {0}
+Kvíz: {0}
+Kvíz o mestách
+Získaj aspoň 80 % v kvíze krajiny ({0}) a mestá sa odomknú. Počíta sa iba tento kvíz: kvíz o hlavných mestách nie.
+Ešte {0} {0|správna odpoveď|správne odpovede|správnej odpovede|správnych odpovedí}.
+Zamknuté: {0}. Získaj aspoň 80 % v kvíze o regiónoch a mestá sa odomknú.
+Žiadna krajina na tomto kontinente zatiaľ nemá odomknuté mestá. Získaj aspoň 80 % v kvíze o regiónoch a odomknú sa.
+Na hranie týchto kvízov zapni v nastaveniach zložitý režim.
+Zapnúť teraz
+Rozumiem
+Prejsť na kvíz o regiónoch
+Kvízy po skupinách sú iba na precvičenie. Mestá odomkneš v kvíze so všetkými regiónmi.
+Odomkne sa pri 80 % regiónov · zostáva {0}
+@5
+Mestá
+Pokračovať: {0}
+Iba to, čo chýba
+Vynulovať postup tejto krajiny
+Všetky údaje kvízov tejto krajiny sa natrvalo vymažú: {0}.
+Skupina {0}
+Hrať po skupinách
+Naozaj chceš vymazať svoje údaje?
+Vymazať
+Zrušiť
+Údaje o mestách: GeoNames (CC BY 4.0).
+Niektoré mestá: © prispievatelia OpenStreetMap (ODbL).
+Ďalšie kvízy
+Mapy a hranice
+Fyzická geografia
+Hlavné mestá, vlajky a regióny
+Krajiny a vláda
+Kultúra a zaujímavosti
+História
+Spoločný sused
+@6
+Podobná rozloha
+Podobný počet obyvateľov
+Krajina s najvyšším bodom
+Smer medzi hlavnými mestami
+Hlavné mesto, ktoré nepatrí
+Pologuľa hlavného mesta
+Hranice po ceste
+Miesto, ktoré nepatrí
+Rovnaká mena
+Koľkokrát sa zmestí
+Najdlhšie nezávislá
+Krajina mesta
+Krajina regiónu
+Mesto s najviac obyvateľmi
+Najsevernejšie hlavné mesto
+Vzdialenosť hlavných miest
+Názov v miestnom jazyku
+Rovník
+Obratník Raka
+Obratník Kozorožca
+@7
+Greenwichský poludník
+Krajina podľa susedov
+Nie je sused
+Najbližšie hlavné mesto
+Susedia
+Ktorá je väčšia
+Pomenuj ju na mape
+Cesta medzi krajinami
+Poradie podľa obyvateľov
+Poradie podľa rozlohy
+Rieky
+Hlavné pohoria
+Púšte
+Oceány a moria
+Meny
+Jazyky
+Pamiatky a známe miesta
+Jazerá
+Pohoria
+Polostrovy
+@8
+Zálivy
+Karibské ostrovy
+Tichomorské ostrovy
+Indonézske ostrovy
+Grécke ostrovy
+Sopky
+Činné sopky (erupcia v roku 2025 alebo 2026)
+Forma vlády
+Rok založenia krajiny
+Rok nezávislosti krajiny
+Internetová doména
+Telefónna predvoľba
+Kód ISO krajiny
+Koľko susedov
+Ktorá má väčšiu rozlohu
+Hustota obyvateľstva
+Ktorá je severnejšie
+Kontinent krajiny
+Organizácia každej krajiny
+Členovia Európskej únie
+@9
+Členovia Mercosuru
+Členovia OPEC
+Krajiny bez prístupu k moru
+Najrozšírenejšie náboženstvo
+Krajiny s najviac susedmi
+Krajiny s dvoma úradnými jazykmi
+Krajiny s viac ako tromi úradnými jazykmi
+Portugalčina ako úradný jazyk
+Francúzština ako úradný jazyk
+Arabčina ako úradný jazyk
+Španielčina ako úradný jazyk
+Krajiny s najviac časovými pásmami
+Najvyššia hora každej krajiny
+Najvyšší bod každého kontinentu
+Umelé prieplavy
+Typické jedlo každej krajiny
+Slávne železnice
+Slávne prielivy
+Národný šport každej krajiny
+Typický nástroj každej krajiny
+@10
+Typický tanec každej krajiny
+Bývalá mena každej krajiny
+Bývalý názov krajiny
+Krajiny, ktoré zmenili názov
+Krajina, ktorá vznikla z inej
+Krajiny, ktoré už neexistujú
+Známe miesto každej krajiny
+Svetové dedičstvo každej krajiny
+Národné zviera každej krajiny
+Krajiny susediace s Brazíliou
+Krajiny susediace s Čínou
+Krajiny susediace s Ruskom
+Krajiny susediace s Indiou
+Krajiny susediace s Nemeckom
+Ťukaj na krajiny od najľudnatejšej po najmenej ľudnatú.
+Ťukaj na krajiny od najväčšej rozlohy po najmenšiu.
+Správne poradie!
+Ešte nie: táto nenasleduje.
+V ktorej krajine je sopka {0}?
+Ktorá z týchto krajín susedí s oboma? {0} – {1}
+@11
+{0}: ktorá z týchto krajín má najpodobnejšiu rozlohu?
+{0}: ktorá z týchto krajín má najpodobnejší počet obyvateľov?
+V ktorej z týchto krajín je najvyšší bod?
+Ktorým smerom od prvého hlavného mesta leží druhé? {0} → {1}
+Sever
+Juh
+Východ
+Západ
+{0}: ktoré z týchto hlavných miest nie je na tomto kontinente?
+Na ktorých pologuliach leží toto mesto? {0}
+Severná a východná
+Severná a západná
+Južná a východná
+Južná a západná
+Koľko hraníc treba po súši najmenej prekročiť medzi týmito dvoma krajinami? {0} – {1}
+{0}: ktoré z týchto miest nie je v tejto krajine?
+{0}: ktorá z týchto krajín má rovnakú menu?
+Koľkokrát sa rozloha menšej krajiny zmestí do väčšej? {0} – {1}
+Ktorá z týchto krajín je nezávislá najdlhšie?
+Ktoré z týchto miest má najviac obyvateľov?
+@12
+Ktoré z týchto hlavných miest je najsevernejšie?
+Aká je vzdialenosť vzdušnou čiarou? {0} – {1}
+Ktorá krajina sa takto volá v miestnom jazyku? {0}
+Ťukni na krajinu, ktorou prechádza táto čiara: {0}
+Ktorá krajina susedí so všetkými týmito? {0}
+{0}: s ktorou z týchto krajín nesusedí?
+Ktoré hlavné mesto je najbližšie k tomuto? {0}
+Ťukni na krajinu, ktorá je členom {0}
+Ktorá z týchto krajín má najviac časových pásiem?
+{0}: ktorá hora je najvyššia?
+{0}: ktorý bod je najvyšší?
+{0}: aké je typické jedlo?
+{0}: aké je národné zviera?
+{0}: aký je národný šport?
+{0}: aký je typický nástroj?
+{0}: aký je typický tanec?
+{0}: aká mena sa používala pred súčasnou?
+{0}: ako sa volala predtým?
+{0}: ako sa volá dnes?
+{0}: z ktorej krajiny vznikla?
+@13
+Ktorá z týchto krajín už neexistuje?
+Ťukni na krajinu, ktorá susedí s touto: {0}
+Európskej únie
+Mercosuru
+OPEC
+Ktorá z týchto krajín susedí s najviac krajinami?
+{0}: je toto úradný jazyk? {1}
+{0}: má dva úradné jazyky?
+{0}: má viac ako tri úradné jazyky?
+{0}: ktoré náboženstvo je najrozšírenejšie? (2010)
+Kresťanstvo
+Islam
+Budhizmus
+Hinduizmus
+Judaizmus
+Ľudové náboženstvá
+Bez náboženstva
+Áno
+Nie
+Európska únia
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Arabská liga
+Africká únia
+Spoločenstvo národov
+{0}: aká je forma vlády?
+Konštitučná monarchia
+Absolútna monarchia
+Prezidentská republika
+Poloprezidentská republika
+Parlamentná republika
+{0}: v ktorom roku vznikla?
+{0}: v ktorom roku získala nezávislosť?
+{0}: aká je internetová doména?
+{0}: s koľkými krajinami susedí?
+{0}: aký je dvojpísmenový kód ISO?
+{0}: na ktorom kontinente leží?
+{0}: aká je telefónna predvoľba?
+@15
+{0}: je bez prístupu k moru?
+Do ktorej z týchto organizácií patrí táto krajina?
+Ktorá je to rieka?
+Ktoré je to pohorie?
+Ktorá je to púšť?
+Ktoré je to more alebo oceán?
+Ktoré je to jazero?
+Ktoré je to pohorie?
+Ktorý je to polostrov?
+Ktorý je to záliv?
+Ktorý je to karibský ostrov?
+Ktorý je to tichomorský ostrov?
+Ktorý je to indonézsky ostrov?
+Ktorý je to grécky ostrov?
+{0}: aká je mena?
+{0}: ktorý jazyk je úradný?
+V ktorej krajine je toto: {0}?
+Ktorý región má túto vlajku?
+Ktorá krajina susedí s touto? {0}
+Kde žije viac ľudí?
+@16
+Ktorá má väčšiu rozlohu?
+Kde žije viac ľudí na km²?
+Ktorá je severnejšie?
+Ktorá krajina je zvýraznená?
+Prejdi cez susedov z prvej krajiny do druhej: {0} → {1}
+Počet hraníc na najkratšej ceste: {0}.
+Zostáva aspoň {0}.
+Cieľ! Počet krokov: {0}
+Vrátiť
+Kódy
+Napíš kód
+Neznámy kód.
+Zobraziť FPS
+Ktorá krajina má tento obrys?
+Pomoc
+Pomoc
+Precvičovanie
+Kvízy s klikaním alebo písaním na mape. Vyber kvíz a režim; za správne odpovede sú body.
+Na čas
+Odomkne sa po dokončení kvízu. Vyhráš, ak prekonáš svoj najlepší čas.
+@17
+Bodovanie
+Každá správna odpoveď má hodnotu 10 bodov. Režim s hranicami ju znižuje.
+Význam farieb
+Biela: správne na prvý raz. Žltá: správne po chybe. Červená: bez správnej odpovede.
+Ďalšie kvízy
+Susedia, najväčšie, pomenuj ju na mape, poradie podľa obyvateľov, cesty, hlavné mestá, vlajky, sopky a ďalšie.
+Mapa
+Priblížiš roztiahnutím dvoch prstov, posúvaš ťahaním. Na klávesnici použi šípky a Enter.
+Postup a rekordy
+Ukladajú sa v tomto zariadení. Údaje môžeš vymazať v Nastaveniach.
+Jazyky
+Jazyk aplikácie si vyberieš v Nastaveniach.
+Zdroje
+Zdroje údajov a licencie sú na obrazovke O aplikácii v Nastaveniach.
+Nájsť kvíz
+Hľadať miesto
+Typ kvízu
+Miesto
+Ako odpovedať
+Vyber krajinu.
+@18
+{0} {0|kvíz|kvízy|kvízu|kvízov}
+Mapa
+Hlavné mesto → krajina
+Krajina → hlavné mesto
+Vlajka → krajina
+Krajina → vlajka
+Obrys krajiny
+Krajina
+Región
+Mesto
+Bez miest v zdroji: {0} (nie je v tomto kvíze).
+Vzdialené územia, napríklad Francúzska Guyana, nie sú súčasťou tohto režimu.
+Všetky mestá ({0})
+Malé regióny
+Mestá: {0}
+Najväčšie mestá: {0}
+Bez postupu
+najlepší čas
+Zdroj: US Census Bureau (voľné dielo). Miesta z Gazetteer a odhady počtu obyvateľov za rok {0}. Miesta doplnené do 50 sú z GeoNames (CC BY 4.0).
+Hlavné mestá a vlajky
+@19
+Precvičovanie
+Zvládnutie
+Krajiny
+Regióny
+Mapy
+Vlajky
+Severná a Stredná Amerika
+Južná Amerika
+Karibik
+Európa
+Ázia
+Oceánia
+Afrika
+Hlavné mestá
+Zvukové efekty
+Deň splnený
+Predchádzajúci mesiac
+Nasledujúci mesiac
+Náročnosť
+bez hlavného mesta
+@20
+Mena
+Učenie
+Možnosti
+Motív
+automaticky
+svetlý
+tmavý
+Farby pre farboslepých
+Realistická mapa
+Zložitý režim (regióny, ostrovy, územia a ďalšie kvízy)
+Lupa: zväčšiť malé krajiny
+Hra
+Vzhľad
+Údaje
+O aplikácii
+Veľkosť textu
+Bežná
+Veľká
+Tmavé pozadie máp
+Vynulovať postup jedného kvízu
+@21
+Vymaže iba rekordy a štatistiky tohto kvízu. Nedá sa to vrátiť.
+Vynulovať rekordy a štatistiky kvízu „{0}“? Nedá sa to vrátiť.
+Postup kvízu „{0}“ je vynulovaný.
+Vibrovať pri chybe
+Menej animácií
+Vysoký kontrast
+Farba pevniny na mape
+Predvolená
+Béžová
+Sivá
+Stiahnuť štatistiky
+Písmo pre dyslektikov
+Rieky a jazerá na mape
+Iný odtieň pre každú krajinu
+Jazyk
+Štatistiky
+Zatiaľ žiadne hry.
+{0} {0|hra|hry|hry|hier}
+Hry
+Priemerná presnosť
+@22
+Tvoje kvízy
+presnosť
+Obrazovka
+Zvuk
+Súhrn
+Zobraziť celý zoznam
+Dokončené kvízy
+Čas hrania
+Bezchybné hry
+Dni dennej výzvy po sebe
+Dokončiť
+{0} z {1}
+Najväčšie mestá sveta
+Počet obyvateľov mesta a okolitej mestskej oblasti v roku 2025. Zdroj: OSN (World Urbanization Prospects 2025).
+Obľúbené
+Pridať k obľúbeným
+Ťukni na srdce v hornej časti kvízu a kvíz sa zobrazí tu.
+Úspechy
+Bezchybne!
+Výborná hra!
+@23
+Tesne!
+Každé kolo pomáha zapamätať si.
+hotovo
+Krajina dňa
+Nedávno hrané
+Tvoja úroveň
+Nová úroveň
+Ďalšia úroveň
+Bronz
+Striebro
+Zlato
+Platina
+Diamant
+Majster
+Každý dokončený kvíz má hodnotu 1 bod. Bez chýb alebo so všetkými napísanými názvami získaš ďalšie 2.
+Prvá hra
+Bezchybná hra
+Presnosť 90 %
+Do 1 minúty
+Denná výzva splnená
+@24
+Objaviteľ
+Zberateľ
+Hetrik
+Šprintér
+Pisár
+Maratónec
+Denná séria
+Zahraj si kvíz
+Odpovedz v jednom kvíze na všetko správne na prvý raz
+Dokonči kvíz s 90 % správnych odpovedí na prvý raz
+Dokonči kvíz za menej ako 1 minútu
+Splň dennú výzvu
+Zahraj si 3 rôzne kvízy
+Dokonči 5 rôznych kvízov
+Dosiahni 3 bezchybné hry
+Dokonči kvíz za menej ako 30 sekúnd
+Dokonči kvíz v režime písania
+Zahraj 50 hier
+Splň dennú výzvu 7 dní po sebe
+Začať
+@25
+Hľadaj krajiny na mape vlastným tempom
+Uč sa s kartičkami a mapami
+Každý deň nová výzva
+Hľadať
+Nastavenia
+Nastavenia
+Denná výzva
+Výzva na {0}
+Pokračovať vo výzve
+Správne
+Správne, ale nie na prvý raz: bez bodov.
+Región {0}
+Priblížiť
+Oddialiť
+Precvičiť chyby
+Pozastavené
+Späť na kvíz
+Opustiť kvíz
+O svoj postup prídeš.
+Na čas
+@26
+Body
+Výhra: hotovo v rámci tvojho rekordu.
+Prehra: čas tvojho rekordu vypršal.
+K dispozícii je nová verzia: ťuknutím aktualizuješ
+Sťahuje sa nová verzia: nechaj aplikáciu otvorenú
+O aplikácii
+Exportovať postup
+Importovať postup
+Nahradiť postup v tomto zariadení postupom zo súboru?
+Tento súbor nie je záloha postupu z PeTerra.
+{0} {0|deň|dni|dňa|dní} po sebe
+licencia sa overuje
+mapy
+mestá
+mestá a štáty USA
+krajiny a meny
+podoblasti
+názvy
+vlajky
+písma
+@27
+voľné dielo
+Počet obyvateľov
+Rozloha
+Jazyky
+Susedia
+Najvyšší bod: {0} ({1} m).
+Začať výzvu
+Dnes ju už máš splnenú: {0} z {1}.
+Zdieľať
+Výsledok je skopírovaný do schránky.
+V tomto prehliadači sa zdieľanie nepodarilo.
+PeTerra · {0} ({1}): {2} z {3} za {4}
+PeTerra · výzva {0}: {1} z {2} správne
+Ktorá krajina má toto hlavné mesto? {0}
+{0}: aké je hlavné mesto?
+Ktorá krajina má túto vlajku?
+{0}: ktorá je vlajka?
+S hranicami
+Bez hraníc
+Bez pomôcok
+@28
+Hlavné mesto → krajina
+Krajina → hlavné mesto
+Vlajka → krajina
+Krajina → vlajka
+Zmiešané
+Obrys krajiny
+Ďalej
+Správne!
+Nesprávne.
+Odpoveď: {0}
+Správne odpovede: {0} z {1}.
+Nové kolo
+Vlajka
+Interaktívna mapa
+Obnoviť priblíženie
+Postup
+Chyby
+Čas
+Nájdené
+Koniec hry
+@29
+Položky s chybami:
+Hrať znova
+Vzdať sa
+Odoslať
+Pomenované
+Chýba
+Názov
+Napíš názov
+Tento názov v kvíze nie je. Skontroluj, či je napísaný správne.
+Tento názov tu už bol.
+Napíš názov.
+Hra sa už skončila.
+Učenie
+Profily krajín
+Nápovedy a pomôcky na zapamätanie
+Fakty
+Rýchla výzva
+Obsah ešte nie je doplnený.
+Denné opakovanie
+Dnes netreba nič opakovať.
+@30
+Krajiny, hlavné mestá a mestá, na ktoré odpovedáš v kvízoch, sa sem vracajú na zopakovanie po 1 až 30 dňoch.
+Na zopakovanie: {0} {0|položka|položky|položky|položiek}.
+{0}: v ktorom je to regióne?
+Značka malej krajiny
+Malá
+Stredná
+Veľká
+V
+Z
+Pohľad mapy
+OSN
+Kto má kontrolu
+Krajina jazyka
+Čistá mapa bez názvov
+Názov krajiny aj v jej jazyku
+Moja poloha
+Tvoju polohu sa nepodarilo zistiť.
+nové
+učím sa
+zvládnuté
+@fim
+zelená
+modrá
+Červená:
+Oranžová:
+štáty, provincie, regióny, okresy, departementy, grófstva, prefektúry, guvernoráty, farnosti, obce, kantóny, divízie, emiráty, vojvodstvá, atoly

@@ -185,3 +185,11 @@ Medidas 4x mais lentas, como num celular fraco; o ideal é 16 a 18 ms por quadro
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em russo, turco e ucraniano".
+
+### Rodada 538 — Textos em eslovaco, búlgaro e sérvio
+
+- **Escritos:** eslovaco, búlgaro e sérvio (alfabeto cirílico). São 13 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Sérvio:** adaptado do bósnio por troca de vocabulário e de alfabeto. O texto foi relido inteiro uma vez, e dezenas de formas que ainda eram do bósnio foram trocadas.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em eslovaco, búlgaro e sérvio".

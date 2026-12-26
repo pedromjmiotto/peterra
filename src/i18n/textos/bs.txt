@@ -340,7 +340,7 @@ Svaki tačan odgovor vrijedi 10 bodova. Način s granicama smanjuje tu vrijednos
 Značenje boja
 Bijela: tačno iz prve. Žuta: tačno nakon greške. Crvena: nije tačno odgovoreno.
 Dodatni kvizovi
-Susjedi, najveće, imenuj je na karti, poredak po stanovništvu, putovi, glavni gradovi, zastave, vulkani i još toga.
+Susjedi, najveće, imenuj je na karti, poredak po stanovništvu, putevi, glavni gradovi, zastave, vulkani i još toga.
 Karta
 Približi s dva prsta i povuci za pomicanje. Na tastaturi koristi strelice i Enter.
 Napredak i rekordi
