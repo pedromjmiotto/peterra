@@ -1,4 +1,4 @@
-import { IDIOMA, TEXTOS } from '../i18n/idiomas'
+import { IDIOMA, proprio, TEXTOS } from '../i18n/idiomas'
 import NOMES from './nomesRegioes.json'
 
 // Nome de continente, sub-região ou grupo no idioma atual; `nome` é o dos dados, em português.
@@ -8,5 +8,5 @@ export function nomeRegiao(nome: string): string {
   const reaproveitados: Record<string, string> = {
     América: TEXTOS.regioes.Américas, Caribe: caribe, 'América do Norte e Central': norteCentral, 'América do Sul e Caribe': `${sul} + ${caribe}`,
   }
-  return TEXTOS.regioes[nome] ?? reaproveitados[nome] ?? (NOMES as Record<string, Partial<Record<string, string>>>)[nome]?.[IDIOMA] ?? nome
+  return TEXTOS.regioes[nome] ?? reaproveitados[nome] ?? proprio((NOMES as Record<string, object>)[nome] as Record<string, string> | undefined) ?? nome
 }

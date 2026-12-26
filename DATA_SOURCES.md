@@ -530,3 +530,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
   - "Direção entre capitais": coordenadas de `src/data/world.json`; só pares a até 22 graus do norte, sul, leste ou oeste, entre 500 e 4.000 km.
   - "Capital intrusa": continente de cada país nos dados do projeto. Fora: países entre dois continentes, Timor-Leste, Israel e Palestina.
 - **Correções da rodada 524:** a cidade de Astana aparecia como "Nur-Sultã" (nome de 2019 a 2022) em 11 idiomas; agora usa o nome de `src/data/capitaisIdiomas.json`. Jerusalém saiu de `src/data/estadosDoQuiz.json`, por disputa.
+
+- **Nomes nos 60 idiomas novos (2026-12-26):** `src/i18n/nomes/*.json`, gerados por `scripts/dados/build-nomes-novos.mjs`: países, regiões, moedas, línguas, dias e meses. Fontes: Unicode CLDR do Node (Unicode License v3) e, para os outros nomes aceitos no modo digitar, i18n-iso-countries (MIT). Nenhum nome vem do modelo. ⚠ Revisar: em eslovaco a fonte chama a Palestina de "Palestínska samospráva" (Autoridade Palestina).

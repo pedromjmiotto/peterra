@@ -12,15 +12,14 @@ import { ClickGame } from '../game/ClickGame'
 import { registrarPartida } from '../game/estatisticas'
 import type { Modo } from '../game/recordes'
 import { TypeGame } from '../game/TypeGame'
-import { IDIOMA, TEXTOS } from '../textos'
+import { TEXTOS, textoDe } from '../textos'
 
 // Quantas cidades a pessoa escolhe: as primeiras da lista da ONU, que já vem em ordem de população.
 export const QUANTAS = [25, 50, 75, 100]
 export const ID_MAIORES = 'cidades:mundo'
 const SEM_ITENS: Item[] = []
 
-type Nomes = { en: string } & Partial<Record<typeof IDIOMA, string>>
-const nomeDe = (c: { nomes: object }) => (c.nomes as Nomes)[IDIOMA] ?? (c.nomes as Nomes).en
+const nomeDe = (c: { nomes: object }) => textoDe(c.nomes)
 const PONTOS: Ponto[] = CIDADES.map((c) => ({ id: c.id, nome: nomeDe(c), lon: c.lon, lat: c.lat }))
 // No digitar vale o nome em qualquer idioma do jogo ("New York" para "Nova Iorque") e estas grafias comuns.
 const GRAFIAS: Record<string, string[]> = { 5128581: ['Nova York'], 1273294: ['Delhi', 'Deli', 'Nova Délhi'] }

@@ -16,6 +16,11 @@ export const IDIOMAS = (Object.keys(NOMES_IDIOMAS) as Idioma[]).sort((a, b) => N
 const ARQUIVOS = import.meta.glob<Partial<Record<string, Textos>>>(['./*.ts', '!./*.test.ts', '!./idiomas.ts', '!./preparar-testes.ts', '!./montar.ts', '!./pt.ts', '!./en.ts'])
 // Os idiomas de 2026-12-26 em diante são uma linha por frase (montar.ts).
 const EM_LINHAS = import.meta.glob<string>(['./textos/*.txt', '!./textos/en.txt'], { query: '?raw', import: 'default' })
+// Nomes de países, moedas, línguas e lugares nesses idiomas (scripts/dados/build-nomes-novos.mjs). `nomes`: do inglês para o idioma.
+type Nomes = { paises: Record<string, string>; aceitos: Record<string, string>; datas?: { dias: string[]; meses: string[] }; nomes: Record<string, string> }
+const ARQUIVOS_NOMES = import.meta.glob<Nomes>('./nomes/*.json', { import: 'default' })
+const NOMES: Partial<Record<Idioma, Nomes>> = {}
+export const nomesDe = (idioma: Idioma = IDIOMA): Nomes | undefined => NOMES[idioma]
 type Montado = Partial<Pick<ReturnType<typeof montarTextos>, 'cores' | 'divisoes'>>
 const DICIONARIOS: Partial<Record<Idioma, Textos & Montado>> = { pt, en }
 // O que não é texto de tela: as cores do modo daltonismo e os nomes das divisões dos países.
@@ -25,15 +30,22 @@ export const extrasDe = (idioma: Idioma): Montado => DICIONARIOS[idioma] ?? {}
 export function carregarIdioma(idioma: Idioma): Promise<void> | undefined {
   if (DICIONARIOS[idioma]) return
   const emLinhas = EM_LINHAS[`./textos/${idioma}.txt`]
-  if (emLinhas) return emLinhas().then((t) => { DICIONARIOS[idioma] = montarTextos(idioma, t) })
+  if (emLinhas) return Promise.all([emLinhas(), ARQUIVOS_NOMES[`./nomes/${idioma}.json`]()]).then(([t, n]) => {
+    NOMES[idioma] = n
+    DICIONARIOS[idioma] = montarTextos(idioma, t)
+  })
   return ARQUIVOS[`./${idioma}.ts`]().then((m) => { DICIONARIOS[idioma] = m[idioma] })
 }
 
 export let IDIOMA: Idioma = 'pt'
 
 // O navegador não traz a pontuação dos números destes idiomas. Cada um usa o formato igual ao seu no CLDR.
-const NUMEROS_COMO: Partial<Record<Idioma, Idioma>> = { az: 'de', uz: 'cs', ha: 'en', yo: 'en' }
-export let LOCALE_NUMEROS: Idioma = 'pt'
+// O xhosa não tem igual (1 234.5) e fica com o inglês. Os que têm algarismos próprios usam os comuns ("latn"), como no resto da tela.
+const NUMEROS_COMO: Partial<Record<string, string>> = {
+  az: 'de', uz: 'cs', ha: 'en', yo: 'en', be: 'bg', sq: 'bg', bs: 'hr', eu: 'de', gl: 'de', is: 'de', jv: 'id', lb: 'de', mk: 'de', kk: 'ru', ky: 'ru', tk: 'ru',
+  cy: 'en', ga: 'en', mt: 'en', mn: 'en', so: 'en', xh: 'en', zu: 'en', my: 'en', as: 'hi', ne: 'hi', or: 'hi', pa: 'hi', bn: 'bn-u-nu-latn', mr: 'mr-u-nu-latn', fa: 'fa-u-nu-latn', ar: 'ar-u-nu-latn', ur: 'ur-u-nu-latn',
+}
+export let LOCALE_NUMEROS: string = 'pt'
 export let TEXTOS: Textos = pt
 
 export function definirIdioma(idioma: Idioma): void {
@@ -42,15 +54,23 @@ export function definirIdioma(idioma: Idioma): void {
   TEXTOS = DICIONARIOS[idioma] ?? en
 }
 
+// O valor do próprio idioma, sem reserva: o do dado ou, nos idiomas com arquivo de nomes, o nome em inglês traduzido (lista de nomes: um a um).
+export function proprio<T>(valores: Partial<Record<Idioma, T>> | undefined, idioma: Idioma = IDIOMA): T | undefined {
+  if (!valores || valores[idioma] !== undefined) return valores?.[idioma]
+  const nomes = NOMES[idioma]?.nomes
+  const { en } = valores
+  if (!nomes || !en) return undefined
+  return (Array.isArray(en) ? en.map((n) => nomes[n] ?? n) : nomes[en as string]) as T | undefined
+}
+
 // Escolhe o valor do idioma atual; sem valor próprio, usa o inglês e depois o português.
 export function porIdioma<T>(valores: Partial<Record<Idioma, T>>, idioma: Idioma = IDIOMA): T | undefined {
-  return valores[idioma] ?? valores.en ?? valores.pt
+  return proprio(valores, idioma) ?? valores.en ?? valores.pt
 }
 
 // Texto de um dado com um campo por idioma (ex.: { pt, en, es, fr }); sem o idioma, cai no inglês e no português.
 export function textoDe(obj: object, idioma: Idioma = IDIOMA): string {
-  const v = obj as Partial<Record<Idioma, string>>
-  return v[idioma] ?? v.en ?? v.pt ?? ''
+  return porIdioma(obj as Partial<Record<Idioma, string>>, idioma) ?? ''
 }
 
 // O mesmo para dado com identificador em `id`, que é também o código do indonésio: nesse idioma o nome vem de `nomeId`.

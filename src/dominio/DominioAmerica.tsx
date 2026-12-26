@@ -37,7 +37,7 @@ import { registrarPartida } from '../game/estatisticas'
 import { progressoTexto } from './progressoTexto'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
-import { porIdioma, type Idioma } from '../i18n/idiomas'
+import { porIdioma, proprio, type Idioma } from '../i18n/idiomas'
 import { AvisoBloqueio, useBloqueio, type Acao } from '../components/Bloqueado'
 
 // Estados e províncias dos países do mundo. Cidades: as mais populosas de cada estado.
@@ -247,7 +247,7 @@ function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number
   const { estado, item } = POR_ID.get(id)!
   const cidades = estado.cidades.slice(0, pedido)
   // Cidades de outro alfabeto têm o nome no idioma escolhido, quando a fonte traz; o id continua o do dado.
-  const nomeCidade = (c: CidadeAm) => (NOMES_CIDADES as Record<string, Partial<Record<typeof IDIOMA, string>>>)[`${c.u ?? id}:${c.nome}`]?.[IDIOMA] ?? c.nome
+  const nomeCidade = (c: CidadeAm) => proprio((NOMES_CIDADES as Record<string, Partial<Record<typeof IDIOMA, string>>>)[`${c.u ?? id}:${c.nome}`]) ?? c.nome
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: nomeCidade(c), lon: c.lon, lat: c.lat }))
   const juntas = id === idPequenas(pais) ? PEQUENAS.get(pais)! : []
   const contorno = juntas.length ? juntas.map((j) => POR_ID.get(j)!.item) : [item]

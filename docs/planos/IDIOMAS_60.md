@@ -19,7 +19,8 @@ Fora por falta de letra no jogo: khmer, laosiano, armênio, georgiano e cingalê
 - [x] Cada idioma vira um arquivo à parte, trazido só quando escolhido (79 no arquivo principal deixariam o app lento)
 - [x] Lista em ordem alfabética
 - [x] Teste que cobra tudo de cada idioma
-- [ ] Nomes de países, moedas, línguas, regiões, capitais, estados e lugares
+- [x] Nomes de países, moedas, línguas, regiões, meses e pontuação dos números (rodada 562)
+- [ ] Capitais, estados, cidades e lugares, e as línguas que o CLDR não tem (Wikidata)
 - [x] Textos, em grupos
 - [ ] Escrita da direita para a esquerda
 - [ ] Varredura das telas (`textos.mjs`, `fontes.mjs`)
@@ -38,9 +39,10 @@ af, am, ar, as, be, bg, bn, bs, ca, cy, da, el, et, eu, fa, fi, ga, gl, gu, he, 
 5. Só entra em `NOMES_IDIOMAS` (`idiomas.ts`), e portanto na lista, depois de ter os nomes de países, capitais etc.
 
 ## Falta decidir ou lembrar
-- Nomes (países, capitais, moedas, línguas, datas...): um arquivo por idioma, para não engordar os JSON que todos carregam.
-- O celular não traz números, datas nem plural de: be bs cy eu ga gl is jv kk ky lb mk mn mt ne or pa as my so sq tk xh zu. Gerar pelo CLDR do Node (`NUMEROS_COMO`, `PLURAL_COMO`, `nomesDatas.json`); ga, cy e mt têm plural próprio e ainda não têm par.
-- fa, bn, as, mr, ne e my usam outros algarismos: forçar os comuns (`-u-nu-latn`).
+- **Como os nomes chegam:** `src/i18n/nomes/<código>.json`, gerado por `scripts/dados/build-nomes-novos.mjs` e trazido por `carregarIdioma`. Países vão por código; o resto em `nomes`, do inglês para o idioma. `textoDe`, `porIdioma` e `proprio` (sem reserva) já consultam esse mapa: para capitais e lugares basta acrescentar linhas nele. Nome em inglês que serve a duas coisas com traduções diferentes (Georgia, país e estado) não pode entrar.
+- `nomeEstado` (`geo.ts`) dá os estados dos EUA em inglês em todo idioma que não é pt nem es.
+- Faltam no CLDR: umas 15 a 20 línguas em todos, 66 em xhosa, e as moedas em maltês (sem elas o quiz de moedas não fecha uma rodada).
+- **Ligar os 60 (testado em 562, 825 de 830 testes):** as linhas para `NOMES_IDIOMAS` saem de `Intl.DisplayNames([l], {type:'language'}).of(l)` com maiúscula. Ajustar então `config.test.ts` (usa "ja" como idioma que não existe), `copias.test.ts` e `nomesRegioes.test.ts` (gl e ca coincidem de verdade com o português), e as moedas em maltês.
 - As 29 notas de disputa (`disputas.json`) também precisam de tradução.
 - Marcar tudo para revisão em `docs/pendencias/revisar.md`: textos traduzidos pelo modelo.
 - Dos 19 de antes, filipino, iorubá e hauçá têm muitos estados e lugares sem nome na fonte; aparecem em inglês.

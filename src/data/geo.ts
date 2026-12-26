@@ -8,7 +8,7 @@ import { geometriasSimples } from '../components/simplificar'
 import { comPedacos } from '../components/mapaLeve'
 import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
-import { countries } from './nomesPaises'
+import { countries, nomeDoPais } from './nomesPaises'
 import PAISES_FALTANTES from './paisesFaltantes.json'
 import ILHAS_PEQUENAS from './ilhasPequenas.json'
 import type { Idioma } from '../i18n/idiomas'
@@ -191,7 +191,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
       geometry: juntos.get(id)?.inteiro ?? f.geometry,
       leve: juntosLeves.get(id)?.inteiro ?? (feature(topoLeve, g) as Feature).geometry ?? undefined,
       pedaco: juntos.get(id)?.pedaco,
-      properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
+      properties: { name: nomeDoPais(id, NOMES_BR.get(id) ?? countries.getName(id, 'pt') ?? nome, idioma), local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)
     if (!atual || geoArea(item) > geoArea(atual)) porId.set(id, item)
@@ -199,7 +199,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
   // Países que o world-atlas não traz (Tuvalu, Gibraltar, Ilhas Menores Distantes dos EUA): do Natural Earth 10m.
   for (const [id, geometry] of Object.entries(PAISES_FALTANTES)) {
     if (porId.has(id)) continue
-    porId.set(id, { type: 'Feature', id, geometry: geometry as Geometry, properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? id } })
+    porId.set(id, { type: 'Feature', id, geometry: geometry as Geometry, properties: { name: nomeDoPais(id, NOMES_BR.get(id) ?? countries.getName(id, 'pt') ?? id, idioma) } })
   }
   // Ilhas pequenas de países pequenos (Natural Earth 10m): entram no contorno e no mapa afastado.
   for (const [id, ilhas] of Object.entries(ILHAS_PEQUENAS as Record<string, { type: 'MultiPolygon'; coordinates: number[][][][] }>)) {

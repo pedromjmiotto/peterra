@@ -2,13 +2,14 @@
 const SIMPLES: Record<string, string> = { ł: 'l', ø: 'o', đ: 'd', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', ə: 'e', ɓ: 'b', ɗ: 'd', ƙ: 'k', ƴ: 'y', ʻ: ' ', ʼ: ' ' }
 
 // Minúsculas, sem acentos, pontuação vira espaço, espaços colapsados.
+// Só saem os acentos do latim, grego e cirílico e as vogais opcionais do árabe e do hebraico: em hindi, tâmil ou birmanês, a marca é a própria vogal.
 export function normalizar(texto: string): string {
   return texto
     .normalize('NFD')
-    .replace(/\p{M}/gu, '')
+    .replace(/[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670]/g, '')
     .toLowerCase()
     .replace(/[łøđßæœıəɓɗƙƴʻʼ]/g, (l) => SIMPLES[l])
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
     .trim()
 }
 

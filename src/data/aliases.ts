@@ -1,7 +1,7 @@
 import OUTROS from './aliasesIdiomas.json'
 import NOMES_ACEITOS from './nomesAceitos.json'
 import { normalizar } from '../game/normalizar'
-import type { Idioma } from '../i18n/idiomas'
+import { nomesDe, type Idioma } from '../i18n/idiomas'
 import { nomeDoPais } from './nomesPaises'
 import { PAISES } from './paises'
 
@@ -44,7 +44,7 @@ export const ALIASES = ALIASES_PT
 // Apelidos no idioma do jogo (scripts/dados/build-nomes-paises.mjs; em en e es, também scripts/validacao/conferir-aliases-idiomas.mjs).
 function apelidosDe(idioma: Idioma): Record<string, string> {
   type Apelidos = Partial<Record<Idioma, Record<string, string>>>
-  return idioma === 'pt' ? ALIASES_PT : { ...(NOMES_ACEITOS as Apelidos)[idioma], ...(OUTROS as Apelidos)[idioma] }
+  return idioma === 'pt' ? ALIASES_PT : { ...nomesDe(idioma)?.aceitos, ...(NOMES_ACEITOS as Apelidos)[idioma], ...(OUTROS as Apelidos)[idioma] }
 }
 
 // Os apelidos do idioma e, junto, o nome em inglês ("Germany" para "Alemanha"), menos o que já é nome de outro país no idioma.

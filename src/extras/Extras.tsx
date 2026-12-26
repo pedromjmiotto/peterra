@@ -54,7 +54,7 @@ import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { PAISES, type Pais } from '../data/paises'
 import { embaralhar, repetir } from '../game/perguntas'
 import { tocar } from '../game/som'
-import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe, textoDeItem } from '../textos'
+import { IDIOMA, LOCALE_NUMEROS, proprio, TEXTOS, textoDe, textoDeItem } from '../textos'
 import { Erros } from '../perguntas/Erros'
 import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
@@ -131,7 +131,7 @@ function codigosDe(campo: 'currencies' | 'languages'): Map<string, Opcao[]> {
     lista
       .filter((p) => POR_CODIGO.has(p.cca2))
       .map((p) => [p.cca2, p.codigos.flatMap((c) => {
-        const rotulo = nomes[c]?.[IDIOMA]
+        const rotulo = proprio<string>(nomes[c])
         return rotulo ? [{ id: c, rotulo }] : []
       })]),
   )
@@ -221,7 +221,7 @@ export function direcaoEntre([x0, y0]: readonly number[], [x1, y1]: readonly num
 
 // A pergunta não trata do território do país: a nota das Ilhas Kurilas não ajuda em "Osaka".
 const SEM_NOTAS = new Set<string>(['capitalNorte', 'distanciaCapitais', 'paisDaCidade', 'cidadeMaior', 'paisDoEstado', 'nomeLocal', 'hemisferioCapital', 'lugarIntruso', 'mesmaMoeda', 'independenteAntes', 'vizinhoComum', 'picoMaior', 'direcaoCapital', 'capitalIntrusa'])
-const nomeCidade = (c: { nomes: object }) => { const n = c.nomes as Partial<Record<typeof IDIOMA, string>>; return n[IDIOMA] ?? n.en! }
+const nomeCidade = (c: { nomes: object }) => textoDe(c.nomes)
 const NOME_LOCAL = NOMES_LOCAIS as Record<string, { nome: string }>
 // Três países para errar: da mesma sub-região e, se faltar, do mesmo continente.
 const paisesPerto = ({ alpha2, subregiao, continente }: Pais) => {
@@ -743,7 +743,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       if (erradas.length < 3) return null
       vezes[moeda] = (vezes[moeda] ?? 0) + 1
       usados.add(a).add(certo)
-      return { texto: Q.mesmaMoeda(nome(a)), sobre: [a, certo], opcoes: embaralhar([certo, ...erradas]).map(pais), certo, detalhe: (NOMES_MOEDAS as Record<string, Record<string, string>>)[moeda]?.[IDIOMA] }
+      return { texto: Q.mesmaMoeda(nome(a)), sobre: [a, certo], opcoes: embaralhar([certo, ...erradas]).map(pais), certo, detalhe: proprio((NOMES_MOEDAS as Record<string, Record<string, string>>)[moeda]) }
     })
   }
   if (tipo === 'vezesCabe') {
