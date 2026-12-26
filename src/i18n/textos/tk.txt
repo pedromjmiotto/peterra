@@ -1,0 +1,636 @@
+@1
+Maglumatlar ýüklenýär…
+Karta maglumatlary ýüklenmedi.
+Bu enjamda öňegidişlik ýatda saklanmady. Ýer boşadyň ýa-da sazlamalardan öňegidişligi eksport ediň.
+Gaýtadan synanyş
+Milli haýwan
+Däp bolan tagam
+Režimi saýlaň
+Oýna
+Bas
+Ýaz
+Yza
+PeTerra hoş geldiňiz!
+Dünýä kartasyny oýnap öwreniň.
+Bu ýurda basyň: {0}
+Bu ýerde näme bar
+Dowam et
+Geç
+Adyňyz näme?
+At rekordlar bilen bilelikde şu enjamda saklanýar.
+Ýatda sakla
+@2
+At ýazyň.
+Beýle at eýýäm bar.
+Ulanyjylar
+häzir oýnaýar
+5 ulanyjy çägine ýetildi.
+Ulanyjy goş
+Iň gowy 10 netije
+Bas
+Ýaz
+Wagt bilen ýaryş
+Hemmesi
+Bu režimde entek netije ýok.
+Atsyz
+Oýunçy
+Rekord
+Ýewropa ýurtlary
+Amerika ýurtlary
+ABŞ-nyň ştatlary
+Kiçi sebiti ýa-da tutuş kontinenti saýlaň
+Tutuş dünýä
+@3
+tutuş kontinent
+Tutuş dünýä
+Amerika
+Ýewropa
+Afrika
+Aziýa
+Okeaniýa
+Antarktida
+Günorta Amerika
+Merkezi Amerika (Karib bilen)
+Demirgazyk Amerika
+Günbatar Ýewropa
+Gündogar Ýewropa
+Afrika (ortasyndan demirgazyga)
+Afrika (ortasyndan günorta)
+Merkezi Aziýa
+Gündogar Aziýa
+Günorta Aziýa
+Günorta-Gündogar Aziýa
+Günbatar Aziýa
+@4
+ABŞ-ny özleşdirmek
+Amerikany özleşdirmek
+Ýewropany özleşdirmek
+Afrikany özleşdirmek
+Aziýany özleşdirmek
+Okeaniýany özleşdirmek
+Ýurt saýlaň. Reňk näçe özleşdireniňizi görkezýär: çal başlanmadyk, sary bölekleýin, ýaşyl doly.
+Paýtagtlar: {0}
+Wiktorina: {0}
+Şäherler wiktorinasy
+Şäherleri açmak üçin bu ýurduň wiktorinasynyň ({0}) azyndan 80%-ine dogry jogap beriň. Diňe şu wiktorina hasaplanýar, paýtagtlaryňky däl.
+Ýene {0} dogry jogap.
+Gulply: {0}. Şäherleri açmak üçin sebitler wiktorinasynyň azyndan 80%-ine dogry jogap beriň.
+Bu kontinentde şäherleri açylan ýurt entek ýok. Açmak üçin sebitler wiktorinasynyň azyndan 80%-ine dogry jogap beriň.
+Bu wiktorinalary oýnamak üçin sazlamalarda kyn režimi açyň.
+Häzir aç
+Düşnükli
+Sebitler wiktorinasyna geç
+Toparlaýyn wiktorinalar diňe türgenleşik üçindir. Şäherleri açmak üçin ähli sebitli wiktorinany oýnaň.
+Sebitleriň 80%-inde açylýar · {0} galdy
+@5
+Şäherler
+Dowam et: {0}
+Diňe galanlary
+Bu ýurduň öňegidişligini nola getir
+Bu ýurduň ähli wiktorina maglumatlary hemişelik pozular: {0}.
+{0}-nji topar
+Toparlaýyn oýna
+Maglumatlaryňyzy hakykatdan-da pozmak isleýärsiňizmi?
+Poz
+Ýatyr
+Şäher maglumatlary: GeoNames (CC BY 4.0).
+Käbir şäherler: © OpenStreetMap goşant goşujylary (ODbL).
+Başga wiktorinalar
+Kartalar we serhetler
+Fiziki geografiýa
+Paýtagtlar, baýdaklar we sebitler
+Ýurtlar we dolandyryş
+Medeniýet we gyzykly maglumatlar
+Taryh
+Umumy goňşy
+@6
+Meňzeş meýdan
+Meňzeş ilat sany
+Iň beýik nokatly ýurt
+Paýtagtlaryň arasyndaky ugur
+Artykmaç paýtagt
+Paýtagtyň ýarym şary
+Ýoldaky serhetler
+Artykmaç ýer
+Şol bir walýuta
+Näçe gezek sygýar
+Iň irki garaşsyz bolan
+Şäheriň ýurdy
+Sebitiň ýurdy
+Ilaty iň köp şäher
+Iň demirgazykdaky paýtagt
+Paýtagtlaryň arasyndaky uzaklyk
+Ýerli dildäki ady
+Ekwator
+Demirgazyk tropik
+Günorta tropik
+@7
+Grinwiç meridiany
+Goňşularyndan ýurt
+Goňşy däl
+Iň ýakyn paýtagt
+Goňşular
+Haýsysy uly
+Kartada atlandyr
+Ýurtlaryň arasyndaky ýol
+Ilat sany boýunça tertiple
+Meýdany boýunça tertiple
+Derýalar
+Esasy dag gerişleri
+Çöller
+Ummanlar we deňizler
+Walýutalar
+Diller
+Gezelenç ýerleri
+Köller
+Dag gerişleri
+Ýarym adalar
+@8
+Aýlaglar
+Karib adalary
+Ýuwaş ummanyň adalary
+Indoneziýanyň adalary
+Gresiýanyň adalary
+Wulkanlar
+Işjeň wulkanlar (2025 ýa-da 2026 ýylda atylan)
+Dolandyryş görnüşi
+Ýurduň döredilen ýyly
+Ýurduň garaşsyzlyk ýyly
+Internet domeni
+Telefon kody
+Ýurduň ISO kody
+Näçe goňşusy bar
+Haýsysynyň meýdany uly
+Ilatyň gürlügi
+Haýsysy has demirgazykda
+Ýurduň kontinenti
+Her ýurduň guramasy
+Ýewropa Bileleşiginiň agzalary
+@9
+MERKOSUR agzalary
+OPEK agzalary
+Deňze çykalgasy ýok ýurtlar
+Esasy din
+Goňşusy iň köp ýurtlar
+Iki resmi dilli ýurtlar
+Üçden köp resmi dilli ýurtlar
+Portugal dili resmi dil
+Fransuz dili resmi dil
+Arap dili resmi dil
+Ispan dili resmi dil
+Sagat guşaklygy iň köp ýurtlar
+Her ýurduň iň beýik dagy
+Her kontinentiň iň beýik nokady
+Kanallar
+Her ýurduň däp bolan tagamy
+Meşhur demir ýollar
+Meşhur bogazlar
+Her ýurduň milli sporty
+Her ýurduň däp bolan saz guraly
+@10
+Her ýurduň däp bolan tansy
+Her ýurduň köne walýutasy
+Ýurduň köne ady
+Adyny üýtgeden ýurtlar
+Başga ýurtdan bölünip çykan ýurt
+Indi ýok ýurtlar
+Her ýurduň meşhur ýeri
+Her ýurduň Bütindünýä mirasy
+Her ýurduň milli haýwany
+Braziliýa bilen serhetdeş ýurtlar
+Hytaý bilen serhetdeş ýurtlar
+Russiýa bilen serhetdeş ýurtlar
+Hindistan bilen serhetdeş ýurtlar
+Germaniýa bilen serhetdeş ýurtlar
+Ýurtlara ilaty iň köpden iň aza çenli basyň.
+Ýurtlara meýdany iň uludan iň kiçä çenli basyň.
+Tertibi dogry!
+Entek däl: bu indiki däl.
+Bu wulkan haýsy ýurtda? {0}
+Bu ýurtlaryň haýsysy ikisi bilen hem serhetdeş? {0} – {1}
+@11
+{0}: bu ýurtlaryň haýsysynyň meýdany iň meňzeş?
+{0}: bu ýurtlaryň haýsysynyň ilat sany iň meňzeş?
+Bu ýurtlaryň haýsysynda iň beýik nokat bar?
+Birinji paýtagtdan ikinjisi haýsy ugurda? {0} → {1}
+Demirgazyk
+Günorta
+Gündogar
+Günbatar
+{0}: bu paýtagtlaryň haýsysy bu kontinentde däl?
+Bu şäher haýsy ýarym şarlarda? {0}
+Demirgazyk we gündogar
+Demirgazyk we günbatar
+Günorta we gündogar
+Günorta we günbatar
+Bu iki ýurduň arasynda gury ýerden azyndan näçe serhet geçmeli? {0} – {1}
+{0}: bu ýerleriň haýsysy bu ýurtda däl?
+{0}: bu ýurtlaryň haýsysynda şol bir walýuta bar?
+Kiçi ýurt uly ýurduň meýdanyna näçe gezek sygýar? {0} – {1}
+Bu ýurtlaryň haýsysy iň ir garaşsyz boldy?
+Bu şäherleriň haýsysynyň ilaty iň köp?
+@12
+Bu paýtagtlaryň haýsysy iň demirgazykda?
+Göni çyzyk boýunça uzaklyk näçe? {0} – {1}
+Ýerli dilde haýsy ýurda şeýle diýilýär? {0}
+Bu çyzyk geçýän ýurda basyň: {0}
+Haýsy ýurt bularyň hemmesi bilen serhetdeş? {0}
+{0}: bu ýurtlaryň haýsysy bilen serhetdeş däl?
+Haýsy paýtagt muňa iň ýakyn? {0}
+Agza ýurda basyň: {0}
+Bu ýurtlaryň haýsysynda sagat guşaklygy iň köp?
+{0}: iň beýik dagy haýsy?
+{0}: iň beýik nokady haýsy?
+{0}: däp bolan tagamy haýsy?
+{0}: milli haýwany haýsy?
+{0}: milli sporty haýsy?
+{0}: däp bolan saz guraly haýsy?
+{0}: däp bolan tansy haýsy?
+{0}: häzirkisinden öň haýsy walýuta bardy?
+{0}: bu ýurduň öňki ady nämedi?
+{0}: bu ýurduň häzirki ady näme?
+{0}: haýsy ýurtdan bölünip çykdy?
+@13
+Bu ýurtlaryň haýsysy indi ýok?
+Munuň bilen serhetdeş ýurda basyň: {0}
+Ýewropa Bileleşigi
+MERKOSUR
+OPEK
+Bu ýurtlaryň haýsysy iň köp ýurt bilen serhetdeş?
+{0}: bu resmi dilmi? {1}
+{0}: iki resmi dili barmy?
+{0}: üçden köp resmi dili barmy?
+{0}: esasy din haýsy? (2010)
+Hristiançylyk
+Yslam
+Buddizm
+Hinduizm
+Iudaizm
+Halk dinleri
+Dinsiz
+Hawa
+Ýok
+Ýewropa Bileleşigi
+@14
+MERKOSUR
+OPEK
+NATO
+ASEAN
+Arap Ligasy
+Afrika Bileleşigi
+Milletler Arkalaşygy
+{0}: dolandyryş görnüşi haýsy?
+Konstitusion monarhiýa
+Absolýut monarhiýa
+Prezident respublikasy
+Ýarym prezident respublikasy
+Parlament respublikasy
+{0}: ýurt haýsy ýylda döredildi?
+{0}: ýurt haýsy ýylda garaşsyz boldy?
+{0}: internet domeni haýsy?
+{0}: näçe ýurt bilen serhetdeş?
+{0}: iki harply ISO kody haýsy?
+{0}: haýsy kontinentde?
+{0}: telefon kody haýsy?
+@15
+{0}: bu deňze çykalgasy ýok ýurtmy?
+Bu ýurt şu guramalaryň haýsysyna girýär?
+Bu haýsy derýa?
+Bu haýsy dag gerşi?
+Bu haýsy çöl?
+Bu haýsy deňiz ýa-da umman?
+Bu haýsy köl?
+Bu haýsy dag gerşi?
+Bu haýsy ýarym ada?
+Bu haýsy aýlag?
+Bu haýsy Karib adasy?
+Bu Ýuwaş ummanyň haýsy adasy?
+Bu Indoneziýanyň haýsy adasy?
+Bu Gresiýanyň haýsy adasy?
+{0}: walýutasy haýsy?
+{0}: haýsy dil resmi?
+Bu haýsy ýurtda? {0}
+Bu baýdak haýsy sebitiňki?
+Haýsy ýurt munuň bilen serhetdeş? {0}
+Haýsysynyň ilaty köp?
+@16
+Haýsysynyň meýdany uly?
+Haýsysynda km² başyna ilat köp?
+Haýsysy has demirgazykda?
+Haýsy ýurt bellenen?
+Goňşularyň üsti bilen birinji ýurtdan ikinjisine baryň: {0} → {1}
+Iň gysga ýoldaky serhetler: {0}.
+Azyndan {0} galdy.
+Bardyňyz! Ädim: {0}
+Yzyna al
+Kodlar
+Kod ýazyň
+Näbelli kod.
+FPS görkez
+Haýsy ýurduň şekili şeýle?
+Kömek
+Kömek
+Türgenleşik
+Kartada basyp ýa-da ýazyp oýnalýan wiktorinalar. Wiktorinany we režimi saýlaň; dogry jogaplar utuk berýär.
+Wagt bilen ýaryş
+Wiktorinany tamamlanyňyzda açylýar. Iň gowy wagtyňyzy gowulandyrsaňyz ýeňýärsiňiz.
+@17
+Utuk
+Her dogry jogap 10 utuk berýär. Serhetli režim bu bahany azaldýar.
+Reňkleriň manysy
+Ak: birinji synanyşykda dogry. Sary: ýalňyşdan soň dogry. Gyzyl: dogry jogap ýok.
+Goşmaça wiktorinalar
+Goňşular, iň ulular, kartada atlandyrmak, ilat sany boýunça tertip, ýollar, paýtagtlar, baýdaklar, wulkanlar we başgalar.
+Karta
+Iki barmak bilen ulaldyň we süýşürmek üçin çekiň. Klawiaturada oklary we Enter düwmesini ulanyň.
+Öňegidişlik we rekordlar
+Şu enjamda saklanýar. Maglumatlary sazlamalardan pozup bilersiňiz.
+Diller
+Programmanyň dilini sazlamalardan saýlaň.
+Çeşmeler
+Maglumat çeşmeleri we ygtyýarnamalar sazlamalaryň “Programma barada” ekranynda.
+Wiktorinaňyzy tapyň
+Ýer gözle
+Wiktorinanyň görnüşi
+Ýer
+Nähili jogap bermeli
+Ýurt saýlaň.
+@18
+{0} wiktorina
+Karta
+Paýtagt → ýurt
+Ýurt → paýtagt
+Baýdak → ýurt
+Ýurt → baýdak
+Ýurduň şekili
+Ýurt
+Sebit
+Şäher
+Çeşmede şäher ýok: {0} (bu wiktorinada däl).
+Fransuz Gwianasy ýaly uzak ýerler bu režimde ýok.
+Ähli şäherler ({0})
+Kiçi sebitler
+Şäherler: {0}
+Iň uly şäherler: {0}
+Öňegidişlik ýok
+iň gowy wagt
+Çeşme: US Census Bureau (jemgyýetçilik eýeçiligi). Ýerler Gazetteer-den, ilat sanynyň çaklamasy {0} ýyldan. 50-ä çenli goşulan ýerler GeoNames-den (CC BY 4.0).
+Paýtagtlar we baýdaklar
+@19
+Türgenleşik
+Özleşdirmek
+Ýurtlar
+Sebitler
+Kartalar
+Baýdaklar
+Demirgazyk we Merkezi Amerika
+Günorta Amerika
+Karib
+Ýewropa
+Aziýa
+Okeaniýa
+Afrika
+Paýtagtlar
+Ses effektleri
+Şu gün ýerine ýetirildi
+Öňki aý
+Indiki aý
+Kynlyk
+paýtagty ýok
+@20
+Walýuta
+Öwren
+Saýlawlar
+Tema
+awtomatik
+açyk
+garaňky
+Reňk körlügi üçin reňkler
+Hakyky ýaly karta
+Kyn režim (sebitler, adalar, garaşly ýerler we başga wiktorinalar)
+Lupa: kiçi ýurtlary ulalt
+Oýun
+Görnüş
+Maglumatlar
+Programma barada
+Tekstiň ölçegi
+Adaty
+Uly
+Kartalaryň garaňky fony
+Bir wiktorinanyň öňegidişligini nola getir
+@21
+Diňe bu wiktorinanyň rekordlaryny we statistikasyny pozýar. Muny yzyna alyp bolmaýar.
+“{0}” rekordlary we statistikasy nola getirilsinmi? Muny yzyna alyp bolmaýar.
+“{0}” öňegidişligi nola getirildi.
+Ýalňyşanda titremek
+Animasiýany azalt
+Ýokary kontrast
+Kartada gury ýeriň reňki
+Adaty reňk
+Bej
+Çal
+Statistikany ýükläp al
+Disleksiýa üçin şrift
+Kartada derýalar we köller
+Her ýurda başga öwüşgin
+Dil
+Statistika
+Entek oýun ýok.
+{0} oýun
+Oýunlar
+Ortaça takyklyk
+@22
+Siziň wiktorinalaryňyz
+takyklyk
+Ekran
+Ses
+Gysgaça
+Doly sanawy gör
+Tamamlanan wiktorinalar
+Oýnalan wagt
+Ýalňyşsyz oýunlar
+Günüň synagynyň yzygiderli ýerine ýetirilen günleri
+Tamamla
+{1}-den {0}
+Dünýäniň iň uly şäherleri
+2025-nji ýylda şäheriň we töweregindäki şäher ýerleriniň ilaty. Çeşme: Birleşen Milletler Guramasy (World Urbanization Prospects 2025).
+Halanýanlar
+Halanýanlara goş
+Wiktorina şu ýerde bolar ýaly, onuň ýokarsyndaky ýürege basyň.
+Üstünlikler
+Kemsiz!
+Ajaýyp oýun!
+@23
+Az galdy!
+Her aýlaw ýatda saklamaga kömek edýär.
+tamamlandy
+Günüň ýurdy
+Ýakynda oýnalan
+Siziň derejäňiz
+Täze dereje
+Indiki dereje
+Bürünç
+Kümüş
+Altyn
+Platina
+Göwher
+Ussat
+Her tamamlanan wiktorina 1 utuk berýär. Ýalňyşsyz ýa-da ähli atlary ýazyp tamamlasaňyz ýene 2 utuk alýarsyňyz.
+Birinji oýun
+Ýalňyşsyz oýun
+90% takyklyk
+1 minutdan az
+Günüň synagy ýerine ýetirildi
+@24
+Gözlegçi
+Ýygnaýjy
+Yzly-yzyna üç
+Sprinter
+Çalt ýazyjy
+Marafonçy
+Gündelik tapgyr
+Bir wiktorina oýnaň
+Bir wiktorinada hemmesine birinji synanyşykda dogry jogap beriň
+Wiktorinany birinji synanyşykda 90% dogry jogap bilen tamamlaň
+Wiktorinany 1 minutdan az wagtda tamamlaň
+Günüň synagyny ýerine ýetiriň
+3 dürli wiktorina oýnaň
+5 dürli wiktorinany tamamlaň
+3 gezek ýalňyşsyz oýnaň
+Wiktorinany 30 sekuntdan az wagtda tamamlaň
+Wiktorinany ýazyp tamamlaň
+50 gezek oýnaň
+Günüň synagyny yzly-yzyna 7 gün ýerine ýetiriň
+Başla
+@25
+Ýurtlary kartada öz tizligiňizde gözläň
+Kartoçkalar we kartalar bilen öwreniň
+Her gün täze synag
+Gözle
+Sazlamalar
+Sazlamalar
+Günüň synagy
+Synag: {0}
+Synagy dowam et
+Dogry
+Dogry, ýöne birinji synanyşykda däl: utuk ýok.
+{0}-nji sebit
+Ulalt
+Kiçelt
+Ýalňyşlary türgenleş
+Arakesme
+Wiktorina dolan
+Wiktorinadan çyk
+Öňegidişligiňiz ýiter.
+Wagt bilen ýaryş
+@26
+Utuk
+Ýeňiş: rekord wagtyňyzyň içinde tamamladyňyz.
+Ýeňliş: rekord wagtyňyz gutardy.
+Täze wersiýa bar: täzelemek üçin basyň
+Täze wersiýa ýüklenýär: programmany açyk goýuň
+Programma barada
+Öňegidişligi eksport et
+Öňegidişligi import et
+Bu enjamdaky öňegidişlik faýldaky bilen çalşylsynmy?
+Bu faýl PeTerra öňegidişliginiň nusgasy däl.
+Yzly-yzyna {0} gün
+ygtyýarnama entek tassyklanmady
+kartalar
+şäherler
+ABŞ-nyň şäherleri we ştatlary
+ýurtlar we walýutalar
+kiçi sebitler
+atlar
+baýdaklar
+şriftler
+@27
+jemgyýetçilik eýeçiligi
+Ilat sany
+Meýdany
+Diller
+Goňşular
+Iň beýik nokady: {0} ({1} m).
+Synaga başla
+Şu gün ýerine ýetirdiňiz: {1}-den {0}.
+Paýlaş
+Netije alyş-çalyş buferine göçürildi.
+Bu brauzerde paýlaşyp bolmady.
+PeTerra · {0} ({1}): {3}-den {2}, wagty {4}
+PeTerra · {0} synagy: {2}-den {1} dogry
+Bu haýsy ýurduň paýtagty? {0}
+{0}: paýtagty haýsy?
+Bu haýsy ýurduň baýdagy?
+{0}: baýdagy haýsy?
+Serhetli
+Serhetsiz
+Kömeksiz
+@28
+Paýtagt → ýurt
+Ýurt → paýtagt
+Baýdak → ýurt
+Ýurt → baýdak
+Garyşyk
+Ýurduň şekili
+Indiki
+Dogry!
+Ýalňyş.
+Jogap: {0}
+Dogry jogaplar: {1}-den {0}.
+Täze aýlaw
+Baýdak
+Interaktiw karta
+Ulaltmany nola getir
+Barşy
+Ýalňyşlar
+Wagt
+Tapyldy
+Oýun gutardy
+@29
+Nirede ýalňyşdyňyz:
+Ýene oýna
+Boýun eg
+Iber
+Aýdyldy
+Galdy
+Ady
+At ýazyň
+Bu at wiktorinada ýok. Ýazylyşyny barlaň.
+Bu at eýýäm ýazyldy.
+At ýazyň.
+Oýun eýýäm gutardy.
+Öwren
+Ýurtlaryň beýany
+Ýatda saklamak üçin maslahatlar we usullar
+Maglumatlar
+Çalt synag
+Mazmun entek goşulmady.
+Günüň gaýtalamasy
+Şu gün gaýtalamaly zat ýok.
+@30
+Wiktorinalarda jogap beren ýurtlaryňyz, paýtagtlaryňyz we şäherleriňiz 1–30 günden soň gaýtalamak üçin şu ýere gaýdyp gelýär.
+Gaýtalamaly: {0}.
+{0}: bu haýsy sebitde?
+Kiçi ýurduň belgisi
+Kiçi
+Orta
+Uly
+GD
+GB
+Kartanyň garaýşy
+BMG
+Kim gözegçilik edýär
+Diliň ýurdy
+Atsyz boş karta
+Ýurduň ady öz dilinde hem
+Meniň ýerim
+Ýerleşýän ýeriňizi anyklap bolmady.
+täze
+öwrenilýär
+özleşdirildi
+@fim
+ýaşyl
+gök
+Gyzyl:
+Mämişi:
+ştatlar, welaýatlar, sebitler, etraplar, departamentler, graflyklar, prefekturalar, gubernatorlyklar, prihodlar, munisipalitetler, kantonlar, bölümler, emirlikler, woýewodalyklar, atollar

@@ -1,0 +1,636 @@
+@1
+Ngemot data…
+Data peta ora bisa dimot.
+Kemajuan ora bisa disimpen ing piranti iki. Kosongna papan utawa ekspor kemajuan ing setelan.
+Coba maneh
+Kewan nasional
+Panganan tradhisional
+Pilih mode
+Main
+Tutul
+Ketik
+Bali
+Sugeng rawuh ing PeTerra!
+Sinau peta donya karo dolanan.
+Tutul negara iki: {0}
+Apa sing ana ing kene
+Terus
+Liwati
+Jenengmu sapa?
+Jeneng disimpen bareng rekor ing piranti iki.
+Simpen
+@2
+Ketik jeneng.
+Jeneng iku wis ana.
+Pangguna
+lagi main
+Wates 5 pangguna wis kebak.
+Tambah pangguna
+10 asil paling apik
+Tutul
+Ketik
+Balapan wektu
+Kabeh
+Durung ana asil ing mode iki.
+Tanpa jeneng
+Pemain
+Rekor
+Negara ing Eropah
+Negara ing Amerika
+Negara bagean AS
+Pilih subwilayah utawa sabuwana wutuh
+Sak donya
+@3
+sabuwana wutuh
+Sak donya
+Amerika
+Eropah
+Afrika
+Asia
+Oseania
+Antartika
+Amerika Kidul
+Amerika Tengah (karo Karibia)
+Amerika Lor
+Eropah Kulon
+Eropah Wetan
+Afrika (saka tengah ngalor)
+Afrika (saka tengah ngidul)
+Asia Tengah
+Asia Wetan
+Asia Kidul
+Asia Kidul-Wetan
+Asia Kulon
+@4
+Nguwasani AS
+Nguwasani Amerika
+Nguwasani Eropah
+Nguwasani Afrika
+Nguwasani Asia
+Nguwasani Oseania
+Pilih negara. Werna nuduhake sepira olehmu nguwasani: abu-abu durung diwiwiti, kuning sebagian, ijo kabeh.
+Ibukutha: {0}
+Kuis: {0}
+Kuis kutha
+Wangsulana kanthi bener paling ora 80% kuis negara iki ({0}) kanggo mbukak kutha. Mung kuis iki sing diitung, dudu kuis ibukutha.
+Kurang {0} wangsulan bener.
+Dikunci: {0}. Wangsulana kanthi bener paling ora 80% kuis wilayah kanggo mbukak kutha.
+Durung ana negara ing bawana iki sing kuthane wis kabukak. Wangsulana kanthi bener paling ora 80% kuis wilayah kanggo mbukak.
+Kanggo main kuis iki, uripna mode angel ing setelan.
+Uripna saiki
+Ngerti
+Menyang kuis wilayah
+Kuis klompok mung kanggo latihan. Kanggo mbukak kutha, main kuis sing isi kabeh wilayah.
+Kabukak yen wis 80% wilayah · kurang {0}
+@5
+Kutha
+Terusake: {0}
+Mung sing kurang
+Baleni kemajuan negara iki saka wiwitan
+Kabeh data kuis negara iki bakal dibusak salawase: {0}.
+Klompok {0}
+Main saben klompok
+Apa kowe tenan arep mbusak datamu?
+Busak
+Batal
+Data kutha: GeoNames (CC BY 4.0).
+Sawetara kutha: © kontributor OpenStreetMap (ODbL).
+Kuis liyane
+Peta lan tapel wates
+Geografi fisik
+Ibukutha, gendera lan wilayah
+Negara lan pamarentahan
+Kabudayan lan prakara menarik
+Sejarah
+Tangga bebarengan
+@6
+Jembar sing mirip
+Cacah jiwa sing mirip
+Negara kanthi titik paling dhuwur
+Arah antarane ibukutha
+Ibukutha sing beda dhewe
+Belahan bumi ibukutha
+Tapel wates ing dalan
+Papan sing beda dhewe
+Dhuwit sing padha
+Muat ping pira
+Paling dhisik mardika
+Negarane kutha
+Negarane wilayah
+Kutha kanthi pedunung paling akeh
+Ibukutha paling lor
+Jarak antarane ibukutha
+Jeneng ing basa lokal
+Khatulistiwa
+Garis balik lor
+Garis balik kidul
+@7
+Meridian Greenwich
+Negara saka tanggane
+Dudu tangga
+Ibukutha paling cedhak
+Tangga
+Endi sing luwih gedhe
+Sebutna ing peta
+Dalan antarane negara
+Urutna miturut cacah jiwa
+Urutna miturut jembar
+Kali
+Pagunungan utama
+Ara-ara wedhi
+Samodra lan segara
+Dhuwit
+Basa
+Papan wisata
+Tlaga
+Pagunungan
+Semenanjung
+@8
+Teluk
+Pulo Karibia
+Pulo Pasifik
+Pulo ing Indonesia
+Pulo ing Yunani
+Gunung geni
+Gunung geni aktif (njeblug ing 2025 utawa 2026)
+Wujud pamarentahan
+Taun madege negara
+Taun mardikane negara
+Domain internet
+Kode telpon
+Kode ISO negara
+Pira tanggane
+Endi sing luwih jembar
+Kapadhetan pedunung
+Endi sing luwih lor
+Bawanane negara
+Organisasi saben negara
+Anggota Uni Eropah
+@9
+Anggota Mercosur
+Anggota OPEC
+Negara tanpa segara
+Agama utama
+Negara kanthi tangga paling akeh
+Negara kanthi rong basa resmi
+Negara kanthi luwih saka telung basa resmi
+Basa Portugis dadi basa resmi
+Basa Prancis dadi basa resmi
+Basa Arab dadi basa resmi
+Basa Spanyol dadi basa resmi
+Negara kanthi zona wektu paling akeh
+Gunung paling dhuwur saben negara
+Titik paling dhuwur saben bawana
+Terusan
+Panganan tradhisional saben negara
+Dalan sepur kondhang
+Selat kondhang
+Olahraga nasional saben negara
+Piranti musik tradhisional saben negara
+@10
+Joged tradhisional saben negara
+Dhuwit lawas saben negara
+Jeneng lawas negara
+Negara sing ganti jeneng
+Negara sing asale saka negara liya
+Negara sing wis ora ana
+Papan kondhang saben negara
+Warisan Donya saben negara
+Kewan nasional saben negara
+Negara sing wewatesan karo Brasil
+Negara sing wewatesan karo Tiongkok
+Negara sing wewatesan karo Rusia
+Negara sing wewatesan karo India
+Negara sing wewatesan karo Jerman
+Tutul negara saka cacah jiwa paling akeh nganti paling sithik.
+Tutul negara saka sing paling jembar nganti paling ciyut.
+Urutane bener!
+Durung: iki dudu sing sabanjure.
+Gunung geni iki ana ing negara endi? {0}
+Negara endi sing wewatesan karo loro-lorone? {0} – {1}
+@11
+{0}: negara endi sing jembare paling mirip?
+{0}: negara endi sing cacah jiwane paling mirip?
+Negara endi sing duwe titik paling dhuwur?
+Saka ibukutha kapisan, ibukutha kapindho ana ing arah endi? {0} → {1}
+Lor
+Kidul
+Wetan
+Kulon
+{0}: ibukutha endi sing ora ana ing bawana iki?
+Kutha iki ana ing belahan bumi endi? {0}
+Lor lan wetan
+Lor lan kulon
+Kidul lan wetan
+Kidul lan kulon
+Paling ora pira tapel wates sing kudu diliwati lumantar dharatan antarane rong negara iki? {0} – {1}
+{0}: papan endi sing ora ana ing negara iki?
+{0}: negara endi sing dhuwite padha?
+Negara cilik muat ping pira ing jembare negara gedhe? {0} – {1}
+Negara endi sing paling dhisik mardika?
+Kutha endi sing pedununge paling akeh?
+@12
+Ibukutha endi sing paling lor?
+Pira jarake yen garis lurus? {0} – {1}
+Negara endi sing diarani mangkene ing basa lokal? {0}
+Tutul negara sing diliwati garis iki: {0}
+Negara endi sing wewatesan karo kabeh iki? {0}
+{0}: negara endi sing ora wewatesan karo negara iki?
+Ibukutha endi sing paling cedhak karo iki? {0}
+Tutul negara anggota: {0}
+Negara endi sing zona wektune paling akeh?
+{0}: apa gunung paling dhuwur?
+{0}: apa titik paling dhuwur?
+{0}: apa panganan tradhisionale?
+{0}: apa kewan nasionale?
+{0}: apa olahraga nasionale?
+{0}: apa piranti musik tradhisionale?
+{0}: apa joged tradhisionale?
+{0}: apa dhuwite sadurunge sing saiki?
+{0}: biyen negara iki jenenge apa?
+{0}: saiki negara iki jenenge apa?
+{0}: asale saka negara endi?
+@13
+Negara endi sing wis ora ana?
+Tutul negara sing wewatesan karo iki: {0}
+Uni Eropah
+Mercosur
+OPEC
+Negara endi sing wewatesan karo negara paling akeh?
+{0}: apa iki basa resmi? {1}
+{0}: apa ana rong basa resmi?
+{0}: apa ana luwih saka telung basa resmi?
+{0}: apa agama utamane? (2010)
+Kristen
+Islam
+Buddha
+Hindu
+Yahudi
+Agama rakyat
+Tanpa agama
+Iya
+Ora
+Uni Eropah
+@14
+Mercosur
+OPEC
+NATO
+ASEAN
+Liga Arab
+Uni Afrika
+Persemakmuran
+{0}: apa wujud pamarentahane?
+Monarki konstitusional
+Monarki absolut
+Republik presidensial
+Republik semipresidensial
+Republik parlementer
+{0}: taun pira negara iki madeg?
+{0}: taun pira negara iki mardika?
+{0}: apa domain internete?
+{0}: wewatesan karo pirang negara?
+{0}: apa kode ISO rong aksarane?
+{0}: ana ing bawana endi?
+{0}: apa kode telpone?
+@15
+{0}: apa iki negara tanpa segara?
+Negara iki melu organisasi endi?
+Iki kali apa?
+Iki pagunungan apa?
+Iki ara-ara wedhi apa?
+Iki segara utawa samodra apa?
+Iki tlaga apa?
+Iki pagunungan apa?
+Iki semenanjung apa?
+Iki teluk apa?
+Iki pulo Karibia sing endi?
+Iki pulo Pasifik sing endi?
+Iki pulo Indonesia sing endi?
+Iki pulo Yunani sing endi?
+{0}: apa dhuwite?
+{0}: basa endi sing resmi?
+Iki ana ing negara endi? {0}
+Iki gendera wilayah endi?
+Negara endi sing wewatesan karo iki? {0}
+Endi sing pedununge luwih akeh?
+@16
+Endi sing luwih jembar?
+Endi sing pedununge saben km² luwih akeh?
+Endi sing luwih lor?
+Negara endi sing disorot?
+Lakua saka negara kapisan menyang kapindho liwat tanggane: {0} → {1}
+Tapel wates ing dalan paling cendhak: {0}.
+Paling ora kurang {0}.
+Tekan! Langkah: {0}
+Wurungna
+Kode
+Ketik kode
+Kode ora dingerteni.
+Tuduhna FPS
+Negara endi sing wujude kaya iki?
+Pitulung
+Pitulung
+Latihan
+Kuis sing dimainake kanthi nutul utawa ngetik ing peta. Pilih kuis lan modene; wangsulan bener oleh poin.
+Balapan wektu
+Kabukak yen kowe wis ngrampungake kuis. Kowe menang yen wektumu luwih apik tinimbang wektu paling apikmu.
+@17
+Poin
+Saben wangsulan bener oleh 10 poin. Mode nganggo tapel wates ngurangi nilai iki.
+Tegese werna
+Putih: bener ing jajalan kapisan. Kuning: bener sawise salah. Abang: ora ana wangsulan bener.
+Kuis tambahan
+Tangga, paling gedhe, nyebut ing peta, urutan cacah jiwa, dalan, ibukutha, gendera, gunung geni lan liyane.
+Peta
+Gedhekna nganggo driji loro lan seret kanggo nggeser. Ing keyboard, gunakna panah lan Enter.
+Kemajuan lan rekor
+Disimpen ing piranti iki. Data bisa dibusak ing setelan.
+Basa
+Pilih basa aplikasi ing setelan.
+Sumber
+Sumber data lan lisensi ana ing layar “Bab aplikasi” ing setelan.
+Golek kuismu
+Golek papan
+Jinis kuis
+Papan
+Carane mangsuli
+Pilih negara.
+@18
+{0} kuis
+Peta
+Ibukutha → negara
+Negara → ibukutha
+Gendera → negara
+Negara → gendera
+Wujud negara
+Negara
+Wilayah
+Kutha
+Ora ana kutha ing sumber: {0} (ora melu kuis iki).
+Tlatah adoh, kaya Guyana Prancis, ora melu mode iki.
+Kabeh kutha ({0})
+Wilayah cilik
+Kutha: {0}
+Kutha paling gedhe: {0}
+Durung ana kemajuan
+wektu paling apik
+Sumber: US Census Bureau (domain publik). Papan saka Gazetteer, prakiran cacah jiwa taun {0}. Papan sing ditambahake nganti 50 saka GeoNames (CC BY 4.0).
+Ibukutha lan gendera
+@19
+Latihan
+Nguwasani
+Negara
+Wilayah
+Peta
+Gendera
+Amerika Lor lan Tengah
+Amerika Kidul
+Karibia
+Eropah
+Asia
+Oseania
+Afrika
+Ibukutha
+Efek swara
+Dina iki rampung
+Sasi kepungkur
+Sasi ngarep
+Tingkat angel
+tanpa ibukutha
+@20
+Dhuwit
+Sinau
+Pilihan
+Tema
+otomatis
+padhang
+peteng
+Werna kanggo wong buta werna
+Peta realistis
+Mode angel (wilayah, pulo, tlatah lan kuis liyane)
+Kaca pembesar: gedhekna negara cilik
+Dolanan
+Tampilan
+Data
+Bab aplikasi
+Ukuran teks
+Biasa
+Gedhe
+Latar peteng ing peta
+Baleni kemajuan siji kuis saka wiwitan
+@21
+Mung mbusak rekor lan statistik kuis iki. Ora bisa diwurungake.
+Baleni rekor lan statistik “{0}” saka wiwitan? Ora bisa diwurungake.
+Kemajuan “{0}” wis dibaleni saka wiwitan.
+Geter yen salah
+Kurangi animasi
+Kontras dhuwur
+Werna dharatan ing peta
+Baku
+Krem
+Abu-abu
+Undhuh statistik
+Aksara kanggo disleksia
+Kali lan tlaga ing peta
+Rona beda kanggo saben negara
+Basa
+Statistik
+Durung ana dolanan.
+{0} dolanan
+Dolanan
+Rata-rata akurasi
+@22
+Kuismu
+akurasi
+Layar
+Swara
+Ringkesan
+Deleng dhaptar lengkap
+Kuis rampung
+Wektu main
+Dolanan sampurna
+Dina terus-terusan ngrampungake tantangan dina iki
+Rampung
+{0} saka {1}
+Kutha paling gedhe ing donya
+Cacah jiwa kutha lan tlatah kutha sakiwa-tengene ing taun 2025. Sumber: Perserikatan Bangsa-Bangsa (World Urbanization Prospects 2025).
+Favorit
+Tambahake menyang favorit
+Tutul gambar ati ing ndhuwur kuis supaya katon ing kene.
+Prestasi
+Sampurna!
+Apik banget!
+@23
+Meh wae!
+Saben babak mbantu kowe eling.
+rampung
+Negara dina iki
+Lagi wae dimainake
+Tingkatmu
+Tingkat anyar
+Tingkat sabanjure
+Perunggu
+Perak
+Emas
+Platinum
+Inten
+Pakar
+Saben kuis rampung oleh 1 poin. Tanpa salah utawa ngetik kabeh jeneng, kowe oleh 2 poin maneh.
+Dolanan kapisan
+Dolanan sampurna
+Akurasi 90%
+Kurang saka 1 menit
+Tantangan dina iki rampung
+@24
+Penjelajah
+Kolektor
+Telu terus-terusan
+Pelari cepet
+Tukang ketik cepet
+Pelari maraton
+Runtutan saben dina
+Main siji kuis
+Wangsulana kabeh kanthi bener ing jajalan kapisan ing siji kuis
+Rampungna kuis kanthi 90% bener ing jajalan kapisan
+Rampungna kuis kurang saka 1 menit
+Rampungna tantangan dina iki
+Main 3 kuis sing beda
+Rampungna 5 kuis sing beda
+Main 3 dolanan sampurna
+Rampungna kuis kurang saka 30 detik
+Rampungna kuis kanthi ngetik
+Main 50 dolanan
+Rampungna tantangan dina iki 7 dina terus-terusan
+Wiwiti
+@25
+Golek negara ing peta sakepenakmu
+Sinau nganggo kertu lan peta
+Tantangan anyar saben dina
+Golek
+Setelan
+Setelan
+Tantangan dina iki
+Tantangan: {0}
+Terusake tantangan
+Bener
+Bener, nanging ora ing jajalan kapisan: tanpa poin.
+Wilayah {0}
+Gedhekna
+Cilikna
+Latihan sing salah
+Leren
+Bali menyang kuis
+Metu saka kuis
+Kemajuanmu bakal ilang.
+Balapan wektu
+@26
+Poin
+Menang: kowe rampung sajrone wektu rekormu.
+Kalah: wektu rekormu wis entek.
+Versi anyar wis ana: tutul kanggo nganyari
+Versi anyar lagi diundhuh: aplikasine aja ditutup
+Bab aplikasi
+Ekspor kemajuan
+Impor kemajuan
+Ganti kemajuan ing piranti iki nganggo sing ana ing berkas?
+Berkas iki dudu salinan kemajuan PeTerra.
+{0} dina terus-terusan
+lisensi durung dipesthekake
+peta
+kutha
+kutha lan negara bagean AS
+negara lan dhuwit
+subwilayah
+jeneng
+gendera
+aksara
+@27
+domain publik
+Cacah jiwa
+Jembar
+Basa
+Tangga
+Titik paling dhuwur: {0} ({1} m).
+Wiwiti tantangan
+Kowe wis ngrampungake dina iki: {0} saka {1}.
+Bagekna
+Asil wis disalin menyang papan klip.
+Ora bisa mbagekake ing browser iki.
+PeTerra · {0} ({1}): {2} saka {3} sajrone {4}
+PeTerra · Tantangan {0}: {1} saka {2} bener
+Iki ibukuthane negara endi? {0}
+{0}: apa ibukuthane?
+Iki gendera negara endi?
+{0}: endi genderane?
+Nganggo tapel wates
+Tanpa tapel wates
+Tanpa pitulung
+@28
+Ibukutha → negara
+Negara → ibukutha
+Gendera → negara
+Negara → gendera
+Campuran
+Wujud negara
+Sabanjure
+Bener!
+Salah.
+Wangsulan: {0}
+Wangsulan bener: {0} saka {1}.
+Babak anyar
+Gendera
+Peta interaktif
+Balekna ukuran peta
+Kemajuan
+Salah
+Wektu
+Ketemu
+Dolanan rampung
+@29
+Sing salah ing kene:
+Main maneh
+Nyerah
+Kirim
+Wis disebut
+Kurang
+Jeneng
+Ketik jeneng
+Jeneng iki ora ana ing kuis. Priksanen ejaane.
+Jeneng iki wis diketik.
+Ketik jeneng.
+Dolanan wis rampung.
+Sinau
+Katrangan negara
+Tips lan cara kanggo ngelingi
+Fakta
+Tantangan cepet
+Isine durung ditambahake.
+Ulangan dina iki
+Dina iki ora ana sing perlu dibaleni.
+@30
+Negara, ibukutha lan kutha sing kokwangsuli ing kuis bakal bali mrene kanggo dibaleni sawise 1 nganti 30 dina.
+Kanggo dibaleni: {0}.
+{0}: iki ana ing wilayah endi?
+Tandha negara cilik
+Cilik
+Sedheng
+Gedhe
+W
+K
+Sudut pandang peta
+PBB
+Sing nguwasani tenan
+Negarane basa
+Peta kosong tanpa jeneng
+Jeneng negara uga ing basane dhewe
+Panggonanku
+Panggonanmu ora bisa ditemokake.
+anyar
+lagi disinaoni
+wis dikuwasani
+@fim
+ijo
+biru
+Abang:
+Oranye:
+negara bagean, provinsi, wilayah, distrik, departemen, kabupaten, prefektur, kegubernuran, paroki, kotamadya, kanton, divisi, emirat, voivodeship, atol

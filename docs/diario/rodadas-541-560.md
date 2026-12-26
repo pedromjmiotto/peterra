@@ -101,3 +101,10 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em guzerate e punjabi".
+
+### Rodada 554 — Textos em javanês e turcomeno
+
+- **Escritos:** javanês e turcomeno. São 46 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; o turcomeno é o que mais precisa de revisão.
+- **Commit:** "Textos em javanês e turcomeno".
