@@ -87,3 +87,10 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em tailandês e mongol".
+
+### Rodada 552 — Textos em marata e nepalês
+
+- **Escritos:** marata e nepalês. São 42 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
+- **Commit:** "Textos em marata e nepalês".

@@ -26,7 +26,7 @@ Fora por falta de letra no jogo: khmer, laosiano, armênio, georgiano e cingalê
 - [ ] Versão única, APK, exe e publicação
 
 ## Textos prontos
-af, ar, be, bg, bn, bs, ca, da, el, et, eu, fa, fi, gl, he, hi, hr, is, ja, kk, ko, ky, lb, lt, lv, mk, mn, ms, nb, ru, sk, sl, sq, sr, th, tr, uk, ur, vi, zh (40 de 60)
+af, ar, be, bg, bn, bs, ca, da, el, et, eu, fa, fi, gl, he, hi, hr, is, ja, kk, ko, ky, lb, lt, lv, mk, mn, mr, ms, nb, ne, ru, sk, sl, sq, sr, th, tr, uk, ur, vi, zh (42 de 60)
 
 ## Como escrever um idioma
 1. Um arquivo `src/i18n/textos/<código>.txt`, uma linha por frase, na ordem de `textos/en.txt`, com os mesmos blocos "@". `{0}` é o valor; `{0|uma|várias}` tem uma forma para cada categoria de plural do idioma.
