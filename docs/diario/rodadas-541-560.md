@@ -136,3 +136,10 @@
 - **Arquivos:** `src/i18n/textos/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo.
 - **Commit:** "Textos em canarês e télugo".
+
+### Rodada 559 — Textos em tâmil e malaiala
+
+- **Escritos:** tâmil e malaiala. São 56 de 60, ainda fora da lista até os nomes de países e capitais ficarem prontos.
+- **Arquivos:** `src/i18n/textos/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Textos não vistos nas telas nem lidos por falante nativo; são línguas de palavras longas, e os botões estreitos precisam de atenção na conferência das telas.
+- **Commit:** "Textos em tâmil e malaiala".
