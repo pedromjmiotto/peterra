@@ -104,3 +104,10 @@
 - **Arquivos:** `src/i18n/disputas/`, docs.
 - **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
 - **Commit:** "Notas de disputa em mais cinco idiomas".
+
+### Rodada 573 — Notas de disputa em mais cinco idiomas (40 de 60)
+
+- **Notas:** basco, cazaque, luxemburguês, marata e nepalês. Faltam 20 idiomas.
+- **Arquivos:** `src/i18n/disputas/`, docs.
+- **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados em marata e nepalês. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
+- **Commit:** "Notas de disputa em 40 dos 60 idiomas".
