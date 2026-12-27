@@ -25,3 +25,14 @@
 - **Arquivos:** `src/index.css`, `src/components/{Abas,ListaItens,Reacao}.css`, `src/diario/Diario.css`, `src/estatisticas/Estatisticas.css`, `src/estudo/Estudo.css`, `src/usuarios/Usuarios.css`, docs.
 - **Verificação:** `textos.mjs` com letra grande em pt, fr e hu (360 px) e de (320 px), umas 29 telas em cada: nenhum texto cortado nem fora da tela. Fotos do início, Modo treino, Modo estudo e Ajustes. Todas as etapas do `npm run check`. Não testado num celular de verdade.
 - **Commit:** "Texto grande aumenta também os menus e os títulos".
+
+### Rodada 564 — Capitais, estados e lugares nos 60 idiomas
+
+- **Nomes:** 7.931 lugares consultados na Wikidata. Em russo, japonês, chinês, hindi e árabe, uns 3.000 estados cada; em xhosa, 53. Sem nome na fonte, aparece o inglês.
+- **Corrigido antes de entrar:** dois estados do mesmo país com o mesmo nome traduzido ("Altai") travariam o modo digitar; ficam com o inglês. Um estado sem tradução pegava o nome da capital homônima (Buenos Aires).
+- **Estados dos EUA:** nos idiomas novos já saem traduzidos.
+- **Peso:** 8 MB de nomes, um arquivo por idioma, trazido só quando escolhido.
+- **Falta:** o quiz de moedas em maltês, a escrita da direita para a esquerda, as notas de disputa e ver as telas.
+- **Arquivos:** `scripts/dados/{baixar-nomes-novos,build-nomes-novos}.mjs`, `data/fontes/wikidata-nomes-novos.json`, `src/i18n/`, `src/data/{geo,nomesEstadosAmerica}.ts`, `src/dominio/DominioAmerica.tsx`, `ferramentas/testar-idiomas.sh`, testes, docs.
+- **Verificação:** com os 60 ligados só para testar, 888 de 889 testes. Desligados, todas as etapas do `npm run check`. Telas não vistas.
+- **Commit:** "Capitais, estados e lugares nos 60 idiomas".

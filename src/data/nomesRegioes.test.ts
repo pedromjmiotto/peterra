@@ -15,8 +15,9 @@ it('nenhum nome de região sai em português em outro idioma', () => {
   for (const idioma of IDIOMAS.filter((i) => i !== 'pt')) {
     definirIdioma(idioma)
     // Letras que só o português usa nestes nomes; em espanhol, "América" e "África" são iguais.
-    for (const n of NOMES) if (idioma !== 'es' && /[áéíóúâêôãõç]| d[eo] | e /i.test(n)) expect(nomeRegiao(n), idioma).not.toBe(n)
-    for (const n of NOMES) expect(nomeRegiao(n), idioma).not.toMatch(/Setentrional$|América do|Austrália e|Ásia/)
+    for (const n of NOMES) if (!['es', 'gl'].includes(idioma) && /[áéíóúâêôãõç]| d[eo] | e /i.test(n)) expect(nomeRegiao(n), idioma).not.toBe(n)
+    // O galego coincide de verdade com o português.
+    if (idioma !== ('gl' as string)) for (const n of NOMES) expect(nomeRegiao(n), idioma).not.toMatch(/Setentrional$|América do|Austrália e|Ásia/)
   }
   definirIdioma('de')
   expect(nomeRegiao('América do Norte e Central')).toBe('Nord- und Mittelamerika')

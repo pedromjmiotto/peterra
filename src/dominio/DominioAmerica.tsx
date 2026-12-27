@@ -37,7 +37,7 @@ import { registrarPartida } from '../game/estatisticas'
 import { progressoTexto } from './progressoTexto'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
-import { porIdioma, proprio, type Idioma } from '../i18n/idiomas'
+import { nomesDe, porIdioma, proprio, type Idioma } from '../i18n/idiomas'
 import { AvisoBloqueio, useBloqueio, type Acao } from '../components/Bloqueado'
 
 // Estados e províncias dos países do mundo. Cidades: as mais populosas de cada estado.
@@ -140,7 +140,11 @@ const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(ite
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
 // Sem nome no idioma atual, cai no inglês (porIdioma), como nos demais dados.
-const capitalDe = (id: string, idioma?: Idioma) => porIdioma(deTexto<Partial<Record<Idioma, string>> | undefined>((CAPITAIS as Record<string, unknown>)[id]) ?? {}, idioma)
+const capitalDe = (id: string, idioma?: Idioma) => {
+  const nomes = deTexto<Partial<Record<Idioma, string>> | undefined>((CAPITAIS as Record<string, unknown>)[id]) ?? {}
+  const novos = nomesDe(idioma)
+  return novos ? (novos.capitais[id] ?? nomes.en) : porIdioma(nomes, idioma)
+}
 // Só entram capitais com nome que não se repete no país: digitar um nome repetido seria ambíguo.
 function comCapital(lista: Carregado[]): Item[] {
   return semRepetidos(lista.flatMap((e) => { const name = capitalDe(e.estado.id); return name ? [{ ...e.item, properties: { name } }] : [] }))

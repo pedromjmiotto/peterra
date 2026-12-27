@@ -20,8 +20,8 @@ it('na primeira abertura, o idioma é o do aparelho; quem já jogava continua no
     return lerConfig().idioma
   }
   expect(abrir(['es-MX', 'en'])).toBe('es')
-  expect(abrir(['ja', 'pt-BR'])).toBe('pt')
+  expect(abrir(['km', 'pt-BR'])).toBe('pt')
   expect(abrir(['tl-PH'])).toBe('fil')
-  expect(abrir(['ja-JP'])).toBe('en')
+  expect(abrir(['km-KH'])).toBe('en')
   expect(abrir(['es-MX'], '{"lista":["Ana"],"atual":0}')).toBe('pt')
 })

@@ -6,7 +6,7 @@ import NOMES from './estadosAmericaNomes.json'
 import PAISES from './estadosAmericaPaises.json'
 import { deTexto } from './emTexto'
 import { nomeDoPais } from './nomesPaises'
-import { porIdioma, type Idioma } from '../i18n/idiomas'
+import { nomesDe, porIdioma, type Idioma } from '../i18n/idiomas'
 
 // Países de uma região só, que é o próprio país: a fonte dá outro nome ("Sara Ocidental"), e vale o do país.
 const REGIAO_E_O_PAIS = new Set(['KIR+00?', 'SAH+00?', 'MCO+00?'])
@@ -17,7 +17,9 @@ export function nomeEstadoAmerica(id: string, idioma: Idioma): string {
     return nomeDoPais(a2, (PAISES as Record<string, string>)[a2], idioma)
   }
   const nomes = deTexto<Partial<Record<Idioma, string>> | undefined>((NOMES as Record<string, unknown>)[id])
-  return (nomes && porIdioma(nomes, idioma)) ?? ''
+  // Nos idiomas com arquivo de nomes, sem o do estado vale o inglês: o mapa geral daria o da capital de mesmo nome (Buenos Aires).
+  const novos = nomesDe(idioma)
+  return (novos ? (novos.estados[id] ?? nomes?.en) : nomes && porIdioma(nomes, idioma)) ?? ''
 }
 
 // Códigos do Natural Earth que não são ISO: Sudão do Sul, Gaza, Cisjordânia e Saara Ocidental.

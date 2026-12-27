@@ -20,7 +20,7 @@ Fora por falta de letra no jogo: khmer, laosiano, armênio, georgiano e cingalê
 - [x] Lista em ordem alfabética
 - [x] Teste que cobra tudo de cada idioma
 - [x] Nomes de países, moedas, línguas, regiões, meses e pontuação dos números (rodada 562)
-- [ ] Capitais, estados, cidades e lugares, e as línguas que o CLDR não tem (Wikidata)
+- [x] Capitais, estados, cidades e lugares (Wikidata, rodada 564)
 - [x] Textos, em grupos
 - [ ] Escrita da direita para a esquerda
 - [ ] Varredura das telas (`textos.mjs`, `fontes.mjs`)
@@ -40,9 +40,9 @@ af, am, ar, as, be, bg, bn, bs, ca, cy, da, el, et, eu, fa, fi, ga, gl, gu, he, 
 
 ## Falta decidir ou lembrar
 - **Como os nomes chegam:** `src/i18n/nomes/<código>.json`, gerado por `scripts/dados/build-nomes-novos.mjs` e trazido por `carregarIdioma`. Países vão por código; o resto em `nomes`, do inglês para o idioma. `textoDe`, `porIdioma` e `proprio` (sem reserva) já consultam esse mapa: para capitais e lugares basta acrescentar linhas nele. Nome em inglês que serve a duas coisas com traduções diferentes (Georgia, país e estado) não pode entrar.
-- `nomeEstado` (`geo.ts`) dá os estados dos EUA em inglês em todo idioma que não é pt nem es.
-- Faltam no CLDR: umas 15 a 20 línguas em todos, 66 em xhosa, e as moedas em maltês (sem elas o quiz de moedas não fecha uma rodada).
-- **Ligar os 60 (testado em 562, 825 de 830 testes):** as linhas para `NOMES_IDIOMAS` saem de `Intl.DisplayNames([l], {type:'language'}).of(l)` com maiúscula. Ajustar então `config.test.ts` (usa "ja" como idioma que não existe), `copias.test.ts` e `nomesRegioes.test.ts` (gl e ca coincidem de verdade com o português), e as moedas em maltês.
+- **Ligar os 60:** `bash ferramentas/testar-idiomas.sh` liga todos só durante os testes (564: 888 de 889). Falta o quiz de moedas em maltês, que fica com 3 opções. Os nomes para `NOMES_IDIOMAS` saem do mesmo script.
+- **Mais completos nos nomes (mais de 2.700 estados):** ar, bn, el, fa, gu, hi, ja, kn, ko, lt, lv, mr, ru, ta, te, th, uk, ur, zh. **Mais fracos (menos de 500):** af, am, as, bs, is, jv, ky, lb, ml, mt, my, ne, or, pa, so, sq, tk, xh, zu; neles, muito lugar aparece em inglês. Nos de letra latina o número menor é normal: o nome igual ao inglês não é guardado.
+- Oferecido ao usuário em 2026-12-26: publicar primeiro uns 30 e deixar os outros para depois. Sem resposta, valem os 60 juntos.
 - As 29 notas de disputa (`disputas.json`) também precisam de tradução.
 - Marcar tudo para revisão em `docs/pendencias/revisar.md`: textos traduzidos pelo modelo.
 - Dos 19 de antes, filipino, iorubá e hauçá têm muitos estados e lugares sem nome na fonte; aparecem em inglês.

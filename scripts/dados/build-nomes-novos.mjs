@@ -1,7 +1,9 @@
 // Gera src/i18n/nomes/<idioma>.json para os idiomas de src/i18n/textos: um arquivo por idioma, trazido só quando ele é escolhido.
-// paises (por código), aceitos (outros nomes no modo digitar), datas (só onde o navegador do celular não traz) e nomes (nome em inglês -> nome no idioma).
-// Fontes: Unicode CLDR do Node (Unicode License v3) e i18n-iso-countries (MIT). Uso: node scripts/dados/build-nomes-novos.mjs
+// paises (por código), aceitos (outros nomes no modo digitar), datas (só onde o navegador do celular não traz), estados e capitais (pelo id do estado) e nomes (nome em inglês -> nome no idioma).
+// Só entra o que difere do inglês, que é a reserva do app.
+// Fontes: Unicode CLDR do Node (Unicode License v3), i18n-iso-countries (MIT) e rótulos da Wikidata (CC0, baixar-nomes-novos.mjs). Uso: node scripts/dados/build-nomes-novos.mjs
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { normalizar } from '../../src/game/normalizar.ts'
 import { aceitosDe } from './nomes-aceitos.mjs'
 
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
@@ -16,6 +18,39 @@ const [REG, MOEDAS, LINGUAS] = ['nomesRegioes', 'nomesMoedas', 'nomesLinguas'].m
 const codigos = Object.keys(ler('node_modules/i18n-iso-countries/langs/en.json').countries)
 const doApp = new Set(ler('src/data/world.json').flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((x) => x.alpha2))))
 
+const { alvos, rotulos } = ler('data/fontes/wikidata-nomes-novos.json')
+const ALFABETO = {
+  Cyrillic: 'be bg kk ky mk mn ru sr uk', Greek: 'el', Arabic: 'ar fa ur', Hebrew: 'he', Bengali: 'as bn', Devanagari: 'hi mr ne', Gujarati: 'gu', Gurmukhi: 'pa', Oriya: 'or',
+  Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Malayalam: 'ml', Ethiopic: 'am', Myanmar: 'my', Thai: 'th', Hangul: 'ko', Han: 'zh',
+}
+const escritaDe = (l) => (l === 'ja' ? '\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}' : `\\p{Script=${Object.keys(ALFABETO).find((a) => ALFABETO[a].split(' ').includes(l)) ?? 'Latin'}}`)
+// "Paris (Texas)" e "Santiago, Chile": sem o complemento que só desfaz ambiguidade. O nome tem de estar na escrita do idioma.
+const limpar = (n, l, letra) => {
+  const curto = n?.replace(/\s*[(（].*$|[,،、，] .*$/u, '').replace(/[\u200e\u200f]/g, '').trim()
+  return curto && letra.test(curto) ? curto.charAt(0).toLocaleUpperCase(l) + curto.slice(1) : undefined
+}
+// Os nomes da Wikidata no idioma: { estados, capitais, nomes, completar }. Nome repetido no mesmo conjunto (os estados de um país, os lagos) sai, para não haver duas respostas iguais.
+function daWikidata(l) {
+  const letra = new RegExp(`^[^\\p{L}]*[${escritaDe(l)}]`, 'u')
+  const lista = alvos.map(([grupo, chave, en, item, conjunto]) => ({ grupo, chave, en, conjunto, nome: limpar(rotulos[item]?.[l], l, letra) ?? en }))
+  // Dois lugares com o mesmo nome ficam com o inglês; como o inglês pode bater com um terceiro, repete até não sobrar nenhum.
+  for (let mudou = true; mudou; ) {
+    mudou = false
+    const donos = {}
+    for (const x of lista) (donos[`${x.conjunto} ${normalizar(x.nome)}`] ??= new Set()).add(x.chave)
+    for (const x of lista) if (x.nome !== x.en && donos[`${x.conjunto} ${normalizar(x.nome)}`].size > 1) { x.nome = x.en; mudou = true }
+  }
+  const saida = { estados: {}, capitais: {}, nomes: {}, completar: {} }
+  const brigas = new Set()
+  for (const { grupo, chave, en, nome } of lista) {
+    if (nome === en) continue
+    // O mesmo nome em inglês com duas traduções: vale a primeira (capitais dos países vêm antes).
+    if (saida[grupo][chave] && saida[grupo][chave] !== nome) brigas.add(chave)
+    saida[grupo][chave] ??= nome
+  }
+  return { ...saida, brigas }
+}
+
 mkdirSync('src/i18n/nomes', { recursive: true })
 for (const l of IDIOMAS) {
   const de = (type, style) => {
@@ -27,9 +62,10 @@ for (const l of IDIOMAS) {
   // Palestina: o nome curto, sem "Territórios", como nos outros idiomas.
   const paises = Object.fromEntries(codigos.map((a) => [a, (a === 'PS' ? curto : longo).of(a)]).filter(([, n]) => n))
   const arquivo = `node_modules/i18n-iso-countries/langs/${l}.json`
-  const nomes = {}
+  const wd = daWikidata(l)
+  const nomes = { ...wd.nomes }
   const faltam = { regioes: [], moedas: [], linguas: [] }
-  const por = (grupo, en, nome) => { if (!nome) faltam[grupo].push(en); else nomes[en] = nome }
+  const por = (grupo, en, nome) => { const n = nome ?? wd.completar[en]; if (!n) faltam[grupo].push(en); else nomes[en] = n }
   for (const [pt, c] of Object.entries(REGIOES)) por('regioes', REG[pt].en, longo.of(c))
   for (const [c, n] of Object.entries(MOEDAS)) por('moedas', n.en, moeda.of(c))
   for (const [c, n] of Object.entries(LINGUAS)) por('linguas', n.en, lingua.of(c))
@@ -43,7 +79,7 @@ for (const l of IDIOMAS) {
       meses: Array.from({ length: 12 }, (_, i) => maiuscula(data(new Date(2026, i, 1), { month: 'long' }))),
     }
   }
-  writeFileSync(`src/i18n/nomes/${l}.json`, JSON.stringify({ ...saida, nomes }) + '\n')
+  writeFileSync(`src/i18n/nomes/${l}.json`, JSON.stringify({ ...saida, estados: wd.estados, capitais: wd.capitais, nomes }) + '\n')
   const iguais = Object.keys(paises).filter((a) => doApp.has(a) && paises[a] === new Intl.DisplayNames(['en'], { type: 'region' }).of(a)).length
-  console.log(l, 'BR=' + paises.BR, 'PS=' + paises.PS, `iguais ao inglês ${iguais}`, semPais.length ? 'SEM PAÍS ' + semPais : '', ...Object.entries(faltam).map(([g, f]) => `${g} -${f.length}`), saida.datas ? saida.datas.dias[0] + '/' + saida.datas.meses[0] : '')
+  console.log(l, 'BR=' + paises.BR, 'PS=' + paises.PS, `iguais ao inglês ${iguais}`, `estados ${Object.keys(wd.estados).length} capitais ${Object.keys(wd.capitais).length} nomes ${Object.keys(wd.nomes).length} brigas ${wd.brigas.size}`, semPais.length ? 'SEM PAÍS ' + semPais : '', ...Object.entries(faltam).map(([g, f]) => `${g} -${f.length}`), saida.datas ? saida.datas.dias[0] + '/' + saida.datas.meses[0] : '')
 }

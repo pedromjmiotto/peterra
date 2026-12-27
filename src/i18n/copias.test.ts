@@ -8,7 +8,7 @@ const folhas = (o: unknown, p = ''): [string, string][] =>
 describe('textos longos não ficam em português nos outros idiomas', () => {
   definirIdioma('pt')
   const pt = new Map(folhas(TEXTOS))
-  for (const idioma of IDIOMAS.filter((i) => i !== 'pt' && i !== 'es')) { // shortcut: o espanhol coincide de verdade com o português em frases curtas; conferir à mão se aparecer dúvida
+  for (const idioma of IDIOMAS.filter((i) => !['pt', 'es', 'gl', 'ca'].includes(i))) { // shortcut: o espanhol, o galego e o catalão coincidem de verdade com o português em frases curtas; conferir à mão se aparecer dúvida
     it(`${idioma}`, () => {
       definirIdioma(idioma)
       for (const [chave, texto] of folhas(TEXTOS)) {

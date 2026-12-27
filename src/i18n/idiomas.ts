@@ -16,8 +16,8 @@ export const IDIOMAS = (Object.keys(NOMES_IDIOMAS) as Idioma[]).sort((a, b) => N
 const ARQUIVOS = import.meta.glob<Partial<Record<string, Textos>>>(['./*.ts', '!./*.test.ts', '!./idiomas.ts', '!./preparar-testes.ts', '!./montar.ts', '!./pt.ts', '!./en.ts'])
 // Os idiomas de 2026-12-26 em diante são uma linha por frase (montar.ts).
 const EM_LINHAS = import.meta.glob<string>(['./textos/*.txt', '!./textos/en.txt'], { query: '?raw', import: 'default' })
-// Nomes de países, moedas, línguas e lugares nesses idiomas (scripts/dados/build-nomes-novos.mjs). `nomes`: do inglês para o idioma.
-type Nomes = { paises: Record<string, string>; aceitos: Record<string, string>; datas?: { dias: string[]; meses: string[] }; nomes: Record<string, string> }
+// Nomes de países, moedas, línguas e lugares nesses idiomas (scripts/dados/build-nomes-novos.mjs). `estados` e `capitais` pelo id do estado; `nomes`, do inglês para o idioma.
+type Nomes = { paises: Record<string, string>; aceitos: Record<string, string>; datas?: { dias: string[]; meses: string[] }; estados: Record<string, string>; capitais: Record<string, string>; nomes: Record<string, string> }
 const ARQUIVOS_NOMES = import.meta.glob<Nomes>('./nomes/*.json', { import: 'default' })
 const NOMES: Partial<Record<Idioma, Nomes>> = {}
 export const nomesDe = (idioma: Idioma = IDIOMA): Nomes | undefined => NOMES[idioma]

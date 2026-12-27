@@ -11,7 +11,7 @@ import MUNDO from './world.json'
 import { countries, nomeDoPais } from './nomesPaises'
 import PAISES_FALTANTES from './paisesFaltantes.json'
 import ILHAS_PEQUENAS from './ilhasPequenas.json'
-import type { Idioma } from '../i18n/idiomas'
+import { nomesDe, type Idioma } from '../i18n/idiomas'
 import { deTexto } from './emTexto'
 
 export interface Item extends Feature<Geometry, { name: string; local?: string }> {
@@ -91,7 +91,7 @@ export const ESTADOS_ES: Record<string, string> = {
 // Nome do estado no idioma escolhido.
 export function nomeEstado(id: string, idioma: Idioma): string {
   const mapa = idioma === 'pt' ? ESTADOS_PT : idioma === 'es' ? ESTADOS_ES : ESTADOS_EN // outros idiomas: nome em inglês até haver dado
-  return mapa[id] ?? ESTADOS_EN[id] ?? ''
+  return nomesDe(idioma)?.estados[id] ?? mapa[id] ?? ESTADOS_EN[id] ?? ''
 }
 
 // Nomes em português dos 50 estados, pela chave FIPS (us-atlas).
