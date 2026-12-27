@@ -781,6 +781,13 @@ body:has(.jogo-tela) .aviso-versao:disabled {
     /* A aba nunca fica mais estreita que a palavra: em alemão saía "Länd/er". */
     min-width: min-content;
   }
+
+  /* "देश" tem duas letras: esta linha sem altura não deixa a aba mais estreita que o dedo. */
+  .seletor-modo button::after {
+    content: '';
+    display: block;
+    width: 26px;
+  }
 }
 
 /* Tela muito estreita: o nome do jogo cabe ao lado dos botões. */

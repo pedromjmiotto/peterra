@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { diasDaSemana, localeData, nomesDeData } from './semana'
+import { diasCurtos, diasDaSemana, localeData, nomesDeData } from './semana'
 import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, diasFeitos, sequenciaAtual, type ResultadoDiario } from '../game/diario'
@@ -75,7 +75,8 @@ function DesafioDoDia({ dia, onVoltar, conferirDia }: { dia: string; onVoltar: (
   const chaveDe = (d: number) => chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
   const estaFeito = (d: number | null) => d !== null && !!feitos[chaveDe(d)] && completoNoDia(feitos[chaveDe(d)])
   const nomes = nomesDeData()
-  const semana = diasDaSemana()
+  // Em birmanês, "quinta-feira" não cabe na coluna nem com letra menor.
+  const semana = IDIOMA === ('my' as string) ? diasCurtos() : diasDaSemana()
   const nomeMes = nomes?.meses[mes.getMonth()] ?? mes.toLocaleDateString(LOCALE, { month: 'long' })
   // Em japonês, chinês e coreano o ano vem primeiro.
   const anoAntes = ['ja', 'ko', 'zh'].includes(IDIOMA)

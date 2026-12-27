@@ -48,3 +48,12 @@
 - **Arquivos:** CSS de `src/`, `src/config.ts`, `src/main.tsx`, `src/fontes/escritas.ts`, `src/i18n/idiomas.ts`, `src/diario/`, `src/components/{Nivel,PainelLado}.tsx`, `src/extras/Extras.tsx`, telas com listas, docs.
 - **Verificação:** com os idiomas ligados só para testar, fotos em ar, ur e ja (360 px) e he (1280 px); `textos.mjs` nos quatro da direita para a esquerda, 28 telas cada, sem texto cortado (feita antes dos últimos ajustes). Teste novo dos dias da semana em todo idioma. Todas as etapas do `npm run check`. Não testado num celular de verdade nem revisto por quem fala os idiomas.
 - **Commit:** "Árabe, persa, hebraico e urdu da direita para a esquerda".
+
+### Rodada 566 — Telas dos idiomas novos conferidas em celular pequeno
+
+- **Abas estreitas:** em quirguiz, mongol, marata, panjabi e tâmil, a aba de palavra curta tinha de 27 a 34 px; agora tem pelo menos 36, para o dedo.
+- **Calendário em birmanês:** os nomes dos dias ficavam um por cima do outro; agora saem curtos.
+- **Russo e ucraniano:** "Minha posição" virou "Где я" e "Де я", que cabem sem partir a palavra.
+- **Arquivos:** `src/index.css`, `src/components/Abas.css`, `src/diario/`, `src/i18n/textos/{ru,uk}.txt`, docs.
+- **Verificação:** `textos.mjs` em 320 px com os idiomas ligados só para testar: 16 telas em cada um (menus, listas, jogo de tocar e de digitar, fichas, perguntas). O que sobra é o "..." de propósito e a quebra normal de japonês, chinês, tailandês e birmanês. Todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "Telas dos idiomas novos conferidas em celular pequeno".
