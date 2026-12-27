@@ -87,3 +87,13 @@
 - **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`, docs.
 - **Verificação:** todas as etapas do `npm run check`. A conferência do APK e do exe é feita depois deste commit.
 - **Commit:** "Versão 0.125.2".
+
+### Rodada 571 — Notas em mais dez idiomas e nomes sem sobra da Wikipédia
+
+- **Notas:** bengali, esloveno, estoniano, letão, lituano, macedônio, malaio, persa, tailandês e urdu. São 30 dos 60.
+- **Mesmo nome em todo lugar:** as notas de 10 idiomas chamavam algum país por um nome diferente do resto do jogo (em urdu, a Turquia); agora usam o nome do app.
+- **Nomes limpos:** em 20 idiomas novos, uns 50 nomes vinham com "Categoria:", sublinhado, vírgula ou colchete sobrando. Corrigido em `scripts/dados/build-nomes-novos.mjs`, com teste para o prefixo e o sublinhado.
+- **Publicação:** a versão 0.125.2 (commit `9cc00be`, da rodada 570) foi enviada ao `main` a pedido do usuário. Regra nova em `docs/usuario/decisoes.md`: versão lançada é publicada junto.
+- **Arquivos:** `src/i18n/{disputas,nomes}/`, `src/i18n/disputas.test.ts`, `scripts/dados/build-nomes-novos.mjs`, docs.
+- **Verificação:** nota lida na ficha da Grécia em urdu, persa, bengali e tailandês; fotos em urdu e bengali. Todas as etapas do `npm run check`. Não revistas por quem fala os idiomas.
+- **Commit:** "Notas de disputa em mais dez idiomas e nomes limpos".

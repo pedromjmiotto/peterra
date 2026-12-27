@@ -24,9 +24,10 @@ const ALFABETO = {
   Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Malayalam: 'ml', Ethiopic: 'am', Myanmar: 'my', Thai: 'th', Hangul: 'ko', Han: 'zh',
 }
 const escritaDe = (l) => (l === 'ja' ? '\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}' : `\\p{Script=${Object.keys(ALFABETO).find((a) => ALFABETO[a].split(' ').includes(l)) ?? 'Latin'}}`)
-// "Paris (Texas)" e "Santiago, Chile": sem o complemento que só desfaz ambiguidade. O nome tem de estar na escrita do idioma.
+// "Paris (Texas)" e "Santiago, Chile": sem o complemento que só desfaz ambiguidade. Também sai o endereço da Wikipédia grudado ("Categoria:X", "X_"); rascunho ("Wikipédia:Incubadora/X") não vale. O nome tem de estar na escrita do idioma.
 const limpar = (n, l, letra) => {
-  const curto = n?.replace(/\s*[(（].*$|[,،、，] .*$/u, '').replace(/[\u200e\u200f]/g, '').trim()
+  if (/^[^\s:]{3,}:.*\//u.test(n ?? '')) return undefined
+  const curto = n?.replace(/^[^\s:]{3,}:(?=\S)/u, '').replaceAll('_', ' ').replace(/\s*[(（].*$|\s*[,،、，].*$/u, '').replace(/[\u200e\u200f]/g, '').trim()
   return curto && letra.test(curto) ? curto.charAt(0).toLocaleUpperCase(l) + curto.slice(1) : undefined
 }
 // Os nomes da Wikidata no idioma: { estados, capitais, nomes, completar }. Nome repetido no mesmo conjunto (os estados de um país, os lagos) sai, para não haver duas respostas iguais.
@@ -67,7 +68,7 @@ for (const l of IDIOMAS) {
   const faltam = { regioes: [], moedas: [], linguas: [] }
   const por = (grupo, en, nome) => { const n = nome ?? wd.completar[en]; if (!n) faltam[grupo].push(en); else nomes[en] = n }
   for (const [pt, c] of Object.entries(REGIOES)) por('regioes', REG[pt].en, longo.of(c))
-  for (const [c, n] of Object.entries(MOEDAS)) por('moedas', n.en, moeda.of(c))
+  for (const [c, n] of Object.entries(MOEDAS)) por('moedas', n.en, moeda.of(c)?.replace(/[[\]]/g, ''))
   for (const [c, n] of Object.entries(LINGUAS)) por('linguas', n.en, lingua.of(c))
   const semPais = [...doApp].filter((a) => !paises[a])
   const saida = { paises, aceitos: existsSync(arquivo) ? aceitosDe(paises, ler(arquivo).countries, doApp) : aceitosDe(paises, {}, doApp) }

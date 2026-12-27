@@ -28,3 +28,9 @@ it('a nota mostrada sai no idioma novo, e a da Antártida não diz "em disputa"'
   expect(campoDisputa(de('Caxemira'), 'nome')).toBe('Kashmir')
   definirIdioma('pt')
 })
+
+it('nenhum nome vem com o endereço da Wikipédia grudado ("Categoria:X", "X_")', () => {
+  const nomes = import.meta.glob<string>('./nomes/*.json', { query: '?raw', import: 'default', eager: true })
+  expect(Object.keys(nomes).length).toBeGreaterThan(0)
+  for (const [arquivo, texto] of Object.entries(nomes)) expect(texto.match(/"[^"\s:]{3,}:[^"\s][^"]*"|"[^"]*_[^"]*"(?!:)/gu) ?? [], arquivo).toEqual([])
+})
