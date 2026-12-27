@@ -118,3 +118,10 @@
 - **Arquivos:** `src/i18n/disputas/`, docs.
 - **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados nos cinco. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
 - **Commit:** "Notas de disputa em 45 dos 60 idiomas".
+
+### Rodada 575 — Notas de disputa em mais cinco idiomas (50 de 60)
+
+- **Notas:** canarês, javanês, punjabi, telugu e turcomeno. Faltam 10 idiomas.
+- **Arquivos:** `src/i18n/disputas/`, docs.
+- **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados em quatro deles. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
+- **Commit:** "Notas de disputa em 50 dos 60 idiomas".
