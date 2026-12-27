@@ -111,3 +111,10 @@
 - **Arquivos:** `src/i18n/disputas/`, docs.
 - **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados em marata e nepalês. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
 - **Commit:** "Notas de disputa em 40 dos 60 idiomas".
+
+### Rodada 574 — Notas de disputa em mais cinco idiomas (45 de 60)
+
+- **Notas:** galês, guzerate, mongol, quirguiz e tâmil. Faltam 15 idiomas.
+- **Arquivos:** `src/i18n/disputas/`, docs.
+- **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados nos cinco. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
+- **Commit:** "Notas de disputa em 45 dos 60 idiomas".
