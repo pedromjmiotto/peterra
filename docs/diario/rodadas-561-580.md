@@ -73,3 +73,10 @@
 - **Arquivos:** `src/i18n/disputas/`, `src/i18n/{idiomas,disputas.test}.ts`, `src/components/NotasDisputa.tsx`, `DATA_SOURCES.md`, docs.
 - **Verificação:** teste novo confere as 29 linhas e os anos de cada nota contra o inglês, e a nota mostrada em catalão. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
 - **Commit:** "Notas de disputa em dez idiomas novos".
+
+### Rodada 569 — Notas de disputa em mais dez idiomas
+
+- **Notas:** búlgaro, croata, eslovaco, finlandês, galego, grego, hebraico, hindi, norueguês e sérvio. São 20 dos 60; nos outros aparece o inglês.
+- **Arquivos:** `src/i18n/disputas/`, docs.
+- **Verificação:** teste das 29 linhas e dos anos nos 20; nota lida na ficha da Grécia em hebraico, japonês, grego e hindi, com foto em hebraico (360 px). Todas as etapas do `npm run check`. Não revistas por quem fala os idiomas.
+- **Commit:** "Notas de disputa em mais dez idiomas".
