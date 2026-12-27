@@ -1,6 +1,6 @@
 # PeTerra
 
-Quiz de geografia em três idiomas (português, inglês e espanhol). Mapas interativos do mundo e dos estados dos EUA, perguntas de capitais e bandeiras, modo estudo com repetição espaçada, desafio diário e estatísticas. Funciona offline e pode ser instalado como aplicativo (PWA) ou usado como executável para Windows.
+Quiz de geografia em 79 idiomas. Mapas interativos do mundo e dos estados dos EUA, perguntas de capitais e bandeiras, modo estudo com repetição espaçada, desafio diário e estatísticas. Funciona offline e pode ser instalado como aplicativo (PWA) ou usado como executável para Windows.
 
 ## Como rodar
 
@@ -50,12 +50,12 @@ O arquivo sai em `release\PeTerra-0.125.2-portable.exe`. É um único arquivo po
 
 ## Idiomas
 
-Pt-BR é o idioma de referência. O idioma escolhido fica salvo no aparelho. Em "Opções" no menu inicial, o botão troca o idioma.
+Pt-BR é o idioma de referência. O idioma escolhido fica salvo no aparelho. A troca fica em Ajustes.
 
-- **Interface:** textos em `src/i18n/pt.ts`, `en.ts` e `es.ts`. Para traduzir para outro idioma, copie um desses arquivos e adicione o código em `src/i18n/idiomas.ts`.
-- **Nomes de países:** vêm do pacote i18n-iso-countries no idioma escolhido.
-- **Estados dos EUA:** nome no idioma escolhido (pt, en ou es). **Cidades dos EUA:** nome oficial em inglês em todos os idiomas, sem tradução.
-- **Capitais:** nome no idioma escolhido, a partir de `src/data/capitaisIdiomas.json` (en e es escritos a partir do conhecimento do modelo; revisar).
+- **Interface:** textos em `src/i18n/`. Como acrescentar ou mudar: `docs/dados/idiomas.md`.
+- **Nomes de países:** vêm do CLDR e do pacote i18n-iso-countries.
+- **Estados dos EUA:** nome no idioma escolhido, quando a fonte tem. **Cidades dos EUA:** nome oficial em inglês em todos os idiomas, sem tradução.
+- **Capitais:** nome no idioma escolhido, a partir de `src/data/capitaisIdiomas.json` e `src/i18n/nomes/`.
 
 ## Funcionalidades
 

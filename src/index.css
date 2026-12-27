@@ -982,6 +982,8 @@ select.ajuste-valor {
   border: 0;
   background: none;
   font: inherit;
+  /* Do tamanho do idioma marcado: medir os 79 nomes trazia as letras de todas as escritas. */
+  field-sizing: content;
 }
 
 select.ajuste-valor option {

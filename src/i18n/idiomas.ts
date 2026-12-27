@@ -6,6 +6,10 @@ import { pt, type Textos } from './pt'
 // Nome de cada idioma na própria língua, para o seletor.
 export const NOMES_IDIOMAS = {
   pt: 'Português', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', ro: 'Română', cs: 'Čeština', sv: 'Svenska', hu: 'Magyar', id: 'Bahasa Indonesia', sw: 'Kiswahili', ha: 'Hausa', yo: 'Yorùbá', az: 'Azərbaycan', uz: "Oʻzbekcha", fil: 'Filipino',
+  af: 'Afrikaans', am: 'አማርኛ', ar: 'العربية', as: 'অসমীয়া', be: 'Беларуская', bg: 'Български', bn: 'বাংলা', bs: 'Bosanski', ca: 'Català', cy: 'Cymraeg', da: 'Dansk', el: 'Ελληνικά', et: 'Eesti', eu: 'Euskara', fa: 'فارسی',
+  fi: 'Suomi', ga: 'Gaeilge', gl: 'Galego', gu: 'ગુજરાતી', he: 'עברית', hi: 'हिन्दी', hr: 'Hrvatski', is: 'Íslenska', ja: '日本語', jv: 'Basa Jawa', kk: 'Қазақша', kn: 'ಕನ್ನಡ', ko: '한국어', ky: 'Кыргызча', lb: 'Lëtzebuergesch',
+  lt: 'Lietuvių', lv: 'Latviešu', mk: 'Македонски', ml: 'മലയാളം', mn: 'Монгол', mr: 'मराठी', ms: 'Bahasa Melayu', mt: 'Malti', my: 'မြန်မာ', nb: 'Norsk bokmål', ne: 'नेपाली', or: 'ଓଡ଼ିଆ', pa: 'ਪੰਜਾਬੀ', ru: 'Русский', sk: 'Slovenčina',
+  sl: 'Slovenščina', so: 'Soomaali', sq: 'Shqip', sr: 'Српски', ta: 'தமிழ்', te: 'తెలుగు', th: 'ไทย', tk: 'Türkmençe', tr: 'Türkçe', uk: 'Українська', ur: 'اردو', vi: 'Tiếng Việt', xh: 'IsiXhosa', zh: '中文', zu: 'IsiZulu',
 }
 
 export type Idioma = keyof typeof NOMES_IDIOMAS

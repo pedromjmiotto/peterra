@@ -139,3 +139,11 @@
 - **Arquivos:** `src/i18n/disputas/`, docs.
 - **Verificação:** teste das 29 linhas e dos anos com os 60 ligados; nomes de países comparados com os do jogo e acertados em quatro idiomas. Uma nota vista em 360 px em 16 idiomas (os 15 das rodadas 575 a 577 e o tâmil), sem passar da largura. Todas as etapas do `npm run check`. Nenhuma tradução revista por quem fala os idiomas.
 - **Commit:** "Notas de disputa nos 60 idiomas".
+
+### Rodada 578 — Os 60 idiomas na lista (79 no total)
+
+- **Lista:** os 60 entraram, em ordem alfabética pelo nome na própria língua; primeiro os de letra latina, depois as outras escritas. Na primeira abertura, o app usa o idioma do aparelho.
+- **Abertura:** a amostra escondida com o nome de todos os idiomas trazia as letras de todas as escritas: 39 arquivos e 856 KB, contra 12 e 214 KB antes. Saiu, e a caixa de escolha mede só o idioma marcado: 9 arquivos e 138 KB.
+- **Arquivos:** `src/i18n/idiomas.ts`, `src/fontes/letras.ts`, `src/index.css`, docs.
+- **Verificação:** celular 4x mais lento, 4 aberturas de cada: quadros acima de 25 ms iguais aos de antes (2 a 5; o pior, 46 ms contra 39). Troca pela lista em 6 idiomas (até 62 ms) e primeira abertura em 4, em 360 px, sem passar da largura. `npm run check` por etapas, 893 testes. Não testado num celular de verdade; navegador sem `field-sizing` só traz as letras ao abrir os ajustes.
+- **Commit:** "Os 60 idiomas na lista".
