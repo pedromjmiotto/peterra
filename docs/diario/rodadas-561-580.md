@@ -132,3 +132,10 @@
 - **Arquivos:** `src/i18n/disputas/`, docs.
 - **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados em quatro deles. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas; assamês e somali são os textos mais fracos.
 - **Commit:** "Notas de disputa em 55 dos 60 idiomas".
+
+### Rodada 577 — Notas de disputa nos 60 idiomas
+
+- **Notas:** amárico, birmanês, odia, xhosa e zulu. Os 60 idiomas novos têm as 29 notas. Eles ainda não estão na lista do app.
+- **Arquivos:** `src/i18n/disputas/`, docs.
+- **Verificação:** teste das 29 linhas e dos anos com os 60 ligados; nomes de países comparados com os do jogo e acertados em quatro idiomas. Uma nota vista em 360 px em 16 idiomas (os 15 das rodadas 575 a 577 e o tâmil), sem passar da largura. Todas as etapas do `npm run check`. Nenhuma tradução revista por quem fala os idiomas.
+- **Commit:** "Notas de disputa nos 60 idiomas".
