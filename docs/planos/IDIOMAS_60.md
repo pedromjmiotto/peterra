@@ -27,7 +27,7 @@ Fora por falta de letra no jogo: khmer, laosiano, armênio, georgiano e cingalê
 - [x] Notas de disputa (29): prontas nos 60. Usar na nota o mesmo nome de país do resto do jogo. Um arquivo por idioma em `src/i18n/disputas/`, na ordem de `disputas.json`; sem ele, aparece o inglês. Traduzir sem mudar os fatos nem escolher lado
 - [x] Letra grande e `fontes.mjs` nos novos (rodada 567)
 - [x] Os 60 na lista (rodada 578)
-- [ ] Versão única, APK, exe e publicação
+- [x] Versão única, APK, exe e publicação: 0.126.0
 
 ## Textos prontos
 af, am, ar, as, be, bg, bn, bs, ca, cy, da, el, et, eu, fa, fi, ga, gl, gu, he, hi, hr, is, ja, jv, kk, kn, ko, ky, lb, lt, lv, mk, ml, mn, mr, ms, mt, my, nb, ne, or, pa, ru, sk, sl, so, sq, sr, ta, te, th, tk, tr, uk, ur, vi, xh, zh, zu (60 de 60)

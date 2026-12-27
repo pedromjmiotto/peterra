@@ -1,13 +1,13 @@
 # Estado atual (2026-12-25)
 
-**Em andamento (pedido de 2026-12-26):** mais 60 idiomas; ver `docs/planos/IDIOMAS_60.md`. Ocupa as rodadas até acabar; publicar só no fim.
+**Pronto (pedido de 2026-12-26):** mais 60 idiomas; ver `docs/planos/IDIOMAS_60.md`.
 
-- **Versão:** 0.125.2 no site, no APK e no exe desde 2026-12-26 (rodadas até a 570). **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/. O antigo (`/seterra/`) saiu do ar, e APK até o 0.112.2 abre o antigo.
+- **Versão:** 0.126.0 no site, no APK e no exe desde 2026-12-26 (rodadas até a 578). **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/. O antigo (`/seterra/`) saiu do ar, e APK até o 0.112.2 abre o antigo.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
-- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 578 (conteúdo novo e melhorias voltam depois dos idiomas). APK e exe na 570 (0.125.2).
+- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 578 (volta o rodízio: 5 de melhoria e 1 de conteúdo). APK e exe na 578 (0.126.0).
 - **Direção:** cinco rodadas de melhora e uma de conteúdo novo (512, 518, 524...). Sempre: enquadramento dos mapas, fluidez no celular e visual humano.
 - **Pronto:** todos os modos de jogo, 79 idiomas, site instalável, Android e Windows.
-- **Ainda não publicado:** as rodadas 571 a 578.
+- **Ainda não publicado:** nada.
 - **Depende do usuário:** [pendencias/decidir.md](pendencias/decidir.md). A conta na Cloudflare já existe (2026-12-26); falta ligar este computador a ela, com o usuário apertando "Allow" na página que `wrangler login` abre. Serve à caixa de sugestões ([plano](planos/CAIXA_DE_SUGESTOES.md)).
 - **Sem resposta:** o jogo travou no celular do usuário (2 a 3 segundos) e isso nunca foi reproduzido. Falta saber se "Mapa realista" estava ligado.
 - **Nunca testado:** celular ou tablet de verdade. Todas as medidas são de celular simulado.
