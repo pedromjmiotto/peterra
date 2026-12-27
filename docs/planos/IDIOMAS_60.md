@@ -25,7 +25,7 @@ Fora por falta de letra no jogo: khmer, laosiano, armênio, georgiano e cingalê
 - [x] Escrita da direita para a esquerda (rodada 565)
 - [x] Varredura das telas com `textos.mjs` nos 60, em 320 px (360 no árabe e no urdu) (rodada 566)
 - [ ] Notas de disputa (29) nos 60: sem elas, aparece o inglês
-- [ ] Letra grande e `fontes.mjs` nos novos
+- [x] Letra grande e `fontes.mjs` nos novos (rodada 567)
 - [ ] Versão única, APK, exe e publicação
 
 ## Textos prontos

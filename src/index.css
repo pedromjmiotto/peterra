@@ -1265,7 +1265,7 @@ summary > .icone-inicio {
 
 /* Os mesmos ideogramas têm desenho japonês e chinês. */
 html:lang(ja) {
-  --fonte-escritas: 'Noto Sans', 'Noto Sans JP', 'Noto Sans SC';
+  --fonte-escritas: 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR';
 }
 
 /* Árabe, persa, hebraico e urdu. No quiz de mapa a posição das coisas não vira: as folgas do mapa são contadas a partir dela; só o texto corre ao contrário. */

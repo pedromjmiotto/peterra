@@ -57,3 +57,12 @@
 - **Arquivos:** `src/index.css`, `src/components/Abas.css`, `src/diario/`, `src/i18n/textos/{ru,uk}.txt`, docs.
 - **Verificação:** `textos.mjs` em 320 px com os idiomas ligados só para testar: 16 telas em cada um (menus, listas, jogo de tocar e de digitar, fichas, perguntas). O que sobra é o "..." de propósito e a quebra normal de japonês, chinês, tailandês e birmanês. Todas as etapas do `npm run check`. Não testado num celular de verdade.
 - **Commit:** "Telas dos idiomas novos conferidas em celular pequeno".
+
+### Rodada 567 — Idiomas novos com letra grande
+
+- **Búlgaro e bielorrusso:** "Minha posição" virou "Къде съм" e "Дзе я", que cabem sem partir a palavra.
+- **Japonês:** a lista de idiomas mostrava alguns nomes com letra do aparelho; agora usa as do jogo.
+- **Peso medido:** os 60 idiomas somam 3,1 MB comprimidos num app de 36 MB. Ficam guardados inteiros: trocar de idioma funciona sem internet.
+- **Arquivos:** `src/index.css`, `src/i18n/textos/{be,bg}.txt`, docs.
+- **Verificação:** `textos.mjs` com letra grande em 360 px, até 16 telas em cada um dos 60: só hifenização, o "..." de propósito e a quebra normal de japonês, chinês, tailandês e birmanês. `fontes.mjs` nos 60: nenhuma letra faltando nas telas vistas. Todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "Idiomas novos conferidos com letra grande".
