@@ -23,7 +23,7 @@
 
 .numero {
   font-family: var(--fonte-titulo);
-  font-size: 32px;
+  font-size: calc(32px * var(--escala-texto));
   font-weight: 700;
   line-height: 1.1;
   color: var(--cor-texto);
@@ -142,7 +142,7 @@
 
 .percentual {
   font-family: var(--fonte-titulo);
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto));
   font-weight: 700;
   color: var(--cor-texto);
   font-variant-numeric: tabular-nums;
@@ -202,11 +202,11 @@
   }
 
   .numero {
-    font-size: 26px;
+    font-size: calc(26px * var(--escala-texto));
   }
 
   .rotulo {
-    font-size: 13px;
+    font-size: calc(13px * var(--escala-texto));
   }
 }
 
@@ -285,7 +285,7 @@
 
 @media (max-width: 340px) {
   .cartao-numero .numero {
-    font-size: 22px;
+    font-size: calc(22px * var(--escala-texto));
   }
 }
 

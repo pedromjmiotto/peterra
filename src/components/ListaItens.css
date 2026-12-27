@@ -29,7 +29,7 @@ button.lista-itens {
   border-radius: 99px;
   background: var(--cor-borda);
   color: var(--cor-texto);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto));
   letter-spacing: 1px;
 }
 /* A lista do mundo tem 198 nomes: rola dentro do próprio espaço, sem empurrar o botão de jogar para longe. */

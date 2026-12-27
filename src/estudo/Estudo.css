@@ -20,7 +20,7 @@
 }
 
 .estudo-nome small {
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--escala-texto));
   font-weight: 600;
   opacity: 0.8;
 }
@@ -41,7 +41,7 @@
 
 /* Legenda do mapa: menor, para caber em uma linha. */
 .legenda-mapa {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--escala-texto));
   opacity: 0.85;
   text-align: center;
 }
@@ -142,7 +142,7 @@
 
 .ficha-caixa h4 {
   margin: var(--espaco-2) 0 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--escala-texto));
   opacity: 0.85;
 }
 

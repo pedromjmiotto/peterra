@@ -1,6 +1,6 @@
-.reacao { margin: 0; font-family: var(--fonte-titulo); font-size: 1.35rem; font-weight: 700; text-align: center; }
+.reacao { margin: 0; font-family: var(--fonte-titulo); font-size: calc(1.35rem * var(--escala-texto)); font-weight: 700; text-align: center; }
 .reacao-0, .reacao-1 { color: var(--cor-certo); }
-.reacao-3 { font-family: var(--fonte); font-size: 1rem; font-weight: 400; }
+.reacao-3 { font-family: var(--fonte); font-size: calc(1rem * var(--escala-texto)); font-weight: 400; }
 .carimbo {
   width: 84px;
   height: 84px;

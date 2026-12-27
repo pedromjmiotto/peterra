@@ -16,6 +16,7 @@
   --fonte-escritas: 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR';
   --fonte: 'Atkinson Hyperlegible', var(--fonte-escritas), system-ui, sans-serif;
   --fonte-titulo: 'Fraunces Variable', var(--fonte-escritas), Georgia, serif;
+  --escala-texto: 1;
   --texto-s: 14px;
   --texto-p: 17px;
   --texto-g: 21px;
@@ -181,7 +182,7 @@ h2 {
 
 h1 {
   font-family: var(--fonte-titulo);
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-size: calc(clamp(2.4rem, 6vw, 3.6rem) * var(--escala-texto));
   font-weight: 700;
   letter-spacing: -0.02em;
   font-variation-settings: 'opsz' 144;
@@ -213,7 +214,7 @@ h1 {
 }
 
 .hero-compacto h1 {
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-size: calc(clamp(1.6rem, 4vw, 2.2rem) * var(--escala-texto));
   /* Palavra longa ("Unabhängigkeitsjahr") quebra dentro da faixa em vez de empurrar a tela para o lado. */
   min-width: 0;
   hyphens: auto;
@@ -381,7 +382,7 @@ button:hover {
   align-items: center;
   gap: var(--espaco-3);
   min-height: 72px;
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto));
   justify-content: flex-start;
   text-align: left;
   font-weight: 700;
@@ -501,7 +502,7 @@ button:active:not(:disabled) {
 
 .placar-final {
   font-family: var(--fonte-titulo);
-  font-size: 1.6rem;
+  font-size: calc(1.6rem * var(--escala-texto));
   line-height: 1.25;
   text-align: center;
   animation: pular 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
@@ -552,7 +553,7 @@ button:active:not(:disabled) {
 
 .versao {
   text-align: center;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--escala-texto));
   opacity: 0.7;
   margin-top: var(--espaco-4);
 }
@@ -583,7 +584,7 @@ button:active:not(:disabled) {
   border: 0;
   background: none;
   color: #fff;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--escala-texto));
   font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
@@ -756,7 +757,7 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 /* Título longo ("Domínio Oceania") cabe numa linha no celular. */
 @media (max-width: 480px) {
   .hero-compacto h1 {
-    font-size: 1.35rem;
+    font-size: calc(1.35rem * var(--escala-texto));
   }
 
   /* O ícone é só enfeite: dá lugar à palavra longa, que assim cabe inteira. */
@@ -772,7 +773,7 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 
   .seletor-modo button {
     padding-inline: 2vw;
-    font-size: 0.9rem;
+    font-size: calc(0.9rem * var(--escala-texto));
     /* A aba nunca fica mais estreita que a palavra: em alemão saía "Länd/er". */
     min-width: min-content;
   }
@@ -781,11 +782,11 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 /* Tela muito estreita: o nome do jogo cabe ao lado dos botões. */
 @media (max-width: 359px) {
   .hero-compacto h1 {
-    font-size: 1.2rem;
+    font-size: calc(1.2rem * var(--escala-texto));
   }
 
   .hero:not(.hero-compacto) h1 {
-    font-size: 1.8rem;
+    font-size: calc(1.8rem * var(--escala-texto));
   }
 }
 
@@ -812,7 +813,7 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 }
 .dominio-rodape {
   margin: var(--espaco-2) 0 0;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--escala-texto));
   line-height: 1.3;
   text-align: center;
   opacity: 0.7;
@@ -923,7 +924,7 @@ input.chave:checked {
 
 .ajustes-grupo h3 {
   margin: 0 0 var(--espaco-1);
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto));
   font-weight: 700;
   color: var(--cor-texto-suave);
 }
@@ -939,7 +940,7 @@ input.chave:checked {
   margin: 0;
   padding: 6px var(--espaco-4);
   font: inherit;
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto));
   text-align: left;
   color: var(--cor-texto);
   background: var(--cor-botao);
@@ -993,8 +994,9 @@ label.ajuste {
 }
 
 
-/* Tamanho do texto grande: as variáveis de tamanho sobem; tudo que usa elas acompanha. */
+/* Tamanho do texto grande: as variáveis de tamanho sobem, e os tamanhos próprios de cada tela multiplicam por --escala-texto. */
 html[data-texto='grande'] {
+  --escala-texto: 1.18;
   --texto-s: 16px;
   --texto-p: 20px;
   --texto-g: 25px;
@@ -1071,14 +1073,14 @@ button {
   overflow-wrap: anywhere;
 }
 .botao-texto small {
-  font-size: 1rem;
+  font-size: calc(1rem * var(--escala-texto));
   font-weight: 400;
   opacity: 0.85;
 }
 
 .grupo-titulo {
   margin: 1rem 0 0.35rem;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--escala-texto));
   text-align: left;
 }
 
@@ -1136,7 +1138,7 @@ button {
   align-items: center;
   gap: var(--espaco-2);
   margin: var(--espaco-3) 0 0;
-  font-size: 1.1rem;
+  font-size: calc(1.1rem * var(--escala-texto));
 }
 
 .grade-paises h2 .icone-continente {

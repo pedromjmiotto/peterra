@@ -16,3 +16,12 @@
 - **Arquivos:** `scripts/dados/build-nomes-novos.mjs`, `scripts/dados/nomes-aceitos.mjs`, `src/i18n/{idiomas,nomes.test}.ts`, `src/i18n/nomes/`, `src/data/{nomesPaises,nomesRegioes,aliases,geo}.ts`, `src/game/normalizar.ts`, `src/diario/semana.ts`, docs.
 - **Verificação:** com os 60 ligados só para testar, 825 de 830 testes passaram, e as 5 falhas estão explicadas no plano. Desligados de novo, todas as etapas do `npm run check`. Telas não vistas nos idiomas novos.
 - **Commit:** "Nomes de países, moedas, línguas e meses nos 60 idiomas".
+
+### Rodada 563 — "Texto grande" aumenta também os menus e os títulos
+
+- **Antes:** com "Texto grande", os títulos, os botões dos menus, as abas, os Ajustes e parte das Estatísticas, do Modo estudo e do Desafio diário ficavam do mesmo tamanho.
+- **Agora:** 34 tamanhos fixos multiplicam por `--escala-texto` (1 no normal, 1,18 no grande). No tamanho normal nada muda.
+- **Fica como estava:** a barra de cima durante o jogo, que tem conta própria para caber.
+- **Arquivos:** `src/index.css`, `src/components/{Abas,ListaItens,Reacao}.css`, `src/diario/Diario.css`, `src/estatisticas/Estatisticas.css`, `src/estudo/Estudo.css`, `src/usuarios/Usuarios.css`, docs.
+- **Verificação:** `textos.mjs` com letra grande em pt, fr e hu (360 px) e de (320 px), umas 29 telas em cada: nenhum texto cortado nem fora da tela. Fotos do início, Modo treino, Modo estudo e Ajustes. Todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "Texto grande aumenta também os menus e os títulos".

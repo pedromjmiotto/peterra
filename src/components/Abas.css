@@ -23,13 +23,13 @@
   border-radius: 14px;
   background: none;
   color: #dbe7f5;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto));
   line-height: 1.15;
   overflow-wrap: normal;
 }
 @media (max-width: 340px) {
   .abas button {
-    font-size: 12px;
+    font-size: calc(12px * var(--escala-texto));
   }
 }
 .abas button[aria-pressed='true'] {

@@ -75,7 +75,7 @@
   margin: 0;
 }
 .boas-vindas > h1 {
-  font-size: 1.75rem;
+  font-size: calc(1.75rem * var(--escala-texto));
 }
 .boas-vindas > h1::after {
   margin-inline: auto;
