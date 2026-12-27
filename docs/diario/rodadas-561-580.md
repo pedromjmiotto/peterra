@@ -155,3 +155,11 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, docs.
 - **Verificação:** `blocos.mjs` com o celular 4x mais lento, duas vezes em cada versão. Mesmos toques na versão de antes e na nova (`iguais.mjs`): respostas e fotos idênticas no mundo, nas Américas, na Oceania, na Europa e nos estados da Indonésia. Abrir o mundo ficou igual (54 a 61 ms contra 54 a 58). Buscar em hindi, árabe, birmanês e japonês: até 62 ms, contra 50 em português. Todas as etapas do `npm run check`. Não testado num celular de verdade.
 - **Commit:** "O preparo dos mapas para menos a tela".
+
+### Rodada 580 — Versão 0.126.1
+
+- **Versão:** 0.126.1, com a melhoria da rodada 579, no site, no APK e no exe.
+- **Tentado e desfeito:** montar a lista do Buscar um quadro depois dos filtros. Três medidas de cada, em dois medidores: sem ganho (53 ms antes e depois em português; 49 e 50 em birmanês).
+- **Arquivos:** números da versão, docs.
+- **Verificação:** todas as etapas do `npm run check`; exe aberto e jogado; assinatura do APK conferida. Não testado num celular de verdade.
+- **Commit:** "Versão 0.126.1".
