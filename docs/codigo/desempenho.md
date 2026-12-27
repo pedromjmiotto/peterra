@@ -76,3 +76,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Para achar a causa de uma parada:** `tarefas.mjs` mostra cada tarefa longa depois do toque e do que ela é feita.
 
 - **Preparo com o mapa aberto (rodada 526):** use `fatiaDaFolga` de `folga.ts` dentro do `requestIdleCallback`; a folga chega a 50 ms e segura o dedo. No preparo feito nos menus (`comTelaParada`), não: fatiado, ele não termina a tempo e o mapa abre mais tarde.
+
+- **Letras atrasadas (rodada 582):** cada arquivo de letra que chega com a tela aberta faz o navegador arrumar a tela toda de novo. Símbolos (← → ✓ ○) têm a fonte `Simbolos` em `index.css`; as letras próprias do idioma vêm na folga da abertura (`letrasDoIdioma`). Símbolo novo num texto: acrescentar às duas.

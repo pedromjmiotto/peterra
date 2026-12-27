@@ -5,6 +5,32 @@
   font-display: swap;
 }
 
+/* Setas e marcas, que a letra do app não tem. Sem esta, o navegador baixava até 7 arquivos de árabe, guzerate, japonês e chinês à procura do "←", e cada um refazia a tela. */
+@font-face {
+  font-family: 'Simbolos';
+  src: url('@fontsource/noto-sans-jp/files/noto-sans-jp-94-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+2190;
+}
+@font-face {
+  font-family: 'Simbolos';
+  src: url('@fontsource/noto-sans-jp/files/noto-sans-jp-107-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+2192;
+}
+@font-face {
+  font-family: 'Simbolos';
+  src: url('@fontsource/noto-sans-sc/files/noto-sans-sc-87-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+2713;
+}
+@font-face {
+  font-family: 'Simbolos';
+  src: url('@fontsource/noto-sans-sc/files/noto-sans-sc-88-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+25CB;
+}
+
 :root {
   --espaco-1: 4px;
   --espaco-2: 8px;
@@ -13,7 +39,7 @@
   --espaco-6: 24px;
   --raio: 8px;
   /* Escritas de outros alfabetos: o navegador usa cada fonte só para os caracteres que ela tem. CJK por último. */
-  --fonte-escritas: 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR';
+  --fonte-escritas: 'Simbolos', 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR';
   --fonte: 'Atkinson Hyperlegible', var(--fonte-escritas), system-ui, sans-serif;
   --fonte-titulo: 'Fraunces Variable', var(--fonte-escritas), Georgia, serif;
   --escala-texto: 1;
@@ -647,9 +673,13 @@ button:active:not(:disabled) {
   background: var(--cor-texto);
 }
 
-/* Lista de países do Domínio América: sempre dois por linha. */
+/* Países e estados com a bandeira: dois por linha no celular, se os nomes couberem (useDuasColunas.ts faz a mesma conta). */
 .grade-opcoes.grade-paises {
-  grid-template-columns: repeat(auto-fill, minmax(max(150px, 22%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(130px, 22%), 1fr));
+}
+
+.grade-opcoes.grade-paises.uma-coluna {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .grade-opcoes.grade-paises button {
@@ -658,18 +688,13 @@ button:active:not(:disabled) {
 
 /* Letra grande ou larga: um país por linha. "Turcomenistão" não cabe em meia tela. */
 @media (max-width: 420px) {
-  html:is([data-texto='grande'], [data-fonte='dislexia']) :is(.grade-opcoes.grade-paises, ul.estudo-grade) {
+  html:is([data-texto='grande'], [data-fonte='dislexia']) ul.estudo-grade {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .grade-paises .barra-desbloqueio {
   margin-bottom: 0;
-}
-
-.nome-longo {
-  font-size: 0.82em;
-  hyphens: auto;
 }
 
 .aviso-versao {
@@ -1171,6 +1196,23 @@ button {
   width: 34px;
 }
 
+/* Cadeado no canto da bandeira: ao lado, tirava o lugar do nome. */
+.grade-paises button {
+  position: relative;
+}
+
+.bandeirinha ~ .icone-inicio {
+  position: absolute;
+  inset-inline-start: 28px;
+  top: calc(50% + 2px);
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--cor-botao);
+}
+
 .bandeirinha img {
   display: block;
   width: 100%;
@@ -1267,7 +1309,7 @@ summary > .icone-inicio {
 
 /* Os mesmos ideogramas têm desenho japonês e chinês. */
 html:lang(ja) {
-  --fonte-escritas: 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR';
+  --fonte-escritas: 'Simbolos', 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR';
 }
 
 /* Árabe, persa, hebraico e urdu. No quiz de mapa a posição das coisas não vira: as folgas do mapa são contadas a partir dela; só o texto corre ao contrário. */

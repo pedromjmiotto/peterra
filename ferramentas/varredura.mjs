@@ -4,7 +4,7 @@ const [regiao, modo = 'Clicar', tela = '[360,740,1]', parte = '1/1'] = process.a
 // Várias telas: '[[320,568,1],[768,1024,1]]'. O país abre uma vez e a tela muda de tamanho, como num celular virado.
 const telas = [JSON.parse(tela)].flat(tela.startsWith('[[') ? 1 : 0)
 const porTela = ([w, h, cel]) => c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: !!cel })
-// 'América/Estados Unidos' varre os quizzes de cidades de cada estado do país.
+// 'América/EUA' varre os quizzes de cidades de cada estado do país.
 const [continente, pais] = regiao.split('/')
 const BASE = JSON.stringify(['Modo treino', 'Mapas', pais ? 'Modo domínio' : 'Estados', ...(pais ? [pais] : [])])
 const [n, de] = parte.split('/').map(Number)

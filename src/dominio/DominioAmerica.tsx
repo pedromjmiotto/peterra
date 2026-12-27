@@ -16,6 +16,7 @@ import NOMES_CIDADES from '../data/nomesCidades.json'
 import { PAISES, type Alcance, type Regiao } from './paises'
 import { bandeiraDoEstado, COM_BANDEIRAS, trazerBandeiras } from '../data/bandeirasEstados'
 import { BotaoBandeira } from '../components/ListaPaises'
+import { useDuasColunas } from '../components/useDuasColunas'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import { carregarEstadosLonLat, nomeEstado, type Item } from '../data/geo'
 import { APELIDOS_EUA } from '../data/siglasEua'
@@ -294,6 +295,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     if (soCidades) trazerBandeiras(paisAberto).then(() => setVersao((v) => v + 1), () => {})
   }, [soCidades, paisAberto])
 
+  const { grade, umaColuna, escala } = useDuasColunas(tela.t === 'cidades' ? (POR_PAIS.get(tela.pais) ?? []).map((e) => nomeDe(e.estado.id)) : [])
+
   // Na tela do país, o mapa do quiz de estados já vai sendo calculado.
   const naTelaDe = tela.t === 'pais' && POR_PAIS.has(tela.pais) ? tela.pais : undefined
   const grupoAberto = tela.t === 'pais' ? tela.grupo : undefined
@@ -447,12 +450,13 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         )}
         {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(virgula())}</p>}
         {filtro}
-        <div className="grade-opcoes grade-paises">
+        <div ref={grade} className={umaColuna ? 'grade-opcoes grade-paises uma-coluna' : 'grade-opcoes grade-paises'}>
           <AosPoucos>
           {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
             <BotaoBandeira
               key={id}
               nome={nomeDe(id)}
+              escala={escala(nomeDe(id))}
               bandeira={COM_BANDEIRAS.has(pais) ? (bandeiraDoEstado(pais, id, nomeDe(id, 'en'), nomeDe(id, 'pt')) ?? null) : undefined}
               travado={!aberta(id)}
               piscar={bloqueio.piscando === id}

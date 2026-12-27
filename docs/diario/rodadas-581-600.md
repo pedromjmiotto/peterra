@@ -8,3 +8,13 @@
 - **Arquivos:** `src/components/mapaGl.ts`, `src/daltonico.ts`, `src/i18n/`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check`; respostas e fotos do mundo e da Europa iguais às de antes. Não testado num celular de verdade.
 - **Commit:** "O mapa não espera mais a placa de vídeo".
+
+### Rodada 582 — Modo domínio em ordem de progresso, dois por linha, e letras sem atraso
+
+- **Pedido do usuário:** no Modo domínio, os liberados e os países com porcentagem ficam no topo, do maior para o menor, com empate pelo alfabeto. Antes, a França com 80% ficava no meio da Europa.
+- **Pedido do usuário:** dois países por linha também com texto grande e em telas de 320 px, onde era um. O app mede os nomes: em 360 px, 71 dos 79 idiomas cabem em dois; búlgaro, macedônio, polonês, malaiala, norueguês, sérvio, ucraniano e tâmil ficam com um. "Estados Unidos" vira "EUA" e "Emirados Árabes Unidos", "EAU". O cadeado foi para o canto da bandeira. Nenhuma palavra quebra mais no meio ("Guatemal-a").
+- **Letras:** para desenhar o "←", o navegador baixava 6 a 7 arquivos de árabe, guzerate, japonês e chinês, e cada um que chegava refazia a tela. Agora são 4, pequenos, na abertura. As letras próprias de cada idioma também vêm antes: em nenhum dos 78 idiomas medidos sobra arquivo chegando nas primeiras telas (eram uns 25).
+- **Medidas (4x mais lento):** pior quadro depois de abrir o app, de 39-47 para 19-20 ms em português e de 42 para 19-20 em tcheco; em japonês e chinês, de 26-31 para 29-33 (um pouco pior). Bloco ao abrir Buscar: de 67-81 para 39-58 ms. Listas de países: igual.
+- **Arquivos:** `src/components/{ListaPaises,useDuasColunas}`, `src/dominio/`, `src/fontes/letras.ts`, `src/index.css`, `src/data/siglasPaises.json`, `scripts/dados/build-siglas-paises.mjs`, testes, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 320 e 360 px, texto grande e árabe. Não testado num celular de verdade.
+- **Commit:** "Modo domínio em ordem de progresso e dois países por linha".

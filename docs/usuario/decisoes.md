@@ -9,7 +9,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Só polir, sem quiz, lista ou pergunta nova (2026-12-23), a não ser o que ele pedir.
 - Quer rodadas e respostas mais rápidas, sem perder qualidade (2026-12-25).
 - Fazer o máximo de melhorias com qualidade em cada rodada (2026-12-24).
-- APK e exe a cada 10 rodadas (160, 170… 380) e mandar na conversa (2026-12-22).
+- APK e exe a cada 10 rodadas (160, 170… 380), só na pasta do Desktop. Não mandar mais na conversa (2026-12-27): ele atualiza pelo botão do app.
+- 2026-12-27: no **Modo domínio**, os países liberados e os que já têm alguma porcentagem ficam no topo, do maior para o menor; empate pelo alfabeto. Os sem nada continuam embaixo, por continente, sem barra.
+- 2026-12-27: em Estados e Modo domínio, **dois países por linha** sempre que a escrita do idioma couber; nome comprido vira sigla (EUA, EAU).
 - 1 minuto entre os ciclos; com 99% do limite de 5 horas, voltar 5 minutos depois de ele zerar (2026-12-24).
 - 2026-12-26: **toda versão lançada é publicada no site junto**, sem pedir outro sim: APK e exe novos sem o site não mostram a versão nova no celular. Vale para a versão pronta e conferida, inclusive a de cada 10 rodadas. Publicar qualquer outra coisa ainda pede um sim.
 - 2026-12-26: "lançar a versão" quer dizer publicar no site, para ele atualizar **pelo próprio aplicativo**, no botão "Nova versão disponível". Ele só tem o celular por perto: APK ou exe só no computador não conta como lançamento. Conferir sempre que o botão aparece.

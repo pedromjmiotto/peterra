@@ -84,7 +84,7 @@ async function naLista(texto: string) {
 describe('telas', { timeout: 30_000 }, () => {
   it('joga um quiz de mapa até o fim', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'EUA', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/50')
     for (let i = 0; i < 50; i++) {
       const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
@@ -97,7 +97,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('o erro que era o começo de um toque duplo (zoom) é desfeito', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'EUA', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('Erros: 0')
     const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
     const errado = [...tela.querySelectorAll<HTMLButtonElement>('.mapa-falso button')].find((x) => x.textContent !== alvo)!
@@ -298,7 +298,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('digitar capitais diz que é para escrever a capital', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'EUA', 'Capitais dos estados · Digitar']) await tocar(t)
     await ver('0/50')
     expect(tela.querySelector<HTMLInputElement>('.digitar-form input')!.placeholder).toBe('Capitais dos estados')
   })
@@ -489,9 +489,9 @@ describe('telas', { timeout: 30_000 }, () => {
       await act(async () => {})
       expect(tela.querySelector('.grade-paises button')).toBeTruthy()
     }, 10_000)
-    expect(tela.querySelector('.grade-paises button')!.textContent).toContain('Estados Unidos')
+    expect(tela.querySelector('.grade-paises button')!.textContent).toContain('EUA')
     expect((await naLista('Brasil')).classList.contains('bloqueado')).toBe(true)
-    await tocar('Estados Unidos')
+    await tocar('EUA')
     await ver('Quiz das cidades')
     // Com os EUA liberados, as cidades de todos os estados estão abertas.
     expect((await naLista('Califórnia')).disabled).toBe(false)

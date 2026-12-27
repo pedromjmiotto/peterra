@@ -82,7 +82,7 @@ import { adiantarMapa, adiantarMapas, adiantarPaises, type Dificuldade, type Enq
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
-import { prepararLetras } from './fontes/letras'
+import { letrasDoIdioma, prepararLetras } from './fontes/letras'
 import { carregarIdioma, IDIOMAS, NOMES_IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
 import pacote from '../package.json'
 import type { TipoPergunta, TipoSessao } from './game/perguntas'
@@ -286,6 +286,7 @@ function Jogo() {
     if (!window.requestIdleCallback) return
     let id = 0
     const etapas = [
+      ...letrasDoIdioma(),
       ...prepararLetras,
       () => import('world-atlas/countries-50m.json'),
       () => CARGA.paises(idioma, config.vista).then((v) => id && setDados((d) => (d.paises ? d : { ...d, paises: v }))),

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { AvisoBloqueio, useBloqueio } from '../components/Bloqueado'
 import { ListaPaises } from '../components/ListaPaises'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -20,8 +20,12 @@ function Feito({ parte, pais, barra }: { parte: (pais: string) => number; pais: 
 export function PaisesDominio({ alcance, onEscolher, onLiberar }: { alcance: Alcance; onEscolher: (pais: string) => void; onLiberar?: (pais: string) => void }) {
   const [soFalta, setSoFalta] = useState(false)
   const bloqueio = useBloqueio()
-  const paises = paisesDo(alcance)
+  const paises = useMemo(() => paisesDo(alcance), [alcance])
   const [presos] = useState(() => new Set(alcance === 'cidades' ? paises.filter((a) => !paisLiberado(a)) : []))
+  // Modo domínio: os já liberados e os que têm parte dos estados feita ficam no topo, do maior para o menor. Contado uma vez, ao abrir.
+  const [avancos] = useState(() => new Map(alcance === 'cidades' ? paises.map((a) => [a, presos.has(a) ? fracaoEstados(a) : (progressoEstados(a) ? 1 : 0) + fracaoCidades(a)] as const) : []))
+  const [avanco] = useState(() => (a: string) => Math.floor((avancos.get(a) ?? 0) * 1000 + 1e-6))
+  const visiveis = useMemo(() => (soFalta ? paises.filter((a) => FEITO[alcance](a) < 1) : paises), [soFalta, paises, alcance])
   const ultimo = localStorage.getItem(`seterra:ultimoPais:${alcance}`)
   const escolher = (a: string) =>
     presos.has(a)
@@ -36,7 +40,8 @@ export function PaisesDominio({ alcance, onEscolher, onLiberar }: { alcance: Alc
         <input type="checkbox" className="chave" checked={soFalta} onChange={(e) => setSoFalta(e.target.checked)} /> {TEXTOS.soFalta}
       </label>
       <ListaPaises
-        paises={soFalta ? paises.filter((a) => FEITO[alcance](a) < 1) : paises}
+        paises={visiveis}
+        avanco={avanco}
         onEscolher={escolher}
         travado={(a) => presos.has(a)}
         piscando={bloqueio.piscando}
