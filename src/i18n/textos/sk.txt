@@ -63,25 +63,17 @@ Juhovýchodná Ázia
 Západná Ázia
 @4
 Zvládnutie USA
-Zvládnutie Ameriky
-Zvládnutie Európy
-Zvládnutie Afriky
-Zvládnutie Ázie
-Zvládnutie Oceánie
-Vyber krajinu. Farba ukazuje, ako ju ovládaš: sivá nezačatá, žltá čiastočne, zelená úplne.
 Hlavné mestá: {0}
 Kvíz: {0}
 Kvíz o mestách
 Získaj aspoň 80 % v kvíze krajiny ({0}) a mestá sa odomknú. Počíta sa iba tento kvíz: kvíz o hlavných mestách nie.
 Ešte {0} {0|správna odpoveď|správne odpovede|správnej odpovede|správnych odpovedí}.
 Zamknuté: {0}. Získaj aspoň 80 % v kvíze o regiónoch a mestá sa odomknú.
-Žiadna krajina na tomto kontinente zatiaľ nemá odomknuté mestá. Získaj aspoň 80 % v kvíze o regiónoch a odomknú sa.
 Na hranie týchto kvízov zapni v nastaveniach zložitý režim.
 Zapnúť teraz
 Rozumiem
 Prejsť na kvíz o regiónoch
 Kvízy po skupinách sú iba na precvičenie. Mestá odomkneš v kvíze so všetkými regiónmi.
-Odomkne sa pri 80 % regiónov · zostáva {0}
 @5
 Mestá
 Pokračovať: {0}
@@ -410,9 +402,7 @@ Realistická mapa
 Zložitý režim (regióny, ostrovy, územia a ďalšie kvízy)
 Lupa: zväčšiť malé krajiny
 Hra
-Vzhľad
 Údaje
-O aplikácii
 Veľkosť textu
 Bežná
 Veľká
@@ -629,8 +619,6 @@ nové
 učím sa
 zvládnuté
 @fim
-zelená
-modrá
 Červená:
 Oranžová:
 štáty, provincie, regióny, okresy, departementy, grófstva, prefektúry, guvernoráty, farnosti, obce, kantóny, divízie, emiráty, vojvodstvá, atoly

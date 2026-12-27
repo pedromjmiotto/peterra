@@ -63,25 +63,17 @@ Sørøst-Asia
 Vest-Asia
 @4
 Mestring av USA
-Mestring av Amerika
-Mestring av Europa
-Mestring av Afrika
-Mestring av Asia
-Mestring av Oseania
-Velg et land. Fargen viser hvor langt du har kommet: grå ikke begynt, gul delvis, grønn fullført.
 Hovedsteder: {0}
 Quiz: {0}
 Quiz om byer
 Få minst 80 % i landets quiz ({0}) for å låse opp byene. Bare den quizen teller: quizen om hovedsteder gjør det ikke.
 Du mangler {0} {0|riktig svar|riktige svar}.
 {0} er låst. Få minst 80 % i landets quiz om delstater for å låse opp byene.
-Ingen land på dette kontinentet har låst opp byer ennå. Få minst 80 % i en quiz om delstater for å låse opp.
 Slå på kompleks modus i innstillingene for å spille disse quizene.
 Slå på nå
 Skjønner
 Gå til quizen om delstater
 Gruppequizer er bare øving. Spill quizen med alle delstatene for å låse opp byene.
-Låses opp ved 80 % av delstatene · {0} igjen
 @5
 Byer
 Fortsett: {0}
@@ -410,9 +402,7 @@ Realistisk kart
 Kompleks modus (delstater, øyer, territorier og andre quizer)
 Lupe: forstørr små land
 Spill
-Utseende
 Data
-Om
 Tekststørrelse
 Normal
 Stor
@@ -629,8 +619,6 @@ ny
 lærer
 mestret
 @fim
-grønn
-blå
 Rød:
 Oransje:
 delstater, provinser, regioner, distrikter, departementer, fylker, prefekturer, guvernementer, sogn, kommuner, kantoner, divisjoner, emirater, voivodskap, atoller

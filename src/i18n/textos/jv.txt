@@ -63,25 +63,17 @@ Asia Kidul-Wetan
 Asia Kulon
 @4
 Nguwasani AS
-Nguwasani Amerika
-Nguwasani Eropah
-Nguwasani Afrika
-Nguwasani Asia
-Nguwasani Oseania
-Pilih negara. Werna nuduhake sepira olehmu nguwasani: abu-abu durung diwiwiti, kuning sebagian, ijo kabeh.
 Ibukutha: {0}
 Kuis: {0}
 Kuis kutha
 Wangsulana kanthi bener paling ora 80% kuis negara iki ({0}) kanggo mbukak kutha. Mung kuis iki sing diitung, dudu kuis ibukutha.
 Kurang {0} wangsulan bener.
 Dikunci: {0}. Wangsulana kanthi bener paling ora 80% kuis wilayah kanggo mbukak kutha.
-Durung ana negara ing bawana iki sing kuthane wis kabukak. Wangsulana kanthi bener paling ora 80% kuis wilayah kanggo mbukak.
 Kanggo main kuis iki, uripna mode angel ing setelan.
 Uripna saiki
 Ngerti
 Menyang kuis wilayah
 Kuis klompok mung kanggo latihan. Kanggo mbukak kutha, main kuis sing isi kabeh wilayah.
-Kabukak yen wis 80% wilayah · kurang {0}
 @5
 Kutha
 Terusake: {0}
@@ -410,9 +402,7 @@ Peta realistis
 Mode angel (wilayah, pulo, tlatah lan kuis liyane)
 Kaca pembesar: gedhekna negara cilik
 Dolanan
-Tampilan
 Data
-Bab aplikasi
 Ukuran teks
 Biasa
 Gedhe
@@ -629,8 +619,6 @@ anyar
 lagi disinaoni
 wis dikuwasani
 @fim
-ijo
-biru
 Abang:
 Oranye:
 negara bagean, provinsi, wilayah, distrik, departemen, kabupaten, prefektur, kegubernuran, paroki, kotamadya, kanton, divisi, emirat, voivodeship, atol

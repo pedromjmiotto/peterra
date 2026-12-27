@@ -63,25 +63,17 @@ Jugovzhodna Azija
 Zahodna Azija
 @4
 Obvladaj ZDA
-Obvladaj Ameriko
-Obvladaj Evropo
-Obvladaj Afriko
-Obvladaj Azijo
-Obvladaj Oceanijo
-Izberi državo. Barva kaže, kako jo obvladaš: siva še ni začeta, rumena delno, zelena v celoti.
 Glavna mesta: {0}
 Kviz: {0}
 Kviz o mestih
 Pravilno odgovori na vsaj 80 % kviza te države ({0}), da odkleneš mesta. Šteje samo ta kviz: kviz o glavnih mestih ne.
 Še {0} {0|pravilen odgovor|pravilna odgovora|pravilni odgovori|pravilnih odgovorov}.
 Zaklenjeno: {0}. Pravilno odgovori na vsaj 80 % kviza o pokrajinah, da odkleneš mesta.
-Nobena država na tej celini še nima odklenjenih mest. Pravilno odgovori na vsaj 80 % kviza o pokrajinah, da jih odkleneš.
 Za igranje teh kvizov v nastavitvah vklopi zahtevni način.
 Vklopi zdaj
 Razumem
 Pojdi na kviz o pokrajinah
 Kvizi po skupinah so samo za vajo. Za odklepanje mest igraj kviz z vsemi pokrajinami.
-Odklene se pri 80 % pokrajin · še {0}
 @5
 Mesta
 Nadaljuj: {0}
@@ -410,9 +402,7 @@ Realističen zemljevid
 Zahtevni način (pokrajine, otoki, ozemlja in drugi kvizi)
 Lupa: povečaj majhne države
 Igra
-Videz
 Podatki
-O aplikaciji
 Velikost besedila
 Običajna
 Velika
@@ -629,8 +619,6 @@ novo
 se učim
 obvladano
 @fim
-zelena
-modra
 Rdeča:
 Oranžna:
 zvezne države, province, regije, okrožja, departmaji, grofije, prefekture, guvernorati, župnije, občine, kantoni, divizije, emirati, vojvodstva, atoli

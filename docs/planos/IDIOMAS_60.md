@@ -35,7 +35,7 @@ af, am, ar, as, be, bg, bn, bs, ca, cy, da, el, et, eu, fa, fi, ga, gl, gu, he, 
 ## Como escrever um idioma
 1. Um arquivo `src/i18n/textos/<código>.txt`, uma linha por frase, na ordem de `textos/en.txt`, com os mesmos blocos "@". `{0}` é o valor; `{0|uma|várias}` tem uma forma para cada categoria de plural do idioma.
 2. Quando o nome do país mudaria de forma dentro da frase, use "{0}: pergunta".
-3. Fim do arquivo: verde, azul, "Vermelho:", "Laranja:" (iguais aos usados nas frases) e os 15 nomes de divisões.
+3. Fim do arquivo: "Vermelho:", "Laranja:" (iguais aos usados na ajuda) e os 15 nomes de divisões.
    No terminal, encerre o texto com `FIM_TXT`: a linha "E" (Leste) já cortou um arquivo.
 4. `npx vitest run src/i18n/montar.test.ts` confere linhas, encaixes, plurais e cores.
    Línguas próximas (hr e bs, por exemplo): dá para adaptar por troca de palavras, mas leia o resultado; "točna" trocou também "Istočna".

@@ -63,25 +63,17 @@ Suidoos-Asië
 Wes-Asië
 @4
 Bemeester die VSA
-Bemeester die Amerikas
-Bemeester Europa
-Bemeester Afrika
-Bemeester Asië
-Bemeester Oseanië
-Kies ’n land. Die kleur wys jou vordering: grys nog nie begin nie, geel gedeeltelik, groen voltooi.
 Hoofstede: {0}
 Vasvra: {0}
 Vasvra oor stede
 Behaal minstens 80% in die land se vasvra ({0}) om die stede oop te sluit. Net daardie vasvra tel: die een oor hoofstede tel nie.
 Nog {0} {0|regte antwoord|regte antwoorde} nodig.
 {0} is gesluit. Behaal minstens 80% in sy vasvra oor state om sy stede oop te sluit.
-Geen land op hierdie kontinent het al oop stede nie. Behaal minstens 80% in ’n vasvra oor state om een oop te sluit.
 Skakel die komplekse modus in die instellings aan om hierdie vasvrae te speel.
 Skakel nou aan
 Reg so
 Gaan na die vasvra oor state
 Groepvasvrae is net vir oefening. Speel die vasvra oor al die state om die stede oop te sluit.
-Sluit oop by 80% van die state · nog {0}
 @5
 Stede
 Gaan voort: {0}
@@ -410,9 +402,7 @@ Realistiese kaart
 Komplekse modus (state, eilande, gebiede en ander vasvrae)
 Vergrootglas: vergroot klein lande
 Speel
-Voorkoms
 Data
-Oor
 Teksgrootte
 Normaal
 Groot
@@ -629,8 +619,6 @@ nuut
 leer tans
 bemeester
 @fim
-groen
-blou
 Rooi:
 Oranje:
 state, provinsies, streke, distrikte, departemente, graafskappe, prefekture, goewernemente, gemeentes, munisipaliteite, kantons, afdelings, emirate, woiwodskappe, atolle

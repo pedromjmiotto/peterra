@@ -63,25 +63,17 @@ De-ddwyrain Asia
 Gorllewin Asia
 @4
 Meistroli UDA
-Meistroli America
-Meistroli Ewrop
-Meistroli Affrica
-Meistroli Asia
-Meistroli Oceania
-Dewiswch wlad. Mae’r lliw yn dangos faint rydych wedi’i feistroli: llwyd heb ddechrau, melyn yn rhannol, gwyrdd yn llwyr.
 Prifddinasoedd: {0}
 Cwis: {0}
 Cwis dinasoedd
 Atebwch o leiaf 80% o gwis y wlad hon ({0}) yn gywir i ddatgloi’r dinasoedd. Dim ond y cwis hwn sy’n cyfrif, nid cwis y prifddinasoedd.
 Atebion cywir sydd eu hangen o hyd: {0}.
 Ar glo: {0}. Atebwch o leiaf 80% o gwis y rhanbarthau yn gywir i ddatgloi’r dinasoedd.
-Does dim gwlad ar y cyfandir hwn wedi datgloi ei dinasoedd eto. Atebwch o leiaf 80% o gwis y rhanbarthau yn gywir i’w datgloi.
 I chwarae’r cwisiau hyn, trowch y modd anodd ymlaen yn y gosodiadau.
 Troi ymlaen nawr
 Iawn
 Mynd i gwis y rhanbarthau
 Ymarfer yn unig yw’r cwisiau grŵp. I ddatgloi’r dinasoedd, chwaraewch y cwis gyda’r holl ranbarthau.
-Yn datgloi ar 80% o’r rhanbarthau · {0} ar ôl
 @5
 Dinasoedd
 Parhau: {0}
@@ -410,9 +402,7 @@ Map realistig
 Modd anodd (rhanbarthau, ynysoedd, tiriogaethau a chwisiau eraill)
 Chwyddwydr: gwneud gwledydd bach yn fwy
 Gêm
-Golwg
 Data
-Ynghylch yr ap
 Maint y testun
 Arferol
 Mawr
@@ -629,8 +619,6 @@ newydd
 yn dysgu
 wedi’i feistroli
 @fim
-gwyrdd
-glas
 Coch:
 Oren:
 taleithiau, taleithiau, rhanbarthau, ardaloedd, départements, siroedd, rhaglawiaethau, llywodraethiaethau, plwyfi, bwrdeistrefi, cantonau, adrannau, emiradau, voivodiaethau, atolau

@@ -63,25 +63,17 @@ Sud-est Asiàtic
 Àsia Occidental
 @4
 Domini dels EUA
-Domini d’Amèrica
-Domini d’Europa
-Domini d’Àfrica
-Domini d’Àsia
-Domini d’Oceania
-Tria un país. El color mostra el teu domini: gris sense començar, groc parcial, verd complet.
 Capitals: {0}
 Test: {0}
 Test de ciutats
 Encerta almenys el 80 % del test del país ({0}) per desbloquejar les ciutats. Només compta aquest test: el de capitals no.
 {0|Falta|Falten|Falten} {0} {0|encert|encerts|encerts}.
 {0} està bloquejat. Encerta almenys el 80 % del seu test d’estats per desbloquejar-ne les ciutats.
-Cap país d’aquest continent té encara ciutats desbloquejades. Encerta almenys el 80 % d’un test d’estats per desbloquejar-ne un.
 Activa el mode complex a la configuració per jugar a aquests tests.
 Activa’l ara
 Entesos
 Ves al test d’estats
 Els tests per grups són només per practicar. Per desbloquejar les ciutats, juga al test de tots els estats.
-Es desbloqueja amb el 80 % dels estats · en falten {0}
 @5
 Ciutats
 Continua: {0}
@@ -410,9 +402,7 @@ Mapa realista
 Mode complex (estats, illes, territoris i altres tests)
 Lupa: amplia els països petits
 Joc
-Aparença
 Dades
-Quant a
 Mida del text
 Normal
 Gran
@@ -629,8 +619,6 @@ nou
 aprenent
 dominat
 @fim
-verd
-blau
 Vermell:
 Taronja:
 estats, províncies, regions, districtes, departaments, comtats, prefectures, governacions, parròquies, municipis, cantons, divisions, emirats, voivodats, atols

@@ -63,25 +63,17 @@ Kagu-Aasia
 Lääne-Aasia
 @4
 USA vallutamine
-Ameerika vallutamine
-Euroopa vallutamine
-Aafrika vallutamine
-Aasia vallutamine
-Okeaania vallutamine
-Vali riik. Värv näitab, kui hästi sa seda tunned: hall alustamata, kollane osaliselt, roheline täielikult.
 Pealinnad: {0}
 Viktoriin: {0}
 Linnade viktoriin
 Vasta õigesti vähemalt 80 % selle riigi viktoriinist ({0}), et linnad avada. Arvesse läheb ainult see viktoriin, pealinnade oma mitte.
 Veel {0} {0|õige vastus|õiget vastust}.
 Lukus: {0}. Vasta õigesti vähemalt 80 % piirkondade viktoriinist, et linnad avada.
-Ühelgi selle maailmajao riigil pole veel linnad avatud. Vasta õigesti vähemalt 80 % piirkondade viktoriinist, et need avada.
 Nende viktoriinide mängimiseks lülita seadetes sisse keeruline režiim.
 Lülita kohe sisse
 Selge
 Ava piirkondade viktoriin
 Rühmade viktoriinid on ainult harjutamiseks. Linnade avamiseks mängi viktoriini, kus on kõik piirkonnad.
-Avaneb, kui 80 % piirkondadest on õiged · jäänud {0}
 @5
 Linnad
 Jätka: {0}
@@ -410,9 +402,7 @@ Realistlik kaart
 Keeruline režiim (piirkonnad, saared, territooriumid ja muud viktoriinid)
 Luup: suurenda väikseid riike
 Mäng
-Välimus
 Andmed
-Teave
 Teksti suurus
 Tavaline
 Suur
@@ -629,8 +619,6 @@ uus
 õppimisel
 selge
 @fim
-roheline
-sinine
 Punane:
 Oranž:
 osariigid, provintsid, regioonid, ringkonnad, departemangud, maakonnad, prefektuurid, kubermangud, kihelkonnad, omavalitsused, kantonid, divisjonid, emiraadid, vojevoodkonnad, atollid

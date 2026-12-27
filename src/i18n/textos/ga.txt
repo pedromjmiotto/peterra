@@ -63,25 +63,17 @@ Oirdheisceart na hÁise
 Iarthar na hÁise
 @4
 Máistreacht ar SAM
-Máistreacht ar Mheiriceá
-Máistreacht ar an Eoraip
-Máistreacht ar an Afraic
-Máistreacht ar an Áise
-Máistreacht ar an Aigéine
-Roghnaigh tír. Léiríonn an dath an mháistreacht atá agat: liath gan tosú, buí go páirteach, glas go hiomlán.
 Príomhchathracha: {0}
 Tráth na gceist: {0}
 Tráth na gceist faoi chathracha
 Freagair ar a laghad 80% de thráth na gceist faoin tír seo ({0}) i gceart chun na cathracha a dhíghlasáil. Ní chuirtear san áireamh ach an ceann seo, ní ceann na bpríomhchathracha.
 Freagraí cearta ag teastáil fós: {0}.
 Faoi ghlas: {0}. Freagair ar a laghad 80% de thráth na gceist faoi réigiúin i gceart chun na cathracha a dhíghlasáil.
-Níl aon tír sa mhór-roinn seo a bhfuil a cathracha díghlasáilte fós. Freagair ar a laghad 80% de thráth na gceist faoi réigiúin i gceart chun iad a dhíghlasáil.
 Chun iad seo a imirt, cas air an mód deacair sna socruithe.
 Cas air anois
 Tuigim
 Téigh go tráth na gceist faoi réigiúin
 Níl sna grúpaí ach cleachtadh. Chun na cathracha a dhíghlasáil, imir an ceann a bhfuil na réigiúin go léir ann.
-Díghlasáiltear é ag 80% de na réigiúin · {0} fágtha
 @5
 Cathracha
 Lean ar aghaidh: {0}
@@ -410,9 +402,7 @@ Léarscáil réadúil
 Mód deacair (réigiúin, oileáin, críocha agus tráthanna eile na gceist)
 Lionsa: méadaigh tíortha beaga
 Cluiche
-Cuma
 Sonraí
-Maidir leis an aip
 Méid an téacs
 Gnáth
 Mór
@@ -629,8 +619,6 @@ nua
 á fhoghlaim
 máistrithe
 @fim
-glas
-gorm
 Dearg:
 Oráiste:
 stáit, cúigí, réigiúin, ceantair, ranna, contaetha, maorachtaí, gobharnóireachtaí, paróistí, bardais, cantúin, rannáin, éimíríochtaí, vóivóidachtaí, atóil

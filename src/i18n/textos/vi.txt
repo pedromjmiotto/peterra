@@ -63,25 +63,17 @@ Nam Á
 Tây Á
 @4
 Làm chủ Hoa Kỳ
-Làm chủ châu Mỹ
-Làm chủ châu Âu
-Làm chủ châu Phi
-Làm chủ châu Á
-Làm chủ châu Đại Dương
-Chọn một quốc gia. Màu cho biết mức độ thành thạo: xám là chưa bắt đầu, vàng là một phần, xanh lá là hoàn thành.
 Thủ đô: {0}
 Câu đố: {0}
 Câu đố về thành phố
 Trả lời đúng ít nhất 80% câu đố của quốc gia ({0}) để mở khóa các thành phố. Chỉ câu đố đó được tính, câu đố về thủ đô thì không.
 Còn thiếu {0} câu trả lời đúng.
 {0} đang bị khóa. Trả lời đúng ít nhất 80% câu đố về các bang, tỉnh để mở khóa thành phố.
-Chưa có quốc gia nào ở châu lục này được mở khóa thành phố. Trả lời đúng ít nhất 80% một câu đố về các bang, tỉnh để mở khóa.
 Hãy bật chế độ phức tạp trong phần cài đặt để chơi các câu đố này.
 Bật ngay
 Đã hiểu
 Đến câu đố về các bang, tỉnh
 Câu đố theo nhóm chỉ để luyện tập. Để mở khóa thành phố, hãy chơi câu đố có tất cả các bang, tỉnh.
-Mở khóa khi đạt 80% số bang, tỉnh · còn {0}
 @5
 Thành phố
 Tiếp tục: {0}
@@ -410,9 +402,7 @@ Bản đồ chân thực
 Chế độ phức tạp (bang, tỉnh, đảo, lãnh thổ và các câu đố khác)
 Kính lúp: phóng to các nước nhỏ
 Trò chơi
-Hiển thị
 Dữ liệu
-Giới thiệu
 Cỡ chữ
 Bình thường
 Lớn
@@ -629,8 +619,6 @@ mới
 đang học
 đã thành thạo
 @fim
-xanh lá
-xanh dương
 Đỏ:
 Cam:
 bang, tỉnh, vùng, quận, tỉnh, hạt, tỉnh, tỉnh, giáo xứ, đô thị tự trị, bang, phân khu, tiểu vương quốc, tỉnh, đảo san hô vòng

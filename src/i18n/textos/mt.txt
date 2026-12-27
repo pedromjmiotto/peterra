@@ -63,25 +63,17 @@ L-Asja tax-Xlokk
 L-Asja tal-Punent
 @4
 Aħkem l-Istati Uniti
-Aħkem l-Amerka
-Aħkem l-Ewropa
-Aħkem l-Afrika
-Aħkem l-Asja
-Aħkem l-Oċeanja
-Agħżel pajjiż. Il-kulur juri kemm ħakimt: griż mhux mibdi, isfar parzjalment, aħdar kollu.
 Kapitali: {0}
 Kwiżż: {0}
 Kwiżż tal-bliet
 Wieġeb sew mill-inqas 80% tal-kwiżż ta’ dan il-pajjiż ({0}) biex tiftaħ il-bliet. Jgħodd biss dan il-kwiżż, mhux dak tal-kapitali.
 Risposti tajbin li għad jonqsu: {0}.
 Magħluq: {0}. Wieġeb sew mill-inqas 80% tal-kwiżż tar-reġjuni biex tiftaħ il-bliet.
-Għad m’hemm l-ebda pajjiż b’bliet miftuħin f’dan il-kontinent. Wieġeb sew mill-inqas 80% tal-kwiżż tar-reġjuni biex tiftaħhom.
 Biex tilgħab dawn il-kwiżżijiet, ixgħel il-mod diffiċli fis-settings.
 Ixgħel issa
 Fhimt
 Mur fil-kwiżż tar-reġjuni
 Il-kwiżżijiet bil-gruppi huma biss għat-taħriġ. Biex tiftaħ il-bliet, ilgħab il-kwiżż bir-reġjuni kollha.
-Jinfetaħ bi 80% tar-reġjuni · jonqsu {0}
 @5
 Bliet
 Kompli: {0}
@@ -410,9 +402,7 @@ Mappa realistika
 Mod diffiċli (reġjuni, gżejjer, territorji u kwiżżijiet oħra)
 Lenti: kabbar il-pajjiżi ż-żgħar
 Logħba
-Dehra
 Data
-Dwar l-app
 Daqs tat-test
 Normali
 Kbir
@@ -629,8 +619,6 @@ Il-post tiegħek ma setax jinstab.
 qed titgħallem
 maħkum
 @fim
-aħdar
-blu
 Aħmar:
 Oranġjo:
 stati, provinċji, reġjuni, distretti, dipartimenti, kontej, prefetturi, governorati, parroċċi, muniċipalitajiet, kantuni, diviżjonijiet, emirati, vojvodati, atolli

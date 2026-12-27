@@ -63,25 +63,17 @@ Sydøstasien
 Vestasien
 @4
 Mestring af USA
-Mestring af Amerika
-Mestring af Europa
-Mestring af Afrika
-Mestring af Asien
-Mestring af Oceanien
-Vælg et land. Farven viser, hvor langt du er: grå ikke begyndt, gul delvist, grøn færdig.
 Hovedstæder: {0}
 Quiz: {0}
 Quiz om byer
 Få mindst 80 % i landets quiz ({0}) for at låse op for byerne. Kun den quiz tæller: quizzen om hovedstæder gør ikke.
 Du mangler {0} {0|rigtigt svar|rigtige svar}.
 {0} er låst. Få mindst 80 % i landets quiz om stater for at låse op for byerne.
-Intet land på dette kontinent har byer låst op endnu. Få mindst 80 % i en quiz om stater for at låse op.
 Slå kompleks tilstand til i indstillingerne for at spille disse quizzer.
 Slå til nu
 Forstået
 Gå til quizzen om stater
 Gruppequizzer er kun øvelse. Spil quizzen med alle stater for at låse op for byerne.
-Låses op ved 80 % af staterne · {0} tilbage
 @5
 Byer
 Fortsæt: {0}
@@ -410,9 +402,7 @@ Realistisk kort
 Kompleks tilstand (stater, øer, territorier og andre quizzer)
 Lup: forstør små lande
 Spil
-Udseende
 Data
-Om
 Tekststørrelse
 Normal
 Stor
@@ -629,8 +619,6 @@ ny
 lærer
 mestret
 @fim
-grøn
-blå
 Rød:
 Orange:
 stater, provinser, regioner, distrikter, departementer, amter, præfekturer, guvernementer, sogne, kommuner, kantoner, divisioner, emirater, voivodskaber, atoller

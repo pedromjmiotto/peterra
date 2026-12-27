@@ -63,25 +63,17 @@ Asia Tenggara
 Asia Barat
 @4
 Penguasaan Amerika Syarikat
-Penguasaan Amerika
-Penguasaan Eropah
-Penguasaan Afrika
-Penguasaan Asia
-Penguasaan Oceania
-Pilih negara. Warna menunjukkan tahap penguasaan: kelabu belum bermula, kuning sebahagian, hijau lengkap.
 Ibu kota: {0}
 Kuiz: {0}
 Kuiz bandar
 Jawab dengan betul sekurang-kurangnya 80% kuiz negara ini ({0}) untuk membuka bandar. Hanya kuiz ini dikira, bukan kuiz ibu kota.
 {0} jawapan betul lagi.
 Berkunci: {0}. Jawab dengan betul sekurang-kurangnya 80% kuiz wilayah untuk membuka bandar.
-Belum ada negara di benua ini yang bandarnya terbuka. Jawab dengan betul sekurang-kurangnya 80% kuiz wilayah untuk membukanya.
 Hidupkan mod lengkap dalam tetapan untuk bermain kuiz ini.
 Hidupkan sekarang
 Faham
 Pergi ke kuiz wilayah
 Kuiz kumpulan hanya untuk latihan. Untuk membuka bandar, main kuiz dengan semua wilayah.
-Terbuka pada 80% wilayah · tinggal {0}
 @5
 Bandar
 Teruskan: {0}
@@ -410,9 +402,7 @@ Peta realistik
 Mod lengkap (wilayah, pulau, jajahan dan kuiz lain)
 Kanta pembesar: besarkan negara kecil
 Permainan
-Paparan
 Data
-Perihal
 Saiz teks
 Biasa
 Besar
@@ -629,8 +619,6 @@ baharu
 sedang belajar
 dikuasai
 @fim
-hijau
-biru
 Merah:
 Jingga:
 negeri, provinsi, wilayah, daerah, departmen, kaunti, prefektur, kegabenoran, mukim, majlis perbandaran, kanton, bahagian, emiriah, voivodeship, atol

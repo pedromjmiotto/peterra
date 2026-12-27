@@ -63,25 +63,17 @@ INingizimu-mpumalanga Asia
 INtshonalanga Asia
 @4
 Yazi kahle i-USA
-Yazi kahle iMelika
-Yazi kahle iYurophu
-Yazi kahle i-Afrika
-Yazi kahle i-Asia
-Yazi kahle i-Oceania
-Khetha izwe. Umbala ukhombisa ukuthi wazi kangakanani: mpunga akukaqalwa, phuzi ngokwengxenye, luhlaza ngokuphelele.
 Izinhlokodolobha: {0}
 Ikhwizi: {0}
 Ikhwizi yamadolobha
 Phendula kahle okungenani u-80% wekhwizi yaleli zwe ({0}) ukuze uvule amadolobha. Kubalwa le khwizi kuphela, hhayi eyezinhlokodolobha.
 Izimpendulo ezilungile ezisadingeka: {0}.
 Kukhiyiwe: {0}. Phendula kahle okungenani u-80% wekhwizi yezifunda ukuze uvule amadolobha.
-Alikho okwamanje izwe elinamadolobha avuliwe kuleli zwekazi. Phendula kahle okungenani u-80% wekhwizi yezifunda ukuze uwavule.
 Ukuze udlale lawa makhwizi, vula indlela enzima kumasethingi.
 Vula manje
 Ngiyezwa
 Iya kukhwizi yezifunda
 Amakhwizi amaqembu awokuzilolonga kuphela. Ukuze uvule amadolobha, dlala ikhwizi enazo zonke izifunda.
-Ivuleka ngo-80% wezifunda · kusele {0}
 @5
 Amadolobha
 Qhubeka: {0}
@@ -410,9 +402,7 @@ Imephu engokoqobo
 Indlela enzima (izifunda, iziqhingi, izindawo ezibuswayo namanye amakhwizi)
 Isikhulisi: khulisa amazwe amancane
 Umdlalo
-Ukubukeka
 Idatha
-Mayelana ne-app
 Usayizi wombhalo
 Ovamile
 Omkhulu
@@ -629,8 +619,6 @@ entsha
 iyafundwa
 iyaziwa
 @fim
-luhlaza
-luhlaza okwesibhakabhaka
 Bomvu:
 Olintshi:
 izifundazwe, izifundazwe, izifunda, izifunda zangaphakathi, amadiphathimenti, amakhawunti, amaprefekthi, amagavanoreyithi, amapharishi, omasipala, amakhantoni, izigaba, ama-emirethi, amavoivodeship, ama-atholi

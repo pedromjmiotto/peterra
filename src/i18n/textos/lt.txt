@@ -63,25 +63,17 @@ Pietryčių Azija
 Vakarų Azija
 @4
 JAV įvaldymas
-Amerikos įvaldymas
-Europos įvaldymas
-Afrikos įvaldymas
-Azijos įvaldymas
-Okeanijos įvaldymas
-Pasirinkite šalį. Spalva rodo, kaip ją įvaldėte: pilka – nepradėta, geltona – iš dalies, žalia – visiškai.
 Sostinės: {0}
 Viktorina: {0}
 Miestų viktorina
 Teisingai atsakykite bent 80 % šios šalies viktorinos ({0}), kad atrakintumėte miestus. Skaičiuojama tik ši viktorina, sostinių – ne.
 Dar {0} {0|teisingas atsakymas|teisingi atsakymai|teisingo atsakymo|teisingų atsakymų}.
 Užrakinta: {0}. Teisingai atsakykite bent 80 % regionų viktorinos, kad atrakintumėte miestus.
-Šiame žemyne dar nėra šalies su atrakintais miestais. Teisingai atsakykite bent 80 % regionų viktorinos, kad juos atrakintumėte.
 Kad galėtumėte žaisti šias viktorinas, nustatymuose įjunkite sudėtingą režimą.
 Įjungti dabar
 Supratau
 Eiti į regionų viktoriną
 Grupių viktorinos skirtos tik treniruotis. Kad atrakintumėte miestus, žaiskite viktoriną su visais regionais.
-Atsirakina pasiekus 80 % regionų · liko {0}
 @5
 Miestai
 Tęsti: {0}
@@ -410,9 +402,7 @@ Tikroviškas žemėlapis
 Sudėtingas režimas (regionai, salos, teritorijos ir kitos viktorinos)
 Didinamasis stiklas: padidinti mažas šalis
 Žaidimas
-Išvaizda
 Duomenys
-Apie
 Teksto dydis
 Įprastas
 Didelis
@@ -629,8 +619,6 @@ nauja
 mokomasi
 įvaldyta
 @fim
-žalia
-mėlyna
 Raudona:
 Oranžinė:
 valstijos, provincijos, regionai, rajonai, departamentai, grafystės, prefektūros, gubernijos, parapijos, savivaldybės, kantonai, padaliniai, emyratai, vaivadijos, atolai

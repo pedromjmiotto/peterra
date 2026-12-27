@@ -63,25 +63,17 @@ Asiako hego-ekialdea
 Mendebaldeko Asia
 @4
 Menderatu AEB
-Menderatu Amerika
-Menderatu Europa
-Menderatu Afrika
-Menderatu Asia
-Menderatu Ozeania
-Aukeratu herrialde bat. Koloreak erakusten du zenbat menderatzen duzun: grisa hasi gabe, horia zati bat, berdea osorik.
 Hiriburuak: {0}
 Galdetegia: {0}
 Hirien galdetegia
 Erantzun ondo herrialde honen galdetegiaren ({0}) % 80 gutxienez hiriak irekitzeko. Galdetegi hau bakarrik hartzen da kontuan, ez hiriburuena.
 Falta diren erantzun zuzenak: {0}
 Blokeatuta: {0}. Erantzun ondo eskualdeen galdetegiaren % 80 gutxienez hiriak irekitzeko.
-Kontinente honetan oraindik ez dago hiriak irekita dituen herrialderik. Erantzun ondo eskualdeen galdetegiaren % 80 gutxienez irekitzeko.
 Galdetegi hauek jokatzeko, aktibatu modu aurreratua ezarpenetan.
 Aktibatu orain
 Ulertuta
 Joan eskualdeen galdetegira
 Taldekako galdetegiak entrenatzeko baino ez dira. Hiriak irekitzeko, jokatu eskualde guztien galdetegia.
-Eskualdeen % 80rekin irekitzen da · {0} falta
 @5
 Hiriak
 Jarraitu: {0}
@@ -410,9 +402,7 @@ Mapa errealista
 Modu aurreratua (eskualdeak, uharteak, lurraldeak eta beste galdetegi batzuk)
 Lupa: handitu herrialde txikiak
 Jokoa
-Itxura
 Datuak
-Honi buruz
 Testuaren tamaina
 Arrunta
 Handia
@@ -629,8 +619,6 @@ berria
 ikasten
 menderatuta
 @fim
-berdea
-urdina
 Gorria:
 Laranja:
 estatuak, probintziak, eskualdeak, barrutiak, departamenduak, konderriak, prefekturak, gobernazioak, parrokiak, udalerriak, kantonamenduak, dibisioak, emirerriak, voivoderriak, atoloiak

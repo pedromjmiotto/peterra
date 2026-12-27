@@ -26,9 +26,7 @@ describe('idiomas em linhas', () => {
       }))
       const t = montarTextos(l, ler(l))
       expect(t.divisoes.split(', ')).toHaveLength(15)
-      const [[verde, azul], [vermelho, laranja]] = t.cores
-      expect(t.dominioInstrucaoPais.replace(verde, azul)).toContain(azul)
-      expect(t.dominioInstrucaoPais).toContain(verde)
+      const [vermelho, laranja] = t.cores
       expect(t.ajuda.itens[3].texto).toContain(vermelho)
       expect(t.ajuda.itens[3].texto.replace(vermelho, laranja)).toContain(laranja)
       for (const n of [0, 1, 2, 3, 5, 11, 21, 100]) expect(t.partidas(n)).toContain(String(n))

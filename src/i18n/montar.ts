@@ -2,7 +2,7 @@ import { en } from './en'
 import type { Textos } from './pt'
 
 type No = { [k: string]: unknown }
-type Extras = { cores: [[string, string], [string, string]]; divisoes: string }
+type Extras = { cores: [vermelho: string, laranja: string]; divisoes: string }
 
 // O navegador do celular não traz a regra de plural destes idiomas: cada um usa a de um igual ao seu no CLDR.
 const PLURAL_COMO: Record<string, string> = {
@@ -36,6 +36,6 @@ export function montarTextos(idioma: string, arquivo: string): Textos & Extras {
     return Array.isArray(modelo) ? novo.map(([, v]) => v) : Object.fromEntries(novo)
   }
   const textos = andar(en as unknown as No) as Textos
-  const [verde, azul, vermelho, laranja, divisoes] = linhas.slice(n)
-  return { ...textos, cores: [[verde, azul], [vermelho, laranja]], divisoes }
+  const [vermelho, laranja, divisoes] = linhas.slice(n)
+  return { ...textos, cores: [vermelho, laranja], divisoes }
 }

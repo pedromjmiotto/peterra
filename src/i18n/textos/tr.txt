@@ -63,25 +63,17 @@ Güneydoğu Asya
 Batı Asya
 @4
 ABD ustalığı
-Amerika ustalığı
-Avrupa ustalığı
-Afrika ustalığı
-Asya ustalığı
-Okyanusya ustalığı
-Bir ülke seç. Renk ustalığını gösterir: gri başlanmadı, sarı kısmen, yeşil tamamlandı.
 Başkentler: {0}
 Test: {0}
 Şehir testi
 Şehirlerin kilidini açmak için ülkenin testinde ({0}) en az %80 başar. Yalnızca bu test sayılır: başkent testi sayılmaz.
 {0} {0|doğru yanıt|doğru yanıt} daha gerekiyor.
 Kilitli: {0}. Şehirlerin kilidini açmak için bölge testinde en az %80 başar.
-Bu kıtada henüz şehirleri açılmış ülke yok. Birini açmak için bir bölge testinde en az %80 başar.
 Bu testleri oynamak için ayarlardan karmaşık modu aç.
 Şimdi aç
 Anladım
 Bölge testine git
 Grup testleri yalnızca alıştırma içindir. Şehirlerin kilidini açmak için tüm bölgelerin olduğu testi oyna.
-Bölgelerin %80’iyle açılır · kalan: {0}
 @5
 Şehirler
 Devam et: {0}
@@ -410,9 +402,7 @@ Gerçekçi harita
 Karmaşık mod (bölgeler, adalar, topraklar ve diğer testler)
 Büyüteç: küçük ülkeleri büyüt
 Oyun
-Görünüm
 Veriler
-Hakkında
 Yazı boyutu
 Normal
 Büyük
@@ -629,8 +619,6 @@ yeni
 öğreniliyor
 öğrenildi
 @fim
-yeşil
-mavi
 Kırmızı:
 Turuncu:
 eyaletler, iller, bölgeler, ilçeler, departmanlar, kontluklar, prefektörlükler, valilikler, bucaklar, belediyeler, kantonlar, bölümler, emirlikler, voyvodalıklar, atoller

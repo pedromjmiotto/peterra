@@ -63,25 +63,17 @@ Kaakkois-Aasia
 Länsi-Aasia
 @4
 Yhdysvaltain hallinta
-Amerikan hallinta
-Euroopan hallinta
-Afrikan hallinta
-Aasian hallinta
-Oseanian hallinta
-Valitse maa. Väri näyttää, miten hyvin hallitset sen: harmaa aloittamatta, keltainen osittain, vihreä valmis.
 Pääkaupungit: {0}
 Visa: {0}
 Kaupunkivisa
 Vastaa oikein vähintään 80 %:iin maan visasta ({0}), niin kaupungit avautuvat. Vain tämä visa lasketaan, pääkaupunkivisaa ei.
 Vielä {0} {0|oikea vastaus|oikeaa vastausta}.
 Lukittu: {0}. Vastaa oikein vähintään 80 %:iin aluevisasta, niin kaupungit avautuvat.
-Yhdenkään tämän maanosan maan kaupungit eivät ole vielä auki. Vastaa oikein vähintään 80 %:iin aluevisasta, niin ne avautuvat.
 Ota laaja tila käyttöön asetuksista, niin voit pelata näitä visoja.
 Ota käyttöön nyt
 Selvä
 Siirry aluevisaan
 Ryhmävisat ovat vain harjoittelua varten. Kaupungit avautuvat, kun pelaat visan, jossa ovat kaikki alueet.
-Avautuu, kun 80 % alueista on oikein · jäljellä {0}
 @5
 Kaupungit
 Jatka: {0}
@@ -410,9 +402,7 @@ Realistinen kartta
 Laaja tila (alueet, saaret, territoriot ja muut visat)
 Suurennuslasi: suurenna pienet maat
 Peli
-Ulkoasu
 Tiedot
-Tietoja
 Tekstin koko
 Tavallinen
 Suuri
@@ -629,8 +619,6 @@ uusi
 opettelussa
 hallussa
 @fim
-vihreä
-sininen
 Punainen:
 Oranssi:
 osavaltiot, maakunnat, alueet, piirikunnat, departementit, piirit, prefektuurit, kuvernoraatit, pitäjät, kunnat, kantonit, divisioonat, emiirikunnat, voivodikunnat, atollit

@@ -63,25 +63,17 @@ Azia Juglindore
 Azia Perëndimore
 @4
 Zotëro SHBA-në
-Zotëro Amerikën
-Zotëro Evropën
-Zotëro Afrikën
-Zotëro Azinë
-Zotëro Oqeaninë
-Zgjidh një vend. Ngjyra tregon sa e zotëron: gri pa filluar, verdhë pjesërisht, gjelbër plotësisht.
 Kryeqytetet: {0}
 Kuiz: {0}
 Kuizi i qyteteve
 Përgjigju saktë për të paktën 80% të kuizit të këtij vendi ({0}) që të zhbllokosh qytetet. Vlen vetëm ky kuiz, jo ai i kryeqyteteve.
 Edhe {0} {0|përgjigje e saktë|përgjigje të sakta}.
 E bllokuar: {0}. Përgjigju saktë për të paktën 80% të kuizit të rajoneve që të zhbllokosh qytetet.
-Në këtë kontinent ende nuk ka vend me qytete të zhbllokuara. Përgjigju saktë për të paktën 80% të kuizit të rajoneve që t’i zhbllokosh.
 Për të luajtur këto kuize, aktivizo mënyrën e avancuar te cilësimet.
 Aktivizoje tani
 E kuptova
 Shko te kuizi i rajoneve
 Kuizet me grupe janë vetëm për ushtrim. Për të zhbllokuar qytetet, luaj kuizin me të gjitha rajonet.
-Zhbllokohet me 80% të rajoneve · mbeten {0}
 @5
 Qytetet
 Vazhdo: {0}
@@ -410,9 +402,7 @@ Hartë realiste
 Mënyra e avancuar (rajone, ishuj, territore dhe kuize të tjera)
 Lupë: zmadho vendet e vogla
 Loja
-Pamja
 Të dhënat
-Rreth aplikacionit
 Madhësia e tekstit
 Normale
 E madhe
@@ -629,8 +619,6 @@ e re
 po mësohet
 e zotëruar
 @fim
-gjelbër
-kaltër
 E kuqe:
 Portokalli:
 shtete, provinca, rajone, rrethe, departamente, konte, prefektura, guvernatorate, famulli, bashki, kantone, divizione, emirate, vojvodate, atole

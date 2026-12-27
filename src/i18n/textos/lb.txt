@@ -63,25 +63,17 @@ Südostasien
 Westasien
 @4
 USA beherrschen
-Amerika beherrschen
-Europa beherrschen
-Afrika beherrschen
-Asien beherrschen
-Ozeanien beherrschen
-Wiel e Land. D’Faarf weist, wéi gutt s du et beherrschs: gro net ugefaang, giel deelweis, gréng ganz.
 Haaptstied: {0}
 Quiz: {0}
 Stiedquiz
 Äntwer op op d’mannst 80 % vum Quiz vun dësem Land ({0}) richteg, fir d’Stied fräizeschalten. Nëmmen dëse Quiz zielt, net dee vun den Haaptstied.
 Nach {0} {0|richteg Äntwert|richteg Äntwerten}.
 Gespaart: {0}. Äntwer op op d’mannst 80 % vum Regiounequiz richteg, fir d’Stied fräizeschalten.
-Op dësem Kontinent huet nach kee Land fräigeschalte Stied. Äntwer op op d’mannst 80 % vum Regiounequiz richteg, fir se fräizeschalten.
 Fir dës Quizzer ze spillen, schalt de schwéiere Modus an den Astellungen un.
 Elo uschalten
 Verstanen
 Bei de Regiounequiz
 D’Gruppequizzer si just fir ze üben. Fir d’Stied fräizeschalten, spill de Quiz mat alle Regiounen.
-Gëtt bei 80 % vun de Regioune fräigeschalt · nach {0}
 @5
 Stied
 Weider: {0}
@@ -410,9 +402,7 @@ Realistesch Kaart
 Schwéiere Modus (Regiounen, Inselen, Territoiren an aner Quizzer)
 Lupp: kleng Länner vergréisseren
 Spill
-Ausgesinn
 Daten
-Iwwer d’App
 Textgréisst
 Normal
 Grouss
@@ -629,8 +619,6 @@ nei
 um Léieren
 beherrscht
 @fim
-gréng
-blo
 Rout:
 Orange:
 Staaten, Provënzen, Regiounen, Distrikter, Departementer, Grofschaften, Präfekturen, Gouvernoraten, Paren, Gemengen, Kantonen, Divisiounen, Emirater, Woiwodschaften, Atollen

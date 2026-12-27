@@ -63,25 +63,17 @@ Koonfur-bari Aasiya
 Galbeedka Aasiya
 @4
 Ku xeel dheerow Maraykanka
-Ku xeel dheerow Ameerika
-Ku xeel dheerow Yurub
-Ku xeel dheerow Afrika
-Ku xeel dheerow Aasiya
-Ku xeel dheerow Oshiyaaniya
-Dooro dal. Midabku wuxuu muujinayaa inta aad ku xeel dheeraatay: cawl lama bilaabin, jaalle qayb, cagaar dhammaan.
 Caasimado: {0}
 Kediso: {0}
 Kedisaha magaalooyinka
 Si sax ah uga jawaab ugu yaraan 80% kedisaha dalkan ({0}) si aad u furto magaalooyinka. Kedisahan oo keliya ayaa la tirinayaa, ma aha kan caasimadaha.
 Jawaabaha saxda ah ee weli dhiman: {0}.
 Waa xiran: {0}. Si sax ah uga jawaab ugu yaraan 80% kedisaha gobollada si aad u furto magaalooyinka.
-Weli qaaraddan kuma jiro dal magaalooyinkiisu furan yihiin. Si sax ah uga jawaab ugu yaraan 80% kedisaha gobollada si aad u furto.
 Si aad u ciyaarto kedisooyinkan, ka shid habka adag dejinta.
 Hadda shid
 Waan fahmay
 Tag kedisaha gobollada
 Kedisooyinka kooxuhu waa tababar oo keliya. Si aad u furto magaalooyinka, ciyaar kedisaha ay ku jiraan dhammaan gobolladu.
-Wuxuu furmaa marka la gaaro 80% gobollada · {0} ayaa dhiman
 @5
 Magaalooyin
 Sii wad: {0}
@@ -410,9 +402,7 @@ Khariidad dhab u eg
 Habka adag (gobollo, jasiirado, dhulal iyo kedisooyin kale)
 Weyneeye: weynee dalalka yaryar
 Ciyaar
-Muuqaalka
 Xog
-Ku saabsan abka
 Cabbirka qoraalka
 Caadi
 Weyn
@@ -629,8 +619,6 @@ cusub
 la baranayo
 la bartay
 @fim
-cagaar
-buluug
 Casaan:
 Oranji:
 gobollo, maamullo, deegaanno, degmooyin, waaxyo, kawntiyo, berfektuurro, guddoomiyenimo, baarishyo, dawlado hoose, kantonno, qaybo, imaaraado, voivodeship, atollo

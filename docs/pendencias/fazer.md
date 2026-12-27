@@ -5,7 +5,6 @@
 - Preparo dos mapas nos menus: a conta de cada mapa ainda segura a tela por uns 33 ms de uma vez (4x mais lento, rodada 579; a do mundo voltara a 75). O resto são pedaços de uns 30 ms, o tamanho escolhido na rodada 526.
 - Buscar: abrir logo depois do app para a tela por uns 50 ms (4x mais lento). Deixar a lista para o quadro seguinte não ajudou (rodada 580): 53 ms antes e depois; falta achar o que mais roda nessa hora.
 - Listas de países (Estados, Modo domínio): um quadro de 33 ms ao trocar de aba (4x mais lento, rodada 541; eram até 78 com o mapa).
-- Textos sem uso desde a rodada 541, a tirar de todos os idiomas quando os 60 acabarem: `dominioAmerica` a `dominioOceania`, `dominioInstrucaoPais`, `liberaCom`, `bloqueadoContinente`.
 - Modo estudo: abrir uma região ainda para de 26 a 48 ms (4x mais lento, rodada 506; eram 50 a 75). Na América Central, o que sobra vem nos quadros em que os cartões entram; a causa não foi medida.
 - Mais quizzes: os 83 abertos na rodada 523 (4x mais lento) param no máximo 64 ms; os piores são os trópicos, o Equador e a OPEP (51 a 64).
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.

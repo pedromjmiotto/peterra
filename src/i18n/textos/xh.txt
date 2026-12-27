@@ -63,25 +63,17 @@ UMzantsi-mpuma Asia
 INtshona Asia
 @4
 Yazi kakuhle i-USA
-Yazi kakuhle iMelika
-Yazi kakuhle iYurophu
-Yazi kakuhle iAfrika
-Yazi kakuhle iAsia
-Yazi kakuhle iOshiyeniya
-Khetha ilizwe. Umbala ubonisa ukuba wazi kangakanani: ngwevu akukaqalwa, mthubi ngokuyinxenye, luhlaza ngokupheleleyo.
 Amakomkhulu: {0}
 Ikhwizi: {0}
 Ikhwizi yezixeko
 Phendula ngokuchanekileyo ubuncinane i-80% yekhwizi yeli lizwe ({0}) ukuze uvule izixeko. Kubalwa le khwizi kuphela, hayi eyamakomkhulu.
 Iimpendulo ezichanekileyo ezisafunekayo: {0}.
 Kutshixiwe: {0}. Phendula ngokuchanekileyo ubuncinane i-80% yekhwizi yemimandla ukuze uvule izixeko.
-Akukabikho lizwe elinezixeko ezivuliweyo kweli lizwekazi. Phendula ngokuchanekileyo ubuncinane i-80% yekhwizi yemimandla ukuze uzivule.
 Ukuze udlale ezi khwizi, layita indlela enzima kwiisetingi.
 Layita ngoku
 Ndiyaqonda
 Yiya kwikhwizi yemimandla
 Iikhwizi zamaqela zezokuziqhelanisa kuphela. Ukuze uvule izixeko, dlala ikhwizi enayo yonke imimandla.
-Ivuleka nge-80% yemimandla · kusele {0}
 @5
 Izixeko
 Qhubeka: {0}
@@ -410,9 +402,7 @@ Imaphu yokwenene
 Indlela enzima (imimandla, iziqithi, iindawo ezilawulwayo nezinye iikhwizi)
 Isikhulisi: khulisa amazwe amancinci
 Umdlalo
-Inkangeleko
 Idatha
-Malunga ne-app
 Ubungakanani bombhalo
 Obuqhelekileyo
 Obukhulu
@@ -629,8 +619,6 @@ entsha
 iyafundwa
 iyaziwa
 @fim
-luhlaza
-luhlaza okwesibhakabhaka
 Bomvu:
 Orenji:
 amazwe amancinci, amaphondo, imimandla, izithili, amasebe, iikhawunti, iiprefektha, iigavanareyithi, iiparishi, oomasipala, iikhantoni, amacandelo, iiemirethi, iivoivodeship, iiatholi

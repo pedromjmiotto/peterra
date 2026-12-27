@@ -63,25 +63,17 @@ Suðaustur-Asía
 Vestur-Asía
 @4
 Náðu tökum á Bandaríkjunum
-Náðu tökum á Ameríku
-Náðu tökum á Evrópu
-Náðu tökum á Afríku
-Náðu tökum á Asíu
-Náðu tökum á Eyjaálfu
-Veldu land. Liturinn sýnir hve vel þú kannt það: grátt ekki byrjað, gult að hluta, grænt að fullu.
 Höfuðborgir: {0}
 Spurningaleikur: {0}
 Borgaleikur
 Svaraðu rétt að minnsta kosti 80% af leik þessa lands ({0}) til að opna borgirnar. Aðeins þessi leikur telur, ekki höfuðborgaleikurinn.
 {0} {0|rétt svar|rétt svör} í viðbót.
 Læst: {0}. Svaraðu rétt að minnsta kosti 80% af svæðaleiknum til að opna borgirnar.
-Ekkert land í þessari álfu er enn með opnar borgir. Svaraðu rétt að minnsta kosti 80% af svæðaleiknum til að opna þær.
 Kveiktu á erfiða hamnum í stillingum til að spila þessa leiki.
 Kveikja núna
 Ég skil
 Fara í svæðaleikinn
 Hópaleikirnir eru aðeins til æfingar. Spilaðu leikinn með öllum svæðunum til að opna borgirnar.
-Opnast við 80% svæðanna · {0} eftir
 @5
 Borgir
 Halda áfram: {0}
@@ -410,9 +402,7 @@ Raunsætt kort
 Erfiður hamur (svæði, eyjar, yfirráðasvæði og fleiri leikir)
 Stækkunargler: stækka lítil lönd
 Leikur
-Útlit
 Gögn
-Um forritið
 Textastærð
 Venjuleg
 Stór
@@ -629,8 +619,6 @@ nýtt
 í námi
 kann vel
 @fim
-grænt
-blátt
 Rautt:
 Appelsínugult:
 ríki, fylki, svæði, umdæmi, sýslur, greifadæmi, héruð, landstjóraumdæmi, sóknir, sveitarfélög, kantónur, deildir, furstadæmi, vojvodaumdæmi, hringrif

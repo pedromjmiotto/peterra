@@ -63,25 +63,17 @@ Günorta-Gündogar Aziýa
 Günbatar Aziýa
 @4
 ABŞ-ny özleşdirmek
-Amerikany özleşdirmek
-Ýewropany özleşdirmek
-Afrikany özleşdirmek
-Aziýany özleşdirmek
-Okeaniýany özleşdirmek
-Ýurt saýlaň. Reňk näçe özleşdireniňizi görkezýär: çal başlanmadyk, sary bölekleýin, ýaşyl doly.
 Paýtagtlar: {0}
 Wiktorina: {0}
 Şäherler wiktorinasy
 Şäherleri açmak üçin bu ýurduň wiktorinasynyň ({0}) azyndan 80%-ine dogry jogap beriň. Diňe şu wiktorina hasaplanýar, paýtagtlaryňky däl.
 Ýene {0} dogry jogap.
 Gulply: {0}. Şäherleri açmak üçin sebitler wiktorinasynyň azyndan 80%-ine dogry jogap beriň.
-Bu kontinentde şäherleri açylan ýurt entek ýok. Açmak üçin sebitler wiktorinasynyň azyndan 80%-ine dogry jogap beriň.
 Bu wiktorinalary oýnamak üçin sazlamalarda kyn režimi açyň.
 Häzir aç
 Düşnükli
 Sebitler wiktorinasyna geç
 Toparlaýyn wiktorinalar diňe türgenleşik üçindir. Şäherleri açmak üçin ähli sebitli wiktorinany oýnaň.
-Sebitleriň 80%-inde açylýar · {0} galdy
 @5
 Şäherler
 Dowam et: {0}
@@ -410,9 +402,7 @@ Hakyky ýaly karta
 Kyn režim (sebitler, adalar, garaşly ýerler we başga wiktorinalar)
 Lupa: kiçi ýurtlary ulalt
 Oýun
-Görnüş
 Maglumatlar
-Programma barada
 Tekstiň ölçegi
 Adaty
 Uly
@@ -629,8 +619,6 @@ täze
 öwrenilýär
 özleşdirildi
 @fim
-ýaşyl
-gök
 Gyzyl:
 Mämişi:
 ştatlar, welaýatlar, sebitler, etraplar, departamentler, graflyklar, prefekturalar, gubernatorlyklar, prihodlar, munisipalitetler, kantonlar, bölümler, emirlikler, woýewodalyklar, atollar

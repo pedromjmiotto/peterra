@@ -159,6 +159,11 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     gl.linkProgram(p)
     return p
   }
+  // Pergunta sem parar a página se a placa já terminou; sem a extensão, a pergunta seguinte espera por ela.
+  const semEspera = gl.getExtension('KHR_parallel_shader_compile')
+  const compilado = async (p: WebGLProgram) => {
+    while (vivo && semEspera && !gl.getProgramParameter(p, semEspera.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 8))
+  }
   const lugares = (p: WebGLProgram) => {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return undefined
     const u = (nome: string) => gl.getUniformLocation(p, nome)
@@ -229,6 +234,8 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     const respiro = () => new Promise((r) => setTimeout(r))
     const prontos: ReturnType<typeof lugares>[] = []
     for (const p of programas) {
+      await compilado(p)
+      if (!vivo) return
       prontos.push(lugares(p))
       await respiro()
       if (!vivo) return
@@ -517,7 +524,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
         const p = programa(VS_TRACO_TERRA, FS_RELEVO)
         programas.push(p)
         // Um instante para a placa compilar: perguntar logo em seguida parava a página.
-        await new Promise((ok) => setTimeout(ok, 50))
+        await (semEspera ? compilado(p) : new Promise((ok) => setTimeout(ok, 50)))
         if (!vivo) return
         tracoTerra = lugares(p)
       }

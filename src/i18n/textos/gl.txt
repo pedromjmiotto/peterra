@@ -63,25 +63,17 @@ Sueste Asiático
 Asia Occidental
 @4
 Dominio dos EUA
-Dominio de América
-Dominio de Europa
-Dominio de África
-Dominio de Asia
-Dominio de Oceanía
-Escolle un país. A cor mostra o teu dominio: gris sen comezar, amarelo parcial, verde completo.
 Capitais: {0}
 Cuestionario: {0}
 Cuestionario de cidades
 Acerta polo menos o 80 % do cuestionario do país ({0}) para desbloquear as cidades. Só conta ese cuestionario: o das capitais non.
 {0|Falta|Faltan} {0} {0|acerto|acertos}.
 {0} está bloqueado. Acerta polo menos o 80 % do seu cuestionario de estados para desbloquear as súas cidades.
-Ningún país deste continente ten aínda cidades desbloqueadas. Acerta polo menos o 80 % dun cuestionario de estados para desbloquear un.
 Activa o modo complexo nos axustes para xogar a estes cuestionarios.
 Activar agora
 Entendido
 Ir ao cuestionario de estados
 Os cuestionarios por grupos son só para practicar. Para desbloquear as cidades, xoga ao cuestionario de todos os estados.
-Desbloquéase co 80 % dos estados · faltan {0}
 @5
 Cidades
 Continuar: {0}
@@ -410,9 +402,7 @@ Mapa realista
 Modo complexo (estados, illas, territorios e outros cuestionarios)
 Lupa: ampliar os países pequenos
 Xogo
-Aparencia
 Datos
-Acerca de
 Tamaño do texto
 Normal
 Grande
@@ -629,8 +619,6 @@ novo
 aprendendo
 dominado
 @fim
-verde
-azul
 Vermello:
 Laranxa:
 estados, provincias, rexións, distritos, departamentos, condados, prefecturas, gobernacións, parroquias, municipios, cantóns, divisións, emiratos, voivodatos, atois

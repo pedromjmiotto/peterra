@@ -63,25 +63,17 @@ Dienvidaustrumāzija
 Rietumāzija
 @4
 ASV apgūšana
-Amerikas apgūšana
-Eiropas apgūšana
-Āfrikas apgūšana
-Āzijas apgūšana
-Okeānijas apgūšana
-Izvēlies valsti. Krāsa rāda, cik labi tā apgūta: pelēka – nav sākta, dzeltena – daļēji, zaļa – pilnībā.
 Galvaspilsētas: {0}
 Viktorīna: {0}
 Pilsētu viktorīna
 Atbildi pareizi vismaz uz 80 % šīs valsts viktorīnas ({0}), lai atbloķētu pilsētas. Skaitās tikai šī viktorīna, galvaspilsētu – ne.
 Vēl {0} {0|pareizu atbilžu|pareiza atbilde|pareizas atbildes}.
 Bloķēts: {0}. Atbildi pareizi vismaz uz 80 % reģionu viktorīnas, lai atbloķētu pilsētas.
-Šajā kontinentā vēl nav valsts ar atbloķētām pilsētām. Atbildi pareizi vismaz uz 80 % reģionu viktorīnas, lai tās atbloķētu.
 Lai spēlētu šīs viktorīnas, iestatījumos ieslēdz sarežģīto režīmu.
 Ieslēgt tagad
 Sapratu
 Uz reģionu viktorīnu
 Grupu viktorīnas ir tikai treniņam. Lai atbloķētu pilsētas, spēlē viktorīnu ar visiem reģioniem.
-Atbloķējas pie 80 % reģionu · atlicis {0}
 @5
 Pilsētas
 Turpināt: {0}
@@ -410,9 +402,7 @@ Reālistiska karte
 Sarežģītais režīms (reģioni, salas, teritorijas un citas viktorīnas)
 Lupa: palielināt mazās valstis
 Spēle
-Izskats
 Dati
-Par
 Teksta izmērs
 Parasts
 Liels
@@ -629,8 +619,6 @@ jauns
 mācos
 apgūts
 @fim
-zaļa
-zila
 Sarkana:
 Oranža:
 štati, provinces, reģioni, apgabali, departamenti, grāfistes, prefektūras, gubernijas, pagasti, pašvaldības, kantoni, divīzijas, emirāti, vojevodistes, atoli

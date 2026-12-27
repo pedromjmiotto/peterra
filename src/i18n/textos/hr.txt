@@ -63,25 +63,17 @@ Jugoistočna Azija
 Zapadna Azija
 @4
 Svladavanje SAD-a
-Svladavanje Amerike
-Svladavanje Europe
-Svladavanje Afrike
-Svladavanje Azije
-Svladavanje Oceanije
-Odaberi državu. Boja pokazuje koliko je svladana: siva nije započeta, žuta djelomično, zelena potpuno.
 Glavni gradovi: {0}
 Kviz: {0}
 Kviz o gradovima
 Ostvari barem 80 % u kvizu te države ({0}) da otključaš gradove. Računa se samo taj kviz: kviz o glavnim gradovima ne.
 Još {0} {0|točan odgovor|točna odgovora|točnih odgovora}.
 Zaključano: {0}. Ostvari barem 80 % u kvizu o pokrajinama da otključaš gradove.
-Nijedna država na ovom kontinentu još nema otključane gradove. Ostvari barem 80 % u kvizu o pokrajinama da ih otključaš.
 Uključi složeni način u postavkama da igraš ove kvizove.
 Uključi sada
 U redu
 Idi na kviz o pokrajinama
 Kvizovi po skupinama služe samo za vježbu. Da otključaš gradove, igraj kviz sa svim pokrajinama.
-Otključava se na 80 % pokrajina · još {0}
 @5
 Gradovi
 Nastavi: {0}
@@ -410,9 +402,7 @@ Realistična karta
 Složeni način (pokrajine, otoci, teritoriji i drugi kvizovi)
 Povećalo: povećaj male države
 Igra
-Izgled
 Podaci
-O aplikaciji
 Veličina teksta
 Obična
 Velika
@@ -629,8 +619,6 @@ novo
 učim
 svladano
 @fim
-zelena
-plava
 Crvena:
 Narančasta:
 savezne države, pokrajine, regije, okruzi, departmani, županije, prefekture, guvernorati, župe, općine, kantoni, divizije, emirati, vojvodstva, atoli

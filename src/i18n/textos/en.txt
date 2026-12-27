@@ -63,25 +63,17 @@ Southeast Asia
 Western Asia
 @4
 US mastery
-Americas mastery
-Europe mastery
-Africa mastery
-Asia mastery
-Oceania mastery
-Choose a country. The colour shows your mastery: grey not started, yellow partial, green complete.
 Capitals of the {0}
 {0} quiz
 Cities quiz
 Score at least 80% on the country’s {0} quiz to unlock the cities. Only that quiz counts: the capitals quiz doesn’t.
 {0} {0|correct answer to go.|correct answers to go.}
 {0} is locked. Score at least 80% on its states quiz to unlock its cities.
-No country in this continent has unlocked cities yet. Score at least 80% on a states quiz to unlock one.
 Turn on complex mode in the settings to play these quizzes.
 Turn on now
 Got it
 Go to the states quiz
 Group quizzes are practice only. To unlock the cities, play the all-states quiz.
-Unlocks at 80% of states · {0} to go
 @5
 Cities
 Continue: {0}
@@ -410,9 +402,7 @@ Realistic map
 Complex mode (states, islands, territories and other quizzes)
 Magnifier: enlarge small countries
 Play
-Appearance
 Data
-About
 Text size
 Normal
 Large
@@ -629,8 +619,6 @@ new
 learning
 mastered
 @fim
-green
-blue
 Red:
 Orange:
 states, provinces, regions, districts, departments, counties, prefectures, governorates, parishes, municipalities, cantons, divisions, emirates, voivodeships, atolls
