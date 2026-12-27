@@ -97,3 +97,10 @@
 - **Arquivos:** `src/i18n/{disputas,nomes}/`, `src/i18n/disputas.test.ts`, `scripts/dados/build-nomes-novos.mjs`, docs.
 - **Verificação:** nota lida na ficha da Grécia em urdu, persa, bengali e tailandês; fotos em urdu e bengali. Todas as etapas do `npm run check`. Não revistas por quem fala os idiomas.
 - **Commit:** "Notas de disputa em mais dez idiomas e nomes limpos".
+
+### Rodada 572 — Notas de disputa em mais cinco idiomas
+
+- **Notas:** africâner, albanês, bielorrusso, bósnio e islandês. São 35 dos 60. Rodada curta por causa do limite semanal.
+- **Arquivos:** `src/i18n/disputas/`, docs.
+- **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
+- **Commit:** "Notas de disputa em mais cinco idiomas".
