@@ -80,3 +80,10 @@
 - **Arquivos:** `src/i18n/disputas/`, docs.
 - **Verificação:** teste das 29 linhas e dos anos nos 20; nota lida na ficha da Grécia em hebraico, japonês, grego e hindi, com foto em hebraico (360 px). Todas as etapas do `npm run check`. Não revistas por quem fala os idiomas.
 - **Commit:** "Notas de disputa em mais dez idiomas".
+
+### Rodada 570 — Versão 0.125.2, APK e exe
+
+- **Junta:** as rodadas 561 a 569 ("Texto grande" nos menus, dias da semana em suaíli e a base dos 60 idiomas, ainda fora da lista do app).
+- **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`, docs.
+- **Verificação:** todas as etapas do `npm run check`. A conferência do APK e do exe é feita depois deste commit.
+- **Commit:** "Versão 0.125.2".
