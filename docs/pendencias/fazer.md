@@ -2,7 +2,7 @@
 
 **Pequeno, pode entrar num ciclo**
 - Abrir o mundo ainda prende a tela por 50 a 60 ms no toque em "Jogar" (4x mais lento, rodada 533): montar as formas (uns 30 ms) e o navegador calcular o estilo delas (uns 17). O que vinha depois, com a placa de vídeo, já está dividido.
-- Preparo dos mapas nos menus: a conta de cada mapa ainda segura a tela por 25 a 40 ms de uma vez (4x mais lento, rodada 532; eram até 94). O resto são pedaços de uns 30 ms, o tamanho escolhido na rodada 526.
+- Preparo dos mapas nos menus: a conta de cada mapa ainda segura a tela por uns 33 ms de uma vez (4x mais lento, rodada 579; a do mundo voltara a 75). O resto são pedaços de uns 30 ms, o tamanho escolhido na rodada 526.
 - Listas de países (Estados, Modo domínio): um quadro de 33 ms ao trocar de aba (4x mais lento, rodada 541; eram até 78 com o mapa).
 - Textos sem uso desde a rodada 541, a tirar de todos os idiomas quando os 60 acabarem: `dominioAmerica` a `dominioOceania`, `dominioInstrucaoPais`, `liberaCom`, `bloqueadoContinente`.
 - Modo estudo: abrir uma região ainda para de 26 a 48 ms (4x mais lento, rodada 506; eram 50 a 75). Na América Central, o que sobra vem nos quadros em que os cartões entram; a causa não foi medida.

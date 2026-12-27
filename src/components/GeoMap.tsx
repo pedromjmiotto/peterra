@@ -120,6 +120,11 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
   return [sul < -50 ? -90 : Math.floor(sul) - 2, Math.min(90, Math.ceil(norte) + 1)]
 }
 
+const umaVez = <T,>(conta: () => T) => {
+  let feita: { valor: T } | undefined
+  return () => (feita ??= { valor: conta() }).valor
+}
+
 function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [number, number] | undefined, faixaLat: [number, number] | undefined, pontos: Ponto[], contorno: Item[], fundo: Item[], lupa: boolean) {
   const contexto = enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo
   // Mundo só com cidades: os países são fundo, mas é por eles que o mapa se enquadra.
@@ -144,24 +149,26 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     if (!c) caixas.set(f, (c = caminhos.get(f.id)?.bounds(f) ?? unirCaixas(partes(f))))
     return c
   }
-  // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado.
-  const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
-    const leve = f.leve
-    let d: string | undefined
-    let dLeve: string | undefined
-    const detalhado = () => (d ??= contornoDe(caminhoDe, f.geometry) ?? '')
+  // Contorno detalhado (d), leve (dLeve) e se é ilhota, cada um calculado só quando é usado: juntos, paravam a tela.
+  const caminhosDe = (f: Pick<Item, 'geometry' | 'leve'>, caminhoDe: typeof caminho, ehIlhota = () => false) => {
+    const d = umaVez(() => contornoDe(caminhoDe, f.geometry) ?? '')
+    const dLeve = umaVez(() => (f.leve && contornoDe(caminhoDe, f.leve)) ?? d())
+    const ilhota = umaVez(ehIlhota)
     return {
       get d() {
-        return detalhado()
+        return d()
       },
       get dLeve() {
-        return (dLeve ??= leve ? (contornoDe(caminhoDe, leve) ?? detalhado()) : detalhado())
+        return dLeve()
+      },
+      get ilhota() {
+        return ilhota()
       },
     }
   }
   const havai = quadros.find((q) => q.ids.includes(FIPS_HAVAI))?.projecao
   // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
-  const alvos = features.flatMap((f) => {
+  const alvos = umaVez(() => features.flatMap((f) => {
     const d = desenho(f.id)
     const pequeno = ([[x0, y0], [x1, y1]]: [[number, number], [number, number]]) => x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA
     const ponto = (cx: number, cy: number) => (Number.isFinite(cx) && Number.isFinite(cy) ? [{ id: f.id, cx, cy }] : [])
@@ -177,7 +184,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
       // Numa ilhota, o meio da caixa já medida serve de alvo: projetar de novo atrasava a abertura.
       return pequeno(c) ? ponto((c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2) : []
     })
-  })
+  }))
   const xy = pontos.flatMap((p) => {
     // Cidades do Havaí vão para o quadro.
     const q = (havai && p.lon < -150 && p.lat < 25 ? havai : projecao)([p.lon, p.lat])
@@ -279,13 +286,15 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
         const cy = (b0 + b1) / 2
         // O aumento diminui conforme a pessoa aproxima (--lupa): fixo, a Jamaica cobria o Haiti. O Vaticano, que nem com o máximo fica visível, continua no máximo.
         const tf = { transform: `translate(${cx}px, ${cy}px) scale(max(1, min(${fator.toFixed(3)}, ${cheio.toFixed(3)} * var(--lupa, 1)))) translate(${-cx}px, ${-cy}px)` }
-        const d = caminhoDe(f) ?? ''
-        return { id: f.id, d, dLeve: d, tf, lupa: { cx, cy, fator, cheio }, ampliado: true, ilhota: ilhota(fator), meio: [cx, cy] as [number, number] }
+        // Sem o contorno leve: ampliado, ele mostraria os cantos.
+        return Object.assign(caminhosDe({ geometry: f.geometry }, caminhoDe, () => ilhota(fator)), { id: f.id, tf, lupa: { cx, cy, fator, cheio }, ampliado: true, meio: [cx, cy] as [number, number] })
       }
       // assign, e não espalhar: espalhar calcularia os dois contornos já.
-      return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, lupa: undefined, ampliado: false, ilhota: ilhota(1), meio: meioDaMaior(f) })
+      return Object.assign(caminhosDe(f, caminhoDe, () => ilhota(1)), { id: f.id, tf: undefined, lupa: undefined, ampliado: false, meio: meioDaMaior(f) })
     }).sort((a, b) => Number(a.ampliado) - Number(b.ampliado)),
-    alvos,
+    get alvos() {
+      return alvos()
+    },
     faixaV,
     foco,
     pontosXY: xy,
@@ -355,20 +364,25 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
     const { regioes, contextoPath, vaos } = mapa
     const fila = [...vaos, ...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     const leve = abreLeve(features, enquadramento)
-    cancelar = quando(function contornos(prazo) {
+    const contornos: typeof medir = (prazo) => {
       do {
         const r = fila.pop()
+        if (r && 'ilhota' in r) void r.ilhota
         preparar(leve ? r?.dLeve : r?.d)
       } while (fila.length && prazo.timeRemaining() > FOLGA_PARADA)
-      if (fila.length) cancelar = quando(contornos)
-      else {
-        COMPLETOS.add(mapa)
-        // A mesma lista que o mapa vai usar ao abrir: com outra, igual por dentro, a conta era refeita no toque em "Jogar".
-        tonsVizinhos(mesmaLista(features))
-        // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
-        if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
-        depois?.()
-      }
+      cancelar = quando(fila.length ? contornos : terminar)
+    }
+    const terminar = () => {
+      COMPLETOS.add(mapa)
+      // A mesma lista que o mapa vai usar ao abrir: com outra, igual por dentro, a conta era refeita no toque em "Jogar".
+      tonsVizinhos(mesmaLista(features))
+      // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
+      if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
+      depois?.()
+    }
+    cancelar = quando(() => {
+      void mapa.alvos
+      cancelar = quando(contornos)
     })
   })
   return () => cancelar()

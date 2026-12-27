@@ -147,3 +147,11 @@
 - **Arquivos:** `src/i18n/idiomas.ts`, `src/fontes/letras.ts`, `src/index.css`, docs.
 - **Verificação:** celular 4x mais lento, 4 aberturas de cada: quadros acima de 25 ms iguais aos de antes (2 a 5; o pior, 46 ms contra 39). Troca pela lista em 6 idiomas (até 62 ms) e primeira abertura em 4, em 360 px, sem passar da largura. `npm run check` por etapas, 893 testes. Não testado num celular de verdade; navegador sem `field-sizing` só traz as letras ao abrir os ajustes.
 - **Commit:** "Os 60 idiomas na lista".
+
+### Rodada 579 — O preparo dos mapas para menos a tela
+
+- **O que mudou:** depois de abrir Buscar ou escolher um quiz, o app prepara os mapas nas folgas. A conta do mundo segurava a tela por 63 a 75 ms de uma vez; agora, 31 a 33.
+- **Como:** achar as ilhotas, os alvos de toque dos países pequenos, o desenho dos ampliados pela lupa e os tons dos vizinhos eram feitos juntos. Agora cada um só é calculado quando é usado, e o preparo os pede um por vez.
+- **Arquivos:** `src/components/GeoMap.tsx`, docs.
+- **Verificação:** `blocos.mjs` com o celular 4x mais lento, duas vezes em cada versão. Mesmos toques na versão de antes e na nova (`iguais.mjs`): respostas e fotos idênticas no mundo, nas Américas, na Oceania, na Europa e nos estados da Indonésia. Abrir o mundo ficou igual (54 a 61 ms contra 54 a 58). Buscar em hindi, árabe, birmanês e japonês: até 62 ms, contra 50 em português. Todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "O preparo dos mapas para menos a tela".

@@ -182,5 +182,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.115.0 | 2026-12-26 | `8425634` | Versão 0.115.0: nove países com ilhas distantes abrem maiores e mapas e menus sem paradas ao abrir (APK e exe; falta o site) |
 | 0.116.0 | 2026-12-26 | `5204020` | Versão 0.116.0: linhas iguais, ilhas visíveis e costa fiel em volta de 179 países (APK e exe; falta o site) |
 | 0.117.0 | 2026-12-26 | `f46b90f` | Versão 0.117.0: terreno nítido em todos os países, de longe e de perto (site, APK e exe) |
-
 | 0.126.0 | 2026-12-26 | ver `git log --grep="Versão 0.126.0"` | Versão 0.126.0: mais 60 idiomas, 79 no total (site, APK e exe) |
