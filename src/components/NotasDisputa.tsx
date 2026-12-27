@@ -1,9 +1,16 @@
 import { IconeInicio } from './IconesInicio'
 import DISPUTAS from '../data/disputas.json'
+import { disputasDe } from '../i18n/idiomas'
 import { IDIOMA, virgula } from '../textos'
 
 // Campo da disputa no idioma atual (ex.: nomeFr, notaDe); sem ele, cai no inglês e no português.
 export function campoDisputa(d: object, campo: 'nome' | 'nota'): string {
+  const novas = disputasDe()
+  if (novas) {
+    const [nome, nota] = novas[1 + DISPUTAS.indexOf(d as (typeof DISPUTAS)[number])].split('|')
+    // As reivindicações na Antártida estão suspensas: a nota não começa com "Em disputa".
+    return campo === 'nome' ? nome : d === DISPUTAS.find((x) => x.nome.startsWith('Antártida')) ? nota : `${novas[0]} ${nota}`
+  }
   const sufixo = IDIOMA === 'pt' ? '' : IDIOMA.charAt(0).toUpperCase() + IDIOMA.slice(1)
   const v = d as Record<string, string>
   return v[campo + sufixo] ?? v[campo + 'En'] ?? v[campo]

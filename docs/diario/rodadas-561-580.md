@@ -66,3 +66,10 @@
 - **Arquivos:** `src/index.css`, `src/i18n/textos/{be,bg}.txt`, docs.
 - **Verificação:** `textos.mjs` com letra grande em 360 px, até 16 telas em cada um dos 60: só hifenização, o "..." de propósito e a quebra normal de japonês, chinês, tailandês e birmanês. `fontes.mjs` nos 60: nenhuma letra faltando nas telas vistas. Todas as etapas do `npm run check`. Não testado num celular de verdade.
 - **Commit:** "Idiomas novos conferidos com letra grande".
+
+### Rodada 568 — Notas de disputa em dez idiomas novos
+
+- **Notas:** as 29 de territórios em disputa em árabe, catalão, chinês, coreano, dinamarquês, japonês, russo, turco, ucraniano e vietnamita. Nos outros 50 aparece o inglês.
+- **Arquivos:** `src/i18n/disputas/`, `src/i18n/{idiomas,disputas.test}.ts`, `src/components/NotasDisputa.tsx`, `DATA_SOURCES.md`, docs.
+- **Verificação:** teste novo confere as 29 linhas e os anos de cada nota contra o inglês, e a nota mostrada em catalão. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
+- **Commit:** "Notas de disputa em dez idiomas novos".

@@ -21,6 +21,10 @@ type Nomes = { paises: Record<string, string>; aceitos: Record<string, string>; 
 const ARQUIVOS_NOMES = import.meta.glob<Nomes>('./nomes/*.json', { import: 'default' })
 const NOMES: Partial<Record<Idioma, Nomes>> = {}
 export const nomesDe = (idioma: Idioma = IDIOMA): Nomes | undefined => NOMES[idioma]
+// Notas dos territórios em disputa: "Em disputa." na primeira linha e depois "nome|nota", na ordem de disputas.json. Sem o arquivo, vale o inglês.
+const ARQUIVOS_DISPUTAS = import.meta.glob<string>('./disputas/*.txt', { query: '?raw', import: 'default' })
+const DISPUTAS: Partial<Record<Idioma, string[]>> = {}
+export const disputasDe = (): string[] | undefined => DISPUTAS[IDIOMA]
 type Montado = Partial<Pick<ReturnType<typeof montarTextos>, 'cores' | 'divisoes'>>
 const DICIONARIOS: Partial<Record<Idioma, Textos & Montado>> = { pt, en }
 // O que não é texto de tela: as cores do modo daltonismo e os nomes das divisões dos países.
@@ -30,8 +34,9 @@ export const extrasDe = (idioma: Idioma): Montado => DICIONARIOS[idioma] ?? {}
 export function carregarIdioma(idioma: Idioma): Promise<void> | undefined {
   if (DICIONARIOS[idioma]) return
   const emLinhas = EM_LINHAS[`./textos/${idioma}.txt`]
-  if (emLinhas) return Promise.all([emLinhas(), ARQUIVOS_NOMES[`./nomes/${idioma}.json`]()]).then(([t, n]) => {
+  if (emLinhas) return Promise.all([emLinhas(), ARQUIVOS_NOMES[`./nomes/${idioma}.json`](), ARQUIVOS_DISPUTAS[`./disputas/${idioma}.txt`]?.()]).then(([t, n, d]) => {
     NOMES[idioma] = n
+    DISPUTAS[idioma] = d?.trim().split(/\r?\n/)
     DICIONARIOS[idioma] = montarTextos(idioma, t)
   })
   return ARQUIVOS[`./${idioma}.ts`]().then((m) => { DICIONARIOS[idioma] = m[idioma] })

@@ -24,7 +24,7 @@ Fora por falta de letra no jogo: khmer, laosiano, armênio, georgiano e cingalê
 - [x] Textos, em grupos
 - [x] Escrita da direita para a esquerda (rodada 565)
 - [x] Varredura das telas com `textos.mjs` nos 60, em 320 px (360 no árabe e no urdu) (rodada 566)
-- [ ] Notas de disputa (29) nos 60: sem elas, aparece o inglês
+- [ ] Notas de disputa (29): prontas em ar, ca, da, ja, ko, ru, tr, uk, vi, zh (10 de 60). Um arquivo por idioma em `src/i18n/disputas/`, na ordem de `disputas.json`; sem ele, aparece o inglês. Traduzir sem mudar os fatos nem escolher lado
 - [x] Letra grande e `fontes.mjs` nos novos (rodada 567)
 - [ ] Versão única, APK, exe e publicação
 
