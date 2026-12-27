@@ -45,6 +45,12 @@ const NUMEROS_COMO: Partial<Record<string, string>> = {
   az: 'de', uz: 'cs', ha: 'en', yo: 'en', be: 'bg', sq: 'bg', bs: 'hr', eu: 'de', gl: 'de', is: 'de', jv: 'id', lb: 'de', mk: 'de', kk: 'ru', ky: 'ru', tk: 'ru',
   cy: 'en', ga: 'en', mt: 'en', mn: 'en', so: 'en', xh: 'en', zu: 'en', my: 'en', as: 'hi', ne: 'hi', or: 'hi', pa: 'hi', bn: 'bn-u-nu-latn', mr: 'mr-u-nu-latn', fa: 'fa-u-nu-latn', ar: 'ar-u-nu-latn', ur: 'ur-u-nu-latn',
 }
+// Entre os nomes de uma lista.
+export const virgula = () => (['ar', 'fa', 'ur'].includes(IDIOMA) ? '، ' : ['ja', 'zh'].includes(IDIOMA) ? '、' : ', ')
+
+// Escritos da direita para a esquerda.
+export const DA_DIREITA: string[] = ['ar', 'fa', 'he', 'ur']
+
 export let LOCALE_NUMEROS: string = 'pt'
 export let TEXTOS: Textos = pt
 

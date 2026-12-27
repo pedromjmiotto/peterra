@@ -5,7 +5,7 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
 import { buscar, type ResultadoBusca } from './buscar'
 import type { Dificuldade } from '../components/GeoMap'
-import { IDIOMA, TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS, virgula } from '../textos'
 
 export const MODOS = ['mapa', 'capital-pais', 'pais-capital', 'bandeira-pais', 'pais-bandeira', 'contorno'] as const
 export type ModoBusca = (typeof MODOS)[number]
@@ -74,7 +74,7 @@ export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificul
   const botoes = achados.map((r) => (
     <button key={r.id} type="button" onClick={r.abrir}>
       {r.nome}
-      {!!r.achou?.length && <small className="busca-achou">{r.achou.slice(0, 3).join(', ')}{r.achou.length > 3 && '…'}</small>}
+      {!!r.achou?.length && <small className="busca-achou">{r.achou.slice(0, 3).join(virgula())}{r.achou.length > 3 && '…'}</small>}
     </button>
   ))
   const lista = (

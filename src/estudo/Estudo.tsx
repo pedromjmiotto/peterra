@@ -40,7 +40,7 @@ import { aliasesSemTipo } from '../game/dominio'
 import { tocar } from '../game/som'
 import { CAMPO_DE_NOME, desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
-import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe } from '../textos'
+import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe, virgula } from '../textos'
 import { campoDisputa, NotasDisputa } from '../components/NotasDisputa'
 
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
@@ -179,7 +179,7 @@ function CartaoNomes({ pais }: { pais: Pais }) {
   const moeda = dado.moedas.flatMap((m) => {
     const nome = textoDe(NOMES_MOEDAS[m.codigo] ?? {})
     return nome ? `${nome} (${m.simbolo || m.codigo})` : []
-  }).join(', ')
+  }).join(virgula())
   return (
     <span className="estudo-cartao-nomes">
       {linhas.map((n) => <small key={n}>{n}</small>)}
@@ -219,10 +219,10 @@ function Numeros({ alpha2 }: { alpha2: string }) {
   const linhas: [string, string][] = [
     [TEXTOS.populacao, f.populacao?.toLocaleString(LOCALE_NUMEROS) ?? ''],
     [TEXTOS.area, f.area ? `${f.area.toLocaleString(LOCALE_NUMEROS)} km²` : ''],
-    [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => textoDe(NOMES_LINGUAS[codigo] ?? {}) || ingles).join(', ')],
-    [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(', ')],
+    [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => textoDe(NOMES_LINGUAS[codigo] ?? {}) || ingles).join(virgula())],
+    [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(virgula())],
     [TEXTOS.animalSimbolo, (SIMBOLOS[alpha2]?.animal ? nomeSimbolo(SIMBOLOS[alpha2].animal) : '')],
-    [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map(nomeSimbolo).join(', ') ?? ''],
+    [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map(nomeSimbolo).join(virgula()) ?? ''],
   ]
   return (
     <dl className="ficha-numeros">
@@ -253,7 +253,7 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
           <img className={ampliada ? 'ampliada' : ''} src={BANDEIRAS[pais.alpha2]} alt="" />
         </button>
         <h3>{nomeDoPais(pais.alpha2, pais.nome)}</h3>
-        <p>{nomesCapitais(pais).join(', ') || TEXTOS.semCapital}</p>
+        <p>{nomesCapitais(pais).join(virgula()) || TEXTOS.semCapital}</p>
         {DISPUTAS.filter((d) => d.paises.includes(pais.alpha2)).map((d) => (
           <p key={d.nome} className="ficha-disputa">
             <strong>{campoDisputa(d, 'nome')}.</strong> {campoDisputa(d, 'nota')}
@@ -301,7 +301,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
             <button type="button" className="estudo-cartao-pais" onClick={() => setFicha(p.alpha2)}>
               <img loading="lazy" src={BANDEIRAS[p.alpha2]} alt="" />
               <strong><NomeBotao nome={nomeDoPais(p.alpha2, p.nome)} /></strong>
-              <small>{nomesCapitais(p).join(', ') || TEXTOS.semCapital}</small>
+              <small>{nomesCapitais(p).join(virgula()) || TEXTOS.semCapital}</small>
               <CartaoNomes pais={p} />
             </button>
           </li>

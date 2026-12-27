@@ -15,7 +15,7 @@ button.lista-itens {
   font-size: var(--texto-s);
   font-weight: 400;
   line-height: 1.45;
-  text-align: left;
+  text-align: start;
 }
 .lista-itens span {
   min-width: 0;

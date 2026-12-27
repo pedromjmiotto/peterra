@@ -36,7 +36,7 @@
 }
 .perg-barra > .voltar-topo {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   margin: 0;
 }
 
@@ -47,13 +47,13 @@
   }
 
   html:is([data-texto='grande'], [data-fonte='dislexia']) .perg-barra:has(> .voltar-topo) {
-    padding-left: 52px;
+    padding-inline-start: 52px;
   }
 }
 
 @media (max-width: 340px) {
   .perg-barra:has(> .voltar-topo) {
-    padding-left: 52px;
+    padding-inline-start: 52px;
   }
 
   html[data-texto='grande'] .perg-barra {
@@ -193,7 +193,7 @@
   .perg-opcoes button:nth-child(-n + 9)::before {
     content: counter(opcao) / '';
     position: absolute;
-    left: 10px;
+    inset-inline-start: 10px;
     top: 50%;
     transform: translateY(-50%);
     font-size: var(--texto-s);
@@ -319,7 +319,7 @@ section:has(> .perg > .membros-mapa) {
   }
   .membros-mapa .geomap-zoom {
     top: calc(100% + 8px);
-    right: 0;
+    inset-inline-end: 0;
     bottom: auto;
     flex-direction: row;
   }

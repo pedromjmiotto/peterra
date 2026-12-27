@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IDIOMA, TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS, virgula } from '../textos'
 import './ListaItens.css'
 
 // O que cai no quiz: três nomes e reticências; ao tocar, a lista inteira.
@@ -9,13 +9,13 @@ export function ListaItens({ nomes }: { nomes: string[] }) {
   if (!aberta && nomes.length > 3)
     return (
       <button type="button" className="lista-itens" aria-expanded="false" aria-label={`${TEXTOS.verLista} (${nomes.length})`} onClick={() => setAberta(true)}>
-        <span>{emOrdem.slice(0, 3).join(', ')}</span>
+        <span>{emOrdem.slice(0, 3).join(virgula())}</span>
         <b aria-hidden="true">•••</b>
       </button>
     )
   return (
     <button type="button" className="lista-itens aberta" aria-expanded="true" onClick={() => setAberta(false)}>
-      {emOrdem.join(', ')}
+      {emOrdem.join(virgula())}
     </button>
   )
 }

@@ -14,7 +14,7 @@
 .jogo-voltar {
   position: absolute;
   top: max(10px, env(safe-area-inset-top));
-  left: 10px;
+  inset-inline-start: 10px;
   z-index: 5;
   width: 44px;
   min-width: 44px;
@@ -208,8 +208,8 @@
 
 /* País que chega ao canto da direita e deixa o da esquerda livre (Peru): quem decide é o MiniMapa. No fim do quiz, voltam para a direita. */
 .jogo-tela > .clicar:not(:has(.clicar-resumo)) .geomap-zoom.a-esquerda {
-  right: auto;
-  left: 8px;
+  inset-inline-end: auto;
+  inset-inline-start: 8px;
 }
 
 /* No celular, a barra quebra em duas linhas com letra larga ou em alguns idiomas (espanhol, francês). */
@@ -301,7 +301,7 @@
 .disputa-mapa {
   position: absolute;
   top: calc(var(--topo-mapa) + 34px);
-  left: 8px;
+  inset-inline-start: 8px;
   z-index: 3;
   box-sizing: border-box;
   max-width: min(420px, calc(100% - 72px));
@@ -322,7 +322,7 @@
   max-width: none;
   max-height: none;
   margin: 8px 0;
-  text-align: left;
+  text-align: start;
 }
 
 /* Celular em pé: botões de zoom deitados no alto, à esquerda do mini-mapa. Em coluna cobriam o leste do quiz (Hokkaido, no Japão). */
@@ -340,7 +340,7 @@
 @media (max-width: 600px) and (min-height: 521px) and (orientation: portrait) {
   .jogo-tela.ajustada > .digitar .geomap-zoom {
     top: var(--topo-mapa);
-    right: 108px;
+    inset-inline-end: 108px;
   }
 
   /* País alto (Chile, Nova Zelândia): o mapa começa abaixo dos botões e do mini-mapa, senão eles cobriam o norte. */
@@ -357,7 +357,7 @@
 
 .jogo-tela.ajustada > :has(.digitar-fim, .clicar-resumo) .geomap-zoom {
   top: var(--topo-mapa);
-  right: 8px;
+  inset-inline-end: 8px;
   flex-direction: column;
 }
 
@@ -383,7 +383,7 @@
   }
 
   .jogo-tela > .clicar:has(.clicar-resumo) .geomap-zoom {
-    right: calc(min(400px, 45%) + 24px);
+    inset-inline-end: calc(min(400px, 45%) + 24px);
   }
 }
 
@@ -415,7 +415,7 @@
 
   .jogo-tela.ajustada > .digitar .geomap-zoom {
     top: auto;
-    right: 8px;
+    inset-inline-end: 8px;
     bottom: 120px;
   }
 }

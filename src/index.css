@@ -307,7 +307,8 @@ button:hover {
   display: grid;
   place-items: center;
   flex: none;
-  margin: 0 0 0 auto;
+  margin-block: 0;
+  margin-inline: auto 0;
 }
 
 /* Lista de favoritos ainda sem nenhum quiz. */
@@ -384,11 +385,11 @@ button:hover {
   min-height: 72px;
   font-size: calc(18px * var(--escala-texto));
   justify-content: flex-start;
-  text-align: left;
+  text-align: start;
   font-weight: 700;
   padding: var(--espaco-3) var(--espaco-4);
   border-color: var(--cor-borda);
-  border-left: 5px solid var(--cor-acento);
+  border-inline-start: 5px solid var(--cor-acento);
 }
 
 .grade-opcoes {
@@ -435,7 +436,7 @@ button:hover {
   padding-block: 8px;
   align-items: center;
   gap: var(--espaco-3);
-  text-align: left;
+  text-align: start;
 }
 
 .cabecalho-jogo {
@@ -468,7 +469,7 @@ button:hover {
 /* Sinal de certo/errado: ícone além da cor. */
 .sinal {
   font-weight: 700;
-  margin-right: var(--espaco-1);
+  margin-inline-end: var(--espaco-1);
 }
 
 .certo {
@@ -565,7 +566,8 @@ button:active:not(:disabled) {
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-2);
-  padding: var(--espaco-4) 12px var(--espaco-4) 20px;
+  padding-block: var(--espaco-4);
+  padding-inline: 20px 12px;
 }
 
 .menu-topo {
@@ -638,7 +640,7 @@ button:active:not(:disabled) {
 .barra-desbloqueio::after {
   content: "";
   position: absolute;
-  left: 80%;
+  inset-inline-start: 80%;
   top: -3px;
   bottom: -3px;
   width: 2px;
@@ -734,11 +736,13 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 }
 
 .seletor-modo button:first-child {
-  border-radius: var(--raio) 0 0 var(--raio);
+  border-start-start-radius: var(--raio);
+  border-end-start-radius: var(--raio);
 }
 
 .seletor-modo button:last-child {
-  border-radius: 0 var(--raio) var(--raio) 0;
+  border-start-end-radius: var(--raio);
+  border-end-end-radius: var(--raio);
 }
 
 .seletor-modo button.ativo {
@@ -751,7 +755,7 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 .icone-bandeira {
   height: 0.9em;
   vertical-align: -0.1em;
-  margin-right: 0.25em;
+  margin-inline-end: 0.25em;
 }
 
 /* Título longo ("Domínio Oceania") cabe numa linha no celular. */
@@ -941,7 +945,7 @@ input.chave:checked {
   padding: 6px var(--espaco-4);
   font: inherit;
   font-size: calc(16px * var(--escala-texto));
-  text-align: left;
+  text-align: start;
   color: var(--cor-texto);
   background: var(--cor-botao);
   border: 1px solid var(--cor-borda);
@@ -960,7 +964,7 @@ input.chave:checked {
   align-items: center;
   gap: var(--espaco-1);
   color: var(--cor-texto-suave);
-  text-align: right;
+  text-align: end;
 }
 
 /* Idioma: o seletor do navegador vinha numa caixa cinza de letra miúda; aqui é um valor igual aos outros. */
@@ -1064,7 +1068,7 @@ button {
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  text-align: left;
+  text-align: start;
   /* O texto não encosta na borda; "Tagesherausforderung" em letra grande quebra em vez de sair do botão. */
   min-width: 0;
   max-width: 100%;
@@ -1081,7 +1085,7 @@ button {
 .grupo-titulo {
   margin: 1rem 0 0.35rem;
   font-size: calc(1rem * var(--escala-texto));
-  text-align: left;
+  text-align: start;
 }
 
 /* Fronteiras dos mapas de pergunta: a mesma grossura dos mapas grandes, em qualquer tamanho de tela. */
@@ -1150,7 +1154,7 @@ button {
   display: flex;
   align-items: center;
   gap: var(--espaco-2);
-  text-align: left;
+  text-align: start;
 }
 
 .bandeirinha {
@@ -1250,4 +1254,24 @@ summary > .icone-inicio {
   width: 100%;
   max-width: 420px;
   margin: var(--espaco-3) auto 0;
+}
+
+/* Os mesmos ideogramas têm desenho japonês e chinês. */
+html:lang(ja) {
+  --fonte-escritas: 'Noto Sans', 'Noto Sans JP', 'Noto Sans SC';
+}
+
+/* Árabe, persa, hebraico e urdu. No quiz de mapa a posição das coisas não vira: as folgas do mapa são contadas a partir dela; só o texto corre ao contrário. */
+[dir='rtl'] :is(.botao-voltar, .voltar-topo) {
+  scale: -1 1;
+}
+
+[dir='rtl'] .jogo-tela,
+.escala-mapa,
+.geomap-svg {
+  direction: ltr;
+}
+
+[dir='rtl'] .jogo-tela * {
+  unicode-bidi: plaintext;
 }

@@ -4,13 +4,13 @@
 .app:has(.hero):has(> .painel-lado):not(:has(.geomap, .perg-barra, .placar-final, .estudo-etapas)) {
   position: relative;
   max-width: 1320px;
-  padding-right: 396px;
+  padding-inline-end: 396px;
 }
 
 .app:has(.hero):not(:has(.geomap, .perg-barra, .placar-final, .estudo-etapas)) > .painel-lado {
   position: absolute;
   top: 20px;
-  right: var(--espaco-3);
+  inset-inline-end: var(--espaco-3);
   display: flex;
   flex-direction: column;
   gap: var(--espaco-3);
@@ -29,7 +29,7 @@
   border: 1px solid var(--cor-borda);
   border-radius: 16px;
   background: var(--cor-botao);
-  text-align: left;
+  text-align: start;
 }
 .painel-cartao h2 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; font-size: var(--texto-p); }
 .painel-cartao small { color: var(--cor-texto-suave); }
@@ -44,7 +44,7 @@
 .painel-semana > span { display: flex; flex-direction: column; padding: 4px 0; border: 2px solid transparent; border-radius: 10px; }
 .painel-semana .hoje { border-color: var(--cor-destaque); }
 .painel-semana .feito, .painel-semana .feito small { background: var(--cor-sucesso); color: var(--cor-sobre-sucesso); }
-.painel-quiz { display: flex; align-items: center; gap: var(--espaco-3); width: 100%; text-align: left; }
+.painel-quiz { display: flex; align-items: center; gap: var(--espaco-3); width: 100%; text-align: start; }
 
 /* Menus ao lado do painel: listas em duas colunas de cartões altos. */
 .app:has(> .painel-lado) .grade-inicio,
@@ -68,7 +68,7 @@
 .app:has(> .painel-lado) .globo-fundo ~ .lista-botoes > button { min-height: 104px; }
 .app:has(> .painel-lado) > .globo-fundo {
   position: absolute;
-  right: 396px;
+  inset-inline-end: 396px;
   width: calc((100% - 408px) / 2 - 24px);
 }
 /* Modo treino: só quatro cartões, então ocupam mais altura. */

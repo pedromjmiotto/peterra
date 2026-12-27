@@ -28,8 +28,8 @@
   .globo-fundo {
     top: 148px;
     bottom: auto;
-    left: auto;
-    right: max(12px, 50% - 488px);
+    inset-inline-start: auto;
+    inset-inline-end: max(12px, 50% - 488px);
     width: min(516px, 100vw - 490px, 100vh - 172px);
     transform: none;
   }

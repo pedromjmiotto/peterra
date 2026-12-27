@@ -88,7 +88,7 @@
 
 .coordenadas {
   position: absolute;
-  left: 8px;
+  inset-inline-start: 8px;
   padding: 2px 6px;
   font-size: 11px;
   line-height: 12px;
@@ -238,7 +238,7 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
 
 .geomap-zoom {
   position: absolute;
-  right: 8px;
+  inset-inline-end: 8px;
   bottom: 8px;
   display: flex;
   flex-direction: column;
@@ -501,7 +501,7 @@ html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .reali
 /* Escala de distância no canto: a largura da barra é a distância escrita. */
 .escala-mapa {
   position: absolute;
-  left: 8px;
+  inset-inline-start: 8px;
   bottom: 8px;
   border: 2px solid var(--cor-texto);
   border-top: 0;

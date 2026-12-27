@@ -52,7 +52,7 @@
 .historico ol {
   /* Número dentro da linha: fora dela, o "10." saía da tela com letra grande. */
   list-style-position: inside;
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 .historico li {

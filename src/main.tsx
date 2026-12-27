@@ -12,6 +12,7 @@ import { carregarIdioma } from './i18n/idiomas'
 import App from './App.tsx'
 import { Protecao } from './components/Protecao'
 import { TEXTOS } from './textos'
+import { carregarEscritas, escritaDoIdioma } from './fontes/escritas'
 
 const abrir = () => {
   // Aplica o tema antes da primeira pintura, para não piscar.
@@ -71,7 +72,8 @@ document.addEventListener('visibilitychange', () => {
 })
 
 // Outras escritas (nome local dos países): 337 KB de tabelas que atrasavam a primeira imagem. Entram uma por vez, com o app já aberto.
-setTimeout(() => void import('./fontes/escritas').then((m) => m.carregarEscritas()), 1500)
+void escritaDoIdioma(lerConfig().idioma)
+setTimeout(() => void carregarEscritas(), 1500)
 
 // Pronto para usar: some a tela de carregamento.
 requestAnimationFrame(() => {

@@ -1,7 +1,7 @@
 import { salvar } from './game/salvar'
 // Preferências visuais e de idioma. Ficam no localStorage; o tema e o daltonismo viram atributos no <html>, lidos pelo CSS.
 import type { Dificuldade } from './components/GeoMap'
-import { definirIdioma, IDIOMAS, type Idioma } from './i18n/idiomas'
+import { DA_DIREITA, definirIdioma, IDIOMAS, type Idioma } from './i18n/idiomas'
 
 export type Tema = 'automatico' | 'claro' | 'escuro'
 export interface Config {
@@ -64,6 +64,7 @@ export function aplicarConfig(c: Config): void {
   const el = document.documentElement
   definirIdioma(c.idioma)
   el.lang = c.idioma
+  el.dir = DA_DIREITA.includes(c.idioma) ? 'rtl' : 'ltr'
   if (c.tema === 'automatico') delete el.dataset.tema
   else el.dataset.tema = c.tema
   // Barra do topo do celular com a cor do fundo; no automático, cada meta vale no seu tema do aparelho.

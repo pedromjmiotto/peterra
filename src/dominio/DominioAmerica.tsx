@@ -36,7 +36,7 @@ import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
 import { progressoTexto } from './progressoTexto'
 import { TypeGame } from '../game/TypeGame'
-import { IDIOMA, TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS, virgula } from '../textos'
 import { nomesDe, porIdioma, proprio, type Idioma } from '../i18n/idiomas'
 import { AvisoBloqueio, useBloqueio, type Acao } from '../components/Bloqueado'
 
@@ -376,7 +376,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
                 <button key={i} type="button" onClick={() => setTela({ t: 'pais', pais, grupo: i })}>
                   {TEXTOS.grupo(i + 1)} {!soCapitais && <small>—&nbsp;{porcento(fracaoGrupo(pais, i))}</small>}
                   <br />
-                  <small>{(soCapitais ? comCapitais.filter((c) => ids.includes(c.id)).map((c) => c.properties.name) : ids.map((i) => nomeDe(i))).join(', ')}</small>
+                  <small>{(soCapitais ? comCapitais.filter((c) => ids.includes(c.id)).map((c) => c.properties.name) : ids.map((i) => nomeDe(i))).join(virgula())}</small>
                 </button>
               ))}
             </div>
@@ -445,7 +445,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             {TEXTOS.desbloqueioCidades(termo)} {TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}
           </p>
         )}
-        {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(', ')}</p>}
+        {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(virgula())}</p>}
         {filtro}
         <div className="grade-opcoes grade-paises">
           <AosPoucos>
@@ -481,7 +481,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return (
       <section className="dominio">
         <CabecalhoTela favorito={`dom:${eua ? 'eua' : 'am'}:${id}`} titulo={unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`} icone={<IconeContinente nome={regiao} />} onVoltar={() => (abriuAqui || unica ? onVoltar() : setTela({ t: 'cidades', pais }))} />
-        {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(', ')}</p>}
+        {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(virgula())}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>

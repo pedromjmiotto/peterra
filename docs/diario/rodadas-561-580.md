@@ -36,3 +36,15 @@
 - **Arquivos:** `scripts/dados/{baixar-nomes-novos,build-nomes-novos}.mjs`, `data/fontes/wikidata-nomes-novos.json`, `src/i18n/`, `src/data/{geo,nomesEstadosAmerica}.ts`, `src/dominio/DominioAmerica.tsx`, `ferramentas/testar-idiomas.sh`, testes, docs.
 - **Verificação:** com os 60 ligados só para testar, 888 de 889 testes. Desligados, todas as etapas do `npm run check`. Telas não vistas.
 - **Commit:** "Capitais, estados e lugares nos 60 idiomas".
+
+### Rodada 565 — Árabe, persa, hebraico e urdu da direita para a esquerda
+
+- **Menus, estudo, perguntas e painel do computador:** viram por inteiro nesses quatro idiomas (`dir` na página e medidas de começo e fim no lugar de esquerda e direita).
+- **Quiz de mapa:** os botões ficam onde estavam, porque as folgas do mapa são contadas a partir deles; só o texto corre ao contrário.
+- **Letra certa desde a abertura:** a escrita do idioma escolhido vem logo, e não depois de 1,5 s; antes a tela inicial abria com outra letra. Japonês usa o desenho japonês dos ideogramas.
+- **Dias da semana no painel do computador:** em suaíli apareciam cinco "Jum" (defeito antigo, no site também); agora vale a inicial. Hebraico e vietnamita repetiam a palavra "dia".
+- **Listas e datas:** vírgula própria em ar, fa, ur, ja e zh; ano primeiro em ja, ko e zh.
+- **Moedas em maltês:** sempre 4 opções.
+- **Arquivos:** CSS de `src/`, `src/config.ts`, `src/main.tsx`, `src/fontes/escritas.ts`, `src/i18n/idiomas.ts`, `src/diario/`, `src/components/{Nivel,PainelLado}.tsx`, `src/extras/Extras.tsx`, telas com listas, docs.
+- **Verificação:** com os idiomas ligados só para testar, fotos em ar, ur e ja (360 px) e he (1280 px); `textos.mjs` nos quatro da direita para a esquerda, 28 telas cada, sem texto cortado (feita antes dos últimos ajustes). Teste novo dos dias da semana em todo idioma. Todas as etapas do `npm run check`. Não testado num celular de verdade nem revisto por quem fala os idiomas.
+- **Commit:** "Árabe, persa, hebraico e urdu da direita para a esquerda".

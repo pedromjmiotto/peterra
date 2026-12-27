@@ -8,7 +8,7 @@ import { useVoltaNivel } from '../components/voltaAndroid'
 import { Reacao } from '../components/Reacao'
 import { Erros } from '../perguntas/Erros'
 import { erroDe, Perguntas } from '../perguntas/Perguntas'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
 import './Diario.css'
@@ -77,9 +77,11 @@ function DesafioDoDia({ dia, onVoltar, conferirDia }: { dia: string; onVoltar: (
   const nomes = nomesDeData()
   const semana = diasDaSemana()
   const nomeMes = nomes?.meses[mes.getMonth()] ?? mes.toLocaleDateString(LOCALE, { month: 'long' })
-  const tituloMes = `${nomeMes.charAt(0).toUpperCase()}${nomeMes.slice(1)} ${mes.getFullYear()}`
+  // Em japonês, chinês e coreano o ano vem primeiro.
+  const anoAntes = ['ja', 'ko', 'zh'].includes(IDIOMA)
+  const tituloMes = anoAntes ? mes.toLocaleDateString(LOCALE, { year: 'numeric', month: 'long' }) : `${nomeMes.charAt(0).toUpperCase()}${nomeMes.slice(1)} ${mes.getFullYear()}`
   // Data no formato dia/mês/ano (AAAA-MM-DD vira DD/MM/AAAA).
-  const diaBr = `${dia.slice(8, 10)}/${dia.slice(5, 7)}/${dia.slice(0, 4)}`
+  const diaBr = anoAntes ? dia.replaceAll('-', '/') : `${dia.slice(8, 10)}/${dia.slice(5, 7)}/${dia.slice(0, 4)}`
 
   return (
     <>

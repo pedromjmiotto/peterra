@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { GeoMap, type Dificuldade, type Enquadramento, type EstadoRegiao, type Ponto } from '../components/GeoMap'
 import { DisputaNoMapa } from '../components/NotasDisputa'
 import type { Item } from '../data/geo'
-import { IDIOMA, TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS, virgula } from '../textos'
 import { CAMPO_DE_NOME, desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
 import { porcento } from './dominio'
 import { formatarTempo } from './tempo'
@@ -207,7 +207,7 @@ export function TypeGame(props: TypeGameProps) {
         {estado.desistiu && (
           <>
             <h3>{TEXTOS.faltantes}</h3>
-            <p className="digitar-faltantes">{faltando.map((id) => nomes.get(id)!).sort((x, y) => x.localeCompare(y, IDIOMA)).join(', ')}</p>
+            <p className="digitar-faltantes">{faltando.map((id) => nomes.get(id)!).sort((x, y) => x.localeCompare(y, IDIOMA)).join(virgula())}</p>
           </>
         )}
 
@@ -215,7 +215,7 @@ export function TypeGame(props: TypeGameProps) {
         {(!acabou || estado.encontrados.length > 0) && (
           <details className={estado.encontrados.length ? undefined : 'vazio'}>
             <summary>{TEXTOS.citados}</summary>
-            <p>{estado.encontrados.map((id) => nomes.get(id)).join(', ')}</p>
+            <p>{estado.encontrados.map((id) => nomes.get(id)).join(virgula())}</p>
           </details>
         )}
       </div>

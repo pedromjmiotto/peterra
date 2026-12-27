@@ -1,6 +1,6 @@
 import { IconeInicio } from './IconesInicio'
 import DISPUTAS from '../data/disputas.json'
-import { IDIOMA } from '../textos'
+import { IDIOMA, virgula } from '../textos'
 
 // Campo da disputa no idioma atual (ex.: nomeFr, notaDe); sem ele, cai no inglês e no português.
 export function campoDisputa(d: object, campo: 'nome' | 'nota'): string {
@@ -28,7 +28,7 @@ export function DisputaNoMapa({ alpha2, nome }: { alpha2: string; nome: string }
   if (disputas.length === 0) return null
   return (
     <details className="disputa-mapa">
-      <summary><IconeInicio nome="aviso" /> {nome}: {disputas.map((d) => campoDisputa(d, 'nome')).join(', ')}</summary>
+      <summary><IconeInicio nome="aviso" /> {nome}: {disputas.map((d) => campoDisputa(d, 'nome')).join(virgula())}</summary>
       <NotasDisputa paises={[alpha2]} />
     </details>
   )

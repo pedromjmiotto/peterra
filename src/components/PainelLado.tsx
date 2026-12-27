@@ -3,7 +3,7 @@ import FICHAS from '../data/fichasPaises.json'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { nomeRegiao } from '../data/nomesRegioes'
 import { BANDEIRAS, PAISES } from '../data/paises'
-import { diasDaSemana } from '../diario/semana'
+import { diasCurtos } from '../diario/semana'
 import { chaveDia, completoNoDia, lerDiario } from '../game/diario'
 import { lerEstatisticas } from '../game/estatisticas'
 import { lerFavoritos } from '../game/favoritos'
@@ -11,7 +11,7 @@ import { DEGRAUS, degrauDe, pontosDeNivel } from '../game/nivel'
 import { indiceDoDia } from '../game/paisDoDia'
 import { lerRecentes } from '../game/recentes'
 import { SALVOU } from '../game/salvar'
-import { LOCALE_NUMEROS, TEXTOS } from '../textos'
+import { LOCALE_NUMEROS, TEXTOS, virgula } from '../textos'
 import { IconeInicio } from './IconesInicio'
 import { Medalha, nomeDoNivel } from './Nivel'
 import './PainelLado.css'
@@ -45,7 +45,7 @@ export function PainelLado({ existe, semFavoritos, titulo, icone, onQuiz, onNive
   const diario = lerDiario()
   const feito = (d: Date) => !!diario[chaveDia(d)] && completoNoDia(diario[chaveDia(d)])
   const deHoje = diario[chaveDia(hoje)]
-  const semana = diasDaSemana().map((nome, i) => ({ nome, data: new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - hoje.getDay() + i) }))
+  const semana = diasCurtos().map((nome, i) => ({ nome, data: new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - hoje.getDay() + i) }))
 
   const pais = PAISES[indiceDoDia(hoje, PAISES.length)]
   const populacao = (FICHAS as unknown as Record<string, { populacao: number | null }>)[pais.alpha2]?.populacao
@@ -85,7 +85,7 @@ export function PainelLado({ existe, semFavoritos, titulo, icone, onQuiz, onNive
         <span className="painel-semana">
           {semana.map(({ nome, data }) => (
             <span key={nome} className={`${feito(data) ? 'feito' : ''}${chaveDia(data) === chaveDia(hoje) ? ' hoje' : ''}`}>
-              <small>{nome.slice(0, 3)}</small>
+              <small>{nome}</small>
               <b>{data.getDate()}</b>
             </span>
           ))}
@@ -99,7 +99,7 @@ export function PainelLado({ existe, semFavoritos, titulo, icone, onQuiz, onNive
           <img src={BANDEIRAS[pais.alpha2]} alt="" width="96" height="72" />
           <span>
             <b>{nomeDoPais(pais.alpha2, pais.nome)}</b>
-            <small>{nomesCapitais(pais).join(', ')}</small>
+            <small>{nomesCapitais(pais).join(virgula())}</small>
             <small>{nomeRegiao(pais.subregiao)}</small>
             {populacao && <small>{TEXTOS.populacao}: {populacao.toLocaleString(LOCALE_NUMEROS)}</small>}
           </span>

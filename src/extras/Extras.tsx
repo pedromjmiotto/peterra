@@ -54,7 +54,7 @@ import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { PAISES, type Pais } from '../data/paises'
 import { embaralhar, repetir } from '../game/perguntas'
 import { tocar } from '../game/som'
-import { IDIOMA, LOCALE_NUMEROS, proprio, TEXTOS, textoDe, textoDeItem } from '../textos'
+import { IDIOMA, LOCALE_NUMEROS, proprio, TEXTOS, textoDe, textoDeItem, virgula } from '../textos'
 import { Erros } from '../perguntas/Erros'
 import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
@@ -345,7 +345,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       .slice(0, RODADA)
       .map(([a, certas]) => {
         const certa = embaralhar(semDica(a, certas))[0]
-        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, todas.filter((o) => (tipo === 'moedas' ? curtas[o.id]?.tipo !== curtas[certa.id]?.tipo : !duvida.get(a)!.includes(o.id))), certas), certo: certa.id }
+        const serve = (o: Opcao) => (tipo === 'moedas' ? curtas[o.id]?.tipo !== curtas[certa.id]?.tipo : !duvida.get(a)!.includes(o.id))
+        const erradas = todas.filter(serve)
+        // Em maltês quase toda moeda traz o gentílico e sobravam duas erradas: aí entram também as que trazem o de outro país.
+        if (new Set(erradas.map((o) => o.rotulo)).size < 4) erradas.push(...[...porPais.values()].flat().filter((o) => serve(o) && !entregaPais(o.rotulo, a)))
+        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, erradas, certas), certo: certa.id }
       })
   }
   // Dados de quizPaises.json (Wikidata CC0 e countries.json). Forma de governo, ano de criação, organizações e sem saída para o mar.
@@ -533,7 +537,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       const quantas = (x: string) => pistas.filter((v) => VIZINHOS[v].includes(x)).length
       if (PAISES.filter((p) => quantas(p.alpha2) === 3).length !== 1) return null
       const erradas = embaralhar(PAISES.filter((p) => p.alpha2 !== a && !pistas.includes(p.alpha2) && (quantas(p.alpha2) > 0 || p.continente === continente))).sort((x, y) => quantas(y.alpha2) - quantas(x.alpha2)).slice(0, 5)
-      return { texto: Q.porVizinhos(pistas.map(nome).join(', ')), sobre: [a, ...pistas], opcoes: quatro(pais(a), erradas.map((p) => pais(p.alpha2))), certo: a }
+      return { texto: Q.porVizinhos(pistas.map(nome).join(virgula())), sobre: [a, ...pistas], opcoes: quatro(pais(a), erradas.map((p) => pais(p.alpha2))), certo: a }
     })
   }
   if (tipo === 'naoVizinho') {
@@ -1106,7 +1110,7 @@ function Rota() {
     <section className="perg">
       <h2 ref={caminho.length ? undefined : focar} tabIndex={-1}>{TEXTOS.extras.va(nome(rota.origem), nome(rota.destino))}</h2>
       <p>{TEXTOS.extras.minimo(rota.minimo)}</p>
-      <p key={caminho.length} ref={caminho.length ? focar : undefined} tabIndex={-1}>{[rota.origem, ...caminho].map(nome).join(' → ')}</p>
+      <p key={caminho.length} ref={caminho.length ? focar : undefined} tabIndex={-1}>{[rota.origem, ...caminho].map(nome).join(document.documentElement.dir === 'rtl' ? ' ← ' : ' → ')}</p>
       {chegou ? (
         <>
           <p className="perg-msg certo">{TEXTOS.extras.chegou(caminho.length)}</p>

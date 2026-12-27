@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react'
 import { divisaoDe, medalhaDe, SUBIU } from '../game/nivel'
-import { TEXTOS } from '../textos'
+import { DA_DIREITA } from '../i18n/idiomas'
+import { IDIOMA, TEXTOS } from '../textos'
 import './Nivel.css'
 
-export const nomeDoNivel = (degrau: number) => `${TEXTOS.niveis[medalhaDe(degrau)]} ${divisaoDe(degrau)}`
+// Isolado (\u2068…\u2069): em árabe e hebraico, o número que vem depois do "III" trocava de lugar com ele.
+export const nomeDoNivel = (degrau: number) => {
+  const nome = `${TEXTOS.niveis[medalhaDe(degrau)]} ${divisaoDe(degrau)}`
+  return DA_DIREITA.includes(IDIOMA) ? `\u2068${nome}\u2069` : nome
+}
 
 // Medalha com o globo do jogo; as bolinhas embaixo são a divisão (uma: III; três: I).
 export function Medalha({ degrau }: { degrau: number }) {

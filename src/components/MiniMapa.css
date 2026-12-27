@@ -1,7 +1,7 @@
 .mini-mapa {
   position: fixed;
   top: calc(var(--topo-mapa, 58px) - 2px + env(safe-area-inset-top, 0px));
-  right: 8px;
+  inset-inline-end: 8px;
   z-index: 4;
   width: 88px;
   background: var(--mar);
@@ -13,15 +13,15 @@
 /* Acima da pergunta, à esquerda: os botões de zoom ficam à direita. */
 .mini-mapa.embaixo {
   top: auto;
-  right: auto;
+  inset-inline-end: auto;
   bottom: calc(92px + env(safe-area-inset-bottom, 0px));
-  left: 8px;
+  inset-inline-start: 8px;
 }
 
 .mini-mapa.a-esquerda {
   top: calc(var(--topo-mapa, 58px) + 26px + env(safe-area-inset-top, 0px));
-  right: auto;
-  left: 8px;
+  inset-inline-end: auto;
+  inset-inline-start: 8px;
 }
 
 .mini-terra {

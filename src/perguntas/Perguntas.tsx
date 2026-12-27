@@ -14,7 +14,7 @@ import type { Item } from '../data/geo'
 import { Contorno } from './Contorno'
 import { registrarResposta } from '../game/leitner'
 import { CAMPO_DE_NOME, desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
-import { TEXTOS, IDIOMA } from '../textos'
+import { TEXTOS, IDIOMA, virgula } from '../textos'
 import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { aliasesDe } from '../data/aliases'
 import { tocar } from '../game/som'
@@ -47,7 +47,7 @@ function enunciado(p: Pergunta): string {
 const errosDe = (f: { erros: Pergunta[]; rodada: Pergunta[]; acertos: number }) => (f.erros.length === f.rodada.length - f.acertos ? f.erros.map(erroDe) : [])
 export const erroDe = (p: Pergunta): Erro => ({
   pergunta: enunciado(p),
-  resposta: p.tipo === 'pais-bandeira' ? '' : p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo),
+  resposta: p.tipo === 'pais-bandeira' ? '' : p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(virgula()) : nomeP(p.alvo),
   imagem: p.tipo.includes('bandeira') ? BANDEIRAS[p.alvo.alpha2] : undefined,
 })
 
@@ -75,14 +75,14 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
               {p.tipo === 'pais-bandeira' && <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={respondeu ? '' : TEXTOS.bandeiraDe} />}
               {classe === 'certa' ? '✓ ' : classe === 'errada' ? '× ' : ''}
               {/* Depois da resposta, cada bandeira ganha o nome: quem errou vê de quem era a que escolheu. */}
-              {p.tipo === 'pais-bandeira' ? respondeu && nomeP(o) : p.tipo === 'pais-capital' ? nomesCapitais(o).join(', ') : nomeP(o)}
+              {p.tipo === 'pais-bandeira' ? respondeu && nomeP(o) : p.tipo === 'pais-capital' ? nomesCapitais(o).join(virgula()) : nomeP(o)}
             </button>
           )
         })}
       </div>
       {respondeu && (
         <>
-          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `× ${TEXTOS.errado} ${p.tipo === 'pais-bandeira' ? '' : TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
+          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `× ${TEXTOS.errado} ${p.tipo === 'pais-bandeira' ? '' : TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(virgula()) : nomeP(p.alvo))}`}</p>
           <button ref={focar} type="button" className="botao-principal proxima" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
@@ -117,7 +117,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
   }
 
   const pergunta = enunciado(p)
-  const resposta = p.tipo !== 'pais-capital' ? [nomeP(alvo), bandeira?.igual].filter(Boolean).join(' · ') : nomesCapitais(alvo).join(', ')
+  const resposta = p.tipo !== 'pais-capital' ? [nomeP(alvo), bandeira?.igual].filter(Boolean).join(' · ') : nomesCapitais(alvo).join(virgula())
 
   return (
     <div className="perg">
