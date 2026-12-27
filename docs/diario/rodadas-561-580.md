@@ -125,3 +125,10 @@
 - **Arquivos:** `src/i18n/disputas/`, docs.
 - **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados em quatro deles. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas.
 - **Commit:** "Notas de disputa em 50 dos 60 idiomas".
+
+### Rodada 576 — Notas de disputa em mais cinco idiomas (55 de 60)
+
+- **Notas:** assamês, irlandês, malaiala, maltês e somali. Faltam 5 idiomas.
+- **Arquivos:** `src/i18n/disputas/`, docs.
+- **Verificação:** teste das 29 linhas e dos anos; nomes de países comparados com os do jogo e acertados em quatro deles. Todas as etapas do `npm run check`. Não vistas na tela nem revistas por quem fala os idiomas; assamês e somali são os textos mais fracos.
+- **Commit:** "Notas de disputa em 55 dos 60 idiomas".
