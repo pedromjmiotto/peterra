@@ -140,3 +140,10 @@ it('Tunísia, Costa Rica, Peru, Serra Leoa e Guiné: um quiz cada, e a Ilha do C
   for (const [pais, quantas] of [['TN', 5], ['CR', 8], ['PE', 5], ['SL', 8], ['GN', 6]] as const) expect(de(pais).partes.map((p) => p.length), pais).toEqual([quantas])
   expect(de('CR').ilhas.map((x) => (JSON.parse(x) as [string])[0])).toContain('Isla del Coco')
 })
+
+it('mapa em que as ilhas abriam como pontinhos abre mais perto', () => {
+  const de = (pais: string) => Object.entries(ARQUIVOS).find(([f]) => f.endsWith(`${pais}.json`))![1] as { quadros?: Record<string, unknown>; gigantes?: Record<string, number[]> }
+  expect(de('MG').gigantes?.[0]).toHaveLength(1)
+  for (const [pais, parte] of [['AU', 2], ['AU', 7], ['AU', 12], ['CN', 7], ['RU', 26], ['US', 17]] as const) expect(de(pais).quadros?.[parte - 1], `${pais} ${parte}`).toBeTruthy()
+  expect(de('MV').quadros).toBeUndefined()
+})

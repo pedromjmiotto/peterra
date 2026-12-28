@@ -56,3 +56,14 @@
 - **Quizzes medidos (processador 4 vezes mais lento, mapa andando):** Costa Rica e Peru com 0 quadros perdidos; Serra Leoa com 1, de 58 ms, na primeira medida e 0 na segunda. Tunísia e Guiné não foram medidas.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos dos cinco mapas em 390 px, com todas as ilhas à vista. Nomes não revisados por falantes. Não testado num celular de verdade.
 - **Commit:** "Ilhas do mundo: Tunísia, Costa Rica, Peru, Serra Leoa e Guiné".
+
+### Rodada 627 — Sete mapas de ilhas abrem mais perto
+
+- **O que mudou:** sete quizzes de ilhas abriam tão longe que as ilhas pareciam pontinhos. Agora abrem de 2,6 a 19 vezes mais perto, com as ilhas distantes em quadros: Madagascar (abre no norte, onde estão 12 das 15), Austrália Meridional, Queensland (parte 2), Austrália Ocidental (parte 3), Guangdong na China, Krasnoiarsk na Rússia (parte 8) e Alasca (parte 17). As listas de ilhas não mudaram.
+- **Como:** `scripts/dados/ilhas-quadros.mjs` tenta grupos menores quando os quadros não cabem, e a ilha gigante sai do enquadramento com ganho de 2,5 vezes se as outras forem pontinhos.
+- **Tentado e desfeito:** Maldivas e Golfo Pérsico, onde os quadros confundiam ou encolhiam as ilhas.
+- **Continuam pequenas:** Quebec (parte 1), Curilas (parte 1 da Rússia), Maldivas e Nayarit com Colima, no México: as ilhas ficam espalhadas demais, e os quadros não cabem.
+- **Robô novo:** `ferramentas/ilhas-tapadas.mjs` abre a parte 1 de cada lugar e procura ilha atrás de botão ou fora da tela. Até aqui, só uma de Guadalupe com 44% atrás dos botões de zoom, e as duas gigantes de propósito (Cuba e Haiti). A varredura cobriu a Argentina até a França; falta da Grécia em diante.
+- **Medido (processador 4 vezes mais lento, mapa andando):** Madagascar e Queensland parte 2 com 0 quadros perdidos.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos dos sete mapas em 390 x 800. Não testado num celular de verdade.
+- **Commit:** "Sete mapas de ilhas abrem mais perto".

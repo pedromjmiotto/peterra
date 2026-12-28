@@ -19,7 +19,7 @@ const MENOR_ESCALA = 0.3
 const costas = mundo.filter(({ c }) => Math.max((c[2] - c[0]) * Math.cos((c[1] * Math.PI) / 180), c[3] - c[1]) * GRAU > 300)
 const costasDe = ({ c }, cos) => { const [fx, fy] = [80 / GRAU / cos, 80 / GRAU]; return costas.filter((t) => t.c[0] < c[2] + fx && t.c[2] > c[0] - fx && t.c[1] < c[3] + fy && t.c[3] > c[1] - fy && t.p[0].some(([x, y]) => x > c[0] - fx && x < c[2] + fx && y > c[1] - fy && y < c[3] + fy)) }
 
-function separar(ilhas) {
+function separar(ilhas, fator = 1) {
   const tudo = unir(ilhas.map((x) => x.c))
   const cos = Math.cos(((tudo[1] + tudo[3]) / 2) * (Math.PI / 180))
   const total = longe(tudo, cos)
@@ -34,7 +34,8 @@ function separar(ilhas) {
   // Com metade das ilhas abaixo de 5 pixels não dá para jogar: aí vale separar até na mesma costa (Coreia do Norte).
   const miudas = km[km.length >> 1] / total < 5
   // E a distância que separa acompanha o tamanho do mapa: num arquipélago de 300 km, 60 já é longe.
-  const junto = miudas ? Math.min(LONGE_KM, total * 520 * 0.15) : LONGE_KM
+  if (!miudas && fator < 1) return
+  const junto = miudas ? Math.min(LONGE_KM, total * 520 * 0.15) * fator : LONGE_KM
   let grupos = []
   for (const x of ilhas) { const perto = grupos.filter((g) => entre([x], g) < junto || (!miudas && g.some((y) => costa.get(y).some((t) => costa.get(x).includes(t))))); grupos = [...grupos.filter((g) => !perto.includes(g)), [x, ...perto.flat()]] }
   const candidatas = []
@@ -119,8 +120,21 @@ function gigantesDe(ilhas) {
     if (resto.length < 3) return
     const v = unir(resto.map((x) => x.c))
     const aVista = ({ c }) => (Math.max(0, Math.min(c[2], v[2]) - Math.max(c[0], v[0])) * Math.max(0, Math.min(c[3], v[3]) - Math.max(c[1], v[1]))) / ((v[2] - v[0]) * (v[3] - v[1]))
-    if (longe(tudo, cos) >= 2.95 * longe(v, cos) && km(resto[resto.length >> 1]) / longe(tudo, cos) < 10 && g.every((x) => aVista(x) > 0.2)) return { g, ganho: longe(tudo, cos) / longe(v, cos) }
+    // Com metade das outras abaixo de 3 pixels, 2,5 vezes já vale (Madagascar, em que elas ficam quase todas no norte).
+    const pontinhos = km(resto[resto.length >> 1]) / longe(tudo, cos)
+    if (longe(tudo, cos) >= (pontinhos < 3 ? 2.5 : 2.95) * longe(v, cos) && pontinhos < 10 && g.every((x) => aVista(x) > 0.2)) return { g, ganho: longe(tudo, cos) / longe(v, cos) }
   }
+}
+
+function tentar(ilhas, fator) {
+  const candidatas = separar(ilhas, fator) ?? []
+  if (!candidatas.length) return
+  const { cos } = candidatas[0]
+  const antigo = longe(unir(ilhas.map((x) => x.c)), cos)
+  // Só vale se o mapa abrir umas duas vezes mais perto: nas Maldivas, uma corrente só, o quadro atrapalhava.
+  // E se as ilhas dos quadros não encolherem: as do Golfo Pérsico viravam pontinhos.
+  const r = candidatas.map((c) => colocar(c, mundo)).find((x) => x && longe(x.tela, cos) <= antigo * (fator < 1 ? 0.4 : 0.51) && x.quadros.every(([, , , e]) => (e * antigo) / longe(x.tela, cos) >= 0.97))
+  return r && { ...r, ganho: antigo / longe(r.tela, cos) }
 }
 
 const pedidos = process.argv.slice(2)
@@ -140,16 +154,11 @@ for (const pais of pedidos.length ? pedidos : readdirSync('src/data/ilhas').map(
       console.log(pais, `parte ${i + 1}: ${grande.ganho.toFixed(1)}x mais perto; abre nas pequenas, sem`, grande.g.map((x) => JSON.parse(dado.ilhas[x.k])[0]).join(' e '))
       return
     }
-    const candidatas = separar(ilhas) ?? []
-    if (!candidatas.length) return
-    const { cos } = candidatas[0]
-    const antigo = longe(unir(ilhas.map((x) => x.c)), cos)
-    // Só vale se o mapa abrir umas duas vezes mais perto: nas Maldivas, uma corrente só, o quadro atrapalhava.
-    // E se as ilhas dos quadros não encolherem: as do Golfo Pérsico viravam pontinhos.
-    const r = candidatas.map((c) => colocar(c, mundo)).find((x) => x && longe(x.tela, cos) <= antigo * 0.51 && x.quadros.every(([, , , e]) => (e * antigo) / longe(x.tela, cos) >= 0.97))
+    // Sem lugar para os quadros, grupos menores: Goold e Fantome (Austrália) juntas não cabiam. Nas Maldivas, uma corrente só, os quadros confundiam.
+    const r = tentar(ilhas, 1) ?? (pais === 'MV' ? undefined : tentar(ilhas, 0.3))
     if (!r) return
     quadros[i] = r.quadros
-    console.log(pais, `parte ${i + 1}: ${(antigo / longe(r.tela, cos)).toFixed(1)}x mais perto;`, r.quadros.map(([ks, , , e]) => `${ks.map((k) => JSON.parse(dado.ilhas[k])[0]).slice(0, 4).join(', ')}${ks.length > 4 ? '…' : ''} (${e}x)`).join(' | '))
+    console.log(pais, `parte ${i + 1}: ${r.ganho.toFixed(1)}x mais perto;`, r.quadros.map(([ks, , , e]) => `${ks.map((k) => JSON.parse(dado.ilhas[k])[0]).slice(0, 4).join(', ')}${ks.length > 4 ? '…' : ''} (${e}x)`).join(' | '))
   })
   const novo = { ...dado, ...(Object.keys(quadros).length && { quadros }), ...(Object.keys(gigantes).length && { gigantes }) }
   if (JSON.stringify(inteiro) !== JSON.stringify(novo)) writeFileSync(arquivo, `${JSON.stringify(novo)}\n`)
