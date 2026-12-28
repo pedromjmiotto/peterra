@@ -3,6 +3,7 @@ import { feature } from 'topojson-client'
 import { expect, it } from 'vitest'
 import { caixaDaParte, enquadrarMapa, poligonos } from '../components/mapaGeometria'
 import PARTES from '../data/ilhasPartes.json'
+import { nomeDaIlha } from './nome'
 import { BANDEIRAS, PAISES, TERRITORIOS_COM_ILHAS } from '../data/paises'
 import { idIlhas } from '../game/catalogo'
 import { montar, parteDe, type Arquivo } from './IlhasDoMundo'
@@ -97,4 +98,20 @@ it('todo país ou território com quiz de ilhas aparece no menu, com bandeira', 
 it('todo quiz tem um lugar com nome no menu (Kiribati não abria)', () => {
   const lugares = Object.values(PARTES).flatMap((ps) => ps.flatMap((p) => p.estados as (string | null)[]))
   expect(lugares.filter((e) => !e || e.includes('?'))).toEqual([])
+})
+
+it('"Island" vira "Ilha" onde o inglês é só tradução, sem mexer no nome', () => {
+  expect(nomeDaIlha('RU', 'Krasin Island', {}, 'pt')).toBe('Ilha Krasin')
+  expect(nomeDaIlha('RU', 'Komsomol Islands', {}, 'fr')).toBe('Îles Komsomol')
+  expect(nomeDaIlha('RU', 'Coal Mine Island', {}, 'pt')).toBe('Coal Mine Island')
+  expect(nomeDaIlha('CA', 'Hill Island', {}, 'pt')).toBe('Hill Island')
+  expect(nomeDaIlha('RU', 'Krasin Island', {}, 'de')).toBe('Krasin Island')
+  expect(nomeDaIlha('RU', 'Wrangel Island', { pt: 'Ilha de Wrangel' }, 'pt')).toBe('Ilha de Wrangel')
+})
+
+it('trocar "Island" por "Ilha" não deixa dois nomes iguais no mesmo quiz', () => {
+  for (const [arquivo, d] of Object.entries(ARQUIVOS)) for (const idioma of ['pt', 'es', 'fr', 'it', 'gl', 'ca']) for (const parte of d.partes) {
+    const nomes = parte.map((k) => { const [base, n] = JSON.parse(d.ilhas[k]); return nomeDaIlha(arquivo.slice(-7, -5), base, n, idioma) })
+    expect(new Set(nomes).size, `${arquivo} ${idioma} ${nomes.filter((n, i) => nomes.indexOf(n) !== i)}`).toBe(nomes.length)
+  }
 })

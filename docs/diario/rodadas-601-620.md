@@ -131,3 +131,10 @@
 - **Medido (6 vezes mais lento, sem esperar nada entre os toques):** do toque em "Clicar" até o mapa, 2,0 s no Canadá, 1,6 s no Alasca e 1,0 s em Sakha, com o arquivo inteiro do país no meio. `ferramentas/pressa.mjs` procurava um mapa que não existe mais e foi corrigido. Os arquivos de ilhas somam 5,2 MB comprimidos, de 51 MB do app.
 - **Verificação:** todas as etapas do `npm run check`. Fotos em 390 px de 6 mapas. Não testado num celular de verdade.
 - **Commit:** "Quizzes de ilhas: o toque em Clicar vale na hora; vizinhos detalhados nos territórios".
+
+### Rodada 616 — "Krasin Island" vira "Ilha Krasin"
+
+- **O que mudou:** 648 ilhas de países em que o inglês não é a língua do lugar apareciam em português como "Krasin Island". Agora aparecem "Ilha Krasin". O mesmo em espanhol, francês, italiano, galego e catalão, em que a palavra vem antes do nome e não muda.
+- **O que não muda:** o nome em si nunca é traduzido (`src/ilhas/nome.ts`). Ficam em inglês as ilhas de países em que o inglês é usado (Canadá, Estados Unidos, Filipinas e outros) e as que têm uma palavra inglesa no nome ("Coal Mine Island"), que ficariam pela metade. Nome em português da Wikidata continua valendo antes. Ao digitar, valem o nome novo, o antigo e só "Krasin".
+- **Verificação:** todas as etapas do `npm run check`, com dois testes novos: a regra, e nenhum nome repetido no mesmo quiz nos seis idiomas. Fotos em 390 px do menu e dos dois modos. Nomes não revisados por falantes.
+- **Commit:** "Ilhas do mundo: 'Island' vira 'Ilha' onde o inglês é só tradução".

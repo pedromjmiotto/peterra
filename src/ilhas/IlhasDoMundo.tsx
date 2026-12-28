@@ -28,6 +28,7 @@ import type { Modo } from '../game/recordes'
 import { TypeGame } from '../game/TypeGame'
 import { virgula } from '../i18n/idiomas'
 import { IDIOMA, TEXTOS } from '../textos'
+import { nomeDaIlha } from './nome'
 import './IlhasDoMundo.css'
 
 // Um arquivo por país, trazido só ao abrir um quiz dele (scripts/dados/build-ilhas-do-mundo.mjs).
@@ -51,7 +52,7 @@ const lugarDe = (p: Parte) => p.estados.slice(0, 3).map((e) => (e.length === 2 ?
 // A maior ilha da parte diz que pedaço do mapa é aquele.
 const maiorDe = (pais: string, i: number) => {
   const [base, nomes] = (MAIORES as unknown as Record<string, [string, Record<string, string>][]>)[pais][i]
-  return nomes[IDIOMA] ?? base
+  return nomeDaIlha(pais, base, nomes)
 }
 const tituloDaParte = (p: Parte) => `${lugarDe(p)}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
 export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps]) => ps.map((parte, i) => ({ pais, parte, i }))).find(({ parte }) => idIlhas(parte) === id)
@@ -84,7 +85,7 @@ export function* montar({ ilhas, partes, topo: texto, quadros, gigantes }: Arqui
   yield
   const item = (k: number): Item => {
     const [base, nomes] = JSON.parse(ilhas[k]) as [string, Record<string, string>]
-    return { type: 'Feature', id: `${pais}-${k}`, properties: { name: nomes[IDIOMA] ?? base }, geometry: todas[k], leve: (leves[k].geometry ?? undefined) as Item['leve'], ilha: true, quadro: noQuadro.get(k), gigante: gigantes?.[i]?.includes(k) }
+    return { type: 'Feature', id: `${pais}-${k}`, properties: { name: nomeDaIlha(pais, base, nomes) }, geometry: todas[k], leve: (leves[k].geometry ?? undefined) as Item['leve'], ilha: true, quadro: noQuadro.get(k), gigante: gigantes?.[i]?.includes(k) }
   }
   const features = partes[i].map(item)
   // Ao digitar, vale também o nome da fonte, inteiro ou sem "Island".
