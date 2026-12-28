@@ -31,6 +31,14 @@
 - **Linha da data:** o script das ilhas agora costura o país na longitude 180°, como o dos estados já fazia: as Chatham e o leste de Fiji ficam ao lado do resto.
 - **Ilhotas grandes:** o OpenStreetMap chama de ilhota algumas ilhas grandes (Sainte-Marie, em Madagascar, 45 km). As de 3 km ou mais entram nos países ainda não publicados; feito em Madagascar, os outros estão baixando.
 - **Trava:** compara o resultado final, depois de tiradas as ilhas sem água em volta, e devolve os arquivos se algo mudar. Antes acusava o Chile e a Finlândia à toa.
-- **Só no mapa:** Raoul (Kermadec), Rotuma e o recife Conway, longe demais do resto. Antígua e Barbuda ficou de fora: a fonte não dá nome às duas ilhas.
+- **Só no mapa:** Raoul (Kermadec), Rotuma e o recife Conway, longe demais do resto. Antígua e Barbuda ficou de fora: tem menos de 4 ilhas de 3 km ou mais (corrigido na 605; antes dizia que a fonte não dava os nomes).
 - **Verificação:** todas as etapas do `npm run check`; fotos em 390 px dos quatro países, em todas as partes menos a segunda do leste de Fiji, e de Madagascar, Bahrein, Emirados e Yap, que faltavam. Mexendo rápido: Fiji e Nova Zelândia com 0 quadros perdidos. Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: Nova Zelândia, Fiji e mais dois países".
+
+### Rodada 605 — Ilhotas grandes em 19 países e regiões da Inglaterra em português
+
+- **O que mudou:** 19 países ainda não publicados foram refeitos com as ilhas grandes que o OpenStreetMap chama de ilhota. Entraram Likiep e Chienmauni (Marshall), Herathera e Dhigurah (Maldivas) e as duas Píritu (Venezuela); nos outros 16, nada mudou. São 6741 ilhas em 489 quizzes, de 71 países.
+- **Regiões:** "North West" e "North East" viraram Noroeste e Nordeste da Inglaterra, e ganharam nome em dezenas de idiomas. "East Wales" e "Highlands and Islands", só nos poucos idiomas que a Wikidata tem. O nome chinês de East Wales estava errado na fonte ("Veneza do Leste") e ficou de fora.
+- **Correção da 604:** Antígua e Barbuda não ficou de fora por falta de nome na fonte, e sim por ter menos de 4 ilhas de 3 km ou mais. O mesmo vale para Granada, São Cristóvão e Névis e Samoa.
+- **Verificação:** todas as etapas do `npm run check`; as ilhas dos quizzes publicados não mudaram. Fotos em 390 px de Marshall, Maldivas, Argentina, Venezuela e do menu do Reino Unido. Mexendo rápido: Maldivas 0 quadros perdidos; Marshall 1, 1, 0 e 0 em quatro medidas, sem trabalho do navegador nos quadros perdidos. Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo: ilhotas grandes e regiões da Inglaterra em português".

@@ -15,7 +15,7 @@ const ITEM = { 'ES-R-Islas Baleares': 'Q5765' }
 const PAISES = ['ES', 'FR', 'IT', 'GB', 'UG', 'PH', 'TH']
 // Filipinas: as formas em português são raras ("Calabarção", "Lução") e há erro em italiano ("Davai"); fica o nome da Natural Earth.
 const SEM = { PH: ['pt', 'it'] }
-// Tailândia: as regiões não são o P131 das províncias; os seis itens foram postos à mão na fonte (2026-12-28), e --baixar não os traz.
+// Tailândia e quatro do Reino Unido (noroeste, nordeste, leste de Gales e Highlands): as regiões não são o P131 das províncias; os itens foram postos à mão na fonte (2026-12-28), e --baixar não os traz.
 const FONTE = 'data/fontes/wikidata-regioes.json'
 const SAIDA = 'src/data/estadosAmericaNomes.json'
 const nomes = JSON.parse(readFileSync(SAIDA, 'utf8'))
@@ -66,6 +66,8 @@ if (process.argv.includes('--baixar')) {
 }
 
 const fonte = JSON.parse(readFileSync(FONTE, 'utf8'))
+// "Umbra", em indonésio, é erro de digitação da Wikidata.
+delete fonte['IT-R-Umbria'].nomes.id
 let n = 0
 for (const [id, { nomes: novos }] of Object.entries(fonte)) {
   const pais = id.slice(0, 2)

@@ -2132,5 +2132,55 @@
    "cs": "Isán",
    "hu": "Iszán"
   }
+ },
+ "GB-R-North West": {
+  "q": "Q47967",
+  "provincias": 0,
+  "nomes": {
+   "pt": "Noroeste da Inglaterra",
+   "en": "North West England",
+   "es": "Noroeste de Inglaterra",
+   "fr": "Angleterre du Nord-Ouest",
+   "it": "Nord Ovest dell'Inghilterra",
+   "pl": "Północno-zachodnia Anglia",
+   "cs": "Severozápadní Anglie",
+   "sv": "Nordvästra England",
+   "hu": "Északnyugat-Anglia",
+   "id": "Inggris Barat Laut",
+   "sw": "Uingereza Kaskazini-Magharibi"
+  }
+ },
+ "GB-R-North East": {
+  "q": "Q47983",
+  "provincias": 0,
+  "nomes": {
+   "pt": "Nordeste da Inglaterra",
+   "en": "North East England",
+   "es": "Nordeste de Inglaterra",
+   "fr": "Angleterre du Nord-Est",
+   "it": "Nord Est dell'Inghilterra",
+   "pl": "Północno-wschodnia Anglia",
+   "cs": "Severovýchodní Anglie",
+   "sv": "Nordöstra England",
+   "hu": "Északkelet-Anglia",
+   "id": "Inggris Timur Laut",
+   "sw": "Uingereza Kaskazini-Mashariki"
+  }
+ },
+ "GB-R-Highlands and Islands": {
+  "q": "Q729025",
+  "provincias": 0,
+  "nomes": {
+   "en": "Highlands and Islands",
+   "ha": "Yankunan tsaunuka da Tsibirin"
+  }
+ },
+ "GB-R-East Wales": {
+  "q": "Q5329630",
+  "provincias": 0,
+  "nomes": {
+   "en": "East Wales",
+   "fr": "Pays de Galles oriental"
+  }
  }
 }

@@ -30,4 +30,4 @@
 
 - Malaiala e tâmil com texto grande em tela de 320 px: algumas palavras muito longas ainda quebram no meio nas opções das perguntas, nos cartões do estudo e na tela inicial (rodada 583, `ferramentas/quebras.mjs`).
 
-- [ ] **Regiões com nome em inglês:** as do Reino Unido ("Highlands and Islands", "South Western") no menu das ilhas. A Tailândia saiu na rodada 603.
+- [ ] **Regiões com nome em inglês:** no Reino Unido faltam em português "Highlands and Islands" e "East Wales" (a Wikidata não traz) e "Eastern", "North Eastern", "South Western" e "West Wales and the Valleys" (sem item encontrado). Noroeste e nordeste da Inglaterra saíram na rodada 605.
