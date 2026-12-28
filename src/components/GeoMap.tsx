@@ -91,6 +91,8 @@ const AMOSTRAS = ['relevo', 'vao', 'contexto', 'contexto tom-1', 'contexto tom-2
 const retangulo = ([x, y, w, h]: readonly [number, number, number, number]) => `M${x},${y}L${x + w},${y}L${x + w},${y + h}L${x},${y + h}Z`
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
+// O maior lado da caixa do meio, da menor para a maior.
+const ladoDoMeio = (caixas: Caixa[]) => caixas.map(([[x0, y0], [x1, y1]]) => Math.max(x1 - x0, y1 - y0)).sort((a, b) => a - b)[caixas.length >> 1]
 // Distância, em pixels da tela, em que o dedo ainda acerta uma ilhota ou cidade. Folga maior atrapalharia o toque duplo que aproxima.
 const RAIO_TOQUE = 16
 // Cidades a menos disto uma da outra, em pixels da tela, não dá para escolher com o dedo: o toque aproxima em vez de responder.
@@ -1145,15 +1147,17 @@ const travarVertical = useRef(false)
             if (perto > k) [k, x0, y0, x1, y1] = [perto, a0, b0, a1, b1]
           }
           // Ilha gigante e outras minúsculas (Nova Guiné): abre nas pequenas; afastar mostra tudo.
+          // Na tela grande, em que metade delas já passa de 14 pontos com tudo à vista, abre inteiro.
           const todo = k
-          if (caixasPequenas) {
-            const [[a0, b0], [a1, b1]] = unirCaixas(caixasPequenas)
+          const pequenas = caixasPequenas && ladoDoMeio(caixasPequenas) * escala * k < 14 ? caixasPequenas : undefined
+          if (pequenas) {
+            const [[a0, b0], [a1, b1]] = unirCaixas(pequenas)
             const perto = Math.min(20, (Math.min(width / (a1 - a0), alto / (b1 - b0)) * 0.88) / escala)
             if (perto > k) [k, x0, y0, x1, y1] = [perto, a0, b0, a1, b1]
           }
           const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2]
           const meio = l.topo + alto / 2
-          const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : (caixasPequenas ?? caixasNaTela)
+          const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : (pequenas ?? caixasNaTela)
           const caixas = (acima: number) => medidos.map((c) => c.map(([x, y]) => [width / 2 + (x - cx) * escala * k, meio - acima + (y - cy) * escala * k]) as typeof c)
           const desviar = (acima: number, topo = l.topo + 8) => (b ? subirDosBotoes(caixas(acima), [[b.left - l.svg.left, b.top - l.svg.top], [b.right - l.svg.left, b.bottom - l.svg.top]], height, topo) : 0)
           let subir = desviar(0)

@@ -1,5 +1,6 @@
 // Fluidez de verdade: aproxima do inicial até bem perto e volta, com puxões rápidos no meio, e mede a placa de vídeo e os quadros. Meta: nenhuma tarefa acima de 16 ms, com folga.
 // node ferramentas/quadros.mjs '[["norte",["Começar","Américas","…","Clicar","Jogar"]]]'
+// Passo que começa com [ é um seletor: '[aria-label=Pausa]', "Sair do quiz", '[aria-label=Voltar]' trocam de quiz sem recarregar a página.
 // Com o mapa parado (no limite do zoom), o navegador espaça os quadros sozinho em 33 ms: esses saem à parte e não são travada.
 // Perdido: acima de 25 ms (dois tempos de tela são 33; de 20 a 22 é oscilação da medida).
 // ESPERA=300 começa a mexer logo depois de abrir, como quem joga com pressa (padrão 3000 ms).
@@ -14,7 +15,7 @@ const puxa = async (d) => { await T('touchStart', [[205 - 120 * d, 420 - 90 * d]
 for (const [nome, cam] of JSON.parse(process.argv[2])) try {
   await c('Page.navigate', { url: URL_SITE })
   await z(700)
-  await ev(`for(const p of ${JSON.stringify(cam)}){for(let i=0;i<80&&!b(p);i++)await z(40);if(!b(p))throw Error('sem '+p);b(p).click();await z(220)}await z(${process.env.ESPERA ?? 3000})`)
+  await ev(`for(const p of ${JSON.stringify(cam)}){const e=()=>p[0]==='['?document.querySelector(p):b(p);for(let i=0;i<80&&!e();i++)await z(40);if(!e())throw Error('sem '+p);e().click();await z(220)}await z(${process.env.ESPERA ?? 3000})`)
   await c('Emulation.setCPUThrottlingRate', { rate: Number(process.env.CPU ?? 4) })
   const E = []
   ouvir['Tracing.dataCollected'] = (q) => E.push(...q.value)

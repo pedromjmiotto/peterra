@@ -144,3 +144,13 @@
 - **Fluidez, 4 vezes mais lento:** Nunavut igual (maior 19 e 18 ms, 0 perdidos). Finnmark perde um quadro de uns 85 ms, antes e depois, só quando o robô mede outro quiz antes: é a limpeza de memória da página que ele recarregou. Sozinho, 0 perdidos. O de Alexandre (rodada 632) também era o segundo da medida. Trocar de quiz sem recarregar, como faz uma pessoa, não foi medido.
 - **Verificação:** todas as etapas do `npm run check`; fotos de 10 quizzes, com fronteira de terra em Washington, Croácia, Alemanha, Haiti e Sabá. Não testado num celular de verdade.
 - **Commit:** "Ilhas: vizinhos com contorno detalhado".
+
+### Rodada 636 — Trocar de quiz sem fechar o app
+
+- **Fluidez medida, 4 vezes mais lento, sem recarregar a página entre os quizzes:** 0 quadros perdidos e o maior de 19 ms em Nunavut 1 → 2, Antártida 9 → 1, Europa pela segunda vez, mundo realista pela segunda vez e mundo → ilhas. O quadro de 85 ms das rodadas 632 e 635 só aparecia com o robô recarregando a página.
+- **Outras medidas, também com 0 perdidos:** mexer 0,3 s depois de abrir (Nunavut, Finnmark, Pará, mundo); ilhas no realista (Tailândia, Nunavut; maior 21 ms). Responder em três quizzes de ilhas: um toque com dois quadros de 21 ms, os outros 23 sem nada acima de 20. Fim do jogo em Finnmark: nada acima de 20 ms.
+- **O que mudou:** nos 14 quizzes com uma ilha gigante, a tela grande mostra tudo quando metade das pequenas já passa de 14 pontos. No computador, Bali abria com 92% dela para fora. No celular nada muda.
+- **Robôs:** `quadros.mjs` aceita seletor no caminho, para sair de um quiz e abrir outro; `ilhas-tapadas.mjs`, no modo "primeira", não abre mais os quizzes das outras partes (parava no Brasil).
+- **Varredura da primeira parte de cada lugar, em 1280 x 800, 768 x 1024 e 320 x 568:** nenhuma ilha escondida além das gigantes. Cada tamanho pegou só uma parte dos países, e algumas listas pararam no tempo limite.
+- **Verificação:** todas as etapas do `npm run check`; fotos de Bali, Niigata, Waikato, Pinar del Río e Sarawak. Não testado num celular de verdade.
+- **Commit:** "Ilha gigante abre inteira na tela grande".

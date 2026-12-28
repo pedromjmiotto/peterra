@@ -20,7 +20,7 @@ for (const [k, pais] of paises.entries()) {
     let partes = 1
     for (let p = 0; p < (modo === 'primeira' ? 1 : partes); p++) {
       const meu = n++ % +de === +resto
-      if (!meu && p) continue
+      if (!meu && (p || modo === 'primeira')) continue
       if (Date.now() - t0 > (+(process.env.LIMITE ?? 55) - 9) * 1000) { console.log('PAROU em', pais, l, p); await fim(); process.exit() }
       try {
         await inicio()
