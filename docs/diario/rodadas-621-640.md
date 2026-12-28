@@ -177,3 +177,11 @@
 - **Overpass:** voltou a não responder; faltam MT, QA, JM, ZA, TL, SD, AO e GQ.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 390 e 1280; nenhuma ilha atrás dos botões; em celular 4x mais lento, nenhum quadro perdido no Caribe (partes 1 e 2) e na Nigéria. Nomes não revisados por falantes. Não testado num celular de verdade.
 - **Commit:** "Ilhas do Caribe, Nigéria, Singapura e República Dominicana".
+
+### Rodada 639 — Caribe e Nigéria abrem mais perto
+
+- **O que mudou:** o sul do Caribe abre 2,9 vezes mais perto, com Aruba, Curaçau e Bonaire num quadro no mar. A Nigéria abre 2,2 vezes mais perto, com Lagos num quadro. A costa vizinha do Caribe (Venezuela, Flórida, Bahamas) ficou detalhada; antes era reta.
+- **Como:** `MIUDAS` em `ilhas-quadros.mjs`, por país. `build-vizinhos-perto.mjs XC NG` refaz só os países pedidos, em 1 segundo, em vez de 1 minuto.
+- **Testado e recusado:** a mesma regra em todos os países mudaria mais de 100 quizzes já publicados e tiraria muitas ilhas do lugar verdadeiro.
+- **Verificação:** todas as etapas do `npm run check`. Nenhuma ilha nova atrás dos botões em 320x568, 768x1024 e 1280x800. Modo realista com relevo em tudo. Em celular 4x mais lento, nenhum quadro perdido em Singapura, República Dominicana, Nigéria e Caribe, inclusive no realista (partes 1 e 2). Uma medida da parte 3 perdeu 2 quadros; repetida quatro vezes, três deram zero e a outra perdeu 1, na limpeza de memória da página recarregada. Não testado num celular de verdade.
+- **Commit:** "Caribe e Nigéria abrem mais perto".

@@ -19,20 +19,23 @@ const MENOR_ESCALA = 0.3
 const costas = mundo.filter(({ c }) => Math.max((c[2] - c[0]) * Math.cos((c[1] * Math.PI) / 180), c[3] - c[1]) * GRAU > 300)
 const costasDe = ({ c }, cos) => { const [fx, fy] = [80 / GRAU / cos, 80 / GRAU]; return costas.filter((t) => t.c[0] < c[2] + fx && t.c[2] > c[0] - fx && t.c[1] < c[3] + fy && t.c[3] > c[1] - fy && t.p[0].some(([x, y]) => x > c[0] - fx && x < c[2] + fx && y > c[1] - fy && y < c[3] + fy)) }
 
-function separar(ilhas, fator = 1) {
+// Aruba, Curaçau e Bonaire, a 700 km das outras do sul do Caribe, deixavam uma fileira fina. Na Nigéria, Lagos afastava o delta do Níger, onde estão as outras. Até quantos pixels, em cada um, vale separar na mesma costa.
+const MIUDAS = { XC: 12, NG: 14 }
+
+function separar(ilhas, fator = 1, pais = '') {
   const tudo = unir(ilhas.map((x) => x.c))
   const cos = Math.cos(((tudo[1] + tudo[3]) / 2) * (Math.PI / 180))
   const total = longe(tudo, cos)
   const km = ilhas.map(({ c }) => Math.max((c[2] - c[0]) * GRAU * cos, (c[3] - c[1]) * GRAU)).sort((a, b) => a - b)
   // Metade das ilhas já passa de 9 pixels: o mapa está bom assim.
-  if (km[km.length >> 1] / total > 9) return
+  if (km[km.length >> 1] / total > Math.max(9, MIUDAS[pais] ?? 5)) return
   const vao = ({ c: p }, { c: q }) => Math.hypot(Math.max(0, p[0] - q[2], q[0] - p[2]) * GRAU * cos, Math.max(0, p[1] - q[3], q[1] - p[3]) * GRAU)
   // Junta as que estão a menos de 200 km e, depois, sempre os dois grupos mais perto.
   const d = ilhas.map((x) => ilhas.map((y) => vao(x, y)))
   const entre = (g, h) => Math.min(...g.flatMap((x) => h.map((y) => d[ilhas.indexOf(x)][ilhas.indexOf(y)])))
   const costa = new Map(ilhas.map((x) => [x, costasDe(x, cos)]))
   // Com metade das ilhas abaixo de 5 pixels não dá para jogar: aí vale separar até na mesma costa (Coreia do Norte).
-  const miudas = km[km.length >> 1] / total < 5
+  const miudas = km[km.length >> 1] / total < (MIUDAS[pais] ?? 5)
   // E a distância que separa acompanha o tamanho do mapa: num arquipélago de 300 km, 60 já é longe.
   if (!miudas && fator < 1) return
   const junto = miudas ? Math.min(LONGE_KM, total * 520 * 0.15) * fator : LONGE_KM
@@ -126,8 +129,8 @@ function gigantesDe(ilhas) {
   }
 }
 
-function tentar(ilhas, fator) {
-  const candidatas = separar(ilhas, fator) ?? []
+function tentar(ilhas, fator, pais) {
+  const candidatas = separar(ilhas, fator, pais) ?? []
   if (!candidatas.length) return
   const { cos } = candidatas[0]
   const antigo = longe(unir(ilhas.map((x) => x.c)), cos)
@@ -155,7 +158,7 @@ for (const pais of pedidos.length ? pedidos : readdirSync('src/data/ilhas').map(
       return
     }
     // Sem lugar para os quadros, grupos menores: Goold e Fantome (Austrália) juntas não cabiam. Nas Maldivas, uma corrente só, os quadros confundiam.
-    const r = tentar(ilhas, 1) ?? (pais === 'MV' ? undefined : tentar(ilhas, 0.3))
+    const r = tentar(ilhas, 1, pais) ?? (pais === 'MV' ? undefined : tentar(ilhas, 0.3, pais))
     if (!r) return
     quadros[i] = r.quadros
     console.log(pais, `parte ${i + 1}: ${r.ganho.toFixed(1)}x mais perto;`, r.quadros.map(([ks, , , e]) => `${ks.map((k) => JSON.parse(dado.ilhas[k])[0]).slice(0, 4).join(', ')}${ks.length > 4 ? '…' : ''} (${e}x)`).join(' | '))

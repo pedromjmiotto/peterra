@@ -33,6 +33,10 @@ const inteiros = new Map([...porId].map(([id, gs]) => [id, partes(gs.length > 1 
 
 mkdirSync('src/data/vizinhosPerto', { recursive: true })
 let total = 0
+// Com códigos no comando (… XC NG), só os mapas de ilhas deles.
+const SO = process.argv.slice(2)
+// Caribe: a terra destes países já vem no arquivo das ilhas (TERRITORIOS.XC em IlhasDoMundo.tsx).
+const DO_CARIBE = ['FR', 'NL', 'CU', 'HT', 'DO', 'JM', 'PR', 'KY', 'VI', 'VG', 'AI', 'MF', 'SX', 'BL', 'KN', 'AG', 'MS', 'GP', 'DM', 'MQ', 'LC', 'BB', 'VC', 'GD', 'TT', 'AW', 'CW']
 const medida = ([a, b, d, e]) => Math.max(d - a, e - b)
 const distancia = (c, [x, y]) => Math.hypot(Math.max(c[0] - x, 0, x - c[2]), Math.max(c[1] - y, 0, y - c[3]))
 const caindo = (c, lado, [x, y]) => Math.max(1, (4 * distancia(c, [x, y])) / lado)
@@ -84,7 +88,7 @@ function gravar(pais, arquivo, perto, alcances, tolerancia, casas) {
 }
 
 // Territórios com quiz de ilhas próprio (TERRITORIOS_COM_ILHAS). A Groenlândia passa do limite de tamanho.
-for (const pais of [...readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 2)), 'CK', 'FO', 'TC', 'VG']) {
+for (const pais of SO.length ? [] : [...readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 2)), 'CK', 'FO', 'TC', 'VG']) {
   if (!inteiros.has(pais) || FORA.includes(pais)) continue
   const todo = caixa(inteiros.get(pais).flatMap(([a, b, d, e]) => [[a, b], [d, e]]))
   // Portugal, Espanha, França e outros têm ilhas longe: conta a parte maior.
@@ -98,7 +102,7 @@ for (const pais of [...readdirSync('src/data/estadosAmerica').map((f) => f.slice
   gravar(pais, pais, perto, alcances, (p) => ((lado > MEDIO ? Math.max(12, lado / 2) : Math.min(lado, 6)) / 600) * caindo(c, lado, p), Math.max(3, Math.ceil(-Math.log10(lado / 1000))))
 }
 for (const pais of readdirSync('src/data/ilhas').map((f) => f.slice(0, 2))) {
-  if (FORA.includes(pais) || !inteiros.has(pais)) continue
+  if (FORA.includes(pais) || !(inteiros.has(pais) || pais === 'XC') || (SO.length && !SO.includes(pais))) continue
   const { topo: texto, partes: listas, quadros, gigantes } = JSON.parse(readFileSync(`src/data/ilhas/${pais}.json`, 'utf8'))
   const ilhas = JSON.parse(texto)
   const formas = feature(ilhas, ilhas.objects.i).features.map((f) => caixa(partes(f.geometry).flatMap((p) => p[0])))
@@ -109,7 +113,7 @@ for (const pais of readdirSync('src/data/ilhas').map((f) => f.slice(0, 2))) {
     return { c, lado: Math.max(medida(c), 0.2) }
   }).filter((m) => m.lado < 180)
   const alcances = mapas.map((m) => alcanceDe(m.c, m.lado))
-  const perto = noAlcance(alcances)
+  const perto = noAlcance(alcances).filter((id) => pais !== 'XC' || !DO_CARIBE.includes(id))
   if (perto.some((id) => id !== pais && !FORA.includes(id)))
     gravar(pais, `ilhas${pais}`, perto, alcances, (p) => Math.min(...mapas.map((m) => (m.lado / 600) * caindo(m.c, m.lado, p))), 4)
 }
