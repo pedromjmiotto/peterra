@@ -1,6 +1,6 @@
 # Estudar dentro de cada quiz
 
-Ideia do usuário em 2026-12-28: tirar "Modo estudo" da tela principal e pôr um botão "Estudar" em cada quiz. Abre o mesmo mapa, sem pergunta: a pessoa toca e vê o nome do que tocou. O resto do estudo aparece mais abaixo. Ele pediu a análise; a construção ainda não começou.
+Ideia do usuário em 2026-12-28: tirar "Modo estudo" da tela principal e pôr um botão "Estudar" em cada quiz. Abre o mesmo mapa, sem pergunta: a pessoa toca e vê o nome do que tocou. O resto do estudo aparece mais abaixo. Ele pediu a análise e, em 2026-12-28, **autorizou a construção**, que ainda não começou.
 
 ## Como é hoje
 - O estudo só conhece países: 5 continentes, 22 regiões, com mapa, cartões, ficha, dicas, curiosidades e desafio. Quem vai jogar os estados do Brasil ou as ilhas do Canadá não tem onde aprender antes.

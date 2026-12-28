@@ -82,3 +82,22 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 632: Antártida, 113 ilhas em 12 quizzes, só com a Wikidata e o Natural Earth (`pontos-da-wikidata.mjs`), porque o Overpass não respondeu. Total: 8552 ilhas em 627 quizzes, 89 países e territórios. Åland foi testada do mesmo jeito e não serve: cada pedaço de terra do mapa tem várias ilhas cadastradas.
 - [x] Rodada 638: Caribe (49 ilhas em 3 quizzes, de vários países; código `XC`, `build-ilhas-do-caribe.mjs`), Nigéria (6), Singapura (8) e República Dominicana (4). Total: 8619 perguntas em 633 quizzes, 92 países e territórios mais o Caribe; 28 ilhas do Caribe também estão no quiz do país delas. Sem quiz, por terem menos de 4 ilhas de 3 km com contorno: Senegal, Quênia, Camarões, Antígua (está no Caribe), Kuwait e Mauritânia, já baixados. Maurício ficou fora: ilhas a 1.000 km umas das outras, pontos de 2 px.
 - [x] Rodada 635: vizinhos com o detalhe de cada quiz (`src/data/vizinhosPerto/ilhasXX.json`). **País novo ou parte nova: rodar `node scripts/dados/build-vizinhos-perto.mjs` no fim (1 minuto).** China, Índia e Rússia ficam sem, pelos territórios disputados.
+
+## Onde parou (2026-12-28, versão 0.133.0)
+- Publicado: 633 quizzes, 92 países e territórios mais o Caribe. **As partes publicadas não mudam de número nem de lista.** Para comparar com o que está no ar: `git show origin/main:src/data/ilhasPartes.json`.
+- Falta baixar: Malta, Catar, Jamaica, África do Sul, Timor-Leste, Sudão, Angola e Guiné Equatorial. O Overpass parou de responder.
+- Baixados e sem quiz, por terem menos de 4 ilhas que servem: Quênia, Senegal, Camarões, Kuwait, Mauritânia, Antígua (está no Caribe) e Samoa. Maurício também ficou sem quiz: ilhas a 1.000 km uma da outra. Fora Antígua e Samoa, os arquivos deles em `data/fontes/ilhas/` ficam fora do git, assim como os restos de Catar, Jamaica e Sudão.
+- Autorizadas em 2026-12-28: Malvinas e Geórgia do Sul. Continuam fora: Taiwan, Curilas do sul, Ilha Brasileira, as do Danúbio, Crimeia e Ilhas Esparsas.
+- Para depois: ilhas de rio e lago, as de menos de 3 km, as só com nome em chinês (159, precisam de uma tabela aberta de pinyin) e o quiz por número oficial.
+
+## Passo a passo de um país novo (XX = código)
+1. `node scripts/dados/baixar-ilhas.mjs XX --pontos` (Overpass e Wikidata, com pausas; respeite o tempo pedido no erro 429). Sem o Overpass, ilhas grandes saem de `pontos-da-wikidata.mjs XX`.
+2. `node scripts/dados/build-ilhas-do-mundo.mjs XX`, um país por vez. Ele recusa mudar parte já publicada; `--mudar` só para país ainda não publicado.
+3. Território entra em `TERRITORIOS_COM_ILHAS` (`src/data/paises.ts`); país de língua inglesa, em `EM_INGLES` (`src/ilhas/nome.ts`).
+4. `node --max-old-space-size=4000 scripts/dados/build-vizinhos-perto.mjs XX` (1 segundo; sem código refaz todos, 1 minuto).
+5. País que ficou com 0 partes deixa chave vazia em `ilhasPartes.json` e `ilhasMaiores.json` e um `XX.json` vazio: tire os três.
+6. Fotos claro, escuro e realista; `ferramentas/ilhas-tapadas.mjs` em celular, tablet e computador; `ferramentas/quadros.mjs` para a fluidez.
+7. Fonte e data em `DATA_SOURCES.md`; os totais nos documentos; só os arquivos `*-XX.json` do país pronto vão para o git.
+
+- `ilhas-quadros.mjs XX` muda só o desenho (quadros no mar e gigantes), nunca as listas. `MIUDAS` diz onde ilhas na mesma costa ganham quadro: só Caribe e Nigéria. Testado em todos na rodada 639 e recusado, porque tira muitas ilhas do lugar verdadeiro.
+- Caribe: código `XC`, `build-ilhas-do-caribe.mjs`. A lista de vizinhos escondidos se repete em `IlhasDoMundo.tsx`, `build-ilhas-do-caribe.mjs` e `build-vizinhos-perto.mjs`.

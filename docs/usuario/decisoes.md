@@ -22,13 +22,13 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 
 ## Mapas
 - Nenhum mapa mostra mar além dos polos, ao abrir, afastando ou arrastando (2026-12-24). Reclamou que "sempre volta".
-- O zoom inicial é o mínimo. Continentes abrem de polo a polo, com todos os países do quiz inteiros na tela.
+- Todos os países do quiz abrem inteiros na tela. (Até a 0.133.0, os continentes abrem de polo a polo e esse é o zoom mínimo; a abertura muda pela decisão de 2026-12-28, no fim deste arquivo.)
 - Vizinhos sempre visíveis, em verde escuro, em todo quiz de mapa.
 - Mapa-múndi centrado no Pacífico.
 - 2026-12-25: mapa-múndi de cantos retos autorizado.
 - 2026-12-25: **todas as linhas de fronteira têm a mesma grossura**, em todo mapa. Ele já pediu várias vezes.
 - 2026-12-25: no modo realista, todo país e toda ilha têm relevo; nada de verde liso. Repetido em 2026-12-26: vale também para os mapas de pergunta dos "Mais quizzes".
-- Quizzes de mapa abrem do polo Norte à Antártida, e esse é o zoom mínimo (2026-12-15).
+- Quizzes de mapa abrem do polo Norte à Antártida, e esse é o zoom mínimo (2026-12-15). **Nos continentes, a abertura foi trocada em 2026-12-28**; o mundo inteiro continua assim.
 - Mapa que já mostra tudo não anda para os lados: só aproxima. Vale para o domínio e para os quizzes (2026-12-16).
 - Quiz dos 50 estados fica pequeno por causa do Alasca; Rússia passando da borda na Europa: aceitos.
 - App instalado no celular só em pé.
@@ -85,3 +85,12 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-28: **jogado e dominado bem visíveis em todo quiz**: verde, jogado ao menos uma vez; dourado com estrela, dominado.
 - 2026-12-28: **ilhas do mundo**: primeiro os países com bandeira, depois estados ou territórios com bandeira, e só então a lista de quizzes.
 - 2026-12-28: o ícone de globo com linhas é só da aba Mapas; "Mundo inteiro" tem o seu (globo de mesa).
+
+## Respostas de 2026-12-28 (aprovadas, ainda não construídas)
+A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
+- **Malvinas e Geórgia do Sul:** pode criar os quizzes de ilhas. Vale só para elas; as outras ilhas disputadas continuam fora.
+- **Botão "Jogar":** pode tirar. Clicar, Digitar e Cronômetro abrem o jogo direto.
+- **Estudar em cada quiz:** pode construir.
+- **Ilhas sem nome:** ficam só no mapa, em verde escuro, sem pergunta e sem número inventado.
+- **Continentes:** devem abrir mais perto dos países do quiz.
+- **Ciclos pausados** por ele em 2026-12-28, depois da rodada 640. Só recomeçam quando ele pedir.

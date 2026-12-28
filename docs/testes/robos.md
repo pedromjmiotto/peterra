@@ -89,3 +89,11 @@ Cada página abre sem a partida guardada. Para testar a volta ao quiz depois de 
 - `blocos.mjs` (rodada 532): o que rodou em cada bloco longo depois de um toque, por função. Precisa de um build com nomes (`--minify false`).
 
 - `novato.mjs`: abre o app como quem acabou de instalar e segue uma lista de botões, com fotos. Uso no topo do arquivo.
+
+## Ajudantes das ilhas (em `capturas/robo/temp/`, fora do git: não apagar)
+- `ferramentas/ilhas-tapadas.mjs`: ilhas atrás dos botões. `LIMITE=60 SITE=dist timeout 65 node ferramentas/ilhas-tapadas.mjs 320 568 0 1 primeira "Portugal,França"` (`todas` no lugar de `primeira` percorre todas as partes).
+- `fi.sh`: fotos com o app já preparado. `. capturas/robo/temp/fi.sh; export SITE=dist; f claro "Modo treino" "~700" "Mapas" "~900" "Ilhas do mundo" "~2500" "Caribe" "~1200" "2. " "~1500" "Clicar" "~3500" "@foto"`. `"~700"` espera, `"@foto"` fotografa (sai como `nfoto.png`), `escuro` troca o tema, `W=1280` a largura, `LG=de` o idioma; `"$(ab Singapura)"` toca num item da lista. `fotosreal.py` faz o mesmo no realista.
+- `troca.sh`: `m '<lista>'` mede quadros perdidos. Para trocar de quiz sem recarregar: `"[aria-label=Pausa]","Sair do quiz","[aria-label=Voltar]"`. A recarga da página pelo robô causa uma limpeza de memória de 40 a 60 ms que não é do jogo.
+- `textosilhas.mjs`: texto cortado nas telas de ilhas, em vários idiomas: `CFG='{"modoComplexo":true,"idioma":"de","tamanhoTexto":"grande"}' node capturas/robo/temp/textosilhas.mjs 320 4,64,10 de`.
+- `vivo.mjs`: abre o site publicado, desliga a internet e joga.
+- `ferramentas/_h.mjs` é um resto fora do git: não usar nem guardar.

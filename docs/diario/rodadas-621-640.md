@@ -191,3 +191,5 @@
 - **O que mudou:** versão nova com as rodadas 631 a 639: ilhas da Antártida, do Caribe, da Nigéria, de Singapura e da República Dominicana, mapas de ilhas mais perto e com a costa vizinha detalhada, lugar com um quiz só que abre direto e nomes com letras trocadas corrigidos.
 - **Verificação:** todas as etapas do `npm run check`; as partes dos quizzes de ilhas da 0.132.0 continuam com as mesmas ilhas. APK, exe e site são conferidos depois deste commit; o que falhar entra na rodada seguinte. Não testado num celular de verdade.
 - **Commit:** "Versão 0.133.0: Antártida, Caribe e mapas de ilhas mais perto".
+- **Depois do commit:** publicada no site em 2026-12-28 (GitHub passou). Botão de atualizar conferido da 0.132.0 para a 0.133.0; 1.743 endereços respondendo 200; jogo aberto sem internet; exe abriu; assinatura do APK igual à do site; os dois na pasta do Desktop.
+- **Ciclos pausados** pelo usuário em seguida; as respostas dele estão em `docs/usuario/decisoes.md` e a ordem do trabalho em `docs/pendencias/fazer.md`.
