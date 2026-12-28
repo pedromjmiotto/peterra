@@ -20,3 +20,6 @@
 `src/maiores/MaioresCidades.tsx`, dados em `src/data/maioresCidades.json`. Fica no fim da lista de continentes; escolhe-se 25, 50, 75 ou 100. O mapa é o do mundo sem respostas (`features` vazio): os países são fundo, e as cidades acompanham a cópia do mundo que está na tela. O Digitar aceita o nome em qualquer idioma do jogo.
 
 - Primeira abertura (rodada 499): `src/usuarios/BoasVindas.tsx`, quatro passos: boas-vindas e idioma, achar o Brasil num mapa de verdade, o que o app tem, e o nome. "Pular" vai direto ao nome. Aparece quando não há nome salvo. O idioma começa no do aparelho (`idiomaDoAparelho`, em `src/config.ts`); se o app não tem esse idioma, começa em inglês.
+
+- **Ordem dos continentes (rodada 589):** Américas, Europa, África, Ásia, Oceania em toda lista. Em Bandeiras e Capitais, `NA_TELA` (`GruposRegiao.tsx`) muda só a ordem; o número do grupo está no progresso salvo.
+- **Fim de jogo:** um botão verde só. "Treinar só os erros" ou, sem erro, "Jogar de novo".

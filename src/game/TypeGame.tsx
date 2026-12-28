@@ -190,11 +190,11 @@ export function TypeGame(props: TypeGameProps) {
         {acabou && (
           <div className="digitar-botoes">
             {estado.desistiu && estado.encontrados.length > 0 && (
-              <button type="button" onClick={() => jogarDeNovo(estado.encontrados)}>
+              <button type="button" className="botao-principal" onClick={() => jogarDeNovo(estado.encontrados)}>
                 {TEXTOS.treinarErros}
               </button>
             )}
-            <button type="button" onClick={() => jogarDeNovo()}>
+            <button type="button" className={estado.desistiu && estado.encontrados.length > 0 ? undefined : 'botao-principal'} onClick={() => jogarDeNovo()}>
               {TEXTOS.jogarDeNovo}
             </button>
             {!treino && <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoDigitar, estado.encontrados.length, estado.ids.length, formatarTempo(tempo))} />}

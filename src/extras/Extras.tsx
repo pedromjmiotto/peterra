@@ -1132,8 +1132,8 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
         <Reacao parte={acertos / rodada.length} />
         <p className="placar-final">{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <div className="lista-botoes">
-          {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros), true)}>{TEXTOS.treinarErros}</button>}
-          <button type="button" onClick={() => jogar(montar(tipo, formas, so))}>{TEXTOS.jogarDeNovoPerguntas}</button>
+          {erros.length > 0 && <button type="button" className="botao-principal" onClick={() => jogar(repetir(erros), true)}>{TEXTOS.treinarErros}</button>}
+          <button type="button" className={erros.length ? undefined : 'botao-principal'} onClick={() => jogar(montar(tipo, formas, so))}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </div>
         <Erros erros={erros.map((e) => ({ pergunta: e.lugar || e.marcado ? '' : e.texto, mapa: mapaDaPergunta(e, formas), resposta: e.opcoes.find((o) => o.id === e.certo)!.rotulo, imagem: e.imagem }))} />
       </section>
@@ -1198,7 +1198,7 @@ function Rota() {
       {chegou ? (
         <>
           <p className="perg-msg certo">{TEXTOS.extras.chegou(caminho.length)}</p>
-          <button ref={focar} type="button" onClick={() => { tempo.zerar(); setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
+          <button ref={focar} type="button" className="botao-principal" onClick={() => { tempo.zerar(); setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
             {TEXTOS.jogarDeNovoPerguntas}
           </button>
           {/* Depois do botão: uma rota longa junta muitas notas. */}
@@ -1274,8 +1274,8 @@ function Ordem({ tipo, valores, instrucao, unidade, minimo }: { tipo: Tipo; valo
         <Reacao parte={rodadas.acertos / grupos.length} />
         <p className="placar-final">{TEXTOS.resultadoPerguntas(rodadas.acertos, grupos.length)}</p>
         <div className="lista-botoes">
-          {erros.length > 0 && <button type="button" onClick={() => jogar(embaralhar(erros).map((g) => embaralhar(g)), true)}>{TEXTOS.treinarErros}</button>}
-          <button type="button" onClick={() => jogar(sortear())}>{TEXTOS.jogarDeNovoPerguntas}</button>
+          {erros.length > 0 && <button type="button" className="botao-principal" onClick={() => jogar(embaralhar(erros).map((g) => embaralhar(g)), true)}>{TEXTOS.treinarErros}</button>}
+          <button type="button" className={erros.length ? undefined : 'botao-principal'} onClick={() => jogar(sortear())}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </div>
         <Erros erros={erros.map((g) => ({ pergunta: '', resposta: gabarito(g) }))} />
       </section>
@@ -1364,7 +1364,7 @@ function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string;
         <>
           <Reacao parte={achados.length / tentativas} />
           <p className="placar-final">{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
-          <button type="button" onClick={() => { tempo.zerar(); setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
+          <button type="button" className="botao-principal" onClick={() => { tempo.zerar(); setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
       )}
       <div className="membros-mapa">

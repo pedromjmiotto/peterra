@@ -212,12 +212,12 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
         <p className="placar-final">{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
           {errosDe(fase).length > 0 && (
-            <button type="button" onClick={() => { tempo.zerar(); setTreino(true); setFase({ t: 'jogo', tipo: fase.tipo, rodada: repetir(fase.erros), i: 0, acertos: 0, erros: [] }) }}>
+            <button type="button" className="botao-principal" onClick={() => { tempo.zerar(); setTreino(true); setFase({ t: 'jogo', tipo: fase.tipo, rodada: repetir(fase.erros), i: 0, acertos: 0, erros: [] }) }}>
               {TEXTOS.treinarErros}
             </button>
           )}
           {(!rodadaFixa || novaRodada) && (
-            <button type="button" onClick={() => iniciar(fase.tipo)}>
+            <button type="button" className={errosDe(fase).length ? undefined : 'botao-principal'} onClick={() => iniciar(fase.tipo)}>
               {TEXTOS.jogarDeNovoPerguntas}
             </button>
           )}

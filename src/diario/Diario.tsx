@@ -127,7 +127,7 @@ function DesafioDoDia({ dia, onVoltar, conferirDia }: { dia: string; onVoltar: (
             <Reacao parte={resultado.acertos / resultado.total} />
             <p className="cal-data">{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
             <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
-            {erradas.length > 0 && <button type="button" onClick={() => setTreino(repetir(erradas))}>{TEXTOS.treinarErros}</button>}
+            {erradas.length > 0 && <button type="button" className="botao-principal" onClick={() => setTreino(repetir(erradas))}>{TEXTOS.treinarErros}</button>}
             <Erros erros={erradas.map(erroDe)} />
           </>
         ) : (

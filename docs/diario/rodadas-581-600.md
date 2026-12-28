@@ -73,3 +73,12 @@
 - **Verificação:** todas as etapas do `npm run check`; teste novo em `NotasDisputa.test.tsx`; fotos do mapa ligado e desligado e do ajuste em português, alemão e tâmil. Não testado num celular de verdade.
 - **Arquivos:** `src/components/NotasDisputa.tsx`, `src/config.ts`, `src/App.tsx`, `src/estudo/Estudo.tsx`, `src/components/Abas.css`, `src/i18n/`, docs.
 - **Commit:** "Disputas entre países só com o ajuste ligado".
+
+### Rodada 589 — Continentes na mesma ordem e um próximo passo claro no fim do jogo
+
+- **Continentes:** em Bandeiras e Capitais, a África ficava depois da Oceania. Agora a ordem é a mesma de Mapas e do Modo estudo. O progresso salvo não muda.
+- **Fim de jogo:** os botões eram todos iguais. Agora "Treinar só os erros" fica verde; sem erros, o verde é "Jogar de novo". Vale para mapas (Clicar e Digitar), perguntas, Mais quizzes, desafio diário e Modo estudo.
+- **Ferramenta:** `resultado.mjs` procurava o botão "Começar", que saiu do app; voltou a funcionar.
+- **Verificação:** todas as etapas do `npm run check`; fotos do fim de jogo em Clicar, Digitar e Bandeiras; cartão de resultado em português, alemão, húngaro, tâmil, malaiala e holandês em 360 x 640. O fim do desafio diário, de Mais quizzes e do Modo estudo não foi olhado em foto. Não testado num celular de verdade.
+- **Arquivos:** `src/perguntas/GruposRegiao.tsx`, `src/perguntas/Perguntas.tsx`, `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/extras/Extras.tsx`, `src/diario/Diario.tsx`, `src/estudo/Estudo.tsx`, `ferramentas/resultado.mjs`, docs.
+- **Commit:** "Continentes na mesma ordem e próximo passo claro no fim do jogo".

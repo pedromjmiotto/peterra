@@ -362,7 +362,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
         <Reacao parte={(ids.length - erros.length) / ids.length} />
         <p className="placar-final">{TEXTOS.resultadoPerguntas(ids.length - erros.length, ids.length)}</p>
         {erros.length > 0 && (
-          <button type="button" onClick={() => {
+          <button type="button" className="botao-principal" onClick={() => {
             setIds(erros.map((x) => x.id))
             setErros([])
             setI(0)

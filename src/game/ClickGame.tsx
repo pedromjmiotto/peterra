@@ -223,11 +223,11 @@ export function ClickGame(props: ClickGameProps) {
           <p>{textoPontos(contar(estado).primeira, dificuldade)}</p>
           {limiteMs !== undefined && <p>{concluido(estado) ? TEXTOS.contrarrelogioVenceu : TEXTOS.contrarrelogioPerdeu}</p>}
           {errados.length > 0 && (
-            <button type="button" onClick={() => jogarDeNovo(errados)}>
+            <button type="button" className="botao-principal" onClick={() => jogarDeNovo(errados)}>
               {TEXTOS.treinarErros}
             </button>
           )}
-          <button type="button" onClick={() => jogarDeNovo()}>
+          <button type="button" className={errados.length ? undefined : 'botao-principal'} onClick={() => jogarDeNovo()}>
             {TEXTOS.jogarDeNovo}
           </button>
           <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, contar(estado).primeira, ids.length, formatarTempo(tempo))} />
