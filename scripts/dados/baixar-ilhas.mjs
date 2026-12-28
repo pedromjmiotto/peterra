@@ -30,7 +30,7 @@ const lado = ([a, b, c, d]) => Math.max((c - a) * 111.2 * Math.cos(((b + d) / 2)
 
 const saida = `${PASTA}/wikidata-nomes-${pais}.json`
 const nomes = existsSync(saida) ? JSON.parse(readFileSync(saida, 'utf8')) : {}
-const faltam = [...new Set(ilhas.filter((i) => /^Q\d+$/.test(i.q) && lado(i.b) >= MENOR).map((i) => i.q))].filter((q) => !nomes[q])
+const faltam = [...new Set(ilhas.filter((i) => /^Q\d+$/.test(i.q) && lado(i.b) >= MENOR).map((i) => i.q)), ...(pais === 'IT' ? ['Q1460'] : [])].filter((q) => !nomes[q])
 const idiomas = [...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0]).concat('mul', 'pt-br')
 for (let i = 0; i < faltam.length; i += 50) {
   const ids = faltam.slice(i, i + 50)
@@ -119,7 +119,7 @@ for (let i = 0; i < semContorno.length; i += 200) {
   for (const id of ids) contornos[id] ??= null
   writeFileSync(guardados, `{\n${Object.entries(contornos).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}\n`)
   console.log(Math.min(i + 200, semContorno.length), 'de', semContorno.length)
-  await espera(3000)
+  await espera(8000)
 }
 console.log(pais, Object.values(contornos).filter(Boolean).length, 'contornos,', Object.values(contornos).filter((v) => !v).length, 'sem contorno fechado')
 console.log(pais, ilhas.length, 'ilhas com contorno;', Object.keys(nomes).length, 'com nomes na Wikidata')

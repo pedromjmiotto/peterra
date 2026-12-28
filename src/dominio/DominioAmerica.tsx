@@ -9,6 +9,7 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, type Ponto } from '../components/GeoMap'
 import { ListaItens } from '../components/ListaItens'
 import { emFatias } from '../components/folga'
+import { lerPerto } from '../components/vizinhosPerto'
 import { AosPoucos } from '../components/AosPoucos'
 import { anotarDominio } from '../game/guardada'
 import { useVoltaAndroid } from '../components/voltaAndroid'
@@ -67,7 +68,6 @@ let anoCidadesEua = 0
 const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: string }>('../data/estadosAmerica/*.json', { import: 'default' })
 
 // Vizinhos com a costa detalhada, menos nos maiores (scripts/dados/build-vizinhos-perto.mjs).
-const PERTO = import.meta.glob<Record<string, Item['geometry']> | string>('../data/vizinhosPerto/*.json', { import: 'default' })
 const VIZINHOS_PERTO = new Map<string, Record<string, Item['geometry']>>()
 
 interface Carregado {
@@ -109,14 +109,6 @@ function* montarEstados(estados: EstadoAm[], texto: string): Generator<void, Est
   yield
   const leves = formas(topo, 'e', yield* simplificarAosPoucos(topo, 'e', tamanho / 1500))
   return estados.map((e, i) => ({ ...e, geo: { type: 'Feature', geometry: detalhadas[i].geometry as Item['geometry'] }, leve: (leves[i].geometry ?? undefined) as Item['geometry'] | undefined }))
-}
-
-// No build, os vizinhos também vêm em TopoJSON, em texto.
-async function lerPerto(alpha2: string): Promise<Record<string, Item['geometry']> | undefined> {
-  const perto = await PERTO[`../data/vizinhosPerto/${alpha2}.json`]?.()
-  if (typeof perto !== 'string') return perto
-  const topo = emGraus(JSON.parse(perto) as Topology)
-  return Object.fromEntries(feature(topo, topo.objects.v as GeometryCollection).features.map((f) => [f.id, f.geometry]))
 }
 
 async function carregarPais(alpha2: string): Promise<void> {

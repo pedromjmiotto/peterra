@@ -120,3 +120,10 @@
 - **Corrigido antes de salvar:** Bornéu aparecia só com o lado indonésio, e Nova Guiné e Timor faltavam; agora a ilha dividida entre países entra inteira.
 - **Verificação:** todas as etapas do `npm run check`; o teste das partes vale para os seis países; fotos em 390 px em português, grego, japonês, indonésio e realista. Uma parada de 55 ms ao entrar na parte 1 da Indonésia (4x mais lento); nas outras telas medidas, menos de 45 ms. Quadros ao mexer rápido: 1 perdido em 2 de 4 medições. Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: Grécia, Filipinas, Japão, Noruega e Indonésia".
+
+### Rodada 595 — Nove países da Europa nas ilhas do mundo
+
+- **O que mudou:** entraram Portugal, Espanha, Itália, Croácia, Dinamarca, Estônia, Reino Unido, Suécia e Finlândia. São 3723 ilhas em 221 partes, de 15 países. A costa dos países vizinhos, que aparecia em linhas retas, agora usa o contorno detalhado que o app já tinha.
+- **Nomes corrigidos:** Sicília, Formentera (vinha com o nome do conselho da ilha) e Sant'Antioco. Fora: duas ilhas disputadas do Danúbio.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 390 px de onze mapas; 0 quadros perdidos no Reino Unido e na Suécia; maior parada medida ao abrir uma parte, 49 ms (4x mais lento). Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo: nove países da Europa e costas vizinhas detalhadas".

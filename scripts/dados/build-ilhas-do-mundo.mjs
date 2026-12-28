@@ -43,7 +43,7 @@ const caixasEstados = estados.map((e) => e.c)
 const rotulos = ler(`data/fontes/ilhas/wikidata-nomes-${pais}.json`)
 const IDIOMAS = [...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0])
 const latino = (n) => !/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u2019ʻʼ]/.test(n)
-const limpo = (n) => n?.split(';')[0].replace(/\s*\([^)]*\)$/, '').replace(/ island$/, ' Island').replace(/^Ilha (?!d[aeo]s? )(\p{Ll})/u, (_, l) => `Ilha ${l.toUpperCase()}`).trim()
+const limpo = (n) => n?.split(';')[0].split('/').at(-1).replace(/\s*\([^)]*\)$/, '').replace(/ island$/, ' Island').replace(/^Ilha (?!d[aeo]s? )(\p{Ll})/u, (_, l) => `Ilha ${l.toUpperCase()}`).trim()
 // "ᕿᑭᖅᑖᓗᒃ - Baffin Island - Île de Baffin": fica a parte em letras latinas, a inglesa primeiro.
 const nomeLocal = (n) => {
   const partes = n.split(/ [-/] /).map((p) => p.replace(/^[^\u0000-\u024f]+/, '').trim()).filter((p) => p && latino(p))
@@ -51,7 +51,12 @@ const nomeLocal = (n) => {
 }
 const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago)\b/
 
-const LINGUA = { GR: 'el', JP: 'ja' }
+// Idioma de cada país: quem joga nele vê o nome como é escrito lá.
+const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv' }
+// Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
+Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
+// Ilhas do Danúbio que Croácia e Sérvia disputam: fora, até haver decisão.
+const FORA = new Set(['w587469820', 'r11591882'])
 const semNome = []
 const grandes = []
 const usados = new Set()
@@ -63,6 +68,7 @@ const MENOR_DO_GRUPO = 0.3
 // O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
 const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.b) - lado(a.b))) {
+  if (FORA.has(o.id)) continue
   const doWikidata = rotulos[o.q] ?? {}
   const base = limpo([o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul].find((n) => n && latino(n)))
   if (!base && lado(o.b) >= 3) semNome.push(o.nome)
@@ -74,8 +80,8 @@ for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.
     if (n && n !== base) nomes[l] = n
   }
   delete nomes.en
-  // Quem joga no idioma do país vê o nome como ele é escrito lá.
-  if (LINGUA[pais] && !latino(o.nome)) nomes[LINGUA[pais]] = limpo(o.nome)
+  const l = LINGUA[pais]
+  if (l && limpo(o.nome) !== base && (!latino(o.nome) || !nomes[l])) nomes[l] = limpo(o.nome)
   const grupo = GRUPO.test(base)
   const { v, i } = grupo ? { v: 0 } : melhor(o.b, caixas)
   if (v >= IGUAL && !usados.has(i)) {

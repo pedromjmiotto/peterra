@@ -9,6 +9,7 @@ import { ListaItens } from '../components/ListaItens'
 import { aoAlcance, fitaDaFronteira, poligonos } from '../components/mapaGeometria'
 import { marcas } from '../components/Marca'
 import { emGraus, formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
+import { lerPerto } from '../components/vizinhosPerto'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import type { Item } from '../data/geo'
 import MAIORES from '../data/ilhasMaiores.json'
@@ -56,7 +57,7 @@ interface Mapa {
   aliases: Record<string, string>
 }
 // Em passos, para a tela não parar enquanto o mapa é preparado (emFatias).
-export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais: string, paises: Item[]): Generator<void, Mapa> {
+export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais: string, paises: Item[], perto: Awaited<ReturnType<typeof lerPerto>>): Generator<void, Mapa> {
   const cru = JSON.parse(texto) as Topology
   yield
   const topo = emGraus(cru)
@@ -75,13 +76,13 @@ export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais
   // Ao digitar, vale também o nome da fonte, inteiro ou sem "Island".
   const aliases = aliasesCidades(features.map((f, n) => {
     const [base] = JSON.parse(ilhas[partes[i][n]]) as [string]
-    return { id: f.id, nome: f.properties.name, outros: [base, base.replace(/ (Island|Isle)$|^(Île|Isle|Pulau) /, '')] }
+    return { id: f.id, nome: f.properties.name, outros: [base, base.replace(/ (Island|Isle)$|^(Île|Isle|Pulau|Isola (di|del|della)|Ilha (de|do|da|das)|Ilha|Isla|Illa de) /, '')] }
   }))
   yield
   const minhas = new Set(partes[i])
   const dono = paises.find((f) => f.id === pais)
-  const vizinhos = paises.filter((f) => f.id !== pais)
-  const fita = dono ? fitaDaFronteira([dono], vizinhos, 0.1) : []
+  const vizinhos = paises.filter((f) => f.id !== pais).map((f) => (perto?.[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f))
+  const fita = dono ? fitaDaFronteira([perto?.[pais] ? { ...dono, geometry: perto[pais] } : dono], vizinhos, perto ? 0.02 : 0.1) : []
   yield
   // O que está longe demais para aparecer, mesmo arrastando, nem entra no mapa.
   const regiao: Item = { ...features[0], geometry: { type: 'MultiPolygon', coordinates: features.flatMap(poligonos) } }
@@ -104,7 +105,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     if (!('i' in tela) || !paises.length || mapa?.chave === chave) return
     let vivo = true
     const { pais, i } = tela
-    ARQUIVOS[`../data/ilhas/${pais}.json`]().then((a) => emFatias(montar(a, i, pais, paises))).then((m) => vivo && setMapa({ chave, mapa: m }), () => vivo && setErro(true))
+    Promise.all([ARQUIVOS[`../data/ilhas/${pais}.json`](), lerPerto(pais)]).then(([a, perto]) => emFatias(montar(a, i, pais, paises, perto))).then((m) => vivo && setMapa({ chave, mapa: m }), () => vivo && setErro(true))
     return () => { vivo = false }
   }, [tela, chave, paises, mapa])
 

@@ -37,7 +37,8 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 593: ilhas de mar de 3 km ou mais e 43 grupos, com o contorno do OpenStreetMap: 1.265 em 76 quizzes; 1,5 MB no pacote.
 - [x] Rodada 593 publicada na 0.128.0: as partes do Canadá não podem mais mudar de número. Não rodar de novo `build-ilhas-do-mundo.mjs CA` sem comparar `ilhasPartes.json`.
 - [x] Rodada 594: Grécia (129 ilhas, 7 partes), Filipinas (300, 17), Japão (184, 14), Noruega (391, 21) e Indonésia (783, 47). Total: 3.052 ilhas em 182 quizzes. Ilha dividida entre países (Bornéu, Nova Guiné, Timor) entra inteira.
-- [ ] Próximos países: Reino Unido, Suécia, Finlândia, Dinamarca, Croácia, Chile, Estados Unidos, Rússia, Austrália e os arquipélagos do Pacífico e do Caribe.
+- [x] Rodada 595: Portugal, Espanha, Itália, Croácia, Dinamarca, Estônia, Reino Unido, Suécia e Finlândia. Total: 3723 ilhas em 221 quizzes, 15 países. Os vizinhos usam a costa detalhada do quiz de estados (`src/components/vizinhosPerto.ts`).
+- [ ] Próximos países: França, Irlanda, Chile, Austrália, Brasil, Turquia, Coreia do Sul e os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
 
 ## Como está feito
 - `scripts/dados/baixar-ilhas.mjs CA` baixa nomes (OpenStreetMap, Wikidata) para `data/fontes/ilhas/`; `build-ilhas-do-mundo.mjs CA` gera `src/data/ilhas/CA.json` e o índice `src/data/ilhasPartes.json`. `src/ilhas/IlhasDoMundo.tsx` é a tela.

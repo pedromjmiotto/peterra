@@ -22,3 +22,5 @@
 - **Zoom ao abrir um continente (rodada 587):** a regra de 2026-12-15 abre todo quiz do polo Norte à Antártida. No celular em pé, a América do Sul fica com menos da metade da largura da tela. Opção: abrir já perto dos países do quiz, e afastar continuaria indo até os polos. Esperando o usuário.
 
 - **Ilhas sem nome (perguntado em 2026-12-27, esperando a escolha):** no mundo, 37.257 `place=island` sem nome; no Canadá, 4.572 com contorno, 309 de 1 km ou mais e 64 de 3 km ou mais. Sugestão: ficam no mapa em verde escuro, sem pergunta, e um quiz "Que ilha é essa?" por localização fica como ideia. Alternativas: numerar por conta própria (número que só existe no jogo, sempre escrito como tal) ou deixar como está. Nunca inventar nome.
+
+- **Ilhas do Danúbio disputadas (rodada 595):** Šarengrad e Vukovar, entre Croácia e Sérvia, ficaram fora do quiz de ilhas. Entrar só com decisão do usuário.

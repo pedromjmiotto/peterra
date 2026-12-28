@@ -545,3 +545,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Contornos de ilhas do Canadá (2026-12-27):** `data/fontes/ilhas/contornos-CA.json`, 1.837 ilhas de 3 a 60 km: © OpenStreetMap contributors, licença ODbL 1.0, pela Overpass API, simplificados a 30 m.
 
 - **Ilhas de Grécia, Filipinas, Japão, Noruega e Indonésia (2026-12-27):** as mesmas fontes e licenças das ilhas do Canadá (OpenStreetMap, ODbL 1.0; Wikidata, CC0; Natural Earth 10m), em `data/fontes/ilhas/*-{GR,PH,JP,NO,ID}.json`. Três ilhas do Japão sem nome em letras latinas ficaram de fora. ⚠ Revisar os nomes.
+
+- **Ilhas de Portugal, Espanha, Itália, Croácia, Dinamarca, Estônia, Reino Unido, Suécia e Finlândia (2026-12-27):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{PT,ES,IT,HR,DK,EE,GB,SE,FI}.json`. Os nomes da Sicília vêm também do item da região na Wikidata. ⚠ Revisar os nomes.

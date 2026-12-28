@@ -11,7 +11,7 @@ it.each(Object.entries(PARTES))('%s: cada parte tem no máximo 25 ilhas, todas c
   dado.partes.forEach((parte, i) => {
     expect(parte.length).toBe(indice[i].total)
     expect(parte.length).toBeLessThanOrEqual(25)
-    const passos = montar(dado, i, pais, [])
+    const passos = montar(dado, i, pais, [], undefined)
     let passo = passos.next()
     while (!passo.done) passo = passos.next()
     const { features, contexto, aliases } = passo.value
