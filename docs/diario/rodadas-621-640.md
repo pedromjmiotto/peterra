@@ -185,3 +185,9 @@
 - **Testado e recusado:** a mesma regra em todos os países mudaria mais de 100 quizzes já publicados e tiraria muitas ilhas do lugar verdadeiro.
 - **Verificação:** todas as etapas do `npm run check`. Nenhuma ilha nova atrás dos botões em 320x568, 768x1024 e 1280x800. Modo realista com relevo em tudo. Em celular 4x mais lento, nenhum quadro perdido em Singapura, República Dominicana, Nigéria e Caribe, inclusive no realista (partes 1 e 2). Uma medida da parte 3 perdeu 2 quadros; repetida quatro vezes, três deram zero e a outra perdeu 1, na limpeza de memória da página recarregada. Não testado num celular de verdade.
 - **Commit:** "Caribe e Nigéria abrem mais perto".
+
+### Rodada 640 — Versão 0.133.0
+
+- **O que mudou:** versão nova com as rodadas 631 a 639: ilhas da Antártida, do Caribe, da Nigéria, de Singapura e da República Dominicana, mapas de ilhas mais perto e com a costa vizinha detalhada, lugar com um quiz só que abre direto e nomes com letras trocadas corrigidos.
+- **Verificação:** todas as etapas do `npm run check`; as partes dos quizzes de ilhas da 0.132.0 continuam com as mesmas ilhas. APK, exe e site são conferidos depois deste commit; o que falhar entra na rodada seguinte. Não testado num celular de verdade.
+- **Commit:** "Versão 0.133.0: Antártida, Caribe e mapas de ilhas mais perto".
