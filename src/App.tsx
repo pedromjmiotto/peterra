@@ -9,7 +9,7 @@ import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
 import { carregarContornos, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
-import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, QUIZZES_MUNDO } from './data/quizzesMundo'
+import { CONTINENTES, GRUPOS_CONHECIDOS, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, QUIZZES_MUNDO } from './data/quizzesMundo'
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
@@ -34,6 +34,7 @@ const Extras = telaAdiada(() => trazerExtras().then((m) => m.Extras))
 const BandeirasEstados = telaAdiada(() => trazerExtras().then((m) => m.BandeirasEstados))
 import { EstudarMapa } from './game/EstudarMapa'
 import type { Tela as TelaEstudo } from './estudo/Estudo'
+const Continente = telaAdiada(() => import('./continente/Continente').then((m) => m.Continente))
 const Estudo = telaAdiada(() => import('./estudo/Estudo').then((m) => m.Estudo))
 const Diario = telaAdiada(() => import('./diario/Diario').then((m) => m.Diario))
 const Sobre = telaAdiada(() => import('./components/Sobre').then((m) => m.Sobre))
@@ -118,7 +119,7 @@ type Tela =
   | { tipo: 'maiores'; pai: Tela }
   | { tipo: 'ilhas'; direto?: string; pai: Tela }
   | { tipo: 'ajuda' }
-  | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
+  | { tipo: 'perguntaDireta'; continente?: string; pai?: Tela; modo: TipoPergunta; alvos: string[]; resposta: Modo }
   | { tipo: 'dominioAmerica'; regiao: Regiao; modo: Alcance; pai?: Tela; inicial: TelaDominio }
   | { tipo: 'capitaisEstados' }
   | { tipo: 'perguntas' }
@@ -134,7 +135,7 @@ type Tela =
   | { tipo: 'estatisticas'; doInicio?: boolean }
   | { tipo: 'sobre' }
   | { tipo: 'codigos' }
-  | { tipo: 'extras'; direto?: TipoExtra; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
+  | { tipo: 'extras'; direto?: TipoExtra; continente?: string; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
   | { tipo: 'continente'; nome: string; pai: Tela }
   | { tipo: 'modo'; quizId: string; pai: Tela; ultimo?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio' | 'estudar'; pai: Tela }
@@ -386,12 +387,11 @@ function Jogo() {
   // Lista única de "Começar" e de Mapas: eram duas telas quase iguais, uma dentro da outra.
   const marcaDe = tela.tipo === 'mapas' || tela.tipo === 'continente' || tela.tipo === 'favoritos' ? marcas() : () => null
   const botaoQuiz = (rotulo: string, aoClicar: () => void, id: string, ids = [id]) => botao(rotulo, aoClicar, iconeQuiz(id), undefined, undefined, undefined, undefined, marcaDe(ids))
-  const idsDoContinente = (c: (typeof CONTINENTES)[number]) => [c.quiz.id, ...(c.subregioes.length > 1 ? c.subregioes.map((s) => s.id) : []), ...(c.nome === 'Américas' ? QUIZZES_AMERICAS.map((s) => s.id) : [])]
+  const idsDoContinente = (c: (typeof CONTINENTES)[number]) => [c.quiz.id, ...(c.subregioes.length > 1 ? c.subregioes.map((s) => s.id) : []), ...(c.nome === 'Américas' ? QUIZZES_AMERICAS.map((s) => s.id) : []), ...GRUPOS_CONHECIDOS.filter((g) => g.continente === c.nome).map((g) => g.id)]
   const listaContinentes = (pai: Tela) => (
     <div className="lista-botoes">
       {botaoQuiz(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, pai), 'mundo')}
-      {/* Continente de uma sub-região só (Oceania): não há o que escolher. */}
-      {CONTINENTES.map((c) => botaoQuiz(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome, pai }) : abrir(c.quiz.id, pai)), c.quiz.id, idsDoContinente(c)))}
+      {CONTINENTES.map((c) => botaoQuiz(nomeRegiao(c.nome), () => setTela({ tipo: 'continente', nome: c.nome, pai }), c.quiz.id, idsDoContinente(c)))}
       {botaoQuiz(TEXTOS.maioresCidades, () => setTela({ tipo: 'maiores', pai }), 'cidades:mundo')}
       {botaoQuiz(TEXTOS.ilhasDoMundo, () => setTela({ tipo: 'ilhas', pai }), 'ilhas', CATALOGO.mapas.filter((id) => id.startsWith('ilhas:')))}
       <LegendaMarcas />
@@ -682,7 +682,8 @@ function Jogo() {
 
       {tela.tipo === 'perguntaDireta' && (
         <Perguntas
-          onVoltar={() => setTela({ tipo: 'pesquisa' })}
+          onVoltar={() => setTela(tela.pai ?? { tipo: 'pesquisa' })}
+          aoFim={(acertos, total, ms, treino) => { if (!treino && tela.continente) registrarHistorico(`cont:${tela.continente}:${tela.modo}`, 'clicar', 'fronteiras', ms, acertos / total) }}
           direto={{
             tipo: tela.modo,
             resposta: tela.resposta,
@@ -759,7 +760,7 @@ function Jogo() {
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} onFps={() => mudarConfig({ ...config, fpsLiberado: true })} />}
 
-      {tela.tipo === 'extras' && <Extras key={tela.direto ?? 'lista'} paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela(tela.pai ?? { tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
+      {tela.tipo === 'extras' && <Extras key={`${tela.direto ?? 'lista'}:${tela.continente}`} paises={dados.paises ?? []} direto={tela.direto} continente={tela.continente} onVoltar={() => setTela(tela.pai ?? { tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
 
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} inicial={tela.inicial} onVoltar={() => setTela(tela.pai ?? { tipo: 'inicio' })} />}
 
@@ -767,14 +768,20 @@ function Jogo() {
         const c = CONTINENTES.find((x) => x.nome === tela.nome)!
         const eu: Tela = tela
         return (
-          <>
-            <CabecalhoTela titulo={nomeRegiao(c.nome)} icone={iconeQuiz(c.quiz.id)} onVoltar={() => setTela(tela.pai)} />
-            <p>{TEXTOS.escolhaSubregiao}</p>
-            <div className="lista-botoes">
-              {botaoQuiz(infoQuiz(c.quiz.id).titulo, () => abrir(c.quiz.id, eu), c.quiz.id)}
-              {[...c.subregioes, ...(c.nome === 'Américas' ? QUIZZES_AMERICAS : [])].map((s) => botaoQuiz(nomeRegiao(s.titulo), () => abrir(s.id, eu), s.id))}
-            </div>
-          </>
+          <Continente
+            key={c.nome}
+            nome={c.nome}
+            icone={iconeQuiz(c.quiz.id)}
+            tituloDe={(id) => infoQuiz(id).titulo}
+            onQuiz={(id) => abrir(id, eu)}
+            onPerguntas={(modo, alvos) => setTela({ tipo: 'perguntaDireta', modo, alvos, resposta: 'clicar', continente: c.nome, pai: eu })}
+            onNatureza={(t) => setTela({ tipo: 'extras', direto: t, continente: c.nome, pai: eu })}
+            onPais={(pais, alcance) => abrirDominio(pais, alcance, eu)}
+            onLiberar={(pais) => setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(pais), modo: 'estados', pai: eu, inicial: { t: 'quizEstados', pais, modo: 'clicar' } })}
+            complexo={config.modoComplexo}
+            chaveComplexo={chaveComplexo}
+            onVoltar={() => setTela(tela.pai)}
+          />
         )
       })()}
 
@@ -822,7 +829,7 @@ function Jogo() {
         // Países alimentam a revisão do dia. No digitar, só os acertos (desistir marcaria o mapa inteiro como erro).
         if (tela.modo === 'estudar') {
           // Cartões do Modo estudo (países): as regiões do continente do quiz; no mundo, a lista dos continentes.
-          const doContinente = tela.quizId.startsWith('grupo:') ? 'Américas' : CONTINENTES.find((c) => c.quiz.id === tela.quizId || c.subregioes.some((s) => s.id === tela.quizId))?.nome
+          const doContinente = tela.quizId.startsWith('grupo:') ? GRUPOS_CONHECIDOS.find((g) => g.id === tela.quizId)?.continente ?? 'Américas' : CONTINENTES.find((c) => c.quiz.id === tela.quizId || c.subregioes.some((s) => s.id === tela.quizId))?.nome
           const inicial: TelaEstudo = doContinente ? { t: 'continente', nome: doContinente === 'Américas' ? 'América' : doContinente } : { t: 'lista' }
           const eu: Tela = tela
           return (

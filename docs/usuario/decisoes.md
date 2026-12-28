@@ -99,3 +99,4 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - **Primeiro toque (boas-vindas):** com o país da pessoa, escrito como se fala ("Toque na Polônia"). Feito na rodada 642.
 - **Depois de 3 erros:** nada de levar o mapa até o lugar; seta piscando em vermelho e branco, na borda, que acompanha o arraste. Feito na rodada 642.
 - **"Próximos de mim":** pediu a análise de dificuldade antes; não construir sem um sim.
+- **Referência de outro jogo (2026-12-28):** fazer tudo do continente numa tela, busca, porcentagem em cada quiz e os grupos (UE, Benelux, Escandinávia, Caribe). Feito na rodada 643.

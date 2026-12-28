@@ -580,3 +580,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ilhas do Caribe (2026-12-28):** as que já tinham quiz vêm de `src/data/ilhas/`. As dos países pequenos: nome, coordenada (P625) e área (P2046) da Wikidata (CC0), por `node scripts/dados/pontos-da-wikidata.mjs XC`, e contorno de `ne_10m_admin_0_countries.geojson`. Ilha com o nome do país (Barbados, Dominica, Granada, Jamaica, Santa Lúcia, Bonaire): os idiomas que faltam no cadastro da ilha vêm do cadastro do país.
 
 - 2026-12-28: `data/fontes/iana-zone.tab` também diz o país do aparelho pelo fuso, nas boas-vindas. O artigo de cada país em português, inglês e espanhol (`src/usuarios/fraseToque.ts`) foi escrito pelo modelo: para revisão.
+
+- 2026-12-28: `src/data/lugaresContinente.json` sai dos contornos de continente da Natural Earth (`ne_10m_geography_regions_polys`, domínio público). Grupos: União Europeia pelos membros de `quizPaises.json`; Caribe pela sub-região "Caribbean" da ONU (M49); Benelux e Escandinávia são as definições usuais, e os nomes deles nos 79 idiomas foram escritos pelo modelo: para revisão.

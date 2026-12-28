@@ -6,7 +6,7 @@ export function nomeRegiao(nome: string): string {
   if (IDIOMA === 'pt') return nome
   const [norteCentral, sul, caribe] = TEXTOS.gruposRegiao
   const reaproveitados: Record<string, string> = {
-    América: TEXTOS.regioes.Américas, Caribe: caribe, 'América do Norte e Central': norteCentral, 'América do Sul e Caribe': `${sul} + ${caribe}`,
+    América: TEXTOS.regioes.Américas, Caribe: caribe, 'União Europeia': TEXTOS.extras.tipos.membroUE, 'América do Norte e Central': norteCentral, 'América do Sul e Caribe': `${sul} + ${caribe}`,
   }
   return TEXTOS.regioes[nome] ?? reaproveitados[nome] ?? proprio((NOMES as Record<string, object>)[nome] as Record<string, string> | undefined) ?? nome
 }

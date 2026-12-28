@@ -1333,3 +1333,10 @@ html:lang(ja) {
 [dir='rtl'] .jogo-tela * {
   unicode-bidi: plaintext;
 }
+
+/* Estados e cidades por país, na tela do continente: recolhidos até o toque. */
+.continente-paises > summary {
+  cursor: pointer;
+  padding: 0.9rem 0.25rem;
+  font-weight: 700;
+}

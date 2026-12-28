@@ -3,6 +3,7 @@
 import mundo from './world.json'
 import enquadramentos from './enquadramentos.json'
 import gruposRegiao from './gruposRegiao.json'
+import quizPaises from './quizPaises.json'
 
 export interface QuizMundo {
   id: string
@@ -67,6 +68,10 @@ const FAIXA_LAT: Record<string, [number, number]> = {
   'cont:Américas': [-90, 90],
   'grupo:norte-central': [5, 90],
   'grupo:sul-caribe': [-90, 90],
+  'grupo:ue': FAIXA_LAT_EUROPA,
+  'grupo:benelux': [45, 90],
+  'grupo:escandinavia': [50, 90],
+  'grupo:caribe': [5, 90],
   'cont:Oceania': [-90, 90],
 }
 
@@ -106,5 +111,13 @@ export const QUIZZES_AMERICAS: QuizMundo[] = [
   quiz('grupo:sul-caribe', 'América do Sul e Caribe', 'Américas', doGrupos(2, 3)),
 ]
 
+// Grupos que as pessoas conhecem pelo nome. UE: os membros de quizPaises.json; Caribe: os países "Caribbean" da ONU (M49).
+export const GRUPOS_CONHECIDOS: (QuizMundo & { continente: string })[] = ([
+  ['grupo:ue', 'União Europeia', 'Europa', quizPaises.filter((p) => p.orgs.includes('ue')).map((p) => p.cca2)],
+  ['grupo:benelux', 'Benelux', 'Europa', ['BE', 'NL', 'LU']],
+  ['grupo:escandinavia', 'Escandinávia', 'Europa', ['DK', 'NO', 'SE']],
+  ['grupo:caribe', 'Caribe', 'Américas', ['AG', 'BS', 'BB', 'CU', 'DM', 'DO', 'GD', 'HT', 'JM', 'KN', 'LC', 'TT', 'VC']],
+] as [string, string, string, string[]][]).map(([id, titulo, continente, itens]) => ({ ...quiz(id, titulo, continente, itens), continente }))
+
 // 'sub:Oceania' é igual a 'cont:Oceania' e não aparece nas telas: fica aqui para as estatísticas já guardadas com ele.
-export const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS]
+export const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS, ...GRUPOS_CONHECIDOS]

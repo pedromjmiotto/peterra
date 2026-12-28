@@ -22,3 +22,14 @@
 - **Por quê:** pedido de 2026-12-28; arrastando até o lugar, a pessoa fixa onde ele fica.
 - **Arquivos:** `src/usuarios/paisDoAparelho.ts`, `fraseToque.ts`, `BoasVindas.tsx`, `src/components/setaRumo.ts`, `GeoMap.tsx`.
 - **Verificação:** `npm run check`; fotos da seta em 390x800. Fluidez não medida; sem celular de verdade.
+
+### Rodada 643 — Tudo do continente numa tela
+
+- **O que mudou:**
+  - Tocar num continente abre uma tela com países e sub-regiões, capitais e bandeiras, geografia física (rios, lagos, cordilheiras, desertos, penínsulas), estados e cidades por país.
+  - Busca no topo e o melhor resultado de cada quiz, também em 0% (inclusive nas listas de países de Estados).
+  - Quatro grupos novos com mapa: União Europeia, Benelux, Escandinávia e Caribe.
+  - Geografia física, estados e cidades pedem o Modo complexo, como antes.
+- **Por quê:** pedido de 2026-12-28, com prints de outro jogo como referência.
+- **Arquivos:** `src/continente/` (novo), `quizzesMundo.ts`, `Extras.tsx`, `PaisesDominio.tsx`, `lugaresContinente.json` (gerado por `scripts/dados/build-lugares-continente.mjs`).
+- **Verificação:** `npm run check`; fotos em 390x800. Sem medida de fluidez nem celular de verdade.

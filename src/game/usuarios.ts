@@ -72,6 +72,13 @@ export function lerHistorico(quizId: string, modo: string, dificuldade: string):
   }
 }
 
+// Melhor porcentagem de quem está jogando num quiz, em qualquer modo e dificuldade.
+export function melhorFracao(quizId: string): number {
+  const eu = nomeAtual()
+  const todas = ['clicar', 'digitar', 'relogio'].flatMap((m) => ['fronteiras', 'sem-fronteiras', 'sem-pistas'].flatMap((d) => lerHistorico(quizId, m, d)))
+  return Math.max(0, ...todas.filter((r) => r.usuario === eu).map((r) => r.fracao ?? 0))
+}
+
 // Guarda os 10 melhores de cada pessoa: quem joga melhor não apaga os resultados dos outros.
 export function registrarHistorico(quizId: string, modo: string, dificuldade: string, valor: number, fracao: number, agora = Date.now()): void {
   const todos = [...lerHistorico(quizId, modo, dificuldade), { usuario: nomeAtual(), valor, data: agora, fracao }].sort(melhorPrimeiro)

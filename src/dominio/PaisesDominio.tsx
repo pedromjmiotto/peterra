@@ -3,6 +3,8 @@ import { AvisoBloqueio, useBloqueio } from '../components/Bloqueado'
 import { ListaPaises } from '../components/ListaPaises'
 import { classeDaParte } from '../components/Marca'
 import { nomeDoPais } from '../data/nomesPaises'
+import { CONTINENTES } from '../data/quizzesMundo'
+import { normalizar } from '../game/normalizar'
 import { faltamParaLiberar, fracaoCapitais, fracaoCidades, fracaoEstados, fracaoPais, paisLiberado, porcento, progressoEstados, totalEstados } from '../game/dominio'
 import { TEXTOS } from '../textos'
 import { PAISES, paisesDo, type Alcance } from './paises'
@@ -13,20 +15,20 @@ const nome = (a: string) => nomeDoPais(a, PAISES[a])
 // Componente à parte: a conta de cada país, que soma todos os quizzes dele, só roda quando o botão entra na tela.
 function Feito({ parte, pais, barra }: { parte: (pais: string) => number; pais: string; barra: boolean }) {
   const [feito] = useState(() => parte(pais))
-  if (feito <= 0) return null
+  if (feito <= 0 && barra) return null
   return barra ? <span className="barra-desbloqueio" aria-hidden="true"><span style={{ width: `${feito * 100}%` }} /></span> : <small className={classeDaParte(feito)}>{porcento(feito)}</small>
 }
 
 // Escolha do país nos quizzes de estados, de capitais dos estados e de cidades. No de cidades, o país abre com 80% dos estados.
-export function PaisesDominio({ alcance, onEscolher, onLiberar }: { alcance: Alcance; onEscolher: (pais: string) => void; onLiberar?: (pais: string) => void }) {
+export function PaisesDominio({ alcance, onEscolher, onLiberar, continente, busca = '' }: { alcance: Alcance; onEscolher: (pais: string) => void; onLiberar?: (pais: string) => void; continente?: string; busca?: string }) {
   const [soFalta, setSoFalta] = useState(false)
   const bloqueio = useBloqueio()
-  const paises = useMemo(() => paisesDo(alcance), [alcance])
+  const paises = useMemo(() => paisesDo(alcance).filter((a) => !continente || CONTINENTES.find((c) => c.nome === continente)!.quiz.itens.includes(a)), [alcance, continente])
   const [presos] = useState(() => new Set(alcance === 'cidades' ? paises.filter((a) => !paisLiberado(a)) : []))
   // Modo domínio: os já liberados e os que têm parte dos estados feita ficam no topo, do maior para o menor. Contado uma vez, ao abrir.
   const [avancos] = useState(() => new Map(alcance === 'cidades' ? paises.map((a) => [a, presos.has(a) ? fracaoEstados(a) : (progressoEstados(a) ? 1 : 0) + fracaoCidades(a)] as const) : []))
   const [avanco] = useState(() => (a: string) => Math.floor((avancos.get(a) ?? 0) * 1000 + 1e-6))
-  const visiveis = useMemo(() => (soFalta ? paises.filter((a) => FEITO[alcance](a) < 1) : paises), [soFalta, paises, alcance])
+  const visiveis = useMemo(() => paises.filter((a) => (!soFalta || FEITO[alcance](a) < 1) && normalizar(nome(a)).includes(normalizar(busca))), [soFalta, paises, alcance, busca])
   const ultimo = localStorage.getItem(`seterra:ultimoPais:${alcance}`)
   const escolher = (a: string) =>
     presos.has(a)
