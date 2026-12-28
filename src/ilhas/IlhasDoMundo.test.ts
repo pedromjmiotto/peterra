@@ -107,6 +107,8 @@ it('"Island" vira "Ilha" onde o inglês é só tradução, sem mexer no nome', (
   expect(nomeDaIlha('CA', 'Hill Island', {}, 'pt')).toBe('Hill Island')
   expect(nomeDaIlha('RU', 'Krasin Island', {}, 'de')).toBe('Krasin Island')
   expect(nomeDaIlha('RU', 'Wrangel Island', { pt: 'Ilha de Wrangel' }, 'pt')).toBe('Ilha de Wrangel')
+  expect(nomeDaIlha('HT', 'Tortuga Island', { fr: 'île de la Tortue' }, 'fr')).toBe('Île de la Tortue')
+  expect(nomeDaIlha('IT', 'Capri', { ka: 'კაპრი' }, 'ka')).toBe('კაპრი')
 })
 
 it('trocar "Island" por "Ilha" não deixa dois nomes iguais no mesmo quiz', () => {

@@ -7,9 +7,12 @@ const ILHA: Partial<Record<string, [string, string]>> = { pt: ['Ilha', 'Ilhas'],
 // Com uma palavra inglesa no nome ("Coal Mine Island", "South Pagai Island"), "Ilha" ficaria pela metade.
 const INGLESA = /\b(Big|Small|Little|Great|Greater|Lesser|Lower|Upper|Minor|North|South|East|West|Cape|Castle|Coal|Chrysanthemum|Crooked|Deer|Destitute|Devil|Duke|High|Hunter|Meteorite|Mount|Pig|Pineapple|Pioneer|Possession|Princess|Rabbit|Royal|Society|St|Tooth|Transfiguration)\b/
 
+// A fonte traz "île de la Tortue": no botão e na pergunta, o nome começa com maiúscula. O georgiano não usa maiúscula no começo.
+const comMaiuscula = (nome: string, idioma: string) => (idioma === 'ka' ? nome : nome[0].toLocaleUpperCase(idioma) + nome.slice(1))
+
 export function nomeDaIlha(pais: string, base: string, nomes: Record<string, string>, idioma: string = IDIOMA): string {
   const m = base.match(/^(.+) Island(s?)$/)
   const palavra = ILHA[idioma]
-  if (nomes[idioma] || !m || !palavra || EM_INGLES.has(pais) || INGLESA.test(m[1])) return nomes[idioma] ?? base
+  if (nomes[idioma] || !m || !palavra || EM_INGLES.has(pais) || INGLESA.test(m[1])) return comMaiuscula(nomes[idioma] ?? base, idioma)
   return `${palavra[m[2] ? 1 : 0]} ${m[1]}`
 }

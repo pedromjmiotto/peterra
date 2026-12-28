@@ -138,3 +138,11 @@
 - **O que não muda:** o nome em si nunca é traduzido (`src/ilhas/nome.ts`). Ficam em inglês as ilhas de países em que o inglês é usado (Canadá, Estados Unidos, Filipinas e outros) e as que têm uma palavra inglesa no nome ("Coal Mine Island"), que ficariam pela metade. Nome em português da Wikidata continua valendo antes. Ao digitar, valem o nome novo, o antigo e só "Krasin".
 - **Verificação:** todas as etapas do `npm run check`, com dois testes novos: a regra, e nenhum nome repetido no mesmo quiz nos seis idiomas. Fotos em 390 px do menu e dos dois modos. Nomes não revisados por falantes.
 - **Commit:** "Ilhas do mundo: 'Island' vira 'Ilha' onde o inglês é só tradução".
+
+### Rodada 617 — Nome de ilha sempre começa com maiúscula
+
+- **O que mudou:** 1.777 nomes de ilhas vinham da fonte com inicial minúscula ("île de la Tortue", "isola di Capri"), quase todos em francês, italiano, catalão, russo e espanhol; em português não havia nenhum. Agora começam com maiúscula no menu e na pergunta (`comMaiuscula`, em `src/ilhas/nome.ts`). O georgiano fica de fora: não usa maiúscula no começo.
+- **Olhado e sem defeito:** realista na Groenlândia, Kiribati, Faroé, Haiti, Turcas e Caicos e Omã; escuro em Omã; computador (1.280 px) na Groenlândia e em Kiribati. No Haiti a terra grande é clara porque São Domingos também é pergunta.
+- **Fluidez (processador 4 vezes mais lento, modo normal):** com o mapa andando, Haiti 0 quadros perdidos; Kiribati 0 em duas de três medidas. Na primeira, 2 quadros perdidos (um de 60 ms), que não se repetiram; numa das outras, 1 com o mapa parado.
+- **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "Ilhas do mundo: o nome sempre começa com maiúscula".
