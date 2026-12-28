@@ -20,3 +20,5 @@
 - Quiz das maiores cidades (2026-12-26): posso baixar a lista da ONU "100 maiores cidades em 2025" (`WUP2025-F19-DEGURBA-100_Largest_Cities_in_2025_by_time.xlsx`, population.un.org, 219 KB)? A licença ainda precisa ser lida antes de usar. O GeoNames, que já temos, mistura bairros com cidades e põe Tóquio em 25º; o Natural Earth tem população de uns 15 anos atrás.
 
 - **Zoom ao abrir um continente (rodada 587):** a regra de 2026-12-15 abre todo quiz do polo Norte à Antártida. No celular em pé, a América do Sul fica com menos da metade da largura da tela. Opção: abrir já perto dos países do quiz, e afastar continuaria indo até os polos. Esperando o usuário.
+
+- **Ilhas sem nome (perguntado em 2026-12-27, esperando a escolha):** no mundo, 37.257 `place=island` sem nome; no Canadá, 4.572 com contorno, 309 de 1 km ou mais e 64 de 3 km ou mais. Sugestão: ficam no mapa em verde escuro, sem pergunta, e um quiz "Que ilha é essa?" por localização fica como ideia. Alternativas: numerar por conta própria (número que só existe no jogo, sempre escrito como tal) ou deixar como está. Nunca inventar nome.
