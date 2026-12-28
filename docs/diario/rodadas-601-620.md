@@ -51,3 +51,11 @@
 - **Estados Unidos:** o script e os nomes dos estados no menu estão prontos. Os dados não: o Overpass, do OpenStreetMap, parou de responder na Tanzânia. Um download espera ele voltar.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo (quadro dentro da tela, sem cobrir ilha do quiz nem outro quadro). Fotos em 390 px de 13 dos 22 quizzes, e da Holanda no escuro e no realista. Toque dentro do quadro conferido em Curaçao. Mexendo rápido: Holanda e Espanha com 0 quadros perdidos. Não fotografado no computador nem testado num celular de verdade.
 - **Commit:** "Quiz de ilhas: as distantes ficam em quadros e o mapa abre perto".
+
+### Rodada 607 — Com uma ilha gigante no quiz, o mapa abre nas pequenas
+
+- **O que mudou:** em 10 quizzes de ilhas, o mapa abria com a ilha gigante inteira (Nova Guiné, Bornéu, Cuba, Honshu, Java, Sumatra, Bali, Mindanao, Ilha Norte), e metade das outras tinha menos de 10 pixels. Agora abre nas pequenas, de 3 a 18 vezes mais perto, e a gigante aparece em parte. Afastar mostra tudo, como antes.
+- **Regra:** `gigantes`, calculado por `ilhas-quadros.mjs`: só com ganho de 3 vezes ou mais e com um pedaço da gigante à vista. Com ganho de 2 vezes, a Islândia e Madagascar perdiam o formato conhecido e ficaram como eram.
+- **Fonte:** o Overpass continua fora do ar; o download espera.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo. Fotos em 390 px de 7 dos 10 quizzes (Papua Nova Guiné também afastada) e, em 1280 px, da Papua Nova Guiné e dos quadros da Holanda. Mexendo rápido: Papua Nova Guiné e Java com 0 quadros perdidos. Não testado num celular de verdade.
+- **Commit:** "Quiz de ilhas: com uma ilha gigante, o mapa abre nas pequenas".

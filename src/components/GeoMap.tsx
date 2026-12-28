@@ -305,6 +305,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     desenho,
     quadros,
     caixaPontos,
+    caixasPequenas: features.some((f) => f.gigante) ? features.filter((f) => !f.gigante).map(caixaDe) : undefined,
     // Mapa que abre inteiro não repete o desenho na horizontal: os pontos (cidades) não têm cópia e sumiriam.
     periodo: faixaV?.span === Infinity ? 0 : periodo,
     vbW,
@@ -445,7 +446,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, vaos, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, caixasNaTela, centros, meioY } = useMemo(
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, vaos, desenho, quadros, caixaPontos, caixasPequenas, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, caixasNaTela, centros, meioY } = useMemo(
     () => mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa),
     [features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa],
   )
@@ -1062,6 +1063,8 @@ const travarVertical = useRef(false)
       return z.constrain()(t, z.extent().call(svgRef.current!, undefined), z.translateExtent())
     }
     const enquadrar = (medidaNova?: { virou: boolean }) => {
+      // Até onde dá para afastar, quando não é o enquadramento de abertura.
+      let minimo: number | undefined
       if (!zoomRef.current || !svgRef.current) return
       const antes = inicialRef.current
       travarVertical.current = enquadramento === 'continente'
@@ -1139,9 +1142,16 @@ const travarVertical = useRef(false)
             const perto = Math.min(3, Math.min(width / (a1 - a0), alto / (b1 - b0)) * 0.62 / escala)
             if (perto > k) [k, x0, y0, x1, y1] = [perto, a0, b0, a1, b1]
           }
+          // Ilha gigante e outras minúsculas (Nova Guiné): abre nas pequenas; afastar mostra tudo.
+          const todo = k
+          if (caixasPequenas) {
+            const [[a0, b0], [a1, b1]] = unirCaixas(caixasPequenas)
+            const perto = Math.min(20, (Math.min(width / (a1 - a0), alto / (b1 - b0)) * 0.88) / escala)
+            if (perto > k) [k, x0, y0, x1, y1] = [perto, a0, b0, a1, b1]
+          }
           const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2]
           const meio = l.topo + alto / 2
-          const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : caixasNaTela
+          const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : (caixasPequenas ?? caixasNaTela)
           const caixas = (acima: number) => medidos.map((c) => c.map(([x, y]) => [width / 2 + (x - cx) * escala * k, meio - acima + (y - cy) * escala * k]) as typeof c)
           const desviar = (acima: number, topo = l.topo + 8) => (b ? subirDosBotoes(caixas(acima), [[b.left - l.svg.left, b.top - l.svg.top], [b.right - l.svg.left, b.bottom - l.svg.top]], height, topo) : 0)
           let subir = desviar(0)
@@ -1168,11 +1178,12 @@ const travarVertical = useRef(false)
           const [[a, c], [b2, d]] = unirCaixas([[[x0, y0], [x1, y1]], [[folga, folga], [vbW - folga, vbH - folga]], ...caixasNaTela.filter((q) => Number.isFinite(q[0][0])), ...pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]])])
           const meioTela = vbH / 2 + (meio - height / 2) / escala
           zoomRef.current.constrain((t) => zoomIdentity.translate(prenderNoQuiz(t.x, t.k, vbW / 2, [a, b2]), prenderNoQuiz(t.y, t.k, meioTela, [c, d])).scale(t.k))
+          if (caixasPequenas) minimo = Math.min(k, todo)
           inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2 + (meio - subir - height / 2) / escala).scale(k).translate(-cx, -cy)
         }
       }
       // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
-      zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
+      zoomRef.current.scaleExtent([minimo ?? inicialRef.current.k, 1000])
       // Teclado aberto ou fechado: quem já aproximou o mapa fica onde está. Celular virado: enquadra sempre.
       const aproximado = zoomTransform(svgRef.current).k > Math.max(antes.k, inicialRef.current.k) * 1.001
       const final = enquadramento === 'continente' ? noFim() : undefined
@@ -1183,7 +1194,7 @@ const travarVertical = useRef(false)
     }
     enquadrarRef.current = enquadrar
     enquadrar()
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, caixasNaTela, projecao, features])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, caixasPequenas, pontosXY, faixa, periodo, quadros, area, caixasQuiz, caixasNaTela, projecao, features])
 
   useEffect(() => {
     const ligar = () => {

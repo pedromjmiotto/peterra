@@ -1,4 +1,5 @@
 // Ilhas longe das outras da mesma parte (Caribe holandês, Trindade, Kosrae) vão para quadros no mar, e o mapa abre perto: node scripts/dados/ilhas-quadros.mjs [NL …]
+// Ilha gigante entre pequenas (Nova Guiné, Java) vai em `gigantes`: o mapa abre nas outras.
 // Só o desenho muda: a lista de cada parte fica igual. Grava `quadros` no arquivo do país: por parte, [ilhas, longitude, latitude, escala]. O build de cada país já chama.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { feature } from 'topojson-client'
@@ -103,15 +104,38 @@ function colocar({ principal, outros, cos }, terra) {
   return { quadros: postos.map((p) => p.dado), tela }
 }
 
+// Grande demais: com ela inteira na tela, metade das outras fica com menos de 10 pixels, e sem ela o mapa abre 3 vezes mais perto. Com menos ganho, vale mais ver a ilha inteira (Islândia). Um pedaço dela tem de continuar à vista.
+function gigantesDe(ilhas) {
+  const tudo = unir(ilhas.map((x) => x.c))
+  const cos = Math.cos(((tudo[1] + tudo[3]) / 2) * (Math.PI / 180))
+  const km = ({ c }) => Math.max((c[2] - c[0]) * GRAU * cos, (c[3] - c[1]) * GRAU)
+  const ordem = ilhas.toSorted((a, b) => km(b) - km(a))
+  for (const n of [1, 2]) {
+    const [g, resto] = [ordem.slice(0, n), ordem.slice(n)]
+    if (resto.length < 3) return
+    const v = unir(resto.map((x) => x.c))
+    const aVista = ({ c }) => (Math.max(0, Math.min(c[2], v[2]) - Math.max(c[0], v[0])) * Math.max(0, Math.min(c[3], v[3]) - Math.max(c[1], v[1]))) / ((v[2] - v[0]) * (v[3] - v[1]))
+    if (longe(tudo, cos) >= 2.95 * longe(v, cos) && km(resto[resto.length >> 1]) / longe(tudo, cos) < 10 && g.every((x) => aVista(x) > 0.2)) return { g, ganho: longe(tudo, cos) / longe(v, cos) }
+  }
+}
+
 const pedidos = process.argv.slice(2)
 for (const pais of pedidos.length ? pedidos : readdirSync('src/data/ilhas').map((f) => f.slice(0, 2))) {
   const arquivo = `src/data/ilhas/${pais}.json`
-  const { quadros: antes, ...dado } = ler(arquivo)
+  const inteiro = ler(arquivo)
+  const { quadros: _, gigantes: __, ...dado } = inteiro
   const topo = JSON.parse(dado.topo)
   const formas = feature(topo, topo.objects.i).features.map((f) => f.geometry)
   const quadros = {}
+  const gigantes = {}
   dado.partes.forEach((parte, i) => {
     const ilhas = parte.map((k) => ({ k, c: caixa(formas[k]) }))
+    const grande = gigantesDe(ilhas)
+    if (grande) {
+      gigantes[i] = grande.g.map((x) => x.k)
+      console.log(pais, `parte ${i + 1}: ${grande.ganho.toFixed(1)}x mais perto; abre nas pequenas, sem`, grande.g.map((x) => JSON.parse(dado.ilhas[x.k])[0]).join(' e '))
+      return
+    }
     const candidatas = separar(ilhas) ?? []
     if (!candidatas.length) return
     const { cos } = candidatas[0]
@@ -122,5 +146,6 @@ for (const pais of pedidos.length ? pedidos : readdirSync('src/data/ilhas').map(
     quadros[i] = r.quadros
     console.log(pais, `parte ${i + 1}: ${(antigo / longe(r.tela, cos)).toFixed(1)}x mais perto;`, r.quadros.map(([ks, , , e]) => `${ks.map((k) => JSON.parse(dado.ilhas[k])[0]).slice(0, 4).join(', ')}${ks.length > 4 ? '…' : ''} (${e}x)`).join(' | '))
   })
-  if (JSON.stringify(antes ?? {}) !== JSON.stringify(quadros)) writeFileSync(arquivo, `${JSON.stringify(Object.keys(quadros).length ? { ...dado, quadros } : dado)}\n`)
+  const novo = { ...dado, ...(Object.keys(quadros).length && { quadros }), ...(Object.keys(gigantes).length && { gigantes }) }
+  if (JSON.stringify(inteiro) !== JSON.stringify(novo)) writeFileSync(arquivo, `${JSON.stringify(novo)}\n`)
 }

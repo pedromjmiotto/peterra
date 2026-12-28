@@ -36,6 +36,8 @@ export interface Arquivo {
   partes: number[][]
   // Por parte: as ilhas longe das outras, a longitude, a latitude e a escala do quadro delas.
   quadros?: Record<string, [number[], number, number, number][]>
+  // Por parte: as ilhas grandes demais para o mapa abrir com elas inteiras.
+  gigantes?: Record<string, number[]>
   topo: string
 }
 const ARQUIVOS = import.meta.glob<Arquivo>('../data/ilhas/*.json', { import: 'default' })
@@ -68,7 +70,7 @@ interface Mapa {
   aliases: Record<string, string>
 }
 // Em passos, para a tela não parar enquanto o mapa é preparado (emFatias).
-export function* montar({ ilhas, partes, topo: texto, quadros }: Arquivo, i: number, pais: string, paises: Item[], perto: Awaited<ReturnType<typeof lerPerto>>): Generator<void, Mapa> {
+export function* montar({ ilhas, partes, topo: texto, quadros, gigantes }: Arquivo, i: number, pais: string, paises: Item[], perto: Awaited<ReturnType<typeof lerPerto>>): Generator<void, Mapa> {
   const noQuadro = new Map((quadros?.[i] ?? []).flatMap(([ks, lon, lat, escala]) => ks.map((k) => [k, { lugar: [lon, lat] as [number, number], escala }] as const)))
   const cru = JSON.parse(texto) as Topology
   yield
@@ -82,7 +84,7 @@ export function* montar({ ilhas, partes, topo: texto, quadros }: Arquivo, i: num
   yield
   const item = (k: number): Item => {
     const [base, nomes] = JSON.parse(ilhas[k]) as [string, Record<string, string>]
-    return { type: 'Feature', id: `${pais}-${k}`, properties: { name: nomes[IDIOMA] ?? base }, geometry: todas[k], leve: (leves[k].geometry ?? undefined) as Item['leve'], ilha: true, quadro: noQuadro.get(k) }
+    return { type: 'Feature', id: `${pais}-${k}`, properties: { name: nomes[IDIOMA] ?? base }, geometry: todas[k], leve: (leves[k].geometry ?? undefined) as Item['leve'], ilha: true, quadro: noQuadro.get(k), gigante: gigantes?.[i]?.includes(k) }
   }
   const features = partes[i].map(item)
   // Ao digitar, vale também o nome da fonte, inteiro ou sem "Island".

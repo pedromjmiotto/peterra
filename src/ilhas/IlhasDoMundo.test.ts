@@ -60,3 +60,12 @@ it('ilha longe das outras fica num quadro: dentro da tela, sem cobrir ilha do qu
   }
   expect(contados).toBeGreaterThan(20)
 })
+
+it('ilha gigante é da própria parte e sobram outras para o mapa abrir', () => {
+  const marcadas = Object.values(ARQUIVOS).flatMap((d) => Object.entries(d.gigantes ?? {}).map(([i, ks]) => [d.partes[+i], ks]))
+  expect(marcadas.length).toBeGreaterThan(5)
+  for (const [parte, ks] of marcadas) {
+    expect(ks.every((k) => parte.includes(k))).toBe(true)
+    expect(parte.length - ks.length).toBeGreaterThanOrEqual(3)
+  }
+})
