@@ -149,7 +149,7 @@
 
 ### Rodada 618 — Nomes de ilhas errados na fonte
 
-- **O que mudou:** 330 nomes corrigidos, em 39 países. A ilha sueca Öja aparecia em português como "Olho" e Fjärdlång como "Quarto comprimento" (traduções ao pé da letra na Wikidata, em 21 e 25 idiomas): agora valem os nomes suecos. Em vietnamita, quatro ilhas Nicobar tinham o nome de aldeias de Karnataka. E nomes com o lugar atrás ("Santiago, Cabo Verde", "Scalpay, Outer Hebrides") ficam só com o nome.
+- **O que mudou:** 330 nomes corrigidos, em 40 países. A ilha sueca Öja aparecia em português como "Olho" e Fjärdlång como "Quarto comprimento" (traduções ao pé da letra na Wikidata, em 23 e 25 idiomas): agora valem os nomes suecos. Em vietnamita, quatro ilhas Nicobar tinham o nome de aldeias de Karnataka. E nomes com o lugar atrás ("Santiago, Cabo Verde", "Scalpay, Outer Hebrides") ficam só com o nome.
 - **Como:** `scripts/dados/ilhas-nomes.mjs`, chamado no fim de `build-ilhas-do-mundo.mjs`. O complemento só sai se não deixar duas perguntas do quiz iguais. O nome da fonte, as partes e os contornos não mudam (comparado com a versão anterior, arquivo por arquivo).
 - **Conferido também:** nenhum quiz tem dois nomes iguais, em nenhum idioma. Em português, os 726 nomes foram comparados com o original e os 51 mais diferentes, lidos um a um. Nos outros idiomas, só uma parte da lista de suspeitos foi lida; nenhum falante revisou.
 - **Download:** o serviço do OpenStreetMap (overpass-api.de) não aceita conexão, nem pelo `curl`: fora do ar ou recusando o nosso acesso. Uma tentativa por rodada, sem insistir nem usar outro caminho. Faltam MR, KW, TN, CR, PE, NG, SL, GN, SN, KE, UA e CM.
