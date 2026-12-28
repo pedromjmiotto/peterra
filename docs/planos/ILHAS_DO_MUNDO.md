@@ -87,7 +87,7 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - Publicado: 633 quizzes, 92 países e territórios mais o Caribe. **As partes publicadas não mudam de número nem de lista.** Para comparar com o que está no ar: `git show origin/main:src/data/ilhasPartes.json`.
 - Falta baixar: Malta, Catar, Jamaica, África do Sul, Timor-Leste, Sudão, Angola e Guiné Equatorial. O Overpass parou de responder.
 - Baixados e sem quiz, por terem menos de 4 ilhas que servem: Quênia, Senegal, Camarões, Kuwait, Mauritânia, Antígua (está no Caribe) e Samoa. Maurício também ficou sem quiz: ilhas a 1.000 km uma da outra. Fora Antígua e Samoa, os arquivos deles em `data/fontes/ilhas/` ficam fora do git, assim como os restos de Catar, Jamaica e Sudão.
-- Autorizadas em 2026-12-28: Malvinas e Geórgia do Sul. Continuam fora: Taiwan, Curilas do sul, Ilha Brasileira, as do Danúbio, Crimeia e Ilhas Esparsas.
+- Malvinas e Geórgia do Sul entraram em 2026-12-28 (62 ilhas em 3 quizzes; total 8681 perguntas em 636 quizzes, 94 países e territórios mais o Caribe). Continuam fora: Taiwan, Curilas do sul, Ilha Brasileira, as do Danúbio, Crimeia e Ilhas Esparsas.
 - Para depois: ilhas de rio e lago, as de menos de 3 km, as só com nome em chinês (159, precisam de uma tabela aberta de pinyin) e o quiz por número oficial.
 
 ## Passo a passo de um país novo (XX = código)

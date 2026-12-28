@@ -7,6 +7,7 @@ import { emFatias } from '../components/folga'
 import { adiantarMapa } from '../components/GeoMap'
 import { IconeContinente } from '../components/IconeContinente'
 import { ListaItens } from '../components/ListaItens'
+import { NotasDisputa } from '../components/NotasDisputa'
 import { aoAlcance, fitaDaFronteira, poligonos } from '../components/mapaGeometria'
 import { LegendaMarcas, marcas } from '../components/Marca'
 import { AosPoucos } from '../components/AosPoucos'
@@ -209,6 +210,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
       <section className="dominio">
         <CabecalhoTela favorito={id} titulo={titulo} icone={iconeDo(pais)} onVoltar={direto ? onVoltar : () => setTela(partesDe(pais, lugarDe(parte)).length > 1 ? { t: 'partes', pais, lugar: lugarDe(parte) } : antesDoLugar(pais))} />
         {erro ? <p role="alert">{TEXTOS.erroDados}</p> : <ListaItens nomes={(pronto?.features ?? NENHUM).map((f) => f.properties.name)} />}
+        <NotasDisputa paises={[pais]} />
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes ilhas-modo">
           <button type="button" disabled={erro} aria-busy={tela.t === 'jogo' && tela.modo === 'clicar'} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'clicar' })}>

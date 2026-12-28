@@ -1,7 +1,7 @@
 import { IDIOMA } from '../textos'
 
 // Onde o inglês não é a língua do lugar, "Krasin Island" é só a tradução da fonte: em português fica "Ilha Krasin".
-const EM_INGLES = new Set(['AU', 'BS', 'BZ', 'CA', 'CK', 'FJ', 'FM', 'GB', 'IE', 'IN', 'KI', 'LK', 'MH', 'NG', 'NZ', 'PG', 'PH', 'PW', 'SB', 'SC', 'SG', 'TC', 'TO', 'TT', 'TZ', 'US', 'VC', 'VG', 'VU'])
+const EM_INGLES = new Set(['AU', 'BS', 'BZ', 'CA', 'CK', 'FJ', 'FK', 'FM', 'GB', 'GS', 'IE', 'IN', 'KI', 'LK', 'MH', 'NG', 'NZ', 'PG', 'PH', 'PW', 'SB', 'SC', 'SG', 'TC', 'TO', 'TT', 'TZ', 'US', 'VC', 'VG', 'VU'])
 // Só os idiomas em que a palavra vem antes do nome e não muda. O nome em si nunca é traduzido.
 const ILHA: Partial<Record<string, [string, string]>> = { pt: ['Ilha', 'Ilhas'], es: ['Isla', 'Islas'], fr: ['Île', 'Îles'], it: ['Isola', 'Isole'], gl: ['Illa', 'Illas'], ca: ['Illa', 'Illes'] }
 // Com uma palavra inglesa no nome ("Coal Mine Island", "South Pagai Island"), "Ilha" ficaria pela metade.

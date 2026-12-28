@@ -1,7 +1,6 @@
 # Ainda por fazer
 
 **Aprovado pelo usuário em 2026-12-28: fazer primeiro, uma parte por vez**
-3. **Ilhas Malvinas e Geórgia do Sul.** O que já está guardado dá cerca de 15 e 11 ilhas. Passo a passo em `docs/planos/ILHAS_DO_MUNDO.md`. Ver como o jogo mostra outros lugares disputados (nota só com "Disputas entre países" ligado).
 4. **Estudar dentro de cada quiz.** Plano e ordem em `docs/planos/ESTUDO_EM_CADA_QUIZ.md`. É o maior dos quatro.
 
 Ilhas sem nome: nada a construir; já aparecem em verde escuro, sem pergunta.

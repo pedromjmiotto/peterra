@@ -9,6 +9,8 @@ const SEM_NOMES = {
   SE: ['Öja', 'Fjärdlång'],
   CL: ['Isla Manuel Rodríguez', 'Isla Ramírez', 'Isla Juan Guillermos', 'Isla Pacheco', 'Isla Hermite', 'Wollaston Island', 'Isla Melchor', 'Benjamin Island', 'Isla James', 'Isla Cuptana'],
   MY: ['Lesser Perhentian Island'],
+  // Em japonês, a fonte dá a Steeple o nome da Speedwell.
+  FK: ['Steeple Island'],
 }
 // Nome de outro lugar ou descrição, conferidos um a um.
 const DE_OUTRO = {

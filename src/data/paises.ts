@@ -39,6 +39,8 @@ export const TERRITORIOS_COM_ILHAS = [
   { alpha2: 'VG', nome: 'Ilhas Virgens Britânicas', continente: 'Américas' },
   { alpha2: 'FO', nome: 'Ilhas Faroé', continente: 'Europa' },
   { alpha2: 'CK', nome: 'Ilhas Cook', continente: 'Oceania' },
+  { alpha2: 'FK', nome: 'Ilhas Malvinas', continente: 'Américas' },
+  { alpha2: 'GS', nome: 'Geórgia do Sul e Sandwich do Sul', continente: 'Américas' },
   { alpha2: 'AQ', nome: 'Antártida', continente: 'Antártida' },
   // Vários países juntos, com código de uso livre (não é de país nenhum).
   { alpha2: 'XC', nome: 'Caribe', continente: 'Américas' },
