@@ -69,3 +69,13 @@
 - **Verificação:** todas as etapas do `npm run check`, com teste novo do sentido dos contornos. Ele achou lascas de poucos metros viradas do avesso no Brasil, no Chile, em Cuba e na França (as de Cuba e da França já estavam lá); saíram. Fotos antes e depois de Cabo Verde, Grécia, Japão, Noruega e Chile em 390 px. Mexendo rápido, Chile, Canadá e Grécia com 0 quadros perdidos. A Noruega perde 0 a 1 (antes, 2 na medida feita): é a limpeza de memória do navegador, uns 5 segundos depois de abrir. Não testado num celular de verdade.
 - **Fonte:** o Overpass continua fora do ar.
 - **Commit:** "Ilhas do mundo: contorno fino em 1.669 ilhas".
+
+### Rodada 609 — Ilhas coladas: o toque aproxima em vez de contar erro
+
+- **O que mudou:** nos quizzes de ilhas, tocar onde duas ilhas sem resposta ficam a menos de 12 pixels uma da outra aproxima o mapa, para a pessoa escolher. Antes contava erro, ou valia qualquer uma das duas. Os quizzes de cidades já faziam assim (com 8 pixels). Cerca de 30 dos 489 quizzes abrem com as vizinhas a menos de 10 pixels, como o Maranhão, Buenos Aires e Guangdong.
+- **Como:** `ilhaColada` em `mapaGeometria.ts`, que conta a partir da ilha mais perto do dedo e ignora as do mesmo nome.
+- **Fonte:** o Overpass voltou, e o download terminou os 9 países que faltavam e os Estados Unidos. 15 países ainda não publicados foram refeitos com as ilhotas: entraram 8 ilhas em 5 países (Ilhas Salomão, Tanzânia, Equador, Nicarágua e Seicheles). Total: 6.746 ilhas em 489 quizzes. Nenhum quiz publicado mudou.
+- **Pausa da Noruega:** é a limpeza de memória do próprio navegador, já explicada nas rodadas 461 a 480; aparece e some entre medidas iguais. Saiu das pendências.
+- **Estados Unidos:** montam, com 535 ilhas em 39 quizzes, mas ainda não entraram: Porto Rico caiu junto da Flórida, e Samoa Americana junto do Havaí.
+- **Verificação:** todas as etapas do `npm run check`, com 4 testes novos. Toques de verdade no robô, em 390 px, em Maranhão, Buenos Aires, Guangdong e Queensland. Fotos de seis quizzes com quadros ainda não vistos e de seis países refeitos. Não testado num celular de verdade.
+- **Commit:** "Quiz de ilhas: o toque em ilhas coladas aproxima o mapa".

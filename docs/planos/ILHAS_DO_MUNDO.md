@@ -64,3 +64,6 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - `ilha: true` no item: a ilhota ganha traço grosso mesmo dentro da caixa do continente.
 
 - [x] Rodada 608: contorno do OpenStreetMap no lugar do grosso (`ilhas-finas.mjs`). Total: 6738 ilhas em 489 quizzes.
+
+- [x] Rodada 609: ilhotas em MZ SB VU IR EG SA TZ GW EC BD NI BZ SC PW TO. Total: 6746 ilhas em 489 quizzes.
+- [ ] Estados Unidos: o build funciona (535 ilhas). Falta separar os territórios (Porto Rico, Ilhas Virgens, Samoa, Guam e outros) dos estados.

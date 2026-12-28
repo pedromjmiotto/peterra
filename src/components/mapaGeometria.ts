@@ -115,8 +115,17 @@ export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], dedo:
 export function vizinhaColada(cidades: { id: string; cx: number; cy: number }[], livres: typeof cidades, id: string | undefined, minimo: number): { fator: number } | undefined {
   const a = cidades.find((c) => c.id === id)
   if (!a) return undefined
-  const d = Math.min(...livres.filter((c) => c !== a).map((c) => Math.hypot(c.cx - a.cx, c.cy - a.cy)))
+  const d = Math.min(...livres.filter((c) => c.id !== id).map((c) => Math.hypot(c.cx - a.cx, c.cy - a.cy)))
   return d < minimo ? { fator: Math.min(20, (2.5 * minimo) / Math.max(d, 1e-6)) } : undefined
+}
+
+// O mesmo para ilhas, que podem ter vários alvos com o mesmo nome (um grupo): conta a partir do alvo mais perto do dedo.
+export function ilhaColada(alvos: Parameters<typeof alvoPerto>[0], livre: (id: string) => boolean, dedo: [number, number], raio: number, minimo: number, periodo: number) {
+  const n = alvoPerto(alvos.map((a, i) => ({ ...a, id: String(i) })), dedo, raio, periodo)
+  if (n === undefined) return undefined
+  const a = alvos[Number(n)]
+  const grupo = vizinhaColada([a], alvos.filter((x) => livre(x.id)), a.id, minimo)
+  return grupo && { ...grupo, cx: a.cx, cy: a.cy }
 }
 
 // Perto de uma ilhota, o país debaixo do dedo também vale: tocar no Senegal, perto da Gâmbia, contava como Gâmbia.

@@ -26,7 +26,7 @@ import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
 import { PAISES } from '../data/paises'
-import { medidasAdiantadas, caberNaFaixa, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { medidasAdiantadas, caberNaFaixa, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, ilhaColada, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -366,4 +366,13 @@ it('no fim do quiz, a caixa cabe inteira e no meio da faixa livre, sem afastar a
   expect((norte + sul) / 2).toBeCloseTo(225)
   expect(sul - norte).toBeCloseTo(270 * 0.94)
   expect(caberNaFaixa([[400, 100], [600, 500]], vb, tela, [90, 360], 5).k).toBe(5)
+})
+
+describe('ilhaColada', () => {
+  const alvos = [{ id: 'A', cx: 0, cy: 0 }, { id: 'A', cx: 50, cy: 0 }, { id: 'B', cx: 54, cy: 0 }, { id: 'C', cx: 100, cy: 0 }]
+  const abre = (x: number, livre = (_: string) => true) => ilhaColada(alvos, livre, [x, 10], 16, 8, 0)
+  it('aproxima no alvo do grupo que está perto do dedo, e não no primeiro', () => expect(abre(49)).toEqual({ fator: 5, cx: 50, cy: 0 }))
+  it('ilhas do mesmo nome não contam como coladas, nem as sozinhas', () => { expect(abre(0)).toBeUndefined(); expect(abre(100)).toBeUndefined() })
+  it('vizinha já respondida não atrapalha', () => expect(abre(49, (id) => id !== 'B')).toBeUndefined())
+  it('longe de todas não aproxima', () => expect(abre(25)).toBeUndefined())
 })

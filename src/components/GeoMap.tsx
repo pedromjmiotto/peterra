@@ -6,7 +6,7 @@ import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, medidasDosEuaAdiantadas, medidasDoPaisAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, ilhaColada, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, medidasDosEuaAdiantadas, medidasDoPaisAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve } from './mapaLeve'
 import { carregarFonte, gerarRelevo, pintarRelevo, type Relevo, type Trecho } from './relevo'
 import { lugarEm } from './relevoContas'
@@ -95,6 +95,8 @@ const FOLGA_ARRASTE = 0.5
 const RAIO_TOQUE = 16
 // Cidades a menos disto uma da outra, em pixels da tela, não dá para escolher com o dedo: o toque aproxima em vez de responder.
 const AMONTOADAS = 8
+// Ilhas a 9 ou 10 pixels, sem bolinha que marque o lugar, o dedo ainda não separa.
+const ILHAS_COLADAS = 12
 // Países menores que isto na tela, em pixels, podem ficar três ou mais debaixo da ponta do dedo (mundo inteiro no celular).
 const PAIS_MIUDO = 24
 const PONTA_DO_DEDO = 4
@@ -1446,6 +1448,13 @@ const travarVertical = useRef(false)
     const debaixo = sobODedo(dedo)
     const direto = debaixo[0]?.id
     const toque = quemFoiTocado(alvos, pointer(dedo, gRef.current), raio * marcador, periodo, direto) ?? (direto ? [direto] as [string] : undefined)
+    // Quiz de ilhas: com duas coladas no dedo, qualquer uma valia, e acertar era sorte. Aproxima para a pessoa escolher, como nas cidades.
+    const colada = podeAbrir && features[0].ilha && !(debaixo[0]?.tamanho > PAIS_MIUDO) && zoomTransform(e.currentTarget).k < inicialRef.current.k * 100
+      && ilhaColada(alvos, semResposta, pointer(dedo, gRef.current), raio * marcador, (ILHAS_COLADAS * raio) / RAIO_TOQUE, periodo)
+    if (colada) {
+      abrirGrupo(e, [colada.cx + copiaMaisPerto(colada.cx, meioRef.current, periodo), colada.cy], colada.fator)
+      return
+    }
     if (podeAbrir && dedoCobreVarios(debaixo, toque?.[0])) {
       abrirGrupo(e, pointer(dedo, gRef.current), 4)
       return
