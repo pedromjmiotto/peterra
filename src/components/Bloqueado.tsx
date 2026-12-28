@@ -30,6 +30,7 @@ export function AvisoBloqueio({ texto, acao, onFechar }: { texto: string; acao?:
         {acao && (
           <button
             type="button"
+            className="botao-principal"
             onClick={() => {
               onFechar()
               acao.fazer()

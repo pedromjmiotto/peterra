@@ -5,6 +5,10 @@
   max-width: 420px;
   margin: 12vh auto 0;
   padding: 16px;
+  text-align: center;
+}
+.primeiro-nome > :is(h1, p) {
+  margin: 0;
 }
 
 .primeiro-nome form {
@@ -15,7 +19,7 @@
 .primeiro-nome input,
 .adicionar-usuario input {
   font: inherit;
-  padding: 10px 12px;
+  padding: 12px;
   border: 1px solid var(--cor-texto-suave);
   border-radius: var(--raio);
   background: var(--cor-fundo);
@@ -74,10 +78,10 @@
 .boas-vindas > :is(h1, p) {
   margin: 0;
 }
-.boas-vindas > h1 {
+:is(.boas-vindas, .primeiro-nome) > h1 {
   font-size: calc(1.75rem * var(--escala-texto));
 }
-.boas-vindas > h1::after {
+:is(.boas-vindas, .primeiro-nome) > h1::after {
   margin-inline: auto;
 }
 /* A legenda e o "Certo!" ocupam o mesmo lugar: sem isso, o mapa mudava de tamanho no acerto. */

@@ -1084,7 +1084,11 @@ const travarVertical = useRef(false)
             // Aproxima até cobrir a tela de polo a polo, sem cortar país nos lados (eles podem encostar na borda).
             if (c) k = Math.max(k, Math.min(c.k, r.width / (escala * (leste - oeste))))
             // Se nem tudo cabe (a Rússia, na Europa), o centro é o dos outros países.
-            if (faixaV.largura! * escala * k > r.width) focoX = (oeste + leste) / 2
+            const sobraDoLado = Math.max(0, (r.width * 0.96) / (escala * k) - faixaV.largura!) / 2
+            const puxa = (oeste + leste) / 2 - focoX
+            if (faixaV.largura! * escala * k > r.width) focoX += puxa
+            // Se cabe, o centro também é o das terras grandes, até onde a ilha distante segue na tela: a Ilha de Páscoa empurrava a América do Sul para a direita.
+            else focoX += Math.max(-sobraDoLado, Math.min(sobraDoLado, puxa))
           }
           const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
           if (b) {

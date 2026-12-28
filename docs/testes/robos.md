@@ -85,3 +85,5 @@ Cada página abre sem a partida guardada. Para testar a volta ao quiz depois de 
 - `fontes.mjs` (rodada 531): textos desenhados com fonte do aparelho em vez da do jogo. `TESTE=1` confere o próprio robô.
 
 - `blocos.mjs` (rodada 532): o que rodou em cada bloco longo depois de um toque, por função. Precisa de um build com nomes (`--minify false`).
+
+- `novato.mjs`: abre o app como quem acabou de instalar e segue uma lista de botões, com fotos. Uso no topo do arquivo.

@@ -56,3 +56,12 @@
 - **Verificação:** todas as etapas do `npm run check`; os contornos dos países e dos EUA iguais número por número; fotos e respostas idênticas à versão anterior em Rússia, Indonésia, Suíça, EUA e África. Teste novo em `simplificar.test.ts`. Não testado num celular de verdade.
 - **Arquivos:** `src/components/simplificar.ts`, `src/data/geo.ts`, `src/dominio/DominioAmerica.tsx`, docs.
 - **Commit:** "Contornos dos países com um terço a menos de memória".
+
+### Rodada 587 — Jogando como quem acabou de instalar
+
+- **América do Sul no meio:** "América do Sul" e "América do Sul e Caribe" abriam deslocadas para a direita, porque a Ilha de Páscoa entrava na conta do centro. Agora o meio é o das terras grandes, e as ilhas distantes continuam na tela. Os outros continentes quase não mudam.
+- **Aviso do cadeado:** "Ativar agora" e "Entendi" eram iguais; agora o primeiro é o botão verde.
+- **Tela do nome:** centralizada, com título do tamanho das outras telas de boas-vindas.
+- **Verificação:** todas as etapas do `npm run check`; fotos de antes e depois dos 20 quizzes de países em 390 x 800; América do Sul, Oceania e África em 320, 768 e 1280 px sem país escondido; América do Sul sem mar além dos polos ao arrastar. Não testado num celular de verdade.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/Bloqueado.tsx`, `src/usuarios/Usuarios.css`, `ferramentas/novato.mjs`, docs.
+- **Commit:** "América do Sul abre no meio da tela".

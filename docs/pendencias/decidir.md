@@ -18,3 +18,5 @@
 
 - **Antes de divulgar o jogo (2026-12-25):** o endereço do site e o nome interno do Android (`com.seterra.app`) ainda usam o nome antigo do projeto. O usuário autorizou trocar o endereço em 2026-12-25 (renomear o repositório para `peterra`). O progresso fica: o navegador guarda por domínio, que não muda (corrige o que estava escrito aqui). O endereço antigo deixa de receber versões, e o celular precisa de APK novo. O nome interno do Android continua para decidir.
 - Quiz das maiores cidades (2026-12-26): posso baixar a lista da ONU "100 maiores cidades em 2025" (`WUP2025-F19-DEGURBA-100_Largest_Cities_in_2025_by_time.xlsx`, population.un.org, 219 KB)? A licença ainda precisa ser lida antes de usar. O GeoNames, que já temos, mistura bairros com cidades e põe Tóquio em 25º; o Natural Earth tem população de uns 15 anos atrás.
+
+- **Zoom ao abrir um continente (rodada 587):** a regra de 2026-12-15 abre todo quiz do polo Norte à Antártida. No celular em pé, a América do Sul fica com menos da metade da largura da tela. Opção: abrir já perto dos países do quiz, e afastar continuaria indo até os polos. Esperando o usuário.
