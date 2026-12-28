@@ -1,5 +1,6 @@
 import { geoArea } from 'd3-geo'
 import { feature } from 'topojson-client'
+import type { Polygon } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import eua from 'us-atlas/states-10m.json'
 import { expect, test } from 'vitest'
@@ -7,7 +8,7 @@ import mundo from 'world-atlas/countries-50m.json'
 import paisesLeves from '../data/paisesLeves.json'
 // @ts-expect-error: o pacote não traz tipos
 import { topology } from 'topojson-server'
-import { geometriasSimples } from './simplificar'
+import { emGraus, geometriasSimples } from './simplificar'
 
 const quadrado = (x: number) => ({
   type: 'Feature' as const,
@@ -52,4 +53,19 @@ test('os contornos leves guardados são os mesmos que a conta dá', () => {
   const topo = mundo as unknown as Topology
   const guardados = feature({ ...topo, arcs: paisesLeves }, topo.objects.countries as GeometryCollection).features
   expect(guardados.map((f) => f.geometry)).toEqual(geometriasSimples(topo, 'countries', 0.05))
+})
+
+test('emGraus: a mesma forma, com os pontos divididos entre vizinhos e com a versão leve', () => {
+  const topo = {
+    type: 'Topology',
+    transform: { scale: [0.1, 0.1], translate: [-5, 10] },
+    arcs: [[[0, 0], [10, 0], [0, 10], [0, 5]], [[10, 15], [-10, 0], [0, -15]], [[10, 15], [10, 0], [0, -15], [-20, 0]]],
+    objects: { x: { type: 'GeometryCollection', geometries: [{ type: 'Polygon', arcs: [[0, 1]] }, { type: 'Polygon', arcs: [[~0, ~2]] }] } },
+  } as unknown as Topology
+  const nova = emGraus(topo)
+  const [antes, depois] = [topo, nova].map((t) => feature(t, t.objects.x as GeometryCollection).features.map((f) => (f.geometry as Polygon).coordinates[0]))
+  expect(depois).toEqual(antes)
+  expect(depois[1]).toContain(depois[0][1])
+  const leve = emGraus({ ...topo, arcs: [[[0, 0], [10, 10], [0, 5]], ...topo.arcs.slice(1)] } as Topology, nova.arcs)
+  expect(leve.arcs[0].map((p) => nova.arcs[0].indexOf(p))).toEqual([0, 2, 3])
 })

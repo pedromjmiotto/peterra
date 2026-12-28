@@ -4,7 +4,7 @@ import nomesLocais from './nomesLocais.json'
 import { geoArea, geoContains } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon, Position } from 'geojson'
 import type { GeometryCollection, MultiPolygon as TopoMultiPolygon, Topology } from 'topojson-specification'
-import { geometriasSimples } from '../components/simplificar'
+import { emGraus, geometriasSimples } from '../components/simplificar'
 import { comPedacos } from '../components/mapaLeve'
 import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
@@ -167,7 +167,9 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
   const respirar = emFatias()
   const arquivos = await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json'), import('./contornosIlhas.json')])
   await respirar()
-  const topo = deTexto<Topology>(arquivos[0].default)
+  const quantizado = deTexto<Topology>(arquivos[0].default)
+  await respirar()
+  const topo = emGraus(quantizado)
   await respirar()
   const arcs = deTexto<Topology['arcs']>(arquivos[1].default)
   await respirar()
@@ -176,7 +178,8 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
   const geometrias = (topo.objects.countries as GeometryCollection<{ name: string }>).geometries
   const porId = new Map<string, Item>()
   // Contorno leve já simplificado (scripts/dados/build-paises-leves.mjs): fazer isso a cada abertura segurava o celular.
-  const topoLeve = { ...topo, arcs }
+  const topoLeve = emGraus({ ...quantizado, arcs }, topo.arcs)
+  await respirar()
   const [juntos, juntosLeves] = [comPedacos(topo), comPedacos(topoLeve)]
   for (const g of geometrias) {
     await respirar()
@@ -226,7 +229,7 @@ export async function carregarContornos(): Promise<Item[]> {
 
 // Estados dos EUA em longitude/latitude, sem DC. Id FIPS de 2 dígitos.
 export async function carregarEstadosLonLat(idioma: Idioma): Promise<Item[]> {
-  const topo = deTexto<Topology>((await import('us-atlas/states-10m.json')).default)
+  const topo = emGraus(deTexto<Topology>((await import('us-atlas/states-10m.json')).default))
   const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const leves = geometriasSimples(topo, 'states', 0.05)
   return fc.features

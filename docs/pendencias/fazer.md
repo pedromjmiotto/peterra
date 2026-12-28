@@ -6,13 +6,13 @@
 - Buscar: abrir logo depois do app ainda segura a tela por uns 50 ms de processador (4x mais lento; eram 72 até a rodada 582): 23 do React e uns 20 do navegador arrumando a tela.
 - Listas de países (Estados, Modo domínio): um quadro de 33 ms ao trocar de aba (4x mais lento, rodada 541; eram até 78 com o mapa).
 - Modo estudo: abrir uma região ainda para de 26 a 48 ms (4x mais lento, rodada 506; eram 50 a 75). Na América Central, o que sobra vem nos quadros em que os cartões entram; a causa não foi medida.
-- Mais quizzes: os 83 abertos na rodada 523 (4x mais lento) param no máximo 64 ms; os piores são os trópicos, o Equador e a OPEP (51 a 64). Na rodada 585, Equador 47 e Trópico de Câncer 34 a 38.
+- Mais quizzes: os 83 abertos na rodada 523 (4x mais lento) param no máximo 64 ms; os piores são os trópicos, o Equador e a OPEP (51 a 64). Na rodada 586, com um robô só: Equador, Câncer e Mercosul entre 24 e 36; só o primeiro mapa aberto no app chega a 58 a 66.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.
 - **Próximo:** as 100 coisas mais antigas, da 1ª à 100ª: [mais-antigas.md](mais-antigas.md).
 - **Próximo:** placar on-line, desenho em `planos/PLACAR_ONLINE.md` (espera a conta da Cloudflare).
 - **Próximo:** caixa de sugestões na Cloudflare: escrever o serviço e religar o ramo local `caixa-de-sugestoes`.
-- Limpeza de memória: os contornos de todos os países ficam abertos (uns 350 mil objetos), mesmo no quiz de um país só. Abrir só ao usar, como rios e ilhas. Estudado na 489: no Mundo, todos são usados; nos quizzes de um país, a estimativa é de só uns 20% menos objetos, e `mesmaLista`, `mesmaPeca` e os `WeakMap` comparam a própria `geometry`. Só vale com medida que mostre pausa.
+- Limpeza de memória: os contornos de todos os países ficam abertos (uns 350 mil objetos), mesmo no quiz de um país só. Abrir só ao usar, como rios e ilhas. Estudado na 489: no Mundo, todos são usados; nos quizzes de um país, a estimativa é de só uns 20% menos objetos, e `mesmaLista`, `mesmaPeca` e os `WeakMap` comparam a própria `geometry`. Só vale com medida que mostre pausa. Na 586, 37% menos objetos nos contornos não mudaram a pausa: quem segura a tela é a parte do navegador (estilos e elementos, 7 dos 9 ms já no menu), e os contornos são percorridos em segundo plano.
 
 
 **Depende de sim, fonte ou aparelho**

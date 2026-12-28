@@ -47,3 +47,12 @@
 - **Verificação:** todas as etapas do `npm run check`; varredura com a letra para dislexia em português, francês, polonês e alemão, em 320 e 360 px. Sobra "Zentralafrikanische" em alemão com texto grande. Não testado num celular de verdade.
 - **Arquivos:** `src/index.css`, `src/perguntas/Perguntas.css`, `src/components/Cabecalho.tsx`, `ferramentas/quebras.mjs`, docs.
 - **Commit:** "Letra para dislexia sem palavras partidas".
+
+### Rodada 586 — Contornos dos países com um terço a menos de memória
+
+- **O que mudou:** cada ponto de fronteira era guardado uma vez para cada vizinho e outra no contorno simplificado. Agora é um só para todos, nos países, nos estados e nos vizinhos de perto: 6,0 → 4,0 MB nos contornos dos países e 663 mil → 556 mil objetos no app inteiro. Nada muda na tela.
+- **O que não mudou:** a pausa da limpeza de memória do navegador (22 a 25 ms, 4x mais lento) e o tempo de abrir o mundo. A pausa vem do próprio navegador.
+- **Medido ao mexer no mapa (sem lentidão simulada, perto de 500 quadros cada):** Mundo, Rússia e União Europeia sem quadro perdido; Américas e Indonésia com 1 cada (42 e 71 ms). Canadá, nenhum; no Mundo e no Canadá em outra passada, nenhum e 1 (64 ms).
+- **Verificação:** todas as etapas do `npm run check`; os contornos dos países e dos EUA iguais número por número; fotos e respostas idênticas à versão anterior em Rússia, Indonésia, Suíça, EUA e África. Teste novo em `simplificar.test.ts`. Não testado num celular de verdade.
+- **Arquivos:** `src/components/simplificar.ts`, `src/data/geo.ts`, `src/dominio/DominioAmerica.tsx`, docs.
+- **Commit:** "Contornos dos países com um terço a menos de memória".

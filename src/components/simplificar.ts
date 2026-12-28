@@ -1,6 +1,6 @@
 // Contornos leves para o mapa afastado (Douglas-Peucker). Simplifica os arcos do TopoJSON, que os vizinhos dividem:
 // a divisa continua igual dos dois lados, sem buraco entre eles.
-import { feature } from 'topojson-client'
+import { feature, transform as transformar } from 'topojson-client'
 import type { Geometry } from 'geojson'
 import type { GeometryCollection, GeometryObject, Topology } from 'topojson-specification'
 
@@ -33,13 +33,27 @@ function simplificarArco(pontos: P[], tolerancia: number): P[] {
 // Coordenadas absolutas (desfaz a quantização).
 function arcos({ arcs, transform }: Topology): P[][] {
   if (!transform) return arcs as P[][]
-  const [sx, sy] = transform.scale
-  const [tx, ty] = transform.translate
-  return arcs.map((arco) => {
-    let x = 0
-    let y = 0
-    return arco.map(([dx, dy]) => [(x += dx) * sx + tx, (y += dy) * sy + ty])
-  })
+  // A conversão da biblioteca guarda os dois números juntos; com `[x, y]` escrito aqui, o navegador guardava cada um como um objeto solto (rodada 586).
+  const emGrausDe = transformar(transform)
+  return arcs.map((arco) => arco.map((p, i) => emGrausDe(p, i > 0)))
+}
+
+// O mesmo mapa com os arcos já em graus: `feature` e `merge` passam a reaproveitar cada ponto, e dois vizinhos dividem os da fronteira em vez de ter uma cópia cada.
+// `inteiros`: arcos de onde estes foram simplificados; o ponto que já existe lá também é reaproveitado. São 37% menos objetos nos contornos dos países.
+export function emGraus(topo: Topology, inteiros?: P[][]): Topology & { arcs: P[][] } {
+  const arcs = arcos(topo)
+  if (inteiros)
+    arcs.forEach((arco, i) => {
+      let j = 0
+      arco.forEach(([x, y], k) => {
+        let n = j
+        while (n < inteiros[i].length && (inteiros[i][n][0] !== x || inteiros[i][n][1] !== y)) n++
+        if (n === inteiros[i].length) return
+        arco[k] = inteiros[i][n]
+        j = n
+      })
+    })
+  return { type: 'Topology', objects: topo.objects, arcs }
 }
 
 // Área de um anel com sinal, em conta plana de mesma área (longitude x seno da latitude). O geoArea, no globo, era metade do preparo dos países.

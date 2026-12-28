@@ -2,7 +2,7 @@ import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
-import { formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
+import { emGraus, formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
 import { useEffect, useState } from 'react'
 import { IconeContinente } from '../components/IconeContinente'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -101,7 +101,7 @@ async function lerArquivo(alpha2: string): Promise<EstadoAm[]> {
   return emFatias(montarEstados(estados, texto))
 }
 function* montarEstados(estados: EstadoAm[], texto: string): Generator<void, EstadoAm[]> {
-  const topo = deTexto<Topology>(texto)
+  const topo = emGraus(deTexto<Topology>(texto))
   yield
   const detalhadas = feature(topo, topo.objects.e as GeometryCollection).features
   yield
@@ -115,7 +115,7 @@ function* montarEstados(estados: EstadoAm[], texto: string): Generator<void, Est
 async function lerPerto(alpha2: string): Promise<Record<string, Item['geometry']> | undefined> {
   const perto = await PERTO[`../data/vizinhosPerto/${alpha2}.json`]?.()
   if (typeof perto !== 'string') return perto
-  const topo = JSON.parse(perto) as Topology
+  const topo = emGraus(JSON.parse(perto) as Topology)
   return Object.fromEntries(feature(topo, topo.objects.v as GeometryCollection).features.map((f) => [f.id, f.geometry]))
 }
 

@@ -80,3 +80,6 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Letras atrasadas (rodada 582):** cada arquivo de letra que chega com a tela aberta faz o navegador arrumar a tela toda de novo. Símbolos (← → ✓ ○) têm a fonte `Simbolos` em `index.css`; as letras próprias do idioma vêm na folga da abertura (`letrasDoIdioma`). Símbolo novo num texto: acrescentar às duas.
 
 - **Ler `innerWidth` custa caro (rodada 585):** ao montar uma tela, a leitura obriga o navegador a arrumar a página na hora (7 a 9 ms, 4x mais lento). Guarde o valor e atualize no `resize`, como em `Cabecalho.tsx`.
+
+- **Contornos com pontos divididos (rodada 586):** `emGraus` converte cada trecho uma vez, e vizinhos, detalhado e leve usam os mesmos pontos. Converta com `transform` do topojson-client: com `[x, y]` escrito à mão, o navegador guardou cada número como um objeto solto, e a contagem subiu 40%.
+- **O perfil infla (rodada 586):** com `blocos.mjs`, a conta dos mapas aparece em blocos de 45 ms; sem ele, vai em pedaços de até 15. Antes de corrigir, confirme com um medidor de quadros, um robô por vez.
