@@ -94,6 +94,11 @@ Capitals, flags and states
 Countries and government
 Culture and trivia
 History
+What time is it there?
+Population
+No land border
+Country and capital match
+Capital near the Equator
 Shared neighbour
 @6
 Similar area
@@ -199,6 +204,11 @@ Tap the countries from the largest area to the smallest.
 Right order!
 Not yet: that is not the next one.
 In which country is the volcano {0}?
+It is {0} here. What time is it in this capital? {1}
+How many people live in this country? {0}
+Which of these countries has no land border?
+In which option do the country and capital match?
+Which of these capitals is closest to the Equator?
 Which of these countries borders both? {0} – {1}
 @11
 {0}: which of these countries has the most similar area?

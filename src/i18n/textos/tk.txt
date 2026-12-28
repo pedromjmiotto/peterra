@@ -94,6 +94,11 @@ Paýtagtlar, baýdaklar we sebitler
 Ýurtlar we dolandyryş
 Medeniýet we gyzykly maglumatlar
 Taryh
+Ol ýerde sagat näçe?
+Ilat sany
+Gury ýer serhedi ýok
+Ýurt we onuň paýtagty
+Ekwatora ýakyn paýtagt
 Umumy goňşy
 @6
 Meňzeş meýdan
@@ -199,6 +204,11 @@ Germaniýa bilen serhetdeş ýurtlar
 Tertibi dogry!
 Entek däl: bu indiki däl.
 Bu wulkan haýsy ýurtda? {0}
+Bu ýerde sagat {0}. Bu paýtagtda sagat näçe? {1}
+Bu ýurtda näçe adam ýaşaýar? {0}
+Bu ýurtlaryň haýsysynyň gury ýer serhedi ýok?
+Haýsy jogapda ýurt bilen paýtagt gabat gelýär?
+Bu paýtagtlaryň haýsysy ekwatora iň ýakyn?
 Bu ýurtlaryň haýsysy ikisi bilen hem serhetdeş? {0} – {1}
 @11
 {0}: bu ýurtlaryň haýsysynyň meýdany iň meňzeş?

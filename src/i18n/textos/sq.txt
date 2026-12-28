@@ -94,6 +94,11 @@ Kryeqytete, flamuj dhe rajone
 Vende dhe qeverisje
 Kulturë dhe kuriozitete
 Histori
+Sa është ora atje?
+Popullsia
+Pa kufi tokësor
+Vendi dhe kryeqyteti i tij
+Kryeqytet pranë ekuatorit
 Fqinji i përbashkët
 @6
 Sipërfaqe e ngjashme
@@ -199,6 +204,11 @@ Prek vendet nga sipërfaqja më e madhe te më e vogla.
 Renditje e saktë!
 Ende jo: ky nuk është i radhës.
 Në cilin vend është vullkani {0}?
+Këtu ora është {0}. Sa është ora në këtë kryeqytet? {1}
+Sa banorë ka ky vend? {0}
+Cili nga këto vende nuk ka kufi tokësor?
+Në cilën përgjigje përputhen vendi dhe kryeqyteti?
+Cili nga këto kryeqytete është më afër ekuatorit?
 Cili nga këto vende kufizohet me të dy? {0} – {1}
 @11
 {0}: cili nga këto vende ka sipërfaqen më të ngjashme?

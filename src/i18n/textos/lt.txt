@@ -94,6 +94,11 @@ Sostinės, vėliavos ir regionai
 Šalys ir valdymas
 Kultūra ir įdomybės
 Istorija
+Kiek ten valandų?
+Gyventojai
+Be sausumos sienos
+Šalis ir jos sostinė
+Sostinė netoli pusiaujo
 Bendras kaimynas
 @6
 Panašus plotas
@@ -199,6 +204,11 @@ Lieskite šalis nuo didžiausio ploto iki mažiausio.
 Teisinga tvarka!
 Dar ne: tai ne kita iš eilės.
 Kurioje šalyje yra šis ugnikalnis? {0}
+Čia dabar {0}. Kiek valandų šioje sostinėje? {1}
+Kiek gyventojų turi ši šalis? {0}
+Kuri iš šių šalių neturi sausumos sienos?
+Kuriame atsakyme šalis ir sostinė atitinka viena kitą?
+Kuri iš šių sostinių yra arčiausiai pusiaujo?
 Kuri iš šių šalių ribojasi su abiem? {0} – {1}
 @11
 {0}: kurios iš šių šalių plotas panašiausias?

@@ -94,6 +94,11 @@ Başkentler, bayraklar ve bölgeler
 Ülkeler ve yönetim
 Kültür ve ilginç bilgiler
 Tarih
+Orada saat kaç?
+Nüfus
+Kara sınırı olmayan ülke
+Doğru ülke ve başkent
+Ekvator’a yakın başkent
 Ortak komşu
 @6
 Benzer yüzölçümü
@@ -199,6 +204,11 @@ Almanya’ya komşu ülkeler
 Sıralama doğru!
 Henüz değil: sıradaki bu değil.
 {0} yanardağı hangi ülkede?
+Burada saat {0}. Bu başkentte saat kaç? {1}
+Bu ülkenin nüfusu kaç? {0}
+Bu ülkelerden hangisinin kara sınırı yok?
+Hangi seçenekte ülke ve başkent eşleşiyor?
+Bu başkentlerden hangisi Ekvator’a en yakın?
 Bu ülkelerden hangisi ikisine de komşu? {0} – {1}
 @11
 {0}: bu ülkelerden hangisinin yüzölçümü en yakın?

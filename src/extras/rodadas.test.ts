@@ -11,7 +11,7 @@ import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import PAISES_APP from '../data/paisesFonte.json'
 import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
-import { BANDEIRA_COM_NOME, centroDoLugar, direcaoEntre, LUGARES as LUGARES_QUIZ, montar, TIPOS, trazerBandeiras } from './Extras'
+import { BANDEIRA_COM_NOME, centroDoLugar, diferencaDeHora, direcaoEntre, LUGARES as LUGARES_QUIZ, montar, TIPOS, trazerBandeiras } from './Extras'
 import { PAISES } from '../data/paises'
 import FICHAS from '../data/fichasPaises.json'
 import INDEPENDENCIA from '../data/independencia.json'
@@ -647,4 +647,47 @@ it('direção entre dois pontos: clara, ambígua, longe demais e através da lin
   expect(direcaoEntre([20, 0], [0, 0])).toBe(3)
   expect(direcaoEntre([0, 0], [15, 15])).toBe(-1)
   expect(direcaoEntre([0, 0], [90, 0])).toBe(-1)
+})
+
+const NOVOS_584 = ['horaCapital', 'habitantes', 'semFronteira', 'parCerto', 'capitalEquador'] as const
+
+it('quizzes da rodada 584: rodada cheia, quatro opções diferentes e uma certa', () => {
+  for (let i = 0; i < 40; i++)
+    for (const tipo of NOVOS_584) {
+      const rodada = montar(tipo, new Map())
+      expect(rodada, tipo).toHaveLength(10)
+      for (const p of rodada) {
+        expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${tipo}: ${p.texto}`).toBe(4)
+        expect(p.opcoes.filter((o) => o.id === p.certo), p.texto).toHaveLength(1)
+      }
+    }
+})
+
+it('rodada 584: as respostas batem com as fontes', () => {
+  const fichas = FICHAS as unknown as Record<string, { populacao: number; vizinhos: string[] }>
+  const pais = (a: string) => PAISES.find((p) => p.alpha2 === a)!
+  const num = (r: string) => Number(r.replace(/\D/g, ''))
+  for (let i = 0; i < 40; i++) {
+    for (const p of montar('habitantes', new Map())) {
+      const n = fichas[p.sobre![0]].populacao
+      for (const o of p.opcoes) {
+        const longe = Math.max(num(o.rotulo), n) / Math.min(num(o.rotulo), n)
+        if (o.id === p.certo) expect(longe, p.texto).toBeLessThan(1.06)
+        else expect(longe, p.texto).toBeGreaterThan(2.3)
+      }
+    }
+    for (const p of montar('semFronteira', new Map())) for (const o of p.opcoes) expect(fichas[o.id].vizinhos.length === 0, o.rotulo).toBe(o.id === p.certo)
+    for (const p of montar('parCerto', new Map())) for (const o of p.opcoes) expect(o.rotulo.endsWith(` – ${pais(o.id).capitais[0]}`), o.rotulo).toBe(o.id === p.certo)
+    for (const p of montar('capitalEquador', new Map())) for (const o of p.opcoes) if (o.id !== p.certo) expect(Math.abs(pais(o.id).posicao![1]), o.rotulo).toBeGreaterThanOrEqual(Math.abs(pais(p.certo).posicao![1]) + 3)
+  }
+})
+
+it('hora na capital: diferença certa, inclusive no horário de verão, com meia hora e através da linha de data', () => {
+  const entre = (a: string, b: string, dia: string) => diferencaDeHora(b, new Date(dia))! - diferencaDeHora(a, new Date(dia))!
+  expect(entre('America/Sao_Paulo', 'Asia/Tokyo', '2026-01-15T12:00Z')).toBe(12 * 60)
+  expect(entre('America/Sao_Paulo', 'Europe/Lisbon', '2026-01-15T12:00Z')).toBe(3 * 60)
+  expect(entre('America/Sao_Paulo', 'Europe/Lisbon', '2026-07-15T12:00Z')).toBe(4 * 60)
+  expect(entre('Europe/London', 'Asia/Kathmandu', '2026-01-15T12:00Z')).toBe(5 * 60 + 45)
+  expect(entre('Pacific/Pago_Pago', 'Pacific/Apia', '2026-01-15T12:00Z')).toBe(24 * 60)
+  expect(diferencaDeHora('Nao/Existe', new Date())).toBeUndefined()
 })

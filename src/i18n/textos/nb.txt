@@ -94,6 +94,11 @@ Hovedsteder, flagg og delstater
 Land og styresett
 Kultur og kuriosa
 Historie
+Hva er klokka der?
+Folketall
+Uten landegrense
+Riktig land og hovedstad
+Hovedstad nær ekvator
 Felles nabo
 @6
 Lignende areal
@@ -199,6 +204,11 @@ Trykk på landene fra størst til minst areal.
 Riktig rekkefølge!
 Ikke ennå: det er ikke det neste.
 I hvilket land ligger vulkanen {0}?
+Her er klokka {0}. Hva er klokka i denne hovedstaden? {1}
+Hvor mange innbyggere har dette landet? {0}
+Hvilket av disse landene har ingen landegrense?
+I hvilket svar hører landet og hovedstaden sammen?
+Hvilken av disse hovedstedene ligger nærmest ekvator?
 Hvilket av disse landene grenser til begge? {0} – {1}
 @11
 {0}: hvilket av disse landene har mest likt areal?

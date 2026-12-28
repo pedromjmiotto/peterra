@@ -94,6 +94,11 @@ Capitais, bandeiras e estados
 Países e goberno
 Cultura e curiosidades
 Historia
+Que hora é alí?
+Poboación
+Sen fronteira terrestre
+País e capital correctos
+Capital preto do ecuador
 Veciño en común
 @6
 Superficie parecida
@@ -199,6 +204,11 @@ Toca os países de máis superficie a menos.
 Orde correcta!
 Aínda non: ese non é o seguinte.
 En que país está o volcán {0}?
+Aquí son as {0}. Que hora é nesta capital? {1}
+Cantos habitantes ten este país? {0}
+Cal destes países non ten fronteira terrestre?
+En que opción coinciden o país e a capital?
+Cal destas capitais está máis preto do ecuador?
 Cal destes países limita cos dous? {0} – {1}
 @11
 {0}: cal destes países ten a superficie máis parecida?

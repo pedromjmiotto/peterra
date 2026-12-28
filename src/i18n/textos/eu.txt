@@ -94,6 +94,11 @@ Hiriburuak, banderak eta eskualdeak
 Herrialdeak eta gobernua
 Kultura eta bitxikeriak
 Historia
+Zer ordu da han?
+Biztanleria
+Lehorreko mugarik gabe
+Herrialdea eta hiriburua bat
+Ekuatoretik hurbileko hiriburua
 Bizilagun komuna
 @6
 Antzeko azalera
@@ -199,6 +204,11 @@ Ukitu herrialdeak, azalera handienetik txikienera.
 Orden zuzena!
 Oraindik ez: hau ez da hurrengoa.
 Zein herrialdetan dago sumendi hau? {0}
+Hemen {0} da. Zer ordu da hiriburu honetan? {1}
+Zenbat biztanle ditu herrialde honek? {0}
+Herrialde hauetako zeinek ez du lehorreko mugarik?
+Zein erantzunetan datoz bat herrialdea eta hiriburua?
+Hiriburu hauetako zein dago ekuatoretik hurbilen?
 Herrialde hauetako zeinek du muga biekin? {0} – {1}
 @11
 {0}: herrialde hauetako zeinek du azalera antzekoena?

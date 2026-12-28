@@ -21,3 +21,5 @@
 - "Membros" e "fronteiras": as faixas vazias acima e abaixo do mapa são da regra do polo a polo, e somem ao dar zoom.
 
 - Menu de pausa (rodada 498): `usePausaSemRelogio`, em `src/components/usePausa.ts`. Mais quizzes e bandeiras de estados usam `TelaComPausa`, que troca a seta do cabeçalho pelo menu, e cada quiz avisa em que ponto está com `useAndamento`. No Desafio do Modo estudo não há menu: a seta é da tela de fora.
+
+- **Que horas são lá? (rodada 584):** `diferencaDeHora` em `Extras.tsx` compara a hora do aparelho com a do fuso da capital. Fuso que o navegador não conhece sai do sorteio. As opções vão de 2 em 2 horas, para uma regra velha de horário de verão não trocar a certa.

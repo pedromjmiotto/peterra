@@ -94,6 +94,11 @@ Prifddinasoedd, baneri a rhanbarthau
 Gwledydd a llywodraeth
 Diwylliant a ffeithiau diddorol
 Hanes
+Faint o’r gloch yw hi yno?
+Poblogaeth
+Dim ffin ar dir
+Gwlad a’i phrifddinas
+Prifddinas ger y cyhydedd
 Cymydog cyffredin
 @6
 Arwynebedd tebyg
@@ -199,6 +204,11 @@ Tapiwch y gwledydd o’r arwynebedd mwyaf i’r lleiaf.
 Trefn gywir!
 Ddim eto: nid hwn yw’r nesaf.
 Ym mha wlad mae’r llosgfynydd hwn? {0}
+Mae hi’n {0} yma. Faint o’r gloch yw hi yn y brifddinas hon? {1}
+Faint o bobl sy’n byw yn y wlad hon? {0}
+Pa un o’r gwledydd hyn sydd heb ffin ar dir?
+Ym mha ateb y mae’r wlad a’r brifddinas yn cyfateb?
+Pa un o’r prifddinasoedd hyn sydd agosaf at y cyhydedd?
 Pa un o’r gwledydd hyn sy’n ffinio â’r ddwy? {0} – {1}
 @11
 {0}: pa un o’r gwledydd hyn sydd â’r arwynebedd tebycaf?

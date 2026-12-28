@@ -94,6 +94,11 @@ Glavni gradovi, zastave i pokrajine
 Države i vlast
 Kultura i zanimljivosti
 Historija
+Koliko je tamo sati?
+Stanovništvo
+Bez kopnene granice
+Država i njen glavni grad
+Glavni grad blizu ekvatora
 Zajednički susjed
 @6
 Slična površina
@@ -199,6 +204,11 @@ Dodirni države od najveće do najmanje površine.
 Tačan poredak!
 Još ne: to nije sljedeća.
 U kojoj je državi vulkan {0}?
+Ovdje je {0}. Koliko je sati u ovom glavnom gradu? {1}
+Koliko stanovnika ima ova država? {0}
+Koja od ovih država nema kopnenu granicu?
+U kojem odgovoru se država i glavni grad podudaraju?
+Koji je od ovih glavnih gradova najbliži ekvatoru?
 Koja od ovih država graniči sa objema? {0} – {1}
 @11
 {0}: koja od ovih država ima najsličniju površinu?

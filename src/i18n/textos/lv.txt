@@ -94,6 +94,11 @@ Galvaspilsētas, karogi un reģioni
 Valstis un pārvalde
 Kultūra un interesanti fakti
 Vēsture
+Cik tur ir pulkstenis?
+Iedzīvotāji
+Bez sauszemes robežas
+Valsts un tās galvaspilsēta
+Galvaspilsēta pie ekvatora
 Kopīgs kaimiņš
 @6
 Līdzīga platība
@@ -199,6 +204,11 @@ Pieskaries valstīm no lielākās līdz mazākajai platībai.
 Pareiza secība!
 Vēl ne: šī nav nākamā.
 Kurā valstī ir šis vulkāns? {0}
+Šeit pulkstenis ir {0}. Cik ir pulkstenis šajā galvaspilsētā? {1}
+Cik iedzīvotāju ir šajā valstī? {0}
+Kurai no šīm valstīm nav sauszemes robežas?
+Kurā atbildē valsts un galvaspilsēta atbilst viena otrai?
+Kura no šīm galvaspilsētām ir vistuvāk ekvatoram?
 Kura no šīm valstīm robežojas ar abām? {0} – {1}
 @11
 {0}: kurai no šīm valstīm ir vislīdzīgākā platība?

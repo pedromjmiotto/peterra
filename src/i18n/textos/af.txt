@@ -94,6 +94,11 @@ Hoofstede, vlae en state
 Lande en regering
 Kultuur en weetjies
 Geskiedenis
+Hoe laat is dit daar?
+Bevolking
+Sonder landgrens
+Land en hoofstad pas
+Hoofstad naby die ewenaar
 Gemeenskaplike buurland
 @6
 Soortgelyke oppervlakte
@@ -199,6 +204,11 @@ Tik op die lande van die grootste na die kleinste oppervlakte.
 Regte volgorde!
 Nog nie: dit is nie die volgende een nie.
 In watter land is die vulkaan {0}?
+Hier is dit {0}. Hoe laat is dit in hierdie hoofstad? {1}
+Hoeveel inwoners het hierdie land? {0}
+Watter van hierdie lande het geen landgrens nie?
+By watter antwoord pas die land en die hoofstad bymekaar?
+Watter van hierdie hoofstede lê die naaste aan die ewenaar?
 Watter van hierdie lande grens aan albei? {0} – {1}
 @11
 {0}: watter van hierdie lande het die mees soortgelyke oppervlakte?

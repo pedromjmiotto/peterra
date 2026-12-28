@@ -94,6 +94,11 @@ Hlavné mestá, vlajky a regióny
 Krajiny a vláda
 Kultúra a zaujímavosti
 História
+Koľko je tam hodín?
+Počet obyvateľov
+Bez pozemnej hranice
+Krajina a jej hlavné mesto
+Hlavné mesto pri rovníku
 Spoločný sused
 @6
 Podobná rozloha
@@ -199,6 +204,11 @@ Krajiny susediace s Nemeckom
 Správne poradie!
 Ešte nie: táto nenasleduje.
 V ktorej krajine je sopka {0}?
+Tu je {0}. Koľko hodín je v tomto hlavnom meste? {1}
+Koľko obyvateľov má táto krajina? {0}
+Ktorá z týchto krajín nemá pozemnú hranicu?
+V ktorej možnosti k sebe krajina a hlavné mesto patria?
+Ktoré z týchto hlavných miest leží najbližšie k rovníku?
 Ktorá z týchto krajín susedí s oboma? {0} – {1}
 @11
 {0}: ktorá z týchto krajín má najpodobnejšiu rozlohu?

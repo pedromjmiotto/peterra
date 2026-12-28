@@ -94,6 +94,11 @@ Glavna mesta, zastave in pokrajine
 Države in vladavina
 Kultura in zanimivosti
 Zgodovina
+Koliko je tam ura?
+Prebivalstvo
+Brez kopenske meje
+Država in njeno glavno mesto
+Glavno mesto blizu ekvatorja
 Skupna soseda
 @6
 Podobna površina
@@ -199,6 +204,11 @@ Dotikaj se držav od največje do najmanjše površine.
 Pravilen vrstni red!
 Še ne: to ni naslednja.
 V kateri državi je ognjenik {0}?
+Tukaj je {0}. Koliko je ura v tem glavnem mestu? {1}
+Koliko prebivalcev ima ta država? {0}
+Katera od teh držav nima kopenske meje?
+V katerem odgovoru se država in glavno mesto ujemata?
+Katero od teh glavnih mest je najbližje ekvatorju?
 Katera od teh držav meji na obe? {0} – {1}
 @11
 {0}: katera od teh držav ima najbolj podobno površino?

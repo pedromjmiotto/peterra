@@ -94,6 +94,11 @@ Höfuðborgir, fánar og svæði
 Lönd og stjórnarfar
 Menning og fróðleikur
 Saga
+Hvað er klukkan þar?
+Íbúafjöldi
+Án landamæra á landi
+Land og höfuðborg þess
+Höfuðborg nálægt miðbaug
 Sameiginlegur nágranni
 @6
 Svipað flatarmál
@@ -199,6 +204,11 @@ Snertu löndin frá því stærsta til þess minnsta.
 Rétt röð!
 Ekki enn: þetta er ekki það næsta.
 Í hvaða landi er þetta eldfjall? {0}
+Hér er klukkan {0}. Hvað er klukkan í þessari höfuðborg? {1}
+Hvað búa margir í þessu landi? {0}
+Hvert þessara landa á engin landamæri á landi?
+Í hvaða svari passa landið og höfuðborgin saman?
+Hver þessara höfuðborga er næst miðbaug?
 Hvert þessara landa liggur að báðum? {0} – {1}
 @11
 {0}: hvert þessara landa er líkast að flatarmáli?

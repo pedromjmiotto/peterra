@@ -94,6 +94,11 @@ Kapitali, bnadar u reġjuni
 Pajjiżi u gvern
 Kultura u kurżitajiet
 Storja
+X’ħin hu hemm?
+Popolazzjoni
+Bla fruntiera tal-art
+Pajjiż u l-kapitali tiegħu
+Kapitali qrib l-ekwatur
 Ġar komuni
 @6
 Erja simili
@@ -199,6 +204,11 @@ Tektek il-pajjiżi mill-akbar għall-iżgħar erja.
 Ordni tajba!
 Għadu: dan mhuwiex li jmiss.
 F’liema pajjiż jinsab dan il-vulkan? {0}
+Hawn il-ħin hu {0}. X’ħin hu f’din il-kapitali? {1}
+Kemm għandu abitanti dan il-pajjiż? {0}
+Liema minn dawn il-pajjiżi m’għandux fruntiera tal-art?
+F’liema risposta jaqblu l-pajjiż u l-kapitali?
+Liema minn dawn il-kapitali hija l-eqreb lejn l-ekwatur?
 Liema minn dawn il-pajjiżi jmiss mat-tnejn? {0} – {1}
 @11
 {0}: liema minn dawn il-pajjiżi għandu l-iktar erja simili?

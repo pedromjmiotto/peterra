@@ -94,6 +94,11 @@ Thủ đô, cờ và các bang, tỉnh
 Quốc gia và chính quyền
 Văn hóa và điều thú vị
 Lịch sử
+Ở đó mấy giờ?
+Dân số
+Không có biên giới đất liền
+Đúng nước, đúng thủ đô
+Thủ đô gần xích đạo
 Láng giềng chung
 @6
 Diện tích tương tự
@@ -199,6 +204,11 @@ Chạm vào các quốc gia từ diện tích lớn nhất đến nhỏ nhất.
 Đúng thứ tự!
 Chưa đúng: đó không phải nước tiếp theo.
 Núi lửa {0} ở quốc gia nào?
+Ở đây là {0}. Thủ đô này đang là mấy giờ? {1}
+Quốc gia này có bao nhiêu dân? {0}
+Quốc gia nào sau đây không có biên giới trên đất liền?
+Ở đáp án nào quốc gia và thủ đô khớp nhau?
+Thủ đô nào sau đây gần xích đạo nhất?
 Quốc gia nào sau đây giáp cả hai nước? {0} – {1}
 @11
 {0}: quốc gia nào sau đây có diện tích gần bằng nhất?

@@ -94,6 +94,11 @@ Izinhlokodolobha, amafulegi nezifunda
 Amazwe nohulumeni
 Amasiko namaqiniso athakazelisayo
 Umlando
+Sithini isikhathi lapho?
+Inani labantu
+Awukho umngcele wezwe
+Izwe nenhlokodolobha yalo
+Inhlokodolobha eduze kwe-Equator
 Umakhelwane ofanayo
 @6
 Indawo elingana kanye
@@ -199,6 +204,11 @@ Thepha amazwe kusukela kwelikhulu kunawo wonke kuya kwelincane kunawo wonke.
 Ukulandelana kulungile!
 Cha okwamanje: akulona elilandelayo.
 Le ntaba-mlilo ikuliphi izwe? {0}
+Lapha ngu-{0}. Sithini isikhathi kule nhlokodolobha? {1}
+Bangaki abantu abahlala kuleli zwe? {0}
+Yiliphi kulawa mazwe elingenawo umngcele wezwe?
+Kuyiphi impendulo lapho izwe nenhlokodolobha kuhambisana khona?
+Iyiphi kulezi zinhlokodolobha eseduze kakhulu ne-Equator?
 Yiliphi kulawa mazwe elinomngcele nawo womabili? {0} – {1}
 @11
 {0}: yiliphi kulawa mazwe elinobukhulu obuseduze?

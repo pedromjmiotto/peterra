@@ -94,6 +94,11 @@ Amakomkhulu, iiflegi nemimandla
 Amazwe norhulumente
 Inkcubeko nezinto ezinomdla
 Imbali
+Ngubani ixesha apho?
+Inani labantu
+Akukho mda womhlaba
+Ilizwe nekomkhulu lalo
+Ikomkhulu elikufuphi ne-ikhweyitha
 Ummelwane omnye
 @6
 Ummandla ofanayo ngobukhulu
@@ -199,6 +204,11 @@ Cofa amazwe ukusuka kwelona likhulu ukuya kwelona lincinci.
 Ulandelelwano luchanekile!
 Hayi okwangoku: asililo elilandelayo.
 Le ntaba-mlilo ikweliphi ilizwe? {0}
+Apha ngu-{0}. Ngubani ixesha kweli komkhulu? {1}
+Bangaphi abantu abahlala kweli lizwe? {0}
+Leliphi kula mazwe elingenamda womhlaba?
+Kweyiphi impendulo apho ilizwe nekomkhulu zihambelanayo?
+Leliphi kula makomkhulu elikufutshane kakhulu ne-ikhweyitha?
 Leliphi kula mazwe elimelene nawo omabini? {0} – {1}
 @11
 {0}: leliphi kula mazwe elinobukhulu obusondeleyo?

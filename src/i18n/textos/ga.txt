@@ -94,6 +94,11 @@ Príomhchathracha, bratacha agus réigiúin
 Tíortha agus rialtas
 Cultúr agus fíricí spéisiúla
 Stair
+Cén t-am é ansin?
+Daonra
+Gan teorainn talún
+Tír agus a príomhchathair
+Príomhchathair gar don mheánchiorcal
 Comharsa choiteann
 @6
 Achar cosúil
@@ -199,6 +204,11 @@ Tapáil na tíortha ón achar is mó go dtí an t-achar is lú.
 Ord ceart!
 Fós ní hé: ní hé seo an chéad cheann eile.
 Cén tír ina bhfuil an bolcán seo? {0}
+Tá sé {0} anseo. Cén t-am é sa phríomhchathair seo? {1}
+Cé mhéad duine atá ina gcónaí sa tír seo? {0}
+Cé acu de na tíortha seo nach bhfuil teorainn talún aici?
+Cén freagra ina bhfuil an tír agus an phríomhchathair ag teacht le chéile?
+Cé acu de na príomhchathracha seo is gaire don mheánchiorcal?
 Cé acu de na tíortha seo a bhfuil teorainn aici leis an dá cheann? {0} – {1}
 @11
 {0}: cé acu de na tíortha seo is cosúla achar?

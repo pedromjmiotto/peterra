@@ -94,6 +94,11 @@ Pääkaupungit, liput ja alueet
 Maat ja hallinto
 Kulttuuri ja erikoisuudet
 Historia
+Paljonko kello on siellä?
+Väkiluku
+Ei maarajaa
+Maa ja sen pääkaupunki
+Pääkaupunki lähellä päiväntasaajaa
 Yhteinen naapuri
 @6
 Samankokoinen pinta-ala
@@ -199,6 +204,11 @@ Napauta maita pinta-alan mukaan suurimmasta pienimpään.
 Oikea järjestys!
 Ei vielä: tämä ei ole seuraava.
 Missä maassa tämä tulivuori on? {0}
+Täällä kello on {0}. Paljonko kello on tässä pääkaupungissa? {1}
+Montako asukasta tässä maassa on? {0}
+Millä näistä maista ei ole maarajaa?
+Missä vaihtoehdossa maa ja pääkaupunki kuuluvat yhteen?
+Mikä näistä pääkaupungeista on lähimpänä päiväntasaajaa?
 Mikä näistä maista on molempien naapuri? {0} – {1}
 @11
 {0}: minkä näistä maista pinta-ala on lähimpänä?

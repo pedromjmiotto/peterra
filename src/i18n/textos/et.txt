@@ -94,6 +94,11 @@ Pealinnad, lipud ja piirkonnad
 Riigid ja valitsemine
 Kultuur ja põnevad faktid
 Ajalugu
+Mis kell seal on?
+Rahvaarv
+Ilma maismaapiirita
+Riik ja selle pealinn
+Pealinn ekvaatori lähedal
 Ühine naaber
 @6
 Sarnane pindala
@@ -199,6 +204,11 @@ Puuduta riike suurimast pindalast väikseimani.
 Õige järjekord!
 Veel mitte: see pole järgmine.
 Millises riigis see vulkaan asub? {0}
+Siin on kell {0}. Mis kell on selles pealinnas? {1}
+Kui palju elanikke on selles riigis? {0}
+Millisel neist riikidest pole maismaapiiri?
+Millises vastuses sobivad riik ja pealinn kokku?
+Milline neist pealinnadest on ekvaatorile kõige lähemal?
 Milline neist riikidest piirneb mõlemaga? {0} – {1}
 @11
 {0}: millise riigi pindala on kõige sarnasem?

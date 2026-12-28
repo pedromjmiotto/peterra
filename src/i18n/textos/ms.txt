@@ -94,6 +94,11 @@ Ibu kota, bendera dan wilayah
 Negara dan pemerintahan
 Budaya dan fakta menarik
 Sejarah
+Pukul berapa di sana?
+Penduduk
+Tanpa sempadan darat
+Negara dan ibu kota sepadan
+Ibu kota dekat khatulistiwa
 Jiran bersama
 @6
 Keluasan yang serupa
@@ -199,6 +204,11 @@ Sentuh negara daripada yang paling luas hingga paling kecil.
 Susunan betul!
 Belum lagi: ini bukan yang seterusnya.
 Di negara manakah gunung berapi {0}?
+Di sini pukul {0}. Pukul berapa di ibu kota ini? {1}
+Berapakah penduduk negara ini? {0}
+Negara manakah yang tiada sempadan darat?
+Dalam jawapan manakah negara dan ibu kotanya sepadan?
+Ibu kota manakah yang paling dekat dengan khatulistiwa?
 Negara manakah yang bersempadan dengan kedua-duanya? {0} – {1}
 @11
 {0}: negara manakah yang paling serupa keluasannya?

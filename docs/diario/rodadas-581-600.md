@@ -28,3 +28,12 @@
 - **Verificação:** todas as etapas do `npm run check`; varredura em 320 px com texto grande: português (cerca de 100 telas) e alemão (57) sem palavra partida, e 19 telas cada em finlandês, russo, húngaro, búlgaro e luxemburguês. Malaiala e tâmil ainda têm algumas (em pendências). Abrir as telas leva o mesmo tempo. Não testado num celular de verdade.
 - **Arquivos:** `src/components/{Cabecalho.tsx,useDuasColunas.ts}`, `src/index.css`, `src/perguntas/Perguntas.css`, `ferramentas/quebras.mjs`, docs.
 - **Commit:** "Títulos inteiros em celular pequeno".
+
+### Rodada 584 — Cinco quizzes novos (rodada de conteúdo)
+
+- **Novo, em "Mais quizzes", nos 79 idiomas:** Que horas são lá? (usa a hora do aparelho e mostra a diferença depois da resposta), População, Sem fronteira por terra, País e capital certos e Capital perto do Equador (mostra a distância até a linha).
+- **Dados:** só fontes que o projeto já tinha; nada foi baixado (`DATA_SOURCES.md`). Casos disputados ficam fora.
+- **Fluidez** (4x mais lento, pior quadro ao abrir): 18 a 33 ms. "Que horas são lá?" segurava 45 ms por criar um formatador de hora para cada opção; com um só, 25 a 28.
+- **Arquivos:** `src/extras/{Extras.tsx,tipos.ts,rodadas.test.ts}`, `src/data/fusosCapitais.json`, `scripts/dados/build-fusos-capitais.mjs`, `src/i18n/`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com três testes novos que conferem 40 rodadas de cada quiz com as fontes; as cinco telas em 320 px com texto grande em 12 idiomas, sem palavra partida. Traduções sem revisão de falantes. Não testado num celular de verdade.
+- **Commit:** "Cinco quizzes novos: hora, população, fronteiras e capitais".

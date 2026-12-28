@@ -30,6 +30,7 @@ import ILHAS_PACIFICO from '../data/ilhasPacifico.json'
 import VULCOES from '../data/vulcoes.json'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import INDEPENDENCIA from '../data/independencia.json'
+import FUSOS_CAPITAIS from '../data/fusosCapitais.json'
 import FUSOS from '../data/fusosPaises.json'
 import MOEDAS_CURTAS from '../data/moedasCurtas.json'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
@@ -73,9 +74,9 @@ export { TIPOS, type Tipo }
 const PROPRIOS = ['rota', 'ordem', 'ordemArea', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich'] as const
 // Agrupa os quizzes da lista por assunto (ver src/extras/grupos.test.ts).
 export const GRUPOS = {
-  mapas: ['vizinhos', 'porVizinhos', 'naoVizinho', 'vizinhoComum', 'capitalPerto', 'capitalNorte', 'distanciaCapitais', 'direcaoCapital', 'hemisferioCapital', 'capitalIntrusa', 'paisDaCidade', 'paisDoEstado', 'lugarIntruso', 'fronteirasCaminho', 'nomear', 'rota', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
-  fisica: ['rios', 'montanhas', 'cordilheiras', 'montanhaAlta', 'picoMaior', 'picoContinente', 'desertos', 'mares', 'lagos', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
-  paises: ['maior', 'cidadeMaior', 'maiorArea', 'areaParecida', 'vezesCabe', 'populacaoParecida', 'densidade', 'maisAoNorte', 'continentePais', 'ordem', 'ordemArea', 'governo', 'anoCriacao', 'anoIndependencia', 'independenteAntes', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'mesmaMoeda', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
+  mapas: ['vizinhos', 'porVizinhos', 'naoVizinho', 'vizinhoComum', 'capitalPerto', 'capitalNorte', 'capitalEquador', 'distanciaCapitais', 'direcaoCapital', 'hemisferioCapital', 'parCerto', 'capitalIntrusa', 'paisDaCidade', 'paisDoEstado', 'lugarIntruso', 'fronteirasCaminho', 'nomear', 'rota', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich', 'fronteiras', 'semFronteira', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
+  fisica: ['rios', 'montanhas', 'cordilheiras', 'montanhaAlta', 'picoMaior', 'picoContinente', 'desertos', 'mares', 'lagos', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos', 'horaCapital'],
+  paises: ['maior', 'habitantes', 'cidadeMaior', 'maiorArea', 'areaParecida', 'vezesCabe', 'populacaoParecida', 'densidade', 'maisAoNorte', 'continentePais', 'ordem', 'ordemArea', 'governo', 'anoCriacao', 'anoIndependencia', 'independenteAntes', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'mesmaMoeda', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['nomeLocal', 'pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
 } as const satisfies Record<string, readonly Tipo[]>
@@ -219,8 +220,20 @@ export function direcaoEntre([x0, y0]: readonly number[], [x1, y1]: readonly num
   return [0, 180, 90, -90].findIndex((alvo) => [noMapa, naTerra].every((r) => Math.abs(((r - alvo + 540) % 360) - 180) <= 22))
 }
 
+// Minutos entre a hora do aparelho e a de um fuso; nada, se o aparelho não o conhece (nome novo em navegador antigo).
+export function diferencaDeHora(fuso: string, quando: Date): number | undefined {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: fuso, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(quando).map((x) => [x.type, Number(x.value)]))
+    const la = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute)
+    const aqui = Date.UTC(quando.getFullYear(), quando.getMonth(), quando.getDate(), quando.getHours(), quando.getMinutes())
+    return (la - aqui) / 60000
+  } catch {
+    return undefined
+  }
+}
+
 // A pergunta não trata do território do país: a nota das Ilhas Kurilas não ajuda em "Osaka".
-const SEM_NOTAS = new Set<string>(['capitalNorte', 'distanciaCapitais', 'paisDaCidade', 'cidadeMaior', 'paisDoEstado', 'nomeLocal', 'hemisferioCapital', 'lugarIntruso', 'mesmaMoeda', 'independenteAntes', 'vizinhoComum', 'picoMaior', 'direcaoCapital', 'capitalIntrusa'])
+const SEM_NOTAS = new Set<string>(['capitalNorte', 'distanciaCapitais', 'paisDaCidade', 'cidadeMaior', 'paisDoEstado', 'nomeLocal', 'hemisferioCapital', 'lugarIntruso', 'mesmaMoeda', 'independenteAntes', 'vizinhoComum', 'picoMaior', 'direcaoCapital', 'capitalIntrusa', 'horaCapital', 'habitantes', 'parCerto', 'capitalEquador'])
 const nomeCidade = (c: { nomes: object }) => textoDe(c.nomes)
 const NOME_LOCAL = NOMES_LOCAIS as Record<string, { nome: string }>
 // Três países para errar: da mesma sub-região e, se faltar, do mesmo continente.
@@ -562,6 +575,77 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       if (outras[0].km < certa.km * 1.15) return null
       const km = (n: number) => `${(Math.round(n / 10) * 10).toLocaleString(LOCALE_NUMEROS)} km`
       return { texto: Q.capitalPerto(rotulo(a)), sobre: [a, certa.a], opcoes: embaralhar([certa, ...erradas]).map((o) => ({ id: o.a, rotulo: rotulo(o.a) })), certo: certa.a, detalhe: `${capital(certa.a)}: ${km(certa.km)}` }
+    })
+  }
+  if (tipo === 'horaCapital') {
+    // A hora vem do relógio e das regras de horário de verão do próprio aparelho. Opções de 2 em 2 horas: regra velha erra por uma.
+    const agora = new Date()
+    // Um formatador só: criar um por opção segurava a tela por 45 ms num celular lento.
+    const relogio = new Intl.DateTimeFormat(LOCALE_NUMEROS, { hour: '2-digit', minute: '2-digit' })
+    const hora = (m: number) => relogio.format(new Date(agora.getTime() + m * 60000))
+    const usadas = new Set<string>()
+    return primeiras(PAISES.filter((p) => p.alpha2 in FUSOS_CAPITAIS), ({ alpha2: a }) => {
+      const min = diferencaDeHora((FUSOS_CAPITAIS as Record<string, string>)[a], agora)
+      const capital = nomesCapitais(POR_CODIGO.get(a)!)[0]
+      // No máximo duas capitais com a mesma hora: a Europa e a África têm dezenas.
+      if (!min || usadas.has(`${min} 2`)) return null
+      usadas.add(usadas.has(`${min}`) ? `${min} 2` : `${min}`)
+      const casa = Math.floor(Math.random() * 4)
+      const h = Math.floor(Math.abs(min) / 60)
+      const resto = Math.abs(min) % 60
+      return { texto: Q.horaCapital(hora(0), capital === nome(a) ? capital : `${capital} (${nome(a)})`), sobre: [a], opcoes: [0, 1, 2, 3].map((i) => ({ id: String(i), rotulo: hora(min + (i - casa) * 120) })), ordemFixa: true, certo: String(casa), detalhe: `${capital}: \u2066${min > 0 ? '+' : '−'}${h}${resto ? `:${String(resto).padStart(2, '0')}` : ''} h\u2069` }
+    })
+  }
+  if (tipo === 'habitantes') {
+    // Cada opção tem 2,5 vezes a anterior: a conta muda todo ano e de fonte para fonte. Nenhuma passa do país mais populoso.
+    return primeiras(PAISES.filter((p) => (POPULACOES.get(p.alpha2) ?? 0) >= 1e5), ({ alpha2: a }) => {
+      const n = POPULACOES.get(a)!
+      const casas = [0, 1, 2, 3].filter((c) => n * 2.5 ** (3 - c) <= 1.5e9)
+      if (casas.length < 2) return null
+      const casa = embaralhar(casas)[0]
+      return { texto: Q.habitantes(nome(a)), sobre: [a], opcoes: [0, 1, 2, 3].map((i) => ({ id: String(i), rotulo: Number((n * 2.5 ** (i - casa)).toPrecision(2)).toLocaleString(LOCALE_NUMEROS) })), ordemFixa: true, certo: String(casa) }
+    })
+  }
+  if (tipo === 'semFronteira') {
+    // Fora Cuba (Guantánamo) e Chipre (bases britânicas e o norte): a resposta depende de quem conta.
+    const semNenhum = PAISES.filter((p) => ficha[p.alpha2]?.vizinhos?.length === 0 && !['CU', 'CY'].includes(p.alpha2))
+    const comVizinho = PAISES.filter((p) => VIZINHOS[p.alpha2].length > 0 && !['CU', 'CY'].includes(p.alpha2))
+    const usados = new Set<string>()
+    return primeiras(semNenhum, ({ alpha2: a, continente }) => {
+      // A Oceania só tem um país com fronteira: as erradas vêm da Ásia.
+      const erradas = embaralhar(comVizinho).filter((p) => p.continente === (continente === 'Oceania' ? 'Ásia' : continente) && !usados.has(p.alpha2)).slice(0, 3).map((p) => p.alpha2)
+      if (erradas.length < 3) return null
+      for (const x of erradas) usados.add(x)
+      return { texto: Q.semFronteira, sobre: [a], opcoes: embaralhar([a, ...erradas]).map(pais), certo: a }
+    })
+  }
+  if (tipo === 'parCerto') {
+    // As capitais trocadas são de outros países do mesmo continente. Fora capital que traz o nome do país, e as disputadas (Jerusalém e El Aaiún).
+    const capital = (p: Pais) => nomesCapitais(p)[0]
+    const validos = PAISES.filter((p) => p.capitais.length === 1 && ![...JERUSALEM, 'EH'].includes(p.alpha2) && !entregaPais(capital(p), p.alpha2))
+    const usados = new Set<string>()
+    return primeiras(validos, (p) => {
+      if (usados.has(p.alpha2)) return null
+      const outros = embaralhar(validos.filter((x) => x.continente === p.continente && x.alpha2 !== p.alpha2))
+      if (outros.length < 6) return null
+      usados.add(p.alpha2)
+      const par = (x: Pais, y: Pais) => ({ id: x.alpha2, rotulo: `${nome(x.alpha2)} – ${capital(y)}` })
+      return { texto: Q.parCerto, sobre: [p.alpha2], opcoes: embaralhar([par(p, p), ...[0, 1, 2].map((i) => par(outros[i], outros[i + 3]))]), certo: p.alpha2 }
+    })
+  }
+  if (tipo === 'capitalEquador') {
+    // Pelo menos 3 graus (uns 330 km) de folga para a segunda; dos dois lados da linha.
+    const validos = PAISES.filter((p) => p.capitais.length === 1 && POSICAO_CAPITAL.has(p.alpha2))
+    const capital = (a: string) => nomesCapitais(POR_CODIGO.get(a)!)[0]
+    const lat = (a: string) => Math.abs(POSICAO_CAPITAL.get(a)![1])
+    const usadas = new Set<string>()
+    return primeiras(validos, ({ alpha2: a }) => {
+      if (usadas.has(a) || lat(a) > 40) return null
+      const erradas = embaralhar(validos.filter((p) => !usadas.has(p.alpha2) && lat(p.alpha2) >= lat(a) + 3 && lat(p.alpha2) <= lat(a) + 25)).slice(0, 3).map((p) => p.alpha2)
+      if (erradas.length < 3) return null
+      for (const x of [a, ...erradas]) usadas.add(x)
+      const km = Math.round((lat(a) * 111.2) / 10) * 10
+      return { texto: Q.capitalEquador, sobre: [a], opcoes: embaralhar([a, ...erradas]).map((x) => ({ id: x, rotulo: capital(x) === nome(x) ? nome(x) : `${capital(x)} (${nome(x)})` })), certo: a, detalhe: `${capital(a)}: ${km.toLocaleString(LOCALE_NUMEROS)} km` }
     })
   }
   if (tipo === 'capitalNorte') {

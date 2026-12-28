@@ -94,6 +94,11 @@ Caasimado, calammo iyo gobollo
 Dalal iyo dawlad
 Dhaqan iyo waxyaabo xiiso leh
 Taariikh
+Waa immisa saac halkaas?
+Dadka
+Xuduud dhuleed ma leh
+Dalka iyo caasimaddiisa
+Caasimad u dhow dhulbaraha
 Deris wadaag ah
 @6
 Bed isku dhow
@@ -199,6 +204,11 @@ Taabo dalalka laga bilaabo kan ugu bedka weyn ilaa kan ugu yar.
 Kala horraynta waa sax!
 Weli maya: kani ma aha kan xiga.
 Foolkaanahan dalkee ayuu ku yaal? {0}
+Halkan waa {0}. Waa immisa saac caasimaddan? {1}
+Immisa qof ayaa ku nool dalkan? {0}
+Dalalkan kee ayaan lahayn xuduud dhuleed?
+Jawaabtee ayay dalka iyo caasimaddu isku habboon yihiin?
+Caasimadahan tee ayaa ugu dhow dhulbaraha?
 Dalalkan kee ayaa xuduud la leh labadaba? {0} – {1}
 @11
 {0}: dalalkan kee ayaa bedkiisu ugu dhow yahay?
