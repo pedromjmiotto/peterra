@@ -460,6 +460,7 @@ Dienas izaicinājums pēc kārtas
 Pabeigt
 {0} no {1}
 Pasaules lielākās pilsētas
+Pasaules salas
 Pilsētas un tās apkārtnes pilsētteritorijas iedzīvotāju skaits 2025. gadā. Avots: Apvienoto Nāciju Organizācija (World Urbanization Prospects 2025).
 Izlase
 Pievienot izlasei

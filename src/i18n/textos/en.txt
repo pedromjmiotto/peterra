@@ -460,6 +460,7 @@ Daily challenge days in a row
 Complete
 {0} of {1}
 Largest cities in the world
+Islands of the world
 Population of the city and its surrounding urban area in 2025. Source: United Nations (World Urbanization Prospects 2025).
 Favorites
 Add to favorites

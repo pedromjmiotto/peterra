@@ -290,6 +290,7 @@ export const id = {
   completar: "Selesaikan",
   deTotal: (a: string, b: string) => `${a} dari ${b}`,
   maioresCidades: "Kota terbesar di dunia",
+  ilhasDoMundo: "Pulau-pulau di dunia",
   fonteMaiores: "Penduduk kota beserta kawasan perkotaan di sekitarnya pada 2025. Sumber: Perserikatan Bangsa-Bangsa (World Urbanization Prospects 2025).",
   favoritos: "Favorit",
   favoritar: "Tambahkan ke favorit",

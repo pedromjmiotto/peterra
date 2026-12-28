@@ -460,6 +460,7 @@ Ditë radhazi me sfidën e ditës
 Përfundo
 {0} nga {1}
 Qytetet më të mëdha të botës
+Ishujt e botës
 Popullsia e qytetit dhe e zonës urbane përreth në vitin 2025. Burimi: Kombet e Bashkuara (World Urbanization Prospects 2025).
 Të preferuarat
 Shto te të preferuarat

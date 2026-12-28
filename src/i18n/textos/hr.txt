@@ -460,6 +460,7 @@ Dani dnevnog izazova zaredom
 Dovrši
 {0} od {1}
 Najveći gradovi na svijetu
+Otoci svijeta
 Stanovništvo grada i okolnog urbanog područja 2025. Izvor: Ujedinjeni narodi (World Urbanization Prospects 2025).
 Omiljeni
 Dodaj u omiljene

@@ -460,6 +460,7 @@ Päevi järjest päeva väljakutset
 Lõpeta
 {0}/{1}
 Maailma suurimad linnad
+Maailma saared
 Linna ja seda ümbritseva linnapiirkonna rahvaarv 2025. aastal. Allikas: Ühinenud Rahvaste Organisatsioon (World Urbanization Prospects 2025).
 Lemmikud
 Lisa lemmikutesse

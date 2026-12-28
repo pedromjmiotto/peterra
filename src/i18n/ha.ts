@@ -290,6 +290,7 @@ export const ha = {
   completar: "Kammala",
   deTotal: (a: string, b: string) => `${a} cikin ${b}`,
   maioresCidades: "Manyan biranen duniya",
+  ilhasDoMundo: "Tsibiran duniya",
   fonteMaiores: "Yawan mutanen birni da yankin birane da ke kewaye da shi a 2025. Tushe: Majalisar Ɗinkin Duniya (World Urbanization Prospects 2025).",
   favoritos: "Waɗanda aka fi so",
   favoritar: "Ƙara cikin waɗanda aka fi so",

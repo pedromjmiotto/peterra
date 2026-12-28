@@ -460,6 +460,7 @@ Iintsuku ezilandelelanayo zomceli-mngeni wosuku
 Gqiba
 {0} kwezi-{1}
 Ezona zixeko zikhulu ehlabathini
+Iziqithi zehlabathi
 Inani labantu besixeko nommandla wasedolophini osingqongileyo ngo-2025. Umthombo: iZizwe eziManyeneyo (World Urbanization Prospects 2025).
 Ezithandwayo
 Yongeza kwezithandwayo

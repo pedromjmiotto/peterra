@@ -460,6 +460,7 @@ Zaporedni dnevi dnevnega izziva
 Dokončaj
 {0} od {1}
 Največja mesta na svetu
+Otoki sveta
 Prebivalstvo mesta in okoliškega mestnega območja leta 2025. Vir: Združeni narodi (World Urbanization Prospects 2025).
 Priljubljeni
 Dodaj med priljubljene

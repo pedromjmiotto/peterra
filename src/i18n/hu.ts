@@ -290,6 +290,7 @@ export const hu = {
   completar: "Teljesítsd",
   deTotal: (a: string, b: string) => `${a} / ${b}`,
   maioresCidades: "A világ legnagyobb városai",
+  ilhasDoMundo: "A világ szigetei",
   fonteMaiores: "A város és a környező városi terület népessége 2025-ben. Forrás: Egyesült Nemzetek (World Urbanization Prospects 2025).",
   favoritos: "Kedvencek",
   favoritar: "Hozzáadás a kedvencekhez",

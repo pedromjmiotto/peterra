@@ -290,6 +290,7 @@ export const ro = {
   completar: "Termină",
   deTotal: (a: string, b: string) => `${a} din ${b}`,
   maioresCidades: "Cele mai mari orașe din lume",
+  ilhasDoMundo: "Insulele lumii",
   fonteMaiores: "Populația orașului cu zona urbană din jur în 2025. Sursa: Națiunile Unite (World Urbanization Prospects 2025).",
   favoritos: "Favorite",
   favoritar: "Adaugă la favorite",

@@ -460,6 +460,7 @@ Diwrnodau yn olynol gyda her y dydd
 Gorffen
 {0} o {1}
 Dinasoedd mwyaf y byd
+Ynysoedd y byd
 Poblogaeth y ddinas a’r ardal drefol o’i chwmpas yn 2025. Ffynhonnell: Y Cenhedloedd Unedig (World Urbanization Prospects 2025).
 Ffefrynnau
 Ychwanegu at y ffefrynnau

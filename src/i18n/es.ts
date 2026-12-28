@@ -290,6 +290,7 @@ export const es: Textos = {
   completar: "Completar",
   deTotal: (a: string, b: string) => `${a} de ${b}`,
   maioresCidades: "Ciudades más grandes del mundo",
+  ilhasDoMundo: "Islas del mundo",
   fonteMaiores: "Población de la ciudad con su área urbana en 2025. Fuente: Naciones Unidas (World Urbanization Prospects 2025).",
   favoritos: "Favoritos",
   favoritar: "Guardar en favoritos",

@@ -460,6 +460,7 @@ Päivän haaste peräkkäisinä päivinä
 Pelaa loppuun
 {0}/{1}
 Maailman suurimmat kaupungit
+Maailman saaret
 Kaupungin ja sitä ympäröivän kaupunkialueen väkiluku vuonna 2025. Lähde: Yhdistyneet kansakunnat (World Urbanization Prospects 2025).
 Suosikit
 Lisää suosikkeihin

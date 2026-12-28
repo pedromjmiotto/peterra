@@ -460,6 +460,7 @@ Dae van die daaglikse uitdaging agtereenvolgens
 Voltooi
 {0} van {1}
 Grootste stede in die wêreld
+Eilande van die wêreld
 Bevolking van die stad en die omliggende stedelike gebied in 2025. Bron: Verenigde Nasies (World Urbanization Prospects 2025).
 Gunstelinge
 Voeg by gunstelinge

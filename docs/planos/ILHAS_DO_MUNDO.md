@@ -3,7 +3,7 @@
 Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as ilhas com nome, separados por arquipélago e em partes, aos poucos, "mesmo que deixe o aplicativo um pouco mais pesado". Baixar nomes e contornos do OpenStreetMap: autorizado.
 
 ## Regras
-- Cada ilha tem o seu próprio nome. Nome de grupo ("Fox Islands", "Îles Bruyères") fica de fora: não vale um nome para duas ilhas.
+- Cada ilha com o seu nome. Grupo com um nome só ("Fox Islands") também entra: tocar em qualquer ilha dele conta, e o acerto marca todas (decisão de 2026-12-27).
 - No mesmo quiz, nenhum nome se repete. No Canadá há 51 "Big Island": as repetidas vão para partes diferentes.
 - Ilha sem nome aparece no mapa como vizinha (verde escuro) e não vira pergunta. Nunca inventar nome.
 - Ilha com nome e sem contorno na fonte fica de fora até haver contorno.
@@ -23,11 +23,19 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 2. Canadá, ilhas menores e de lagos, por província.
 3. Outros países, um por vez: Indonésia, Filipinas, Grécia (592 com nome), Japão, Noruega e os demais.
 
+## Depois
+- Quiz por número, com as ilhas que os países numeram. Falta achar a fonte aberta de cada país.
+
 ## Falta resolver
-- Toque em ilha pequena: zoom ou círculo em volta.
-- Contorno grande demais: simplificar sem juntar ilhas.
-- Quanto cada parte pesa, antes de seguir para o segundo país.
+- Baixar os contornos do OpenStreetMap (autorizado) para as ilhas que o Natural Earth não tem. Com eles entram também os grupos: hoje só 2 dos 434 grupos do Canadá têm contorno.
 
 ## Andamento
 - [x] Lista do Canadá baixada e medida.
-- [ ] Primeira parte jogável: Canadá, Ártico.
+- [x] Rodada 592: 305 ilhas do Canadá em 23 quizzes, por província, clicando ou digitando. Peso: 0,7 MB no pacote, lido só ao abrir um quiz de ilhas.
+- [ ] Grupos com um nome só e ilhas menores do Canadá, com o contorno do OpenStreetMap.
+
+## Como está feito
+- `scripts/dados/baixar-ilhas.mjs CA` baixa nomes (OpenStreetMap, Wikidata) para `data/fontes/ilhas/`; `build-ilhas-do-mundo.mjs CA` gera `src/data/ilhas/CA.json` e o índice `src/data/ilhasPartes.json`. `src/ilhas/IlhasDoMundo.tsx` é a tela.
+- Contorno: pedaços do Natural Earth 10m, casados pela caixa da ilha (60% ou mais em comum).
+- Partes: a primeira de cada lugar tem as 25 maiores; as outras juntam ilhas próximas (até 700 km), para o mapa abrir perto. Separar só por tamanho deixava as pequenas invisíveis no celular.
+- `ilha: true` no item: a ilhota ganha traço grosso mesmo dentro da caixa do continente.

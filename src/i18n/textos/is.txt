@@ -460,6 +460,7 @@ Dagar í röð með áskorun dagsins
 Ljúka
 {0} af {1}
 Stærstu borgir heims
+Eyjar heimsins
 Íbúafjöldi borgarinnar og þéttbýlisins í kring árið 2025. Heimild: Sameinuðu þjóðirnar (World Urbanization Prospects 2025).
 Uppáhald
 Bæta við uppáhald

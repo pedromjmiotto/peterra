@@ -290,6 +290,7 @@ export const yo = {
   completar: "Parí",
   deTotal: (a: string, b: string) => `${a} nínú ${b}`,
   maioresCidades: "Àwọn ìlú tó tóbi jùlọ ní ayé",
+  ilhasDoMundo: "Àwọn erékùṣù ayé",
   fonteMaiores: "Iye ènìyàn ìlú pẹ̀lú agbègbè ìlú tó yí i ká ní 2025. Orísun: Àjọ Ìṣọ̀kan Àgbáyé (World Urbanization Prospects 2025).",
   favoritos: "Àwọn ayànfẹ́",
   favoritar: "Fi kún àwọn ayànfẹ́",

@@ -290,6 +290,7 @@ export const cs = {
   completar: "Dokončit",
   deTotal: (a: string, b: string) => `${a} z ${b}`,
   maioresCidades: "Největší města světa",
+  ilhasDoMundo: "Ostrovy světa",
   fonteMaiores: "Počet obyvatel města s okolní městskou oblastí v roce 2025. Zdroj: Organizace spojených národů (World Urbanization Prospects 2025).",
   favoritos: "Oblíbené",
   favoritar: "Přidat do oblíbených",

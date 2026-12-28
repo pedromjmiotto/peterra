@@ -460,6 +460,7 @@ Số ngày liên tiếp làm thử thách hằng ngày
 Hoàn thành
 {0} trên {1}
 Các thành phố lớn nhất thế giới
+Các đảo trên thế giới
 Dân số của thành phố và vùng đô thị xung quanh năm 2025. Nguồn: Liên Hợp Quốc (World Urbanization Prospects 2025).
 Yêu thích
 Thêm vào yêu thích

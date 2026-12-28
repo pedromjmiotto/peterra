@@ -460,6 +460,7 @@ Dienos iššūkio dienos iš eilės
 Užbaigti
 {0} iš {1}
 Didžiausi pasaulio miestai
+Pasaulio salos
 Miesto ir jį supančios miesto teritorijos gyventojų skaičius 2025 m. Šaltinis: Jungtinės Tautos (World Urbanization Prospects 2025).
 Mėgstamiausi
 Pridėti prie mėgstamiausių

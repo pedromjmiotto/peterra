@@ -460,6 +460,7 @@ Dies seguits del repte diari
 Completa
 {0} de {1}
 Ciutats més grans del món
+Illes del món
 Població de la ciutat i de l’àrea urbana del voltant el 2025. Font: Nacions Unides (World Urbanization Prospects 2025).
 Preferits
 Afegeix als preferits

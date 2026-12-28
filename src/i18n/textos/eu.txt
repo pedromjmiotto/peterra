@@ -460,6 +460,7 @@ Eguneko erronkaren egunak jarraian
 Amaitu
 {0} / {1}
 Munduko hiririk handienak
+Munduko uharteak
 Hiriaren eta inguruko hirigunearen biztanleria 2025ean. Iturria: Nazio Batuak (World Urbanization Prospects 2025).
 Gogokoak
 Gehitu gogokoetara

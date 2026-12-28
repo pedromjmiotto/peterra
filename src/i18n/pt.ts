@@ -295,6 +295,7 @@ export const pt = {
   completar: "Completar",
   deTotal: (a: string, b: string) => `${a} de ${b}`,
   maioresCidades: "Maiores cidades do mundo",
+  ilhasDoMundo: "Ilhas do mundo",
   fonteMaiores: "População da cidade com a área urbana em volta, em 2025. Fonte: Nações Unidas (World Urbanization Prospects 2025).",
   favoritos: "Favoritos",
   favoritar: "Guardar nos favoritos",

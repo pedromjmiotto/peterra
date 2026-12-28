@@ -23,3 +23,6 @@
 
 - **Ordem dos continentes (rodada 589):** Américas, Europa, África, Ásia, Oceania em toda lista. Em Bandeiras e Capitais, `NA_TELA` (`GruposRegiao.tsx`) muda só a ordem; o número do grupo está no progresso salvo.
 - **Fim de jogo:** um botão verde só. "Treinar só os erros" ou, sem erro, "Jogar de novo".
+
+## Ilhas do mundo
+`src/ilhas/IlhasDoMundo.tsx`, no fim da lista de Mapas. Uma lista por país, com as partes de cada província; cada parte tem estatística e favorito próprios (`ilhas:<província>:<parte>`). Como funciona e o que falta: [plano](../planos/ILHAS_DO_MUNDO.md).

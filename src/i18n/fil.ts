@@ -290,6 +290,7 @@ export const fil = {
   completar: "Tapusin",
   deTotal: (a: string, b: string) => `${a} sa ${b}`,
   maioresCidades: "Pinakamalalaking lungsod sa mundo",
+  ilhasDoMundo: "Mga isla sa mundo",
   fonteMaiores: "Populasyon ng lungsod at ng urbanong lugar sa paligid nito noong 2025. Pinagmulan: United Nations (World Urbanization Prospects 2025).",
   favoritos: "Mga paborito",
   favoritar: "Idagdag sa mga paborito",

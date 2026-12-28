@@ -460,6 +460,7 @@ Günüň synagynyň yzygiderli ýerine ýetirilen günleri
 Tamamla
 {1}-den {0}
 Dünýäniň iň uly şäherleri
+Dünýäniň adalary
 2025-nji ýylda şäheriň we töweregindäki şäher ýerleriniň ilaty. Çeşme: Birleşen Milletler Guramasy (World Urbanization Prospects 2025).
 Halanýanlar
 Halanýanlara goş

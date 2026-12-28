@@ -460,6 +460,7 @@ Días seguidos do reto diario
 Completar
 {0} de {1}
 Cidades máis grandes do mundo
+Illas do mundo
 Poboación da cidade e da área urbana que a rodea en 2025. Fonte: Nacións Unidas (World Urbanization Prospects 2025).
 Favoritos
 Engadir a favoritos

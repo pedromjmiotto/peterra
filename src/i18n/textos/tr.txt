@@ -460,6 +460,7 @@ Kusursuz oyunlar
 Tamamla
 {0} / {1}
 Dünyanın en büyük şehirleri
+Dünya adaları
 Şehrin ve çevresindeki kentsel alanın 2025 nüfusu. Kaynak: Birleşmiş Milletler (World Urbanization Prospects 2025).
 Favoriler
 Favorilere ekle

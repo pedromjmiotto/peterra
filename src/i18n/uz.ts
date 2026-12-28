@@ -290,6 +290,7 @@ export const uz = {
   completar: "Yakunlang",
   deTotal: (a: string, b: string) => `${a} / ${b}`,
   maioresCidades: "Dunyoning eng katta shaharlari",
+  ilhasDoMundo: "Dunyo orollari",
   fonteMaiores: "2025-yilda shahar va uning atrofidagi shahar hududi aholisi. Manba: Birlashgan Millatlar Tashkiloti (World Urbanization Prospects 2025).",
   favoritos: "Sevimlilar",
   favoritar: "Sevimlilarga qo‘shish",

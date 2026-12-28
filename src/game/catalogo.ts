@@ -1,3 +1,4 @@
+import ILHAS from '../data/ilhasPartes.json'
 import PARTES from '../data/partesPaises.json'
 import gruposRegiao from '../data/gruposRegiao.json'
 import { QUIZZES_MUNDO } from '../data/quizzesMundo'
@@ -7,8 +8,10 @@ import type { Estatisticas } from './estatisticas'
 // Todos os quizzes do jogo, pelo id das estatísticas. Sai das mesmas listas que montam as telas: quiz novo entra na conta sozinho.
 const paises = Object.entries(PARTES as Record<string, { estados: boolean; capitais: boolean; cidades: string[] }>)
 const grupos = [...new Set(Object.values(gruposRegiao as Record<string, number>))].sort((a, b) => a - b)
+// Ilhas do mundo: ilhas:<primeira província>:<parte>.
+export const idIlhas = (p: { estados: string[]; n: number }) => `ilhas:${p.estados[0]}:${p.n}`
 export const CATALOGO = {
-  mapas: QUIZZES_MUNDO.map((q) => q.id).filter((id) => id !== 'sub:Oceania'),
+  mapas: [...QUIZZES_MUNDO.map((q) => q.id).filter((id) => id !== 'sub:Oceania'), ...Object.values(ILHAS).flatMap((p) => p.map(idIlhas))],
   estados: paises.filter(([, p]) => p.estados).map(([a]) => `dom:estados:${a}`),
   capitais: [...grupos.map((g) => `perg:capitais:${g}`), ...paises.filter(([, p]) => p.capitais).map(([a]) => `dom:capitais:${a}`)],
   cidades: ['cidades:mundo', ...paises.flatMap(([a, p]) => p.cidades.map((c) => `dom:${a === 'US' ? 'eua' : 'am'}:${c}`))],

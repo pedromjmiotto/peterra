@@ -22,6 +22,8 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
   pedaco?: Geometry
   // Só tapa o vão entre os estados e o país vizinho, que vêm de fontes diferentes.
   vao?: boolean
+  // Ilha sozinha, sem terra encostada: pequena, ganha o traço grosso mesmo dentro da caixa do continente.
+  ilha?: boolean
 }
 
 // Entidades sem código numérico ISO no world-atlas, casadas pelo nome presente no dado.

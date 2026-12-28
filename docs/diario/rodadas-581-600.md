@@ -98,3 +98,11 @@
 - **Verificação:** todas as etapas do `npm run check`; fotos em português (320, 360 e 390 px, e texto grande em 390), alemão, tâmil, árabe e francês; nenhum título sai do botão. Não testado num celular de verdade.
 - **Arquivos:** `src/extras/Extras.tsx`, `src/components/useDuasColunas.ts`, `src/components/Marca.css`, `ferramentas/novato.mjs` (largura por `W`), docs.
 - **Commit:** "Mais quizzes com dois por linha no celular".
+
+### Rodada 592 — Ilhas do mundo, começando pelo Canadá
+
+- **O que mudou:** novo quiz "Ilhas do mundo" em Mapas: 305 ilhas do Canadá em 23 partes, por província, clicando ou digitando. Cada ilha com o seu nome, sem repetir numa parte.
+- **Corrigido antes de salvar:** separadas por tamanho, as ilhas pequenas sumiam no celular; agora as partes juntam ilhas próximas, o mapa abre perto e a ilhota ganha traço grosso. Abrir uma parte parava a tela por até 0,17 s; agora, menos de 0,045 s (4x mais lento).
+- **Decisão nova:** grupo de ilhas com um nome só vale; quiz por número fica para depois.
+- **Verificação:** todas as etapas do `npm run check`; uma parte jogada até o fim nos dois modos; fotos em 390 px em português, árabe, tâmil com letra grande e no realista; quadros ao mexer rápido: de 0 a 1 perdido por medição, na limpeza de memória do navegador. Não testado num celular de verdade; nomes não revisados por falantes.
+- **Commit:** "Ilhas do mundo: 305 ilhas do Canadá em 23 quizzes".

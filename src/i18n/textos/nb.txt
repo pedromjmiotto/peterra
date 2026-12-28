@@ -460,6 +460,7 @@ Dager på rad med dagens utfordring
 Fullfør
 {0} av {1}
 Verdens største byer
+Øyer i verden
 Innbyggere i byen og byområdet rundt i 2025. Kilde: De forente nasjoner (World Urbanization Prospects 2025).
 Favoritter
 Legg til i favoritter

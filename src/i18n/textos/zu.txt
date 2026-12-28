@@ -460,6 +460,7 @@ Izinsuku ezilandelanayo zenselele yosuku
 Qeda
 {0} kwezingu-{1}
 Amadolobha amakhulu kunawo wonke emhlabeni
+Iziqhingi zomhlaba
 Inani labantu bedolobha nendawo yasedolobheni elizungezile ngo-2025. Umthombo: iZizwe Ezihlangene (World Urbanization Prospects 2025).
 Izintandokazi
 Engeza kuzintandokazi

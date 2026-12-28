@@ -290,6 +290,7 @@ export const sw = {
   completar: "Kamilisha",
   deTotal: (a: string, b: string) => `${a} kati ya ${b}`,
   maioresCidades: "Miji mikubwa zaidi duniani",
+  ilhasDoMundo: "Visiwa vya dunia",
   fonteMaiores: "Idadi ya watu wa mji na eneo la miji linaloizunguka mwaka 2025. Chanzo: Umoja wa Mataifa (World Urbanization Prospects 2025).",
   favoritos: "Vipendwa",
   favoritar: "Ongeza kwenye vipendwa",

@@ -290,6 +290,7 @@ export const az = {
   completar: "Tamamla",
   deTotal: (a: string, b: string) => `${a} / ${b}`,
   maioresCidades: "Dünyanın ən böyük şəhərləri",
+  ilhasDoMundo: "Dünyanın adaları",
   fonteMaiores: "2025-ci ildə şəhərin ətraf şəhər ərazisi ilə birlikdə əhalisi. Mənbə: Birləşmiş Millətlər Təşkilatı (World Urbanization Prospects 2025).",
   favoritos: "Seçilmişlər",
   favoritar: "Seçilmişlərə əlavə et",

@@ -460,6 +460,7 @@ Laethanta as a chéile le dúshlán an lae
 Críochnaigh
 {0} as {1}
 Na cathracha is mó ar domhan
+Oileáin an domhain
 Daonra na cathrach agus an cheantair uirbigh timpeall uirthi in 2025. Foinse: Na Náisiúin Aontaithe (World Urbanization Prospects 2025).
 Ceanáin
 Cuir leis na ceanáin

@@ -290,6 +290,7 @@ export const de = {
   completar: "Abschließen",
   deTotal: (a: string, b: string) => `${a} von ${b}`,
   maioresCidades: "Größte Städte der Welt",
+  ilhasDoMundo: "Inseln der Welt",
   fonteMaiores: "Einwohner der Stadt mit dem umliegenden Stadtgebiet im Jahr 2025. Quelle: Vereinte Nationen (World Urbanization Prospects 2025).",
   favoritos: "Favoriten",
   favoritar: "Zu Favoriten hinzufügen",

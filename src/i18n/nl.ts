@@ -302,6 +302,7 @@ export const nl = {
   completar: "Voltooi",
   deTotal: (a: string, b: string) => `${a} van ${b}`,
   maioresCidades: "Grootste steden ter wereld",
+  ilhasDoMundo: "Eilanden van de wereld",
   fonteMaiores: "Inwoners van de stad met het stedelijk gebied eromheen in 2025. Bron: Verenigde Naties (World Urbanization Prospects 2025).",
   favoritos: "Favorieten",
   favoritar: "Toevoegen aan favorieten",

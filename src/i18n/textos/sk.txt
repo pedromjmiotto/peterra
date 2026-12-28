@@ -460,6 +460,7 @@ Dni dennej výzvy po sebe
 Dokončiť
 {0} z {1}
 Najväčšie mestá sveta
+Ostrovy sveta
 Počet obyvateľov mesta a okolitej mestskej oblasti v roku 2025. Zdroj: OSN (World Urbanization Prospects 2025).
 Obľúbené
 Pridať k obľúbeným

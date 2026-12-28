@@ -290,6 +290,7 @@ export const sv = {
   completar: "Klara",
   deTotal: (a: string, b: string) => `${a} av ${b}`,
   maioresCidades: "Världens största städer",
+  ilhasDoMundo: "Världens öar",
   fonteMaiores: "Befolkning i staden med omgivande tätort 2025. Källa: Förenta nationerna (World Urbanization Prospects 2025).",
   favoritos: "Favoriter",
   favoritar: "Lägg till i favoriter",
