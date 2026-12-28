@@ -166,3 +166,14 @@
 - **Overpass voltou:** baixados NG, SN, KE, CM, SG, DO, MU e AG para a rodada 638. JM, QA, SD, ZA, AO, GQ, TL e MT falharam; tentar de novo.
 - **Verificação:** todas as etapas do `npm run check`. Os nomes não foram revisados por falantes. Não testado num celular de verdade.
 - **Commit:** "Nomes sem letras de outra escrita".
+
+### Rodada 638 — Ilhas do Caribe, da Nigéria, de Singapura e da República Dominicana
+
+- **O que mudou:** seis quizzes novos. O Caribe junta 49 ilhas de vários países em três partes: de Cuba a Porto Rico, das Ilhas Virgens à Dominica, e da Martinica a Trindade, com Aruba, Curaçau e Bonaire. Nigéria tem 6 ilhas, Singapura 8 e República Dominicana 4.
+- **Por quê:** países pequenos, com uma ou duas ilhas, não davam quiz sozinhos. Barbados, Santa Lúcia, Dominica, Granada e outros agora entram.
+- **Como:** `build-ilhas-do-caribe.mjs`. O nome "Caribe" já existia nos 79 idiomas, e o ícone é o do Caribe no mapa das Américas, no lugar da bandeira.
+- **Corrigido no caminho:** o desenho grosso do país aparecia por baixo de Saba, Santo Eustáquio, Guadalupe e Singapura. Pulau Tekong vinha com o nome de um quartel. Bogomerom (Nigéria) fica num lago a 700 km das outras e saiu.
+- **Fica assim:** na Nigéria, duas ilhas abrem com menos de 4 px, e a pessoa precisa aproximar.
+- **Overpass:** voltou a não responder; faltam MT, QA, JM, ZA, TL, SD, AO e GQ.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 390 e 1280; nenhuma ilha atrás dos botões; em celular 4x mais lento, nenhum quadro perdido no Caribe (partes 1 e 2) e na Nigéria. Nomes não revisados por falantes. Não testado num celular de verdade.
+- **Commit:** "Ilhas do Caribe, Nigéria, Singapura e República Dominicana".

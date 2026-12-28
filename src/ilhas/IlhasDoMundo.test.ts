@@ -92,7 +92,7 @@ it('nenhuma ilha fica cortada na linha de data, com um risco reto no meio (Taveu
 
 it('todo país ou território com quiz de ilhas aparece no menu, com bandeira', () => {
   const noMenu = new Set([...PAISES, ...TERRITORIOS_COM_ILHAS].map((p) => p.alpha2))
-  expect(Object.keys(PARTES).filter((a) => !noMenu.has(a) || !BANDEIRAS[a])).toEqual([])
+  expect(Object.keys(PARTES).filter((a) => !noMenu.has(a) || !(BANDEIRAS[a] || a === 'XC'))).toEqual([])
   expect(TERRITORIOS_COM_ILHAS.filter((t) => PAISES.some((p) => p.alpha2 === t.alpha2))).toEqual([])
 })
 

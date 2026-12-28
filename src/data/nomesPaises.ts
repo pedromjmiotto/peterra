@@ -7,6 +7,7 @@ import { IDIOMA, nomesDe, porIdioma, type Idioma } from '../i18n/idiomas'
 import CAPITAIS_IDIOMAS from './capitaisIdiomas.json'
 import { deTexto } from './emTexto'
 import CLDR from './nomesPaisesCldr.json'
+import { nomeRegiao } from './nomesRegioes'
 
 countries.registerLocale(pt)
 countries.registerLocale(en)
@@ -18,6 +19,7 @@ for (const [locale, nomes] of Object.entries(CLDR)) countries.registerLocale({ l
 // Nome de um país no idioma atual. Sem tradução no pacote, cai no nome do dado.
 export function nomeDoPais(alpha2: string, nomePt: string, idioma: Idioma = IDIOMA): string {
   if (idioma === 'pt') return nomePt
+  if (alpha2 === 'XC') return nomeRegiao('Caribe')
   return nomesDe(idioma)?.paises[alpha2] ?? countries.getName(alpha2, idioma) ?? countries.getName(alpha2, 'en') ?? nomePt
 }
 

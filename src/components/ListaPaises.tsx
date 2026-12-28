@@ -13,6 +13,8 @@ interface BotaoProps {
   nome: string
   // null: guarda o lugar, para os nomes ficarem alinhados com os que têm bandeira.
   bandeira?: string | null
+  // No lugar da bandeira, para o que não é de um país só (Caribe).
+  icone?: ReactNode
   detalhe?: ReactNode
   travado?: boolean
   piscar?: boolean
@@ -21,9 +23,9 @@ interface BotaoProps {
   onClick: () => void
 }
 
-export const BotaoBandeira = ({ nome, bandeira, detalhe, travado, piscar, escala = 1, onClick }: BotaoProps) => (
+export const BotaoBandeira = ({ nome, bandeira, icone, detalhe, travado, piscar, escala = 1, onClick }: BotaoProps) => (
   <button type="button" className={travado ? (piscar ? 'bloqueado piscar' : 'bloqueado') : undefined} onClick={onClick}>
-    {bandeira !== undefined && <span className="bandeirinha">{bandeira && <img src={bandeira} alt="" loading="lazy" decoding="async" />}</span>}
+    {bandeira !== undefined && <span className="bandeirinha">{icone ?? (bandeira && <img src={bandeira} alt="" loading="lazy" decoding="async" />)}</span>}
     <span className="bandeira-nome">
       {escala < 1 ? <span style={{ fontSize: `${escala}em` }}>{nome}</span> : nome}
       {detalhe}
@@ -49,7 +51,7 @@ export function ListaPaises({ paises, onEscolher, detalhe, avanco, travado = () 
   const { grade, umaColuna, escala } = useDuasColunas(lista.map((p) => sigla(p.a) ?? p.nome))
   const botao = (p: (typeof lista)[number]) => {
     const nome = (!umaColuna && sigla(p.a)) || p.nome
-    return <BotaoBandeira key={p.a} nome={nome} escala={escala(nome)} bandeira={BANDEIRAS[p.a] ?? null} travado={travado(p.a)} piscar={piscando === p.a} detalhe={detalhe?.(p.a)} onClick={() => onEscolher(p.a)} />
+    return <BotaoBandeira key={p.a} nome={nome} escala={escala(nome)} bandeira={BANDEIRAS[p.a] ?? null} icone={p.a === 'XC' ? <IconeContinente nome="América" sub="Caribe" /> : undefined} travado={travado(p.a)} piscar={piscando === p.a} detalhe={detalhe?.(p.a)} onClick={() => onEscolher(p.a)} />
   }
   const resto = lista.filter((p) => !p.feito).sort((x, y) => Number(travado(x.a)) - Number(travado(y.a)))
   return (

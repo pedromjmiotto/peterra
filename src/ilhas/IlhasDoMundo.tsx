@@ -61,11 +61,14 @@ const maiorDe = (pais: string, i: number) => {
 }
 const tituloDaParte = (p: Parte) => `${lugarDe(p)}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
 export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps]) => ps.map((parte, i) => ({ pais, parte, i }))).find(({ parte }) => idIlhas(parte) === id)
-const iconeDo = (a: string) => <IconeContinente nome={[...PAISES, ...TERRITORIOS_COM_ILHAS].find((p) => p.alpha2 === a)?.continente ?? 'Oceania'} />
+const iconeDo = (a: string) => a === 'XC' ? <IconeContinente nome="América" sub="Caribe" /> : <IconeContinente nome={[...PAISES, ...TERRITORIOS_COM_ILHAS].find((p) => p.alpha2 === a)?.continente ?? 'Oceania'} />
 const nomePais = (a: string) => nomeDoPais(a, [...PAISES, ...TERRITORIOS_COM_ILHAS].find((p) => p.alpha2 === a)?.nome ?? countries.getName(a, 'pt') ?? a)
 const juntar = (pais: string, lugar: string) => (lugar.startsWith(nomePais(pais)) ? lugar : `${nomePais(pais)} · ${lugar}`)
 
-const TERRITORIOS: Record<string, string[]> = { FR: ['NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'], US: ['PR', 'VI', 'GU', 'MP', 'AS'] }
+const TERRITORIOS: Record<string, string[]> = { FR: ['NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'], US: ['PR', 'VI', 'GU', 'MP', 'AS'],
+  // Caribe: os países de build-ilhas-do-caribe.mjs.
+  XC: ['FR', 'NL', 'CU', 'HT', 'DO', 'JM', 'PR', 'KY', 'VI', 'VG', 'AI', 'MF', 'SX', 'BL', 'KN', 'AG', 'MS', 'GP', 'DM', 'MQ', 'LC', 'BB', 'VC', 'GD', 'TT', 'AW', 'CW'],
+}
 const COM_ILHAS = Object.keys(INDICE)
 // Várias províncias num lugar só, ou província sem bandeira guardada: a do país.
 const bandeiraDoLugar = (pais: string, estados: string[]) => (estados.length === 1 && (BANDEIRAS[estados[0]] || bandeiraDoEstado(pais, estados[0], nomeEstadoAmerica(estados[0], 'en'), nomeEstadoAmerica(estados[0], 'pt')))) || BANDEIRAS[pais]

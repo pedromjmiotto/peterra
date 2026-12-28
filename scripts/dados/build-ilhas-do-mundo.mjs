@@ -96,7 +96,8 @@ Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8
 // Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, do Equador e da Colômbia, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
 // Estados Unidos: parques e reservas cadastrados como ilha, uma península e duas do rio Detroit. A reserva de Swains cobre o mar em volta.
 // Conway (Fiji) é um recife a 450 km das outras: abria o mapa longe demais.
-const FORA = new Set(['r14903749', 'r18022650', 'r5180496', 'r8907714', 'r8818673', 'r10863921', 'r20665694', 'w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804', 'w96759710', 'w96764493'])
+// Bogomerom (Nigéria) fica no lago Chade, a 700 km das outras, sem água desenhada em volta.
+const FORA = new Set(['r5404995', 'r14903749', 'r18022650', 'r5180496', 'r8907714', 'r8818673', 'r10863921', 'r20665694', 'w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804', 'w96759710', 'w96764493'])
 // Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
 const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1],
   // Taiwan, Kinmen, Matsu e Pratas, na lista da China. Ilhas Esparsas (França e Madagascar; Tromelin, França e Maurício).
@@ -137,7 +138,7 @@ const PONTOS = `data/fontes/ilhas/pontos-${pais}.json`
 const dosPontos = existsSync(PONTOS) ? ler(PONTOS).map((o) => ({ ...o, p: seguir(o.p) })).map((o) => ({ ...o, i: emVolta(o.p) })) : []
 // Num país só de ilhas pequenas (Ilhas Cook), a maior também é ilha, não o continente em volta. -1: não há continente.
 const maiorPedaco = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
-const maior = !PUBLICADOS_ANTES.includes(pais) && lado(caixas[maiorPedaco]) < 40 ? -1 : maiorPedaco
+const maior = !PUBLICADOS_ANTES.includes(pais) && lado(caixas[maiorPedaco]) < 41 ? -1 : maiorPedaco
 for (const o of dosPontos) {
   if (o.i < 0 || o.i === maior || lado(caixas[o.i]) >= (pais === 'AQ' ? 500 : 300) || dosPontos.filter((x) => x.i === o.i).length > 1) continue
   // As da Wikidata (pontos-da-wikidata.mjs) já vêm uma por pedaço: a caixa da Ilha Alexandre cobre outras.
@@ -161,6 +162,8 @@ if (pais === 'TC') {
   doMapa.find((o) => o.id === 'r4022028').b = caixa([leste])
   doMapa.push({ id: 'Q1814473', q: 'Q1814473', nome: 'South Caicos', b: caixa([sul]) })
 }
+// Singapura: o contorno de Pulau Tekong vem com o nome do quartel que há nela; o ponto n12229020526, da mesma fonte, traz o da ilha.
+if (pais === 'SG') Object.assign(doMapa.find((o) => o.id === 'r2270216'), { nome: 'Pulau Tekong', en: undefined })
 for (const o of doMapa.sort((a, b) => lado(b.b) - lado(a.b))) {
   if (FORA.has(o.id) || disputada(o.b)) continue
   const doWikidata = rotulos[o.q] ?? {}

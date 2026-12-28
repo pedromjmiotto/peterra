@@ -5,8 +5,10 @@ const pais = process.argv[2]
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
 const AGENTE = { 'User-Agent': 'quiz-build-script/1.0 (offline data generation)', Accept: 'application/json' }
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
-const dono = ler('data/fontes/ne_10m_admin_0_countries.geojson').features.find((f) => f.properties.ISO_A2_EH === pais)
-const pedacos = (dono.geometry.type === 'Polygon' ? [dono.geometry.coordinates] : dono.geometry.coordinates).map(([a]) => a)
+// XC é o Caribe: os países pequenos dali num lugar só. NL entra pelas três ilhas de lá (Bonaire, Saba e Santo Eustáquio).
+const CARIBE = ['JM', 'KY', 'AG', 'KN', 'GD', 'LC', 'BB', 'DM', 'AI', 'MS', 'AW', 'CW', 'NL']
+const donos = ler('data/fontes/ne_10m_admin_0_countries.geojson').features.filter((f) => (pais === 'XC' ? CARIBE : [pais]).includes(f.properties.ISO_A2_EH))
+const pedacos = donos.flatMap(({ geometry: g }) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)).map(([a]) => a).filter((a) => pais !== 'XC' || a[0][0] < -50)
 const caixa = (a) => [Math.min(...a.map((p) => p[0])), Math.min(...a.map((p) => p[1])), Math.max(...a.map((p) => p[0])), Math.max(...a.map((p) => p[1]))]
 const caixas = pedacos.map(caixa)
 const lado = ([a, b, c, d]) => Math.max((c - a) * 111.2 * Math.cos(((b + d) / 2) * (Math.PI / 180)), (d - b) * 111.2)
@@ -61,19 +63,23 @@ pedacos.forEach((anel, i) => {
   if (uma && !escolhidas.some(([q]) => q === uma[0]) && (!uma[1].km2 || (uma[1].km2 / area(anel) > 0.4 && uma[1].km2 / area(anel) < 2.5))) escolhidas.push([...uma, Math.round(area(anel)), caixas[i]])
   else duvida.push([Math.round(lado(caixas[i])) + ' km', caixas[i].map((v) => v.toFixed(2)).join(' '), la.map(([q, x]) => q + ':' + (x.km2?.toFixed(0) ?? '?')).join(',') || 'nenhuma'])
 })
+// A ilha com o nome do país tem outro cadastro, com poucos idiomas: os que faltam vêm do país.
+const DO_PAIS = { Q3116419: 'Q769', Q30151210: 'Q244', Q27508090: 'Q760', Q4165857: 'Q784', Q27119301: 'Q766', Q65433949: 'Q25396' }
+if (pais === 'XC') for (const q of [...Object.keys(DO_PAIS), 'Q316390', 'Q204989']) escolhidas.push([q, achadas.get(q)])
 // Nomes em todos os idiomas do jogo.
 const IDIOMAS = [...new Set([...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0])), 'pt-br', 'mul']
 const nomes = {}
-const ids = escolhidas.map(([q]) => q)
+const ids = escolhidas.flatMap(([q]) => (DO_PAIS[q] ? [q, DO_PAIS[q]] : [q]))
 for (let i = 0; i < ids.length; i += 50) {
   const { entities } = await pedir(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&ids=${ids.slice(i, i + 50).join('|')}`)
   for (const [q, x] of Object.entries(entities)) nomes[q] = Object.fromEntries(IDIOMAS.filter((l) => x.labels?.[l]).map((l) => [l, x.labels[l].value]))
   await espera(4000)
 }
+for (const [q, p] of Object.entries(DO_PAIS)) if (nomes[q]) nomes[q] = { ...nomes[p], ...nomes[q] }
 const pasta = 'data/fontes/ilhas/'
 const pontos = escolhidas.map(([q, x]) => ({ id: q, p: x.p, nome: (nomes[q].en ?? nomes[q].mul)?.replace(', Antarctica', ''), q })).filter((o) => o.nome && !FORA.has(o.nome))
 writeFileSync(`${pasta}pontos-${pais}.json`, `[\n${pontos.map((o) => JSON.stringify(o)).join(',\n')}\n]\n`)
 writeFileSync(`${pasta}wikidata-nomes-${pais}.json`, `${JSON.stringify(nomes, null, 1)}\n`)
 for (const [f, vazio] of [['osm', '[]'], ['ilhotas', '[]'], ['contornos', '{}']]) if (!existsSync(`${pasta}${f}-${pais}.json`)) writeFileSync(`${pasta}${f}-${pais}.json`, `${vazio}\n`)
 console.log(pais, achadas.size, 'na Wikidata;', pontos.length, 'casadas de', pedacos.filter((_, i) => lado(caixas[i]) >= 3).length, 'pedaços')
-if (process.env.VER) { for (const [q, x, a, c] of escolhidas) console.log(nomes[q].en ?? nomes[q].mul, '|', nomes[q].pt ?? '-', '|', Math.round(lado(c)), 'km |', x.km2?.toFixed(0) ?? '?', 'x', a); console.log('SEM:', duvida.map((d) => d.join(' ')).join('\n')) }
+if (process.env.VER) { for (const [q, x, a, c] of escolhidas.filter((e) => e[3])) console.log(nomes[q].en ?? nomes[q].mul, '|', nomes[q].pt ?? '-', '|', Math.round(lado(c)), 'km |', x.km2?.toFixed(0) ?? '?', 'x', a); console.log('SEM:', duvida.map((d) => d.join(' ')).join('\n')) }
