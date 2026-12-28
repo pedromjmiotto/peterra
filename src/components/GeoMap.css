@@ -564,3 +564,39 @@ html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista)
     pointer-events: none;
   }
 }
+
+/* Seta para o país revelado que está fora da tela: pisca nas mesmas cores dele. */
+.seta-rumo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms, visibility 250ms;
+}
+
+.seta-rumo.visivel {
+  opacity: 1;
+  visibility: visible;
+}
+
+.seta-rumo svg {
+  display: block;
+  overflow: visible;
+}
+
+.seta-rumo path {
+  fill: var(--mapa-piscar);
+  stroke: var(--mapa-traco);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  animation: piscar 900ms steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seta-rumo path {
+    animation: none;
+  }
+}

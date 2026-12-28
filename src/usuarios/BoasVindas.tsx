@@ -9,26 +9,29 @@ import { textoComCores } from '../daltonico'
 import { tocar } from '../game/som'
 import { IDIOMAS, NOMES_IDIOMAS, type Idioma } from '../i18n/idiomas'
 import { TEXTOS } from '../textos'
+import { fraseToque } from './fraseToque'
+import { paisDoAparelho } from './paisDoAparelho'
 import { PrimeiroNome } from './Usuarios'
 
-const ALVO = 'BR'
+// O quiz da sub-região que tem o país; sem país conhecido, a América do Sul e o Brasil.
+const doPais = (pais: string) => QUIZZES_MUNDO.find((q) => q.id.startsWith('sub:') && q.itens.includes(pais))
 const PASSOS = 4
 
 // Um país para achar no mapa de verdade: ensina o toque e a cor do acerto.
-function Experimente({ paises, onAcerto }: { paises: Item[]; onAcerto: () => void }) {
+function Experimente({ paises, pais, onAcerto }: { paises: Item[]; pais: string; onAcerto: () => void }) {
   const [mapa] = useState(() => {
-    const { itens } = QUIZZES_MUNDO.find((q) => q.id === 'sub:América do Sul')!
-    const doSul = (f: Item) => itens.includes(f.id)
-    return { features: paises.filter(doSul), contexto: paises.filter((f) => !doSul(f)) }
+    const { itens } = doPais(pais)!
+    const daRegiao = (f: Item) => itens.includes(f.id)
+    return { features: paises.filter(daRegiao), contexto: paises.filter((f) => !daRegiao(f)) }
   })
   const [tocado, setTocado] = useState<string>()
-  const acertou = tocado === ALVO
+  const acertou = tocado === pais
   const estados: Record<string, EstadoRegiao> = tocado ? { [tocado]: acertou ? 'correto' : 'errado' } : {}
   const clicar = (id: string) => {
     if (acertou) return
     setTocado(id)
-    tocar(id === ALVO ? 'acerto' : 'erro')
-    if (id === ALVO) onAcerto()
+    tocar(id === pais ? 'acerto' : 'erro')
+    if (id === pais) onAcerto()
   }
   return (
     <>
@@ -44,10 +47,14 @@ function Experimente({ paises, onAcerto }: { paises: Item[]; onAcerto: () => voi
 export function BoasVindas({ idioma, onIdioma, paises, onFeito }: { idioma: Idioma; onIdioma: (i: Idioma) => void; paises?: Item[]; onFeito: () => void }) {
   const [passo, setPasso] = useState(0)
   const [acertou, setAcertou] = useState(false)
+  const [pais] = useState(() => {
+    const meu = paisDoAparelho()
+    return meu && doPais(meu) ? meu : 'BR'
+  })
   useVoltaAndroid(passo, setPasso)
   const t = TEXTOS.boasVindas
   if (passo === PASSOS - 1) return <PrimeiroNome onFeito={onFeito} />
-  const alvo = paises?.find((f) => f.id === ALVO)
+  const alvo = paises?.find((f) => f.id === pais)
   return (
     <section className="boas-vindas">
       {passo === 0 && (
@@ -65,8 +72,8 @@ export function BoasVindas({ idioma, onIdioma, paises, onFeito }: { idioma: Idio
       )}
       {passo === 1 && (
         <>
-          <h1 ref={focar} tabIndex={-1}>{alvo ? t.toque(alvo.properties.name) : TEXTOS.carregando}</h1>
-          {alvo && <Experimente paises={paises!} onAcerto={() => setAcertou(true)} />}
+          <h1 ref={focar} tabIndex={-1}>{alvo ? fraseToque(pais, alvo.properties.name) : TEXTOS.carregando}</h1>
+          {alvo && <Experimente paises={paises!} pais={pais} onAcerto={() => setAcertou(true)} />}
         </>
       )}
       {passo === 2 && (

@@ -12,3 +12,13 @@
 - **Arquivos:** `src/game/EstudarMapa.tsx` (novo), `GeoMap.tsx` (`noQuiz`), `App.tsx`, telas de ilhas, domínio e maiores cidades.
 - **Verificação:** `npm run check`; fotos em 320x568, 390x800, 768x1024 e 1280x800. O estudo não foi medido em fluidez nem testado em celular de verdade.
 - **Commit:** um por pedido.
+
+### Rodada 642 — Primeiro toque no país da pessoa e seta no lugar do salto
+
+- **O que mudou:**
+  - A tela de boas-vindas pede o país de quem abre o app, no mapa da região dele ("Toque na Polônia"). Sem país conhecido, vale o Brasil.
+  - Depois de 3 erros, o mapa não anda mais sozinho até o lugar: uma seta vermelha e branca na borda da tela mostra o rumo, acompanha o arraste e some quando o lugar aparece.
+  - O idioma do aparelho (com inglês de reserva) já funcionava; nada mudou.
+- **Por quê:** pedido de 2026-12-28; arrastando até o lugar, a pessoa fixa onde ele fica.
+- **Arquivos:** `src/usuarios/paisDoAparelho.ts`, `fraseToque.ts`, `BoasVindas.tsx`, `src/components/setaRumo.ts`, `GeoMap.tsx`.
+- **Verificação:** `npm run check`; fotos da seta em 390x800. Fluidez não medida; sem celular de verdade.

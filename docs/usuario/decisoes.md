@@ -94,3 +94,8 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - **Ilhas sem nome:** ficam só no mapa, em verde escuro, sem pergunta e sem número inventado.
 - **Continentes:** devem abrir mais perto dos países do quiz.
 - **Ciclos pausados** por ele em 2026-12-28, depois da rodada 640. Só recomeçam quando ele pedir.
+
+## Pedidos de 2026-12-28, depois da rodada 641
+- **Primeiro toque (boas-vindas):** com o país da pessoa, escrito como se fala ("Toque na Polônia"). Feito na rodada 642.
+- **Depois de 3 erros:** nada de levar o mapa até o lugar; seta piscando em vermelho e branco, na borda, que acompanha o arraste. Feito na rodada 642.
+- **"Próximos de mim":** pediu a análise de dificuldade antes; não construir sem um sim.

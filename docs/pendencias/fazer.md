@@ -1,6 +1,10 @@
 # Ainda por fazer
 
-Os quatro pedidos de 2026-12-28 foram feitos na rodada 641 e **ainda não foram publicados**.
+Os quatro pedidos de 2026-12-28 foram feitos na rodada 641 e **ainda não foram publicados** (a rodada 642 também não).
+
+**Espera um sim: aba "Próximos de mim"** (analisada em 2026-12-28): quiz dos estados do país, das cidades do estado e das ilhas perto. Os quizzes já existem; falta achar o estado pela localização (GPS com permissão, ponto dentro do contorno do estado), a permissão no `AndroidManifest.xml` (APK novo), a escolha à mão para quem negar e o nome da aba nos 79 idiomas. Dificuldade média, uma rodada.
+
+**Pequeno:** a frase do primeiro toque usa o artigo certo só em português, inglês e espanhol (`src/usuarios/fraseToque.ts`); nos outros idiomas fica a frase antiga, com dois-pontos.
 
 **Pequeno, pode entrar num ciclo**
 - Abrir o mundo: 34 ms no toque em "Jogar" na rodada 585 (eram 50 a 60 na 533; 4x mais lento): montar as formas (uns 30 ms) e o navegador calcular o estilo delas (uns 17). O que vinha depois, com a placa de vídeo, já está dividido.

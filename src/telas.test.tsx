@@ -28,6 +28,9 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 // O jsdom não tem o showModal.
 HTMLDialogElement.prototype.showModal = function () { this.open = true }
 
+// O país de quem joga não pode depender do fuso da máquina que roda o teste.
+vi.mock('./usuarios/paisDoAparelho', () => ({ paisDoAparelho: () => 'BR' }))
+
 let raiz: Root
 let tela: HTMLElement
 
@@ -376,7 +379,7 @@ describe('telas', { timeout: 30_000 }, () => {
     const idioma = tela.querySelector<HTMLSelectElement>('select')!
     await act(async () => { idioma.value = 'pt'; idioma.dispatchEvent(new Event('change', { bubbles: true })) })
     await tocar('Continuar')
-    await ver('Toque neste país: Brasil')
+    await ver('Toque no Brasil')
     await tocar('Argentina')
     expect(tela.textContent).not.toContain('Certo!')
     await tocar('Brasil')

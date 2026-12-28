@@ -11,7 +11,8 @@ import { fundoLeve } from './mapaLeve'
 import { carregarFonte, gerarRelevo, pintarRelevo, type Relevo, type Trecho } from './relevo'
 import { lugarEm } from './relevoContas'
 import { comTelaParada, fatiaDaFolga, FOLGA_PARADA, umPorQuadro } from './folga'
-import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
+import { areaLivre, arrumarRotulos, copiaMaisPerto, desviar, pontosSob, quantoAndar, quantoCaber } from './rotulos'
+import { angulo, rumo, TAMANHO_SETA } from './setaRumo'
 import { tonsVizinhos } from './tons'
 import { aquecerPlaca, criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
 import { usePintou } from './usePintou'
@@ -1368,10 +1369,54 @@ const travarVertical = useRef(false)
     if (svgRef.current) arrumarRotulos(svgRef.current, regiaoNaTela())
   }, [estados, rotulo, errado, pontosXY, tocado, nomes, posicao, porNaCopia, regiaoNaTela])
 
-  // Alvo revelado fora da tela (mapa aproximado): leva o mapa até ele.
+  // Alvo revelado depois de 3 erros: quem vai até ele é a pessoa (arrastando, o lugar fica na memória); a seta só mostra o rumo.
+  const perdido = !!mostrarNome && estados[mostrarNome] === 'piscar'
+  const setaRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const svg = svgRef.current
-    if (!rotulo || !svg || !zoomRef.current) return
+    const seta = setaRef.current
+    if (!perdido || !rotulo || !svg || !seta) return
+    // As medidas da tela são lidas só na abertura e quando ela muda; a cada quadro é só conta (60 FPS arrastando).
+    let medidas: ReturnType<typeof medir> | undefined
+    const medir = () => {
+      const mapa = svg.closest('.geomap')!.getBoundingClientRect()
+      const tampas = [...svg.closest('.geomap')!.querySelectorAll('.geomap-zoom, .mini-mapa, .escala-mapa')].map((e) => e.getBoundingClientRect())
+      return { mapa, tela: svg.getBoundingClientRect(), livre: areaLivre(svg), tampas: tampas.map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height })) }
+    }
+    const remedir = () => { medidas = undefined; antes = undefined }
+    let antes: object | undefined
+    let quadro = 0
+    const passo = () => {
+      quadro = requestAnimationFrame(passo)
+      const t = zoomTransform(svg)
+      if (t === antes) return
+      antes = t
+      const { mapa, tela, livre, tampas } = (medidas ??= medir())
+      const escala = Math.min(tela.width / vbW, tela.height / vbH)
+      const volta = copiaMaisPerto(rotulo.x, (vbW / 2 - t.x) / t.k, periodoRef.current)
+      const naTela = ([x, y]: [number, number]): [number, number] => [tela.left + tela.width / 2 + ((x + volta) * t.k + t.x - vbW / 2) * escala, tela.top + tela.height / 2 + (y * t.k + t.y - vbH / 2) * escala]
+      const [a, b] = rotulo.caixa()
+      const [px, py] = naTela([rotulo.x, rotulo.y])
+      const s = escala > 0 ? rumo([naTela(a), naTela(b)], [px, py], livre) : null
+      seta.classList.toggle('visivel', !!s)
+      if (!s) return
+      const meio = TAMANHO_SETA / 2
+      const [dx, dy] = desviar({ x: s.x - meio, y: s.y - meio, w: TAMANHO_SETA, h: TAMANHO_SETA }, tampas, livre)
+      seta.style.transform = `translate(${s.x + dx - meio - mapa.left}px, ${s.y + dy - meio - mapa.top}px) rotate(${angulo(s.x + dx, s.y + dy, px, py)}deg)`
+    }
+    passo()
+    addEventListener('resize', remedir)
+    return () => {
+      cancelAnimationFrame(quadro)
+      removeEventListener('resize', remedir)
+      seta.classList.remove('visivel')
+    }
+  }, [perdido, rotulo, vbW, vbH])
+
+  // Nome mostrado fora da tela (mapa aproximado): leva o mapa até ele.
+  useEffect(() => {
+    const svg = svgRef.current
+    if (perdido || !rotulo || !svg || !zoomRef.current) return
     const tela = svg.getBoundingClientRect()
     const escala = Math.min(tela.width / vbW, tela.height / vbH)
     if (!(escala > 0)) return
@@ -1393,7 +1438,7 @@ const travarVertical = useRef(false)
     dx += quantoCaber(x(x0), x(x1), esquerda, esquerda + livre.w)
     dy += quantoCaber(y(y0), y(y1), topo, topo + livre.h)
     if (dx || dy) select(svg).call(zoomRef.current.translateBy, dx / escala / t.k, dy / escala / t.k)
-  }, [rotulo, vbW, vbH])
+  }, [perdido, rotulo, vbW, vbH])
 
   function marcarPonto(e: React.MouseEvent) {
     if (!coordenadas || arrastou.current || !gRef.current) return
@@ -1670,6 +1715,9 @@ const travarVertical = useRef(false)
       </svg>
       </div>
       <div ref={escalaRef} className="escala-mapa" aria-hidden="true" hidden />
+      <div ref={setaRef} className="seta-rumo" aria-hidden="true">
+        <svg viewBox="0 0 56 56" width={TAMANHO_SETA} height={TAMANHO_SETA}><path d="M52,28L30,6V18H5V38H30V50Z" /></svg>
+      </div>
       {ponto && <output className="coordenadas">{ponto}</output>}
       <div className="geomap-zoom">
         <button type="button" aria-label={TEXTOS.aproximar} onClick={() => aproximar(1.6)}>+</button>

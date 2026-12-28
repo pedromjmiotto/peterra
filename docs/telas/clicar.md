@@ -2,7 +2,7 @@
 
 `src/game/ClickGame.tsx` (tela), `clickMode.ts` (regras), `pontos.ts`, `JogoTela.css`.
 
-- Mostra um nome; a pessoa toca o lugar. Após 3 erros (`ERROS_PARA_REVELAR`), o lugar é revelado e ela precisa tocá-lo.
+- Mostra um nome; a pessoa toca o lugar. Após 3 erros (`ERROS_PARA_REVELAR`), o lugar é revelado e ela precisa tocá-lo. Se ele está fora da tela, o mapa não anda: a seta (`setaRumo.ts`) mostra o rumo na borda.
 - 10 pontos por acerto; com fronteiras visíveis, metade.
 - Toque duplo aproxima e desfaz o erro do primeiro toque.
 - Quizzes de cidades usam o mesmo jogo, com pontos no lugar de regiões.
