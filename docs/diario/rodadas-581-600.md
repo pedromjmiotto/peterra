@@ -135,3 +135,16 @@
 - **Fora:** Ilha Brasileira (disputada), Bananal e outras ilhas de rio.
 - **Verificação:** todas as etapas do `npm run check`; teste novo da romanização; fotos em 390 px dos oito países em português e da Coreia em coreano; 0 quadros perdidos mexendo rápido no Brasil e no Chile; nenhuma parada acima de 45 ms em três telas do Chile. Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: Brasil e mais sete países".
+
+### Rodada 597 — Marcas de jogado e dominado, ilhas por bandeira e mapa sem piscar
+
+- **O que mudou:**
+  - O mapa não pisca mais em preto ao abrir. Ele nascia preto e aparecia antes de estar pronto; agora nasce da cor do mar e só aparece desenhado.
+  - Quiz jogado ao menos uma vez fica verde com ✓; dominado, dourado com estrela. Vale em Mapas, Mais quizzes, ilhas, bandeiras, Busca, favoritos e Modo domínio, com legenda. Antes, só contava o quiz levado até o fim.
+  - A conta do grupo (0/3) aparece sempre: antes, só depois de terminar um quiz de dentro, e a África ficava sem ela.
+  - As fontes saíram de baixo dos quizzes e foram para Sobre, que ganhou o OpenStreetMap.
+  - Ilhas do mundo: países com bandeira, depois províncias com bandeira, depois as partes. Mais sete países: 5363 ilhas em 319 quizzes. Saíram 33 ilhas sem água em volta.
+  - "Mundo inteiro" ganhou um globo de mesa próprio.
+  - "Mapa com fundo escuro" não fazia efeito, porque o mapa novo pintava o mar por cima. Voltou a funcionar.
+- **Verificação:** todas as etapas do `npm run check`; oito aberturas filmadas sem quadro preto (`ferramentas/preto.mjs`); fotos em 390 px em português, claro e escuro; 0 quadros perdidos em Nunavut e no Vietnã; nenhuma parada acima de 45 ms em dez telas de ilhas. Não testado num celular de verdade; nomes das ilhas não revisados; telas novas não fotografadas em outros idiomas.
+- **Commit:** "Marcas de jogado e dominado, ilhas por bandeira e mapa sem piscar".

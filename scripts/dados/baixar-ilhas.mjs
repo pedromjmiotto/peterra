@@ -21,7 +21,7 @@ if (!existsSync(arquivo)) {
   const linhas = (await r.json()).elements.map(({ type, id, bounds: b, tags: t }) => JSON.stringify({
     id: type[0] + id, b: [b.minlon, b.minlat, b.maxlon, b.maxlat].map(grau), nome: t.name, en: t['name:en'], fr: t['name:fr'], pt: t['name:pt'], q: t.wikidata,
     // O nome local em letras latinas, quando a fonte traz.
-    lat: t.int_name ?? t['name:el-Latn'] ?? t['name:ja-Latn'] ?? t['name:ja_rm'] ?? t['name:ko-Latn'],
+    lat: t.int_name ?? t['name:el-Latn'] ?? t['name:ja-Latn'] ?? t['name:ja_rm'] ?? t['name:ko-Latn'] ?? t['name:zh-Latn-pinyin'] ?? t['name:zh_pinyin'] ?? t['name:th-Latn'],
   }))
   writeFileSync(arquivo, `[\n${linhas.join(',\n')}\n]\n`)
 }

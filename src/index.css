@@ -1052,8 +1052,8 @@ html[data-texto='grande'] {
 }
 
 /* Mapa com fundo escuro: só o mar muda; as cores dos países seguem o tema. */
-html[data-mapa-escuro='sim'] .geomap-svg {
-  background: #0b1f33;
+html[data-mapa-escuro='sim'][data-mapa-escuro] {
+  --mar: #0b1f33;
 }
 
 /* Reduzir movimento: desliga transições e animações do app. */

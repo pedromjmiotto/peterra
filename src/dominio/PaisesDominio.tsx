@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AvisoBloqueio, useBloqueio } from '../components/Bloqueado'
 import { ListaPaises } from '../components/ListaPaises'
+import { classeDaParte } from '../components/Marca'
 import { nomeDoPais } from '../data/nomesPaises'
 import { faltamParaLiberar, fracaoCapitais, fracaoCidades, fracaoEstados, fracaoPais, paisLiberado, porcento, progressoEstados, totalEstados } from '../game/dominio'
 import { TEXTOS } from '../textos'
@@ -13,7 +14,7 @@ const nome = (a: string) => nomeDoPais(a, PAISES[a])
 function Feito({ parte, pais, barra }: { parte: (pais: string) => number; pais: string; barra: boolean }) {
   const [feito] = useState(() => parte(pais))
   if (feito <= 0) return null
-  return barra ? <span className="barra-desbloqueio" aria-hidden="true"><span style={{ width: `${feito * 100}%` }} /></span> : <small>{porcento(feito)}</small>
+  return barra ? <span className="barra-desbloqueio" aria-hidden="true"><span style={{ width: `${feito * 100}%` }} /></span> : <small className={classeDaParte(feito)}>{porcento(feito)}</small>
 }
 
 // Escolha do país nos quizzes de estados, de capitais dos estados e de cidades. No de cidades, o país abre com 80% dos estados.

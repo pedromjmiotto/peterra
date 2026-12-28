@@ -1,6 +1,7 @@
 import { AosPoucos } from '../components/AosPoucos'
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { divisao } from '../dominio/divisoes'
+import { marcas } from '../components/Marca'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
 import { buscar, type ResultadoBusca } from './buscar'
@@ -71,10 +72,12 @@ export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificul
       {modo === 'mapa' && <Escolha titulo={TEXTOS.dificuldade} valor={dificuldade} onEscolher={onDificuldade} opcoes={(['fronteiras', 'sem-fronteiras', 'sem-pistas'] as const).map((v) => ({ v, rotulo: TEXTOS.dificuldades[v] }))} />}
     </>
   )
+  const [marcaDe] = useState(marcas)
   const botoes = achados.map((r) => (
     <button key={r.id} type="button" onClick={r.abrir}>
       {r.nome}
       {!!r.achou?.length && <small className="busca-achou">{r.achou.slice(0, 3).join(virgula())}{r.achou.length > 3 && '…'}</small>}
+      {r.quiz && marcaDe([r.quiz])}
     </button>
   ))
   const lista = (

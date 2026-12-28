@@ -11,6 +11,8 @@ export interface ResultadoBusca {
   complexo?: boolean
   // Países que fizeram o quiz aparecer, quando o nome dele não tem o texto.
   achou?: string[]
+  // Id nas estatísticas, para a marca de jogado ou dominado.
+  quiz?: string
   abrir: () => void
 }
 

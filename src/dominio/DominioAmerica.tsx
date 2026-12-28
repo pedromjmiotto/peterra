@@ -9,6 +9,7 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, type Ponto } from '../components/GeoMap'
 import { ListaItens } from '../components/ListaItens'
 import { emFatias } from '../components/folga'
+import { classeDaParte } from '../components/Marca'
 import { lerPerto } from '../components/vizinhosPerto'
 import { AosPoucos } from '../components/AosPoucos'
 import { anotarDominio } from '../game/guardada'
@@ -62,7 +63,6 @@ interface EstadoAm {
   leve?: Item['geometry']
 }
 // Os EUA têm os dados em outros arquivos (us-atlas e Census), com o FIPS como id.
-let anoCidadesEua = 0
 // Um arquivo por país, carregado só quando o país é aberto.
 // No build, o contorno vem em 'topo' (ver vite.config.ts); no desenvolvimento, em 'geo'.
 const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: string }>('../data/estadosAmerica/*.json', { import: 'default' })
@@ -83,8 +83,7 @@ const PEQUENAS = new Map<string, string[]>()
 const idPequenas = (alpha2: string) => `${alpha2}-pequenas`
 
 async function estadosEua(): Promise<EstadoAm[]> {
-  const [itens, { CIDADES_POR_FIPS, ANO_CIDADES }] = await Promise.all([carregarEstadosLonLat(IDIOMA), import('../data/cidadesEua')])
-  anoCidadesEua = ANO_CIDADES
+  const [itens, { CIDADES_POR_FIPS }] = await Promise.all([carregarEstadosLonLat(IDIOMA), import('../data/cidadesEua')])
   return itens.map((i) => ({
     id: i.id,
     nome: i.properties.name,
@@ -306,17 +305,6 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     if (cidadesDe) return adiantarMapa(mapaDasCidades(paises, paisAberto, cidadesDe, pedidoAberto).mapa)
   }, [cidadesDe, paisAberto, pedidoAberto, paises])
 
-  // Credita o OpenStreetMap só onde há cidade dele.
-  const usaOsm = POR_PAIS.get(tela.pais)?.some((e) => e.estado.cidades.some((c) => c.o))
-  // As cidades do Havaí vêm do GeoNames; as dos outros estados dos EUA, do Census.
-  const doCensus = tela.pais === 'US' && !('id' in tela && tela.id === '15')
-  const rodape = (
-    <p className="dominio-rodape">
-      {doCensus ? TEXTOS.fonteCidades(anoCidadesEua) : TEXTOS.fonteCidadesGeoNames}
-      {usaOsm && ` ${TEXTOS.fonteOsm}`}
-    </p>
-  )
-
   if (!POR_PAIS.has(tela.pais))
     return (
       <section className="dominio">
@@ -353,12 +341,12 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <div className="lista-botoes">
           {(soCapitais || doGrupo.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...noGrupo })}>
-              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>—&nbsp;{porcento(fracaoNoGrupo(chavePais(pais), modo, grupo))}</small>
+              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small className={classeDaParte(fracaoNoGrupo(chavePais(pais), modo, grupo))}>—&nbsp;{porcento(fracaoNoGrupo(chavePais(pais), modo, grupo))}</small>
             </button>
           ))}
           {(comCapitais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={`c-${modo}`} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, capitais: true, ...noGrupo })}>
-              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>—&nbsp;{porcento(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}</small>
+              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small className={classeDaParte(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}>—&nbsp;{porcento(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}</small>
             </button>
           ))}
         </div>
@@ -369,7 +357,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             <div className="lista-botoes">
               {grupos.map((ids, i) => (
                 <button key={i} type="button" onClick={() => setTela({ t: 'pais', pais, grupo: i })}>
-                  {TEXTOS.grupo(i + 1)} {!soCapitais && <small>—&nbsp;{porcento(fracaoGrupo(pais, i))}</small>}
+                  {TEXTOS.grupo(i + 1)} {!soCapitais && <small className={classeDaParte(fracaoGrupo(pais, i))}>—&nbsp;{porcento(fracaoGrupo(pais, i))}</small>}
                   <br />
                   <small>{(soCapitais ? comCapitais.filter((c) => ids.includes(c.id)).map((c) => c.properties.name) : ids.map((i) => nomeDe(i))).join(virgula())}</small>
                 </button>
@@ -386,7 +374,6 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             }}
           />
         )}
-        {rodape}
       </section>
     )
   }
@@ -452,14 +439,13 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               bandeira={COM_BANDEIRAS.has(pais) ? (bandeiraDoEstado(pais, id, nomeDe(id, 'en'), nomeDe(id, 'pt')) ?? null) : undefined}
               travado={!aberta(id)}
               piscar={bloqueio.piscando === id}
-              detalhe={dominioEstado(id) > 0 && <small>{porcento(dominioEstado(id))}</small>}
+              detalhe={dominioEstado(id) > 0 && <small className={classeDaParte(dominioEstado(id))}>{porcento(dominioEstado(id))}</small>}
               onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`, irQuizEstados(pais)))}
             />
           ))}
           </AosPoucos>
         </div>
         {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
-        {rodape}
       </section>
     )
   }
@@ -481,11 +467,10 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>
-              {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small className="nivel-progresso">{progressoTexto(id, o.pedido)} {medalha(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}</small>
+              {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small className={`nivel-progresso ${classeDaParte(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}`}>{progressoTexto(id, o.pedido)} {medalha(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}</small>
             </button>
           ))}
         </div>
-        {rodape}
       </section>
     )
   }
@@ -510,7 +495,6 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             {TEXTOS.modoDigitar}
           </button>
         </div>
-        {rodape}
       </section>
     )
   }

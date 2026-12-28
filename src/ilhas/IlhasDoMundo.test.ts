@@ -32,5 +32,5 @@ it.each(Object.entries(PARTES))('%s: cada parte tem no máximo 25 ilhas, todas c
     }
     expect(parteDe(idIlhas(indice[i]))?.i).toBe(i)
   })
-  expect(vistas.size).toBe(dado.ilhas.length)
+  expect(vistas.size).toBe(dado.partes.flat().length)
 })

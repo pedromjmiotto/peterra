@@ -26,3 +26,6 @@
 - **Ilhas do Danúbio disputadas (rodada 595):** Šarengrad e Vukovar, entre Croácia e Sérvia, ficaram fora do quiz de ilhas. Entrar só com decisão do usuário.
 
 - **Ilha Brasileira (rodada 596):** disputada entre Brasil e Uruguai; ficou fora do quiz de ilhas, como as duas do Danúbio.
+
+- **Botão "Jogar" (rodada 597):** o usuário perguntou se vale tirar e deixar Digitar, Clicar e Cronômetro abrindo o jogo direto. Recomendado: sim. Falta a resposta dele.
+- **Estudar em cada quiz (rodada 597):** [análise](../planos/ESTUDO_EM_CADA_QUIZ.md) pronta; falta o sim dele para construir.

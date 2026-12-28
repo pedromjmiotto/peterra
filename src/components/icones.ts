@@ -8,7 +8,7 @@ import bandeiraEua from '../../node_modules/flag-icons/flags/4x3/us.svg?url'
 const ICONES: Record<string, ReactNode> = {
   // Bandeira de estado dos EUA: foto da bandeira, porque o Windows não desenha o emoji de bandeira (mostra "US").
   'estados-eua': createElement('img', { src: bandeiraEua, alt: '', className: 'icone-bandeira' }),
-  mundo: createElement(IconeInicio, { nome: 'globo' }),
+  mundo: createElement(IconeInicio, { nome: 'globoDeMesa' }),
   dominio: createElement(IconeInicio, { nome: 'mapa' }),
   perguntas: createElement(IconeInicio, { nome: 'bandeira' }),
   estudo: createElement(IconeInicio, { nome: 'estudo' }),

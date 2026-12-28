@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 // Ícones de traço do app: desenhados aqui, sem arquivos externos (funciona offline).
-export type NomeIcone = 'lupa' | 'recentrar' | 'cadeado' | 'aviso' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca' | 'fogo' | 'revisao' | 'marcador' | 'trofeu' | 'controle' | 'tela' | 'som' | 'dados' | 'coracao'
+export type NomeIcone = 'lupa' | 'recentrar' | 'cadeado' | 'aviso' | 'treino' | 'estudo' | 'diario' | 'globo' | 'globoDeMesa' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca' | 'fogo' | 'revisao' | 'marcador' | 'trofeu' | 'controle' | 'tela' | 'som' | 'dados' | 'coracao'
 
 const CAMINHOS: Record<NomeIcone, string> = {
   lupa: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21',
@@ -9,6 +9,8 @@ const CAMINHOS: Record<NomeIcone, string> = {
   estudo: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',
   diario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   globo: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18',
+  // Quiz do mundo inteiro: globo de mesa com continentes. O `globo` de linhas é só da aba Mapas.
+  globoDeMesa: 'M11 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM17.8 2.6a9.3 9.3 0 0 1-13.2 13.2M11 18.3V21.5M7 21.5h8M7.5 5.8l3 .7-.6 2.3-2 1.2.3 2.4M13.2 8l2.3-.4M12.6 8.3l1 4.2 1.7-2',
   mapa: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
   bandeira: 'M5 21V4M5 4h12l-2 4 2 4H5',
   predio: 'M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',

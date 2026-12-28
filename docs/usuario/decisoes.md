@@ -80,3 +80,8 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 
 - 2026-12-27: **quizzes de ilhas do mundo**: todas as ilhas com nome, aos poucos, clicando ilha por ilha, cada uma com o seu próprio nome, separadas por arquipélago e em partes. Aceita o app um pouco mais pesado. Baixar nomes e contornos do OpenStreetMap está autorizado. Começa pelo Canadá. Plano em `docs/planos/ILHAS_DO_MUNDO.md`.
 - 2026-12-27: nas ilhas do mundo, **grupo com um nome só vale** ("Fox Islands"): tocar em qualquer ilha do grupo conta, e o acerto marca todas. Substitui o "nunca um nome para duas ilhas" do mesmo dia. **Ilhas que os países numeram:** depois, um quiz por número.
+
+- 2026-12-28: **fontes só em Sobre/Créditos**, nunca embaixo dos quizzes.
+- 2026-12-28: **jogado e dominado bem visíveis em todo quiz**: verde, jogado ao menos uma vez; dourado com estrela, dominado.
+- 2026-12-28: **ilhas do mundo**: primeiro os países com bandeira, depois estados ou territórios com bandeira, e só então a lista de quizzes.
+- 2026-12-28: o ícone de globo com linhas é só da aba Mapas; "Mundo inteiro" tem o seu (globo de mesa).

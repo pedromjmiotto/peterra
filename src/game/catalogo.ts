@@ -26,8 +26,11 @@ export const TOTAL_QUIZZES = CATEGORIAS.reduce((n, c) => n + CATALOGO[c].length,
 const ANTIGOS: Record<string, string> = { 'sub:Oceania': 'cont:Oceania', 'estados-eua': 'dom:estados:US' }
 
 // Quizzes já levados até o fim ao menos uma vez, em qualquer modo.
-export function quizzesFeitos(stats: Estatisticas): Set<string> {
-  const ids = Object.entries(stats).filter(([, e]) => e.completas > 0).map(([k]) => k.slice(0, k.lastIndexOf(':')))
+// Jogados ao menos uma vez, mesmo sem chegar ao fim de tudo.
+export const quizzesJogados = (stats: Estatisticas) => idsCom(stats, (e) => e.partidas > 0)
+export const quizzesFeitos = (stats: Estatisticas) => idsCom(stats, (e) => e.completas > 0)
+function idsCom(stats: Estatisticas, vale: (e: Estatisticas[string]) => boolean): Set<string> {
+  const ids = Object.entries(stats).filter(([, e]) => vale(e)).map(([k]) => k.slice(0, k.lastIndexOf(':')))
   return new Set(ids.map((id) => ANTIGOS[id] ?? id))
 }
 export const feitosDe = (c: Categoria, feitos: Set<string>) => CATALOGO[c].filter((id) => feitos.has(id)).length

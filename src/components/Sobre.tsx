@@ -2,6 +2,10 @@ import { TEXTOS } from '../textos'
 import pacote from '../../package.json'
 import { CabecalhoTela } from './Cabecalho'
 
+// O ano das estimativas do Census em uso (cidadesEua.ts, conferido em sobre.test.ts): abrir as cidades só para lê-lo pesaria.
+export const ANO_CIDADES_EUA = 2024
+
+// Toda fonte aparece aqui, e não embaixo dos quizzes (pedido do usuário, 2026-12-28).
 // Nomes e licenças não se traduzem; o que cada um fornece, sim.
 export function Sobre({ onVoltar }: { onVoltar: () => void }) {
   const t = TEXTOS.creditos
@@ -9,6 +13,7 @@ export function Sobre({ onVoltar }: { onVoltar: () => void }) {
     ['Natural Earth', t.mapas, t.dominioPublico],
     ['world-atlas, us-atlas', t.mapas, 'ISC'],
     ['GeoNames', t.cidades, 'CC BY 4.0'],
+    ['© OpenStreetMap contributors', `${TEXTOS.ilhasDoMundo}, ${t.cidades}`, 'ODbL'],
     ['United Nations, World Urbanization Prospects 2025', TEXTOS.maioresCidades, 'CC BY 3.0 IGO'],
     ['US Census Bureau', t.cidadesEua, t.dominioPublico],
     ['mledoze/countries', t.paises, 'ODbL'],
@@ -31,6 +36,7 @@ export function Sobre({ onVoltar }: { onVoltar: () => void }) {
           </li>
         ))}
       </ul>
+      {[TEXTOS.fonteCidadesGeoNames, TEXTOS.fonteOsm, TEXTOS.fonteCidades(ANO_CIDADES_EUA), TEXTOS.fonteMaiores].map((f) => <p key={f}>{f}</p>)}
     </section>
   )
 }

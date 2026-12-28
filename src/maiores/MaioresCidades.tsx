@@ -6,6 +6,7 @@ import { ListaItens } from '../components/ListaItens'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import type { Item } from '../data/geo'
 import CIDADES from '../data/maioresCidades.json'
+import { classeDaParte } from '../components/Marca'
 import { progressoTexto } from '../dominio/progressoTexto'
 import { aliasesCidades, fracao, lerProgresso, medalha, registrarProgresso } from '../game/dominio'
 import { ClickGame } from '../game/ClickGame'
@@ -46,11 +47,10 @@ export function MaioresCidades({ paises, onVoltar }: { paises: Item[]; onVoltar:
         <div className="lista-botoes">
           {QUANTAS.map((n) => (
             <button key={n} type="button" onClick={() => setTela({ t: 'modo', quantas: n })}>
-              {TEXTOS.nivelCidades(n)} <small className="nivel-progresso">{progressoTexto(ID_MAIORES, n)} {medalha(fracao(lerProgresso(ID_MAIORES, n) ?? { acertos: 0, total: 0 }))}</small>
+              {TEXTOS.nivelCidades(n)} <small className={`nivel-progresso ${classeDaParte(fracao(lerProgresso(ID_MAIORES, n) ?? { acertos: 0, total: 0 }))}`}>{progressoTexto(ID_MAIORES, n)} {medalha(fracao(lerProgresso(ID_MAIORES, n) ?? { acertos: 0, total: 0 }))}</small>
             </button>
           ))}
         </div>
-        <p className="dominio-rodape">{TEXTOS.fonteMaiores}</p>
       </section>
     )
 
@@ -69,7 +69,6 @@ export function MaioresCidades({ paises, onVoltar }: { paises: Item[]; onVoltar:
             {TEXTOS.modoDigitar}
           </button>
         </div>
-        <p className="dominio-rodape">{TEXTOS.fonteMaiores}</p>
       </section>
     )
 

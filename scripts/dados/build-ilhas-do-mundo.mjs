@@ -3,6 +3,7 @@
 // Quando a caixa da ilha no OpenStreetMap casa com a de um pedaço de terra do Natural Earth, vale o contorno dele. As outras, de 3 km ou mais, usam o do OpenStreetMap.
 // Ficam de fora as que caem dentro da terra do mapa (lago e rio): o mapa não desenha a água em volta.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { topology } from 'topojson-server'
 import { romanizar } from './coreano.mjs'
 
@@ -44,7 +45,7 @@ const caixasEstados = estados.map((e) => e.c)
 const rotulos = ler(`data/fontes/ilhas/wikidata-nomes-${pais}.json`)
 const IDIOMAS = [...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0])
 const latino = (n) => !/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u2019ʻʼ]/.test(n)
-const limpo = (n) => n?.replace(/^Category:/, '').split(';')[0].split('/').at(-1).replace(/\s*\([^)]*\)$/, '').replace(/ National Park$/, '').replace(/ island$/, ' Island').replace(/^ilha /, 'Ilha ').replace(/^Ilha (?!d[aeo]s? )(\p{Ll})/u, (_, l) => `Ilha ${l.toUpperCase()}`).trim()
+const limpo = (n) => n?.replace(/^Category:/, '').split(';')[0].split('/').at(-1).replace(/\s*\([^)]*\)( ?, .*)?$/, '').replace(/ National Park$/, '').replace(/ island$/, ' Island').replace(/^ilha /, 'Ilha ').replace(/^Ilha (?!d[aeo]s? )(\p{Ll})/u, (_, l) => `Ilha ${l.toUpperCase()}`).trim()
 // "ᕿᑭᖅᑖᓗᒃ - Baffin Island - Île de Baffin": fica a parte em letras latinas, a inglesa primeiro.
 const nomeLocal = (n) => {
   const partes = n.split(/ [-/] /).map((p) => p.replace(/^[^\u0000-\u024f]+/, '').trim()).filter((p) => p && latino(p))
@@ -53,11 +54,14 @@ const nomeLocal = (n) => {
 const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas|Islotes|Cayos|Cays|Keys|Arquipélago|Archipiélago|Adaları)\b/
 
 // Idioma de cada país: quem joga nele vê o nome como é escrito lá.
-const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es' }
+const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
 // Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa.
 const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255'])
+// Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
+const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1]]
+const disputada = ([a, b, c, d]) => DISPUTADAS.some(([w, s, e, n]) => (a + c) / 2 > w && (a + c) / 2 < e && (b + d) / 2 > s && (b + d) / 2 < n)
 const semNome = []
 const codigos = ler(`data/fontes/ilhas/osm-${pais}.json`).filter((o) => lado(o.b) >= 3).map((o) => o.q)
 const repetidos = new Set(codigos.filter((q, i) => q && codigos.indexOf(q) !== i))
@@ -71,7 +75,7 @@ const MENOR_DO_GRUPO = 0.3
 // O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
 const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.b) - lado(a.b))) {
-  if (FORA.has(o.id)) continue
+  if (FORA.has(o.id) || disputada(o.b)) continue
   const doWikidata = rotulos[o.q] ?? {}
   // Na Coreia, os nomes em inglês da fonte são antigos ou trocados ("Montressar Island" é Cheongsando).
   const base = limpo([pais === 'KR' && romanizar(o.nome), o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul].find((n) => n && latino(n)))
@@ -100,7 +104,8 @@ for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.
 
 // O que é terra firme do mapa: o continente e as ilhas que já entraram. Pedaço do Natural Earth sem nome não conta, porque pode ser a própria ilha.
 const maior = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
-const firme = [maior, ...usados]
+// Pedaço de 300 km ou mais que não é ilha do quiz é outro continente (Guiana Francesa).
+const firme = [maior, ...usados, ...caixas.keys().filter((i) => i !== maior && !usados.has(i) && lado(caixas[i]) >= 300)]
 const dentroDe = ([x, y], anel) => anel.reduce((d, [a, b], i) => { const [p, q] = anel.at(i - 1); return b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a ? !d : d }, false)
 const naCaixa = ([x, y], [a, b, c, d]) => x >= a && x <= c && y >= b && y <= d
 const amostra = (v, n) => v.filter((_, k) => k % Math.ceil(v.length / n) === 0)
@@ -190,7 +195,9 @@ for (const [chave, estados] of lugares) {
 const jogam = partes.flatMap((p) => p.itens)
 const formasDoOsm = jogam.flatMap((x) => x.formas).filter((f) => !terra.includes(f)).map((f) => ({ anel: f[0], c: caixa(f) }))
 // Sai do resto o que já é ilha do quiz, e o pedaço do Natural Earth que é a mesma terra, desenhada grosso, de uma ilha do OpenStreetMap.
-const resto = terra.filter((t, i) => !jogam.some((x) => x.formas[0] === t) && (i === maior || parte(amostra(t[0], 40), (p) => formasDoOsm.some((o) => naCaixa(p, o.c) && dentroDe(p, o.anel))) < 0.4))
+const resto = terra.filter((t, i) => !jogam.some((x) => x.formas[0] === t) && (i === maior || parte(amostra(t[0], 40), (p) => formasDoOsm.some((o) => naCaixa(p, o.c) && dentroDe(p, o.anel))) < 0.4)
+  // O mesmo quando o pedaço é maior que a ilha e a cobre (Corvo): sem isto, ela aparecia cercada de terra.
+  && !formasDoOsm.some((o) => i !== maior && lado(caixas[i]) < 3 * lado(o.c) && comum(caixas[i], o.c) > 0.1 && parte(amostra(o.anel, 40), (p) => naCaixa(p, caixas[i]) && dentroDe(p, t[0])) >= 0.5))
 const geo = (coordinates) => ({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates } })
 const topo = topology({ i: { type: 'FeatureCollection', features: jogam.map((x) => geo(x.formas)) }, resto: { type: 'FeatureCollection', features: [geo(resto)] } }, 1e5)
 const lugar = new Map(jogam.map((x, k) => [x, k]))
@@ -215,3 +222,4 @@ writeFileSync(MAIORES, `${JSON.stringify(maiores)}\n`)
 console.log(pais, jogam.length, 'de', ilhas.length, 'ilhas em', partes.length, 'partes;', Math.round(saida.length / 1024), 'KB; sem casar:', resto.length, 'pedaços de terra;', jogam.filter((x) => x.grupo).length, 'grupos')
 console.log('sem nome em letras latinas:', semNome.length, semNome.slice(0, 15).join(', '), '| de 60 km ou mais, sem par no Natural Earth:', grandes.join(', '))
 for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.itens.length, `${Math.round(p.itens[0].km)}–${Math.round(p.itens.at(-1).km)} km`, p.itens.slice(0, 4).map((x) => x.nomes.pt ?? x.base).join(', '))
+execFileSync(process.execPath, ['scripts/dados/ilhas-sem-agua.mjs', pais], { stdio: 'inherit' })

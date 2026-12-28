@@ -1,6 +1,6 @@
 import { AosPoucos } from '../components/AosPoucos'
 import { Reacao } from '../components/Reacao'
-import { marcas } from '../components/Marca'
+import { LegendaMarcas, marcas } from '../components/Marca'
 import { useDuasColunas } from '../components/useDuasColunas'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
@@ -1398,11 +1398,12 @@ const SEM_FORMAS = new Map<string, Item>()
 // Bandeiras de estados e regiões: primeiro o país, separado por continente; depois o quiz só dele.
 export function BandeirasEstados({ pais: so, onEscolher }: { pais?: string; onEscolher: (pais: string) => void }) {
   const [falhou, setFalhou] = useState(false)
+  const [marcaDe] = useState(marcas)
   if (so) return <Escolhas tipo='bandeirasEstados' formas={SEM_FORMAS} so={so} />
   return (
     <>
       {falhou && <p role="alert">{TEXTOS.erroDados}</p>}
-      <ListaPaises paises={PAISES_COM_BANDEIRAS.map((p) => p.alpha2)} onEscolher={(a) => void trazerBandeiras(a).then(() => onEscolher(a), () => setFalhou(true))} />
+      <ListaPaises paises={PAISES_COM_BANDEIRAS.map((p) => p.alpha2)} detalhe={(a) => marcaDe([`bandeiras:${a}`])} onEscolher={(a) => void trazerBandeiras(a).then(() => onEscolher(a), () => setFalhou(true))} />
     </>
   )
 }
@@ -1460,6 +1461,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
         <input type="search" maxLength={60} value={busca} placeholder={TEXTOS.rotuloBusca} aria-label={TEXTOS.rotuloBusca} onChange={(ev) => setBusca(ev.target.value)} />
       </div>
       {busca.trim() && <p role="status">{TEXTOS.busca.resultados(grupos.reduce((n, { lista }) => n + lista.length, 0))}</p>}
+      <LegendaMarcas />
       <div ref={grade} className={emGrade ? 'quizzes-em-grade' : undefined}>
       <AosPoucos porVez={1}>{grupos.map(({ g, lista }) => (
         <div key={g}>

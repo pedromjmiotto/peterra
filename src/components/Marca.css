@@ -1,5 +1,16 @@
 .marca-quiz { flex: none; margin-inline-start: auto; font-size: var(--texto-s); font-weight: 700; color: var(--cor-texto-suave); }
 .marca-quiz svg { display: block; width: 24px; height: 24px; }
+/* O botão inteiro na cor da marca: verde, já jogado; dourado, dominado. */
+button:has(> .marca-feito, .parte-jogada, .bandeira-nome > .marca-feito) {
+  border-color: var(--cor-certo);
+  background-image: linear-gradient(color-mix(in srgb, var(--cor-certo) 14%, transparent) 0 0);
+}
+button:has(> .marca-dominado, .parte-dominada, .bandeira-nome > .marca-dominado) {
+  border-color: var(--cor-destaque);
+  background-image: linear-gradient(color-mix(in srgb, var(--cor-destaque) 30%, transparent) 0 0);
+}
+.bandeira-nome > .marca-quiz { display: inline-block; margin-inline-start: var(--espaco-1); vertical-align: middle; }
+.bandeira-nome > .marca-quiz svg { width: 20px; height: 20px; }
 .marca-feito path { fill: none; stroke: var(--cor-certo); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .marca-dominado path { fill: var(--cor-destaque); stroke: #8a6100; stroke-width: 1.2; stroke-linejoin: round; }
 /* Botões de texto centralizado: a marca fica na ponta sem empurrar o nome. */
@@ -19,3 +30,7 @@
   .quizzes-em-grade .lista-quizzes button:has(> .marca-quiz) { padding-inline: 26px; }
   .quizzes-em-grade .marca-quiz { inset-inline-end: 4px; }
 }
+
+.legenda-marcas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espaco-1) var(--espaco-4); margin: var(--espaco-2) 0; font-size: var(--texto-s); color: var(--cor-texto-suave); }
+.legenda-marcas span { display: inline-flex; align-items: center; gap: var(--espaco-1); }
+.legenda-marcas svg { width: 18px; height: 18px; }

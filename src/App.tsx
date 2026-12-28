@@ -1,6 +1,6 @@
 import { temProgresso, zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, Fragment, type ReactNode } from 'react'
-import { marcas } from './components/Marca'
+import { LegendaMarcas, marcas } from './components/Marca'
 import { MedidorFps } from './components/MedidorFps'
 import { Medalha, nomeDoNivel, SubiuNivel } from './components/Nivel'
 import { telaAdiada } from './components/telaAdiada'
@@ -391,6 +391,7 @@ function Jogo() {
       {CONTINENTES.map((c) => botaoQuiz(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome, pai }) : abrir(c.quiz.id, pai)), c.quiz.id, idsDoContinente(c)))}
       {botaoQuiz(TEXTOS.maioresCidades, () => setTela({ tipo: 'maiores', pai }), 'cidades:mundo')}
       {botaoQuiz(TEXTOS.ilhasDoMundo, () => setTela({ tipo: 'ilhas', pai }), 'ilhas', CATALOGO.mapas.filter((id) => id.startsWith('ilhas:')))}
+      <LegendaMarcas />
     </div>
   )
   // Só no modo complexo: o toque explica e deixa ligar ali mesmo.
@@ -419,6 +420,7 @@ function Jogo() {
         return {
           id: q.id,
           nome: infoQuiz(q.id).titulo,
+          quiz: modo === 'mapa' ? q.id : undefined,
           paises: paises.flatMap((p) => [nomeDoPais(p.alpha2, p.nome, idioma), ...(comCapitais ? nomesCapitais(p, idioma) : [])]),
           apelidos: [...apelidosDe(q.itens), ...(comCapitais ? paises.flatMap((p) => Object.entries(outrosNomesCapitais(p, idioma))) : [])],
           abrir: () =>
@@ -434,6 +436,7 @@ function Jogo() {
       .map(({ a, nome }) => ({
         id: a,
         nome,
+        quiz: lugar === 'estado' ? `dom:estados:${a}` : undefined,
         paises: lugar === 'cidade' ? (CIDADES_GRANDES as Record<string, string[]>)[a] : undefined,
         apelidos: comTexto ? [...((estados ??= nomesEstados?.estadosPorPais(idioma) ?? {})[a] ?? []), ...apelidosDe([a])] : [],
         abrir: () => {
@@ -450,7 +453,7 @@ function Jogo() {
           { id: 'capitais', nome: TEXTOS.treinoCapitais, abrir: () => setTela({ tipo: 'capitais' }) },
           { id: 'maiores', nome: TEXTOS.maioresCidades, abrir: () => setTela({ tipo: 'maiores', pai: eu }) },
           { id: 'ilhas', nome: TEXTOS.ilhasDoMundo, abrir: () => setTela({ tipo: 'ilhas', pai: eu }) },
-          ...(Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, nome]) => ({ id: `extra:${t}`, nome, complexo: !config.modoComplexo, abrir: () => setTela({ tipo: 'extras', direto: t }) })),
+          ...(Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, nome]) => ({ id: `extra:${t}`, quiz: `extra:${t}`, nome, complexo: !config.modoComplexo, abrir: () => setTela({ tipo: 'extras', direto: t }) })),
         ]
       : []
     if (buscar(doMundo, filtros.texto).length > 0) return [...doMundo, ...extras]
@@ -544,7 +547,7 @@ function Jogo() {
         <>
           <CabecalhoTela titulo={TEXTOS.modoTreino} onVoltar={() => setTela({ tipo: 'inicio' })} />
           <div className="grade-inicio">
-            {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
+            {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), <IconeInicio nome="globo" />)}
             {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), iconeQuiz('perguntas'))}
             {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), <IconeInicio nome="predio" />)}
             {botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), <IconeInicio nome="quebraCabeca" />, undefined, config.modoComplexo ? undefined : TEXTOS.bloqueadoComplexo, () => pedirComplexo(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' })))}
@@ -642,7 +645,7 @@ function Jogo() {
 
       {tela.tipo === 'mapas' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.treinoMapas} icone={iconeQuiz('mundo')} onVoltar={() => setTela({ tipo: 'treino' })} />
+          <CabecalhoTela titulo={TEXTOS.treinoMapas} icone={<IconeInicio nome="globo" />} onVoltar={() => setTela({ tipo: 'treino' })} />
           <div className="seletor-modo">
             {MODOS_MAPAS.map((m) => {
               const bloqueado = m !== 'paises' && !config.modoComplexo

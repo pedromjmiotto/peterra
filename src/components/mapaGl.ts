@@ -148,6 +148,10 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   const pecas = camadas.flat()
   if (!contexto || contexto.isContextLost() || pecas.length > (contexto.getParameter(contexto.MAX_TEXTURE_SIZE) as number)) return undefined
   const gl = contexto
+  // A tela da placa nasce preta, e o preto aparecia por um instante onde o SVG de cima ainda não tinha sido pintado.
+  const [r, g, b] = lerCor(getComputedStyle(canvas).getPropertyValue('--mar').trim()).map((v) => v / 255)
+  gl.clearColor(r, g, b, 1)
+  gl.clear(gl.COLOR_BUFFER_BIT)
   const programa = (vs: string, fs: string) => {
     const p = gl.createProgram()
     for (const [tipo, fonte] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) {

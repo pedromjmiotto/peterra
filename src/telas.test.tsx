@@ -153,7 +153,7 @@ describe('telas', { timeout: 30_000 }, () => {
   it('mostra os quizzes de mapa na ordem pedida', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)
-    const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => b.lastChild!.textContent)
+    const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => [...b.childNodes].filter((n) => !(n as Element).classList?.contains('marca-quiz')).at(-1)!.textContent)
     expect(nomes).toEqual(['Mundo inteiro', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Maiores cidades do mundo', 'Ilhas do mundo'])
     // As Américas em dois quizzes ficam dentro de Américas, e voltar leva a Mapas.
     await tocar('Américas')

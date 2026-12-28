@@ -26,6 +26,10 @@
   height: 100%;
   pointer-events: none;
 }
+/* Visível só com o mapa pronto: ao nascer por baixo do svg, ela fazia o navegador repintar o svg, e o mapa sumia por um instante. */
+.geomap:not(.com-gl) .mapa-gl {
+  visibility: hidden;
+}
 .com-gl .geomap-svg {
   position: relative;
   /* A tela do jogo pinta o mar no svg: aqui ele taparia o mapa. */
