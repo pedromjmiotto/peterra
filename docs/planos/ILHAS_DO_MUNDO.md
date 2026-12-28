@@ -77,3 +77,5 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - Nomes: "X Island" aparece como "Ilha X" em português e em mais cinco idiomas, fora dos países em que o inglês é usado (`src/ilhas/nome.ts`, rodada 616). País novo de língua inglesa entra na lista `EM_INGLES`.
 
 - Nomes errados na Wikidata: entram em `scripts/dados/ilhas-nomes.mjs` (rodada 618), que também tira o lugar depois da vírgula.
+
+- [x] Rodada 626: Tunísia, Costa Rica, Peru, Serra Leoa e Guiné. Total: 8439 ilhas em 615 quizzes, 88 países e territórios. Mauritânia e Kuwait já foram baixados, mas têm menos de 4 ilhas que servem: ficam sem quiz. Falta baixar Nigéria e Senegal (veio só a lista), Quênia, Ucrânia e Camarões: o Overpass parou de responder no meio.

@@ -142,7 +142,7 @@ for (const o of dosPontos) {
   console.log('do ponto:', o.en ?? o.nome, Math.round(lado(caixas[o.i])), 'km')
 }
 // Atóis que o OpenStreetMap não traz como ilha com nome. Nome e coordenada: Wikidata (P625). O contorno é o maior pedaço do Natural Earth a até 20 km dela.
-const ATOIS = { KI: [['Q867325', 'Butaritari', 172.826, 3.168], ['Q1059275', 'Nonouti', 174.333, -0.667], ['Q304887', 'Abaiang', 172.95, 1.833], ['Q909758', 'Marakei', 173.283, 2], ['Q318801', 'Abemama', 173.877, 0.4], ['Q909742', 'Maiana', 173, 0.917]] }[pais] ?? []
+const ATOIS = { KI: [['Q867325', 'Butaritari', 172.826, 3.168], ['Q1059275', 'Nonouti', 174.333, -0.667], ['Q304887', 'Abaiang', 172.95, 1.833], ['Q909758', 'Marakei', 173.283, 2], ['Q318801', 'Abemama', 173.877, 0.4], ['Q909742', 'Maiana', 173, 0.917]], CR: [['Q215081', 'Isla del Coco', -87.0611, 5.5281]] }[pais] ?? []
 for (const [q, nome, x, y] of ATOIS) {
   const perto = caixas.filter(([a, b, c, d]) => Math.hypot(Math.max(0, a - x, x - c), Math.max(0, b - y, y - d)) * 111.2 < 20).sort((a, b) => lado(b) - lado(a))
   if (!perto.length || doMapa.some((o) => comum(o.b, perto[0]) > 0.1)) throw new Error(`${nome}: sem contorno, ou já está na lista`)

@@ -47,3 +47,12 @@
 - **Ficou diferente de propósito:** Kochi é "Cochim" na lista das maiores cidades (Índia) e "Kochi" na capital da província do Japão. São duas cidades.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos em 390 px dos quizzes de capitais da Turquia, Sri Lanka, Uzbequistão e Moldávia, com o país inteiro na tela. Fluidez não medida nesta rodada (só nomes mudaram). Não testado num celular de verdade.
 - **Commit:** "Mesma cidade com o mesmo nome em todos os quizzes".
+
+### Rodada 626 — Ilhas de mais cinco países (conteúdo novo)
+
+- **O que mudou:** quizzes de ilhas da Tunísia (5), Costa Rica (8), Peru (5), Serra Leoa (8) e Guiné (6). Total: 8.439 ilhas em 615 quizzes, de 88 países e territórios. As partes já publicadas não mudaram.
+- **Ilha do Coco:** não estava na lista de ilhas do OpenStreetMap. Nome e coordenada vieram da Wikidata, e o contorno, do Natural Earth. Fica a uns 500 km das outras, por isso aparece num quadro.
+- **Sem quiz:** Mauritânia e Kuwait, com menos de 4 ilhas que servem. Nigéria, Senegal, Quênia, Ucrânia e Camarões não terminaram de baixar.
+- **Quizzes medidos (processador 4 vezes mais lento, mapa andando):** Costa Rica e Peru com 0 quadros perdidos; Serra Leoa com 1, de 58 ms, na primeira medida e 0 na segunda. Tunísia e Guiné não foram medidas.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos dos cinco mapas em 390 px, com todas as ilhas à vista. Nomes não revisados por falantes. Não testado num celular de verdade.
+- **Commit:** "Ilhas do mundo: Tunísia, Costa Rica, Peru, Serra Leoa e Guiné".

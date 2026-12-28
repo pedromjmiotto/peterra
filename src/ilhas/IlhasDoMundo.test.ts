@@ -134,3 +134,9 @@ it('nome de ilha não é o do parque, do distrito nem do vulcão, e o menu usa o
     for (const m of (MAIORES as unknown as Record<string, unknown[]>)[arquivo.slice(-7, -5)]) expect(doQuiz.has(JSON.stringify(m)), `${arquivo} ${JSON.stringify(m).slice(0, 40)}`).toBe(true)
   }
 })
+
+it('Tunísia, Costa Rica, Peru, Serra Leoa e Guiné: um quiz cada, e a Ilha do Coco num quadro', () => {
+  const de = (pais: string) => Object.entries(ARQUIVOS).find(([f]) => f.endsWith(`${pais}.json`))![1]
+  for (const [pais, quantas] of [['TN', 5], ['CR', 8], ['PE', 5], ['SL', 8], ['GN', 6]] as const) expect(de(pais).partes.map((p) => p.length), pais).toEqual([quantas])
+  expect(de('CR').ilhas.map((x) => (JSON.parse(x) as [string])[0])).toContain('Isla del Coco')
+})
