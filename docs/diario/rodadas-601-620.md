@@ -24,3 +24,13 @@
 - **Ficaram de fora:** a Ucrânia (quase só ilhas de rio, e a Crimeia em disputa); a ilha principal do Bahrein, sem nome na fonte, aparece só no mapa; duas ilhas de rio da Colômbia.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 390 px de oito dos onze mapas (não vistos: Micronésia depois do ajuste, Emirados e Bahrein). Mexendo rápido: Cabo Verde 0 quadros perdidos; Eritreia 1 na primeira medida e 0 nas duas seguintes. Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: mais onze países e as que são só ponto na fonte".
+
+### Rodada 604 — Nova Zelândia e Fiji, do outro lado da linha da data
+
+- **O que mudou:** entraram Nova Zelândia, Fiji, Trinidad e Tobago e São Vicente e Granadinas. São 6735 ilhas em 488 quizzes, de 71 países. As ilhas dos quizzes já publicados não mudaram.
+- **Linha da data:** o script das ilhas agora costura o país na longitude 180°, como o dos estados já fazia: as Chatham e o leste de Fiji ficam ao lado do resto.
+- **Ilhotas grandes:** o OpenStreetMap chama de ilhota algumas ilhas grandes (Sainte-Marie, em Madagascar, 45 km). As de 3 km ou mais entram nos países ainda não publicados; feito em Madagascar, os outros estão baixando.
+- **Trava:** compara o resultado final, depois de tiradas as ilhas sem água em volta, e devolve os arquivos se algo mudar. Antes acusava o Chile e a Finlândia à toa.
+- **Só no mapa:** Raoul (Kermadec), Rotuma e o recife Conway, longe demais do resto. Antígua e Barbuda ficou de fora: a fonte não dá nome às duas ilhas.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 390 px dos quatro países, em todas as partes menos a segunda do leste de Fiji, e de Madagascar, Bahrein, Emirados e Yap, que faltavam. Mexendo rápido: Fiji e Nova Zelândia com 0 quadros perdidos. Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo: Nova Zelândia, Fiji e mais dois países".

@@ -12,21 +12,26 @@ const MENOR = 3
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 mkdirSync(PASTA, { recursive: true })
 
-const arquivo = `${PASTA}/osm-${pais}.json`
-if (!existsSync(arquivo)) {
-  const data = `[out:json][timeout:100];area["ISO3166-1"="${pais}"][admin_level=2]->.a;(way["place"="island"]["name"](area.a);relation["place"="island"]["name"](area.a););out tags bb;`
+const lado = ([a, b, c, d]) => Math.max((c - a) * 111.2 * Math.cos(((b + d) / 2) * (Math.PI / 180)), (d - b) * 111.2)
+
+async function daFonte(tipo, arquivo) {
+  if (existsSync(arquivo)) return
+  const data = `[out:json][timeout:100];area["ISO3166-1"="${pais}"][admin_level=2]->.a;(way["place"="${tipo}"]["name"](area.a);relation["place"="${tipo}"]["name"](area.a););out tags bb;`
   const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: AGENTE, body: new URLSearchParams({ data }) })
   if (!r.ok) throw new Error(`Overpass: ${r.status}`)
   const grau = (n) => Math.round(n * 1e4) / 1e4
-  const linhas = (await r.json()).elements.map(({ type, id, bounds: b, tags: t }) => JSON.stringify({
+  const linhas = (await r.json()).elements.filter(({ bounds: b }) => tipo === 'island' || lado([b.minlon, b.minlat, b.maxlon, b.maxlat]) >= MENOR).map(({ type, id, bounds: b, tags: t }) => JSON.stringify({
     id: type[0] + id, b: [b.minlon, b.minlat, b.maxlon, b.maxlat].map(grau), nome: t.name, en: t['name:en'], fr: t['name:fr'], pt: t['name:pt'], q: t.wikidata,
     // O nome local em letras latinas, quando a fonte traz.
     lat: t.int_name ?? t['name:el-Latn'] ?? t['name:ja-Latn'] ?? t['name:ja_rm'] ?? t['name:ko-Latn'] ?? t['name:zh-Latn-pinyin'] ?? t['name:zh_pinyin'] ?? t['name:th-Latn'],
   }))
   writeFileSync(arquivo, `[\n${linhas.join(',\n')}\n]\n`)
 }
-const ilhas = JSON.parse(readFileSync(arquivo, 'utf8'))
-const lado = ([a, b, c, d]) => Math.max((c - a) * 111.2 * Math.cos(((b + d) / 2) * (Math.PI / 180)), (d - b) * 111.2)
+const ARQUIVOS = [`${PASTA}/osm-${pais}.json`, `${PASTA}/ilhotas-${pais}.json`]
+await daFonte('island', ARQUIVOS[0])
+// A fonte chama de ilhota algumas ilhas grandes (Sainte-Marie, em Madagascar, 45 km). Só com --pontos, pelo mesmo motivo de baixo.
+if (process.argv.includes('--pontos')) await daFonte('islet', ARQUIVOS[1])
+const ilhas = ARQUIVOS.filter((f) => existsSync(f)).flatMap((f) => JSON.parse(readFileSync(f, 'utf8')))
 
 // Ilhas que a fonte guarda só como ponto com nome (Ilha do Sal). Só com --pontos: país já publicado não ganha ilha no meio de uma parte.
 const arquivoPontos = `${PASTA}/pontos-${pais}.json`

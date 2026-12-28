@@ -46,9 +46,10 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [ ] China: 159 ilhas têm só o nome em chinês na fonte. Entram se houver uma tabela aberta de pinyin para passar às letras latinas.
 - [x] Rodada 601: México, Panamá, Honduras, Venezuela, Argentina, Índia, Mianmar, Maldivas, Moçambique, Madagascar, Ilhas Salomão e Vanuatu. Total: 6201 ilhas em 440 quizzes, 44 países. Nos de língua espanhola e em Moçambique, o nome de lá vale antes do inglês (`LOCAL_PRIMEIRO`).
 - [x] Rodada 602: Irã, Egito, Arábia Saudita, Tanzânia, Guiné-Bissau, Equador, Bangladesh, Nicarágua, Belize, Seicheles, Palau e Tonga. Total: 6426 ilhas em 459 quizzes, 56 países.
-- **Não refazer** Austrália, Canadá, Alemanha, Finlândia e Irlanda com o script de hoje: as ilhas das partes publicadas mudariam, e o script para sozinho (`--mudar` libera).
+- **Não refazer** Austrália, Canadá, Alemanha e Irlanda com o script de hoje: as ilhas das partes publicadas mudariam, e o script para sozinho (`--mudar` libera).
 - [x] Rodada 603: Micronésia, Marshall, Cabo Verde, Emirados, Iêmen, Eritreia, Camboja, Colômbia, Comores, Bahrein e Sri Lanka. Total: 6610 ilhas em 477 quizzes, 67 países.
-- [ ] Rodar `build-ilhas-do-mundo.mjs` de novo, com os pontos (`--pontos`), em Madagascar, Ilhas Salomão, Vanuatu e nos doze da 602, antes de publicar.
+- [x] Rodada 604: Nova Zelândia, Fiji, Trinidad e Tobago e São Vicente e Granadinas. Total: 6735 ilhas em 488 quizzes, 71 países.
+- [ ] Antes de publicar: `baixar-ilhas.mjs XX --pontos` (pontos e ilhotas) e `build-ilhas-do-mundo.mjs XX --mudar` em todos os países das rodadas 601 a 603, menos Madagascar.
 - [ ] Depois: a Groenlândia, que não está na lista da Dinamarca.
 - [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
 

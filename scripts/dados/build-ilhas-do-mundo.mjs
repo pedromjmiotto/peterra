@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { execFileSync } from 'node:child_process'
 import { topology } from 'topojson-server'
 import { romanizar } from './coreano.mjs'
+import { costurarNaLinhaDeData } from './linhaDeData.mjs'
 
 const pais = process.argv[2]
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
@@ -21,6 +22,10 @@ const JUNTAS = {
   GB: [['GB-R-Highlands and Islands', 'GB-R-Northern Ireland', 'GB-R-South Western'], ['GB-R-South West', 'GB-R-South East', 'GB-R-East Wales', 'GB-R-North West', 'GB-R-North East', 'GB-R-East']],
   // Mar Vermelho do sul e do norte. As duas ilhas do Golfo ficam só no mapa.
   SA: [['SAU-887', 'SAU-888'], ['SAU-848']],
+  // Rotuma, a 500 km do resto, só no mapa.
+  FJ: [['FJI-2619'], ['FJI-2620'], ['FJI-2618', 'FJI-2617']],
+  // Raoul, nas Kermadec, fica a 1000 km de tudo: só no mapa.
+  NZ: [['NZL-5468', 'NZL-3399'], ['NZL-3401', 'NZL-5469', 'NZL-3403', 'NZL-3406'], ['NZL-3408', 'NZL-5480'], ['NZL-5479', 'NZL-5478', 'NZL-5470', 'NZL-5477'], ['NZL-3398', 'NZL-3404', 'NZL-5476']],
 }
 
 const poligonos = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
@@ -36,6 +41,10 @@ const melhor = (b, caixas) => caixas.reduce((m, c, i) => { const v = comum(b, c)
 
 const paises = ler('data/fontes/ne_10m_admin_0_countries.geojson').features
 const dono = paises.find((f) => f.properties.ISO_A2_EH === pais)
+// País que passa da linha de data (Fiji, Nova Zelândia): longitudes seguidas, até 190, como nos estados dele.
+costurarNaLinhaDeData([dono.geometry])
+const cruza = poligonos(dono.geometry).some(([anel]) => anel.some(([x]) => x > 180))
+const seguir = ([x, ...resto]) => [cruza && x < 0 ? x + 360 : x, ...resto]
 // Territórios que entram com o país, cada um com o seu lugar no menu.
 const TERRITORIOS = { FR: ['GP', 'MQ', 'GF', 'RE', 'YT', 'NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'] }[pais] ?? []
 const terra = paises.filter((f) => f === dono || TERRITORIOS.includes(f.properties.ISO_A2_EH)).flatMap((f) => poligonos(f.geometry))
@@ -71,7 +80,8 @@ const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE:
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
 // Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, do Equador e da Colômbia, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
-const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804', 'w96759710', 'w96764493'])
+// Conway (Fiji) é um recife a 450 km das outras: abria o mapa longe demais.
+const FORA = new Set(['r20665694', 'w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804', 'w96759710', 'w96764493'])
 // Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
 const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1],
   // Taiwan, Kinmen, Matsu e Pratas, na lista da China. Ilhas Esparsas (França e Madagascar; Tromelin, França e Maurício).
@@ -83,13 +93,16 @@ const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6,
   ...(pais === 'EG' ? [[35, 21.9, 37.2, 22.9]] : [])]
 const disputada = ([a, b, c, d]) => DISPUTADAS.some(([w, s, e, n]) => (a + c) / 2 > w && (a + c) / 2 < e && (b + d) / 2 > s && (b + d) / 2 < n)
 const semNome = []
-const codigos = ler(`data/fontes/ilhas/osm-${pais}.json`).filter((o) => lado(o.b) >= 3).map((o) => o.q)
+const doMapa = ['osm', 'ilhotas'].map((n) => `data/fontes/ilhas/${n}-${pais}.json`).filter((f) => existsSync(f)).flatMap(ler)
+const codigos = doMapa.filter((o) => lado(o.b) >= 3).map((o) => o.q)
 const repetidos = new Set(codigos.filter((q, i) => q && codigos.indexOf(q) !== i))
 const grandes = []
 const usados = new Set()
 const ilhas = []
 const doOsm = []
-const contornos = ler(`data/fontes/ilhas/contornos-${pais}.json`)
+const contornos = Object.fromEntries(Object.entries(ler(`data/fontes/ilhas/contornos-${pais}.json`)).map(([id, aneis]) => [id, aneis?.map((anel) => anel.map(seguir))]))
+// Ilha cortada pela linha (Taveuni): a caixa da fonte dá a volta ao mundo; vale a do contorno.
+if (cruza) for (const o of doMapa) o.b = o.b[2] - o.b[0] > 180 && contornos[o.id] ? caixa([contornos[o.id].flat()]) : [seguir([o.b[0]])[0], o.b[1], seguir([o.b[2]])[0], o.b[3]]
 // Do grupo, some o rochedo menor que isto, em km: no zoom máximo útil não passa de um ponto.
 const MENOR_DO_GRUPO = 0.3
 // O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
@@ -99,9 +112,8 @@ const LOCAL_PRIMEIRO = new Set(['MX', 'PA', 'AR', 'VE', 'HN', 'MZ', 'GW', 'EC', 
 const dentroDe = ([x, y], anel) => anel.reduce((d, [a, b], i) => { const [p, q] = anel.at(i - 1); return b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a ? !d : d }, false)
 const naCaixa = ([x, y], [a, b, c, d]) => x >= a && x <= c && y >= b && y <= d
 // Ilha que a fonte guarda só como ponto (Ilha do Sal): o contorno é o pedaço do Natural Earth em volta dele, se nenhuma outra ilha com nome estiver ali.
-const doMapa = ler(`data/fontes/ilhas/osm-${pais}.json`)
 const PONTOS = `data/fontes/ilhas/pontos-${pais}.json`
-const dosPontos = existsSync(PONTOS) ? ler(PONTOS).map((o) => ({ ...o, i: terra.findIndex((t, i) => naCaixa(o.p, caixas[i]) && dentroDe(o.p, t[0])) })) : []
+const dosPontos = existsSync(PONTOS) ? ler(PONTOS).map((o) => ({ ...o, p: seguir(o.p) })).map((o) => ({ ...o, i: terra.findIndex((t, i) => naCaixa(o.p, caixas[i]) && dentroDe(o.p, t[0])) })) : []
 const maior = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
 for (const o of dosPontos) {
   if (o.i < 0 || o.i === maior || lado(caixas[o.i]) >= 300 || dosPontos.filter((x) => x.i === o.i).length > 1) continue
@@ -267,20 +279,15 @@ const saida = JSON.stringify({
   topo: JSON.stringify(topo),
 })
 const ARQUIVO = `src/data/ilhas/${pais}.json`
-// Parte já publicada guarda o progresso de quem jogou: as ilhas dela não mudam sem querer.
-const porParte = (d) => JSON.stringify(d.partes.map((v) => v.map((k) => JSON.parse(d.ilhas[k])[0]).sort()))
-if (existsSync(ARQUIVO) && !process.argv.includes('--mudar') && porParte(ler(ARQUIVO)) !== porParte(JSON.parse(saida))) {
-  console.error(`${pais}: as ilhas de alguma parte mudariam; nada foi gravado. Se o país ainda não foi publicado, use --mudar.`)
-  process.exit(1)
-}
+const INDICE = 'src/data/ilhasPartes.json'
+const MAIORES = 'src/data/ilhasMaiores.json'
+const antes = existsSync(ARQUIVO) && [ARQUIVO, INDICE, MAIORES].map((f) => [f, readFileSync(f)])
 writeFileSync(ARQUIVO, `${saida}\n`)
 // O índice, leve, vai com o app: menus, favoritos e estatísticas não abrem os contornos.
-const INDICE = 'src/data/ilhasPartes.json'
 const indice = existsSync(INDICE) ? ler(INDICE) : {}
 indice[pais] = partes.map((p) => ({ estados: p.estados, n: p.n, de: p.de, total: p.itens.length }))
 writeFileSync(INDICE, `${JSON.stringify(indice)}\n`)
 // A maior ilha de cada parte, para o menu dizer que pedaço do mapa é aquele.
-const MAIORES = 'src/data/ilhasMaiores.json'
 const maiores = existsSync(MAIORES) ? ler(MAIORES) : {}
 maiores[pais] = partes.map((p) => [p.itens[0].base, p.itens[0].nomes])
 writeFileSync(MAIORES, `${JSON.stringify(maiores)}\n`)
@@ -289,3 +296,13 @@ console.log('ilhas de 15 km ou mais que ficaram só no mapa:', resto.map((t) => 
 console.log('sem nome em letras latinas:', semNome.length, semNome.slice(0, 15).join(', '), '| de 60 km ou mais, sem par no Natural Earth:', grandes.join(', '))
 for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.itens.length, `${Math.round(p.itens[0].km)}–${Math.round(p.itens.at(-1).km)} km`, p.itens.slice(0, 4).map((x) => x.nomes.pt ?? x.base).join(', '))
 execFileSync(process.execPath, ['scripts/dados/ilhas-sem-agua.mjs', pais], { stdio: 'inherit' })
+// Parte já publicada guarda o progresso de quem jogou: as ilhas dela não mudam sem querer. Se mudariam, tudo volta como estava.
+const porParte = (d) => d.partes.map((v) => v.map((k) => JSON.parse(d.ilhas[k])[0]).sort().join('; '))
+if (antes && !process.argv.includes('--mudar')) {
+  const [velhas, novas] = [porParte(JSON.parse(antes[0][1])), porParte(ler(ARQUIVO))]
+  if (velhas.join('|') !== novas.join('|')) {
+    for (const [f, conteudo] of antes) writeFileSync(f, conteudo)
+    console.error(`${pais}: as ilhas de alguma parte mudariam; nada foi gravado. Se o país ainda não foi publicado, use --mudar.`)
+    process.exit(1)
+  }
+}
