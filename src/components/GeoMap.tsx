@@ -614,6 +614,8 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const poloRef = useRef<number | undefined>(undefined)
 // Continente no zoom mínimo: só arrasta na horizontal (o mar em cima e embaixo não aparece).
 const travarVertical = useRef(false)
+  // Continente: a vista de polo a polo, o máximo que dá para afastar; a abertura é mais perto.
+  const aoLongeRef = useRef(zoomIdentity)
   // Bolinha já respondida que foi tocada: o nome dela aparece mesmo com o mapa cheio.
   const [tocado, setTocado] = useState<string>()
   const escalaRef = useRef<HTMLDivElement>(null)
@@ -922,8 +924,8 @@ const travarVertical = useRef(false)
         else if (ctmParado) aplicar()
       })
       .on('zoom', (e) => {
-        if (travarVertical.current && e.transform.k <= inicialRef.current.k + 1e-9 && e.transform.y !== inicialRef.current.y) {
-          select(svgRef.current!).call(zoomRef.current!.transform, zoomIdentity.translate(e.transform.x, inicialRef.current.y).scale(e.transform.k))
+        if (travarVertical.current && e.transform.k <= aoLongeRef.current.k + 1e-9 && e.transform.y !== aoLongeRef.current.y) {
+          select(svgRef.current!).call(zoomRef.current!.transform, zoomIdentity.translate(e.transform.x, aoLongeRef.current.y).scale(e.transform.k))
           return
         }
         // Sem re-render do React. Gestos chegam mais rápido que a tela: aplica só o último, uma vez por quadro.
@@ -1048,24 +1050,37 @@ const travarVertical = useRef(false)
           // Continente: o arraste fica na área do desenho (e do mar em volta), sem ir além dela.
           : [[Math.min(0, area[0][0]) - 20, Math.min(0, area[0][1]) - 20], [Math.max(vbW, area[1][0]) + 20, Math.max(vbH, area[1][1]) + 20]],
     )
-    // Fim do quiz: o mapa fica com metade da tela, e de polo a polo os erros quase sumiam. Abre nos países do quiz; afastar continua indo até os polos.
-    const noFim = () => {
-      const jogo = svgRef.current!.closest('.jogo-tela')
-      const l = jogo?.querySelector('.clicar-resumo, .digitar-faltantes') && livre()
-      const graus = l && faixaDaRegiao(features)
+    // O mapa nos países do quiz, sem passar do mínimo: ao abrir e no fim do quiz.
+    const noQuiz = (minimo: number) => {
+      const l = livre()
+      // A Rússia já passa da borda dos lados: na altura, também não conta (empurrava a Europa até o polo).
+      const graus = l && faixaDaRegiao(features.filter((f) => {
+        const [[o], [e]] = caixaEmGraus(maiorParte(f))
+        return (e - o + 360) % 360 < 100 || features.length === 1
+      }))
       if (!graus || !faixaV?.lados) return undefined
-      const { width, height, top } = l.svg
+      const { width, height, top, left } = l.svg
+      const q = svgRef.current!.closest('.geomap')!.querySelector('.geomap-zoom')?.getBoundingClientRect()
       // Botões de zoom deitados: ficam no alto.
-      const q = jogo!.querySelector('.geomap-zoom')?.getBoundingClientRect()
-      if (q && q.width > q.height) l.topo = Math.max(l.topo, q.bottom - top)
+      if (q && q.width > q.height && q.top - top < height / 2) l.topo = Math.max(l.topo, q.bottom - top)
       const [oeste, leste] = faixaV.lados
       const lon = -(projecao as { rotate(): number[] }).rotate()[0]
       const [sul, norte] = graus.map((g) => projecao([lon, g])![1])
-      const { x, y, k } = caberNaFaixa([[oeste, norte], [leste, sul]], [vbW, vbH], [width, height], [l.topo, Math.min(l.base, height)], inicialRef.current.k)
-      const t = zoomIdentity.translate(x, y).scale(k)
+      const caber = (base: number) => caberNaFaixa([[oeste, norte], [leste, sul]], [vbW, vbH], [width, height], [l.topo, base], minimo)
+      let v = caber(Math.min(l.base, height))
+      // Algum país embaixo dos botões: cabe acima deles.
+      const escala = Math.min(width / vbW, height / vbH)
+      const tela = (x: number, y: number) => [width / 2 + (x * v.k + v.x - vbW / 2) * escala, height / 2 + (y * v.k + v.y - vbH / 2) * escala]
+      if (q && q.top - top > height / 2 && caixasQuiz.some(([p, r]) => {
+        const [x0, y0] = tela(p[0], p[1])
+        const [x1, y1] = tela(r[0], r[1])
+        return x1 > q.left - left && x0 < q.right - left && y1 > q.top - top && y0 < q.bottom - top
+      })) v = caber(Math.min(l.base, q.top - top))
       const z = zoomRef.current!
-      return z.constrain()(t, z.extent().call(svgRef.current!, undefined), z.translateExtent())
+      return z.constrain()(zoomIdentity.translate(v.x, v.y).scale(v.k), z.extent().call(svgRef.current!, undefined), z.translateExtent())
     }
+    // Fim do quiz: o mapa fica com metade da tela, e de polo a polo os erros quase sumiam.
+    const noFim = () => (svgRef.current!.closest('.jogo-tela')?.querySelector('.clicar-resumo, .digitar-faltantes') ? noQuiz(inicialRef.current.k) : undefined)
     const enquadrar = (medidaNova?: { virou: boolean }) => {
       // Até onde dá para afastar, quando não é o enquadramento de abertura.
       let minimo: number | undefined
@@ -1119,7 +1134,13 @@ const travarVertical = useRef(false)
           zoomRef.current.extent([[0, topo], [vbW, base]]).constrain((t) =>
             zoomIdentity.translate(prenderNosPolos(t.x, t.k, bordas, lados), prenderNosPolos(t.y, t.k, [topo, base], polos)).scale(t.k))
         }
-        inicialRef.current = zoomIdentity.translate(vbW / 2 - focoX * k, y).scale(k)
+        inicialRef.current = aoLongeRef.current = zoomIdentity.translate(vbW / 2 - focoX * k, y).scale(k)
+        // Abre mais perto, nos países do quiz; afastar continua indo até os polos.
+        const perto = c && noQuiz(k)
+        if (perto) {
+          minimo = k
+          inicialRef.current = perto
+        }
       } else if (enquadramento === 'mundo') {
         const c = cobrir()
         if (!c) return
@@ -1357,7 +1378,7 @@ const travarVertical = useRef(false)
     const livre = areaLivre(svg)
     // Aproximado demais para a resposta caber (Svalbard, com o mapa em Oslo): afasta até ela aparecer inteira.
     const [[x0, y0], [x1, y1]] = rotulo.caixa()
-    const cabe = Math.max(inicialRef.current.k, Math.min((livre.w * 0.9) / (x1 - x0), (livre.h * 0.9) / (y1 - y0)) / escala)
+    const cabe = Math.max(zoomRef.current.scaleExtent()[0], Math.min((livre.w * 0.9) / (x1 - x0), (livre.h * 0.9) / (y1 - y0)) / escala)
     if (cabe < zoomTransform(svg).k) select(svg).call(zoomRef.current.scaleTo, cabe)
     const t = zoomTransform(svg)
     const naCopia = rotulo.x + copiaMaisPerto(rotulo.x, (vbW / 2 - t.x) / t.k, periodoRef.current)
