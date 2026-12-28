@@ -34,9 +34,11 @@ const melhor = (b, caixas) => caixas.reduce((m, c, i) => { const v = comum(b, c)
 
 const paises = ler('data/fontes/ne_10m_admin_0_countries.geojson').features
 const dono = paises.find((f) => f.properties.ISO_A2_EH === pais)
-const terra = poligonos(dono.geometry)
+// Territórios que entram com o país, cada um com o seu lugar no menu.
+const TERRITORIOS = { FR: ['GP', 'MQ', 'GF', 'RE', 'YT', 'NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'] }[pais] ?? []
+const terra = paises.filter((f) => f === dono || TERRITORIOS.includes(f.properties.ISO_A2_EH)).flatMap((f) => poligonos(f.geometry))
 // Ilha dividida entre países (Bornéu, Nova Guiné, Timor): o pedaço do país e os vizinhos que têm pontos da fronteira em comum com ele.
-const vizinhas = paises.filter((f) => f !== dono).flatMap((f) => poligonos(f.geometry)).map((p) => ({ p, c: caixa(p) }))
+const vizinhas = paises.filter((f) => f !== dono && !TERRITORIOS.includes(f.properties.ISO_A2_EH)).flatMap((f) => poligonos(f.geometry)).map((p) => ({ p, c: caixa(p) }))
 const inteira = terra.map((t) => {
   const pontos = new Set(t[0].map(String))
   const c = caixa(t)
@@ -44,6 +46,11 @@ const inteira = terra.map((t) => {
 })
 const caixas = inteira.map((ps) => caixa([ps.flatMap((p) => p[0])]))
 const estados = ler(`src/data/estadosAmerica/${pais}.json`).estados.flatMap((e) => poligonos(e.geo.geometry).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
+if (TERRITORIOS.length) for (const f of ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features) {
+  // Os departamentos de fora da Europa vêm com o código da França.
+  const a = { GUF: 'GF', GLP: 'GP', MTQ: 'MQ', REU: 'RE', MYT: 'YT', HKG: 'HK', MAC: 'MO', PYF: 'PF', NCL: 'NC', ATF: 'TF', WLF: 'WF', SPM: 'PM', BLM: 'BL', MAF: 'MF' }[f.properties.gu_a3]
+  if (a) estados.push(...poligonos(f.geometry).map((p) => ({ id: a, c: caixa(p), anel: p[0] })))
+}
 const caixasEstados = estados.map((e) => e.c)
 
 const rotulos = ler(`data/fontes/ilhas/wikidata-nomes-${pais}.json`)
@@ -61,10 +68,13 @@ const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas
 const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
-// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja e São Manoel são de rio, e só elas davam nome ao estado no menu.
-const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073'])
+// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia) são de rio, e só elas davam nome ao estado no menu.
+const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919'])
 // Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
-const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1]]
+const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1],
+  // Taiwan, Kinmen, Matsu e Pratas, na lista da China. Ilhas Esparsas (França e Madagascar; Tromelin, França e Maurício).
+  ...(pais === 'CN' ? [[119.2, 21.7, 122.2, 25.4], [118.1, 24.35, 118.55, 24.56], [119.8, 25.9, 120.6, 26.5], [116.5, 20.5, 117, 21]] : []),
+  ...(pais === 'FR' ? [[39.5, -22.6, 40.6, -21.2], [42.6, -17.2, 42.8, -17], [47.1, -11.7, 47.5, -11.4], [54.4, -16, 54.6, -15.8]] : [])]
 const disputada = ([a, b, c, d]) => DISPUTADAS.some(([w, s, e, n]) => (a + c) / 2 > w && (a + c) / 2 < e && (b + d) / 2 > s && (b + d) / 2 < n)
 const semNome = []
 const codigos = ler(`data/fontes/ilhas/osm-${pais}.json`).filter((o) => lado(o.b) >= 3).map((o) => o.q)
@@ -147,6 +157,7 @@ const LARGURA_KM = 450
 const ISOLADA_KM = 1200
 const ponto = ({ c: quina }) => { const [a, b, c, d] = quina.map((v) => v * (Math.PI / 180)); const [x, y] = [(a + c) / 2, (b + d) / 2]; return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)].map((v) => v * 6371) }
 // Lugares do menu. País de até 30 ilhas: um só. Nos outros, por estado; o que tem poucas ilhas para um quiz se junta ao mais perto.
+const LONGE_KM = 1500
 function lugaresPorEstado() {
   if (ilhas.length <= 30) return [[pais]]
   const grupos = [...Map.groupBy(ilhas, (x) => x.estado)].map(([e, lista]) => ({ estados: [e], pontos: lista.map(ponto), n: lista.length }))
@@ -155,7 +166,9 @@ function lugaresPorEstado() {
     const g = grupos.toSorted((a, b) => a.n - b.n)[0]
     if (g.n >= MENOR_PARTE || grupos.length < 2) break
     grupos.splice(grupos.indexOf(g), 1)
-    const perto = grupos.reduce((m, h) => { const d = longe(g, h); return d < m.d ? { d, h } : m }, { d: Infinity }).h
+    // Longe demais de todos (São Pedro e Miquelão): fica só no mapa.
+    const perto = grupos.reduce((m, h) => { const d = longe(g, h); return d < m.d ? { d, h } : m }, { d: LONGE_KM }).h
+    if (!perto) continue
     // O estado com mais ilhas dá o nome primeiro (e a bandeira e o código do quiz).
     perto.estados = g.n > perto.n ? [...g.estados, ...perto.estados] : [...perto.estados, ...g.estados]
     perto.pontos.push(...g.pontos)
@@ -163,6 +176,8 @@ function lugaresPorEstado() {
   }
   return grupos.sort((a, b) => b.n - a.n).map((g) => g.estados)
 }
+// Colada a Macau, mas é de Zhuhai, em Guangdong.
+for (const x of ilhas) if (x.base === 'Hengqin Island') x.estado = 'CHN-1180'
 const LUGARES = JUNTAS[pais] ?? lugaresPorEstado()
 for (const x of ilhas) x.lugar = LUGARES.find((j) => j.includes(x.estado)) ?? (LUGARES[0][0] === pais ? LUGARES[0] : [x.estado])
 const nomesDe = (y) => [y.base, ...Object.values(y.nomes)].map((n) => n.toLowerCase())

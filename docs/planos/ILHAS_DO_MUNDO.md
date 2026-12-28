@@ -42,7 +42,8 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [ ] Ilhas de rio: Bananal (336 km, a maior do Brasil) só entra quando o mapa desenhar a água em volta. Isla Riesco (Chile) está colada ao continente no contorno usado.
 - [x] Rodada 597: Islândia, Alemanha, Países Baixos, Tailândia, Malásia, Vietnã e Papua-Nova Guiné. Total: 5363 ilhas em 319 quizzes, 30 países. Saíram 33 ilhas sem água em volta no mapa (de rio), como Hill Island, no rio São Lourenço (`scripts/dados/ilhas-sem-agua.mjs`); os números das partes não mudaram. O menu vai de país para província, com bandeiras, e só depois as partes.
 - [x] Rodada 598: 21 países divididos por estado. Total: 5359 ilhas em 366 quizzes. **Ao publicar, estas partes não podem mais mudar de número.**
-- [ ] França: já baixada; falta separar os territórios de fora da Europa (Guadalupe, Martinica, Polinésia, Nova Caledônia), que não têm estado no arquivo. China: já baixada; Hong Kong e Macau caem em Guangdong, entrou uma ilha de Taiwan (Lieuchieu) e 159 nomes só em chinês ficam de fora.
+- [x] Rodada 599: França (127) e China (141). Total: 5627 ilhas em 389 quizzes, 32 países. Territórios (`TERRITORIOS`) têm lugar e bandeira próprios: Polinésia Francesa, Nova Caledônia, Terras Austrais, Guiana Francesa, Guadalupe com Martinica, Hong Kong. Fora: Taiwan, Kinmen, Matsu, Pratas, Ilhas Esparsas e as de rio na fronteira com a Rússia. São Pedro e Miquelão, sozinhas, ficam só no mapa.
+- [ ] China: 159 ilhas têm só o nome em chinês na fonte. Entram se houver uma tabela aberta de pinyin para passar às letras latinas.
 - [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
 
 ## Como está feito

@@ -155,3 +155,11 @@
 - **Corrigido:** bandeira em branco quando o estado não tem bandeira guardada (agora a do país); palavra comprida partida ao meio em alemão com letra grande; lista de estados colada no cabeçalho.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 390 px em português, alemão, malaiala, árabe e japonês, claro e escuro. Mexendo rápido, 0 quadros perdidos nas Molucas e 1 (32 ms) no Pará; nenhuma parada acima de 45 ms em 8 telas da Indonésia (4x mais lento). Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo por estado, com bandeira".
+
+### Rodada 599 — Ilhas da França e da China
+
+- **O que mudou:** entraram França (127 ilhas) e China (141): 5627 ilhas em 389 quizzes, 32 países. A França vai por região e território, com a bandeira de cada um: Polinésia Francesa, Nova Caledônia, Guiana Francesa e outros. Hong Kong também tem lugar próprio.
+- **Corrigido antes de salvar:** ilhas de Taiwan na lista da China; Hengqin em Macau; quatro ilhas de rio na fronteira com a Rússia.
+- **Fora:** 159 ilhas chinesas só com nome em chinês; ilhas disputadas.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 390 px de seis mapas, em português e francês, claro e escuro. Nenhuma parada acima de 45 ms em 8 telas da França (4x mais lento). Mexendo rápido: 0 quadros perdidos em Zhejiang; na Polinésia, 1 em cada uma de 3 medições (até 55 ms; o de 55 ms é a limpeza de memória do navegador, já anotada em pendências). Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo: França, com os territórios, e China".

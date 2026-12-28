@@ -18,7 +18,7 @@ import type { Item } from '../data/geo'
 import MAIORES from '../data/ilhasMaiores.json'
 import PARTES from '../data/ilhasPartes.json'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
-import { nomeDoPais } from '../data/nomesPaises'
+import { countries, nomeDoPais } from '../data/nomesPaises'
 import { BANDEIRAS, PAISES } from '../data/paises'
 import { idIlhas } from '../game/catalogo'
 import { aliasesCidades } from '../game/dominio'
@@ -26,6 +26,7 @@ import { ClickGame } from '../game/ClickGame'
 import { registrarPartida } from '../game/estatisticas'
 import type { Modo } from '../game/recordes'
 import { TypeGame } from '../game/TypeGame'
+import { virgula } from '../i18n/idiomas'
 import { IDIOMA, TEXTOS } from '../textos'
 import './IlhasDoMundo.css'
 
@@ -42,7 +43,7 @@ const NENHUM: Item[] = []
 
 // Províncias, ou o país inteiro (código de duas letras).
 // Muitas juntas: os três primeiros nomes bastam no menu.
-const lugarDe = (p: Parte) => p.estados.slice(0, 3).map((e) => (e.length === 2 ? nomePais(e) : nomeEstadoAmerica(e, IDIOMA))).join(', ') + (p.estados.length > 3 ? '…' : '')
+const lugarDe = (p: Parte) => p.estados.slice(0, 3).map((e) => (e.length === 2 ? nomePais(e) : nomeEstadoAmerica(e, IDIOMA))).join(virgula()) + (p.estados.length > 3 ? '…' : '')
 // A maior ilha da parte diz que pedaço do mapa é aquele.
 const maiorDe = (pais: string, i: number) => {
   const [base, nomes] = (MAIORES as unknown as Record<string, [string, Record<string, string>][]>)[pais][i]
@@ -50,12 +51,13 @@ const maiorDe = (pais: string, i: number) => {
 }
 const tituloDaParte = (p: Parte) => `${lugarDe(p)}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
 export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps]) => ps.map((parte, i) => ({ pais, parte, i }))).find(({ parte }) => idIlhas(parte) === id)
-const nomePais = (a: string) => nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)?.nome ?? a)
+const nomePais = (a: string) => nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)?.nome ?? countries.getName(a, 'pt') ?? a)
 const juntar = (pais: string, lugar: string) => (lugar.startsWith(nomePais(pais)) ? lugar : `${nomePais(pais)} · ${lugar}`)
 
+const TERRITORIOS: Record<string, string[]> = { FR: ['NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'] }
 const COM_ILHAS = Object.keys(INDICE)
 // Várias províncias num lugar só, ou província sem bandeira guardada: a do país.
-const bandeiraDoLugar = (pais: string, estados: string[]) => (estados.length === 1 && bandeiraDoEstado(pais, estados[0], nomeEstadoAmerica(estados[0], 'en'), nomeEstadoAmerica(estados[0], 'pt'))) || BANDEIRAS[pais]
+const bandeiraDoLugar = (pais: string, estados: string[]) => (estados.length === 1 && (BANDEIRAS[estados[0]] || bandeiraDoEstado(pais, estados[0], nomeEstadoAmerica(estados[0], 'en'), nomeEstadoAmerica(estados[0], 'pt')))) || BANDEIRAS[pais]
 
 interface Mapa {
   features: Item[]
@@ -88,7 +90,8 @@ export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais
   yield
   const minhas = new Set(partes[i])
   const dono = paises.find((f) => f.id === pais)
-  const vizinhos = paises.filter((f) => f.id !== pais).map((f) => (perto?.[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f))
+  // Os territórios já vêm na terra do arquivo.
+  const vizinhos = paises.filter((f) => f.id !== pais && !TERRITORIOS[pais]?.includes(String(f.id))).map((f) => (perto?.[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f))
   const fita = dono ? fitaDaFronteira([perto?.[pais] ? { ...dono, geometry: perto[pais] } : dono], vizinhos, perto ? 0.02 : 0.1) : []
   yield
   // O que está longe demais para aparecer, mesmo arrastando, nem entra no mapa.

@@ -29,3 +29,5 @@
 
 - **Botão "Jogar" (rodada 597):** o usuário perguntou se vale tirar e deixar Digitar, Clicar e Cronômetro abrindo o jogo direto. Recomendado: sim. Falta a resposta dele.
 - **Estudar em cada quiz (rodada 597):** [análise](../planos/ESTUDO_EM_CADA_QUIZ.md) pronta; falta o sim dele para construir.
+
+- **Ilhas disputadas (rodada 599):** Taiwan e as ilhas dele não entraram na lista da China; as Ilhas Esparsas não entraram na da França. Mayotte, reclamada por Comores, conta como França, como no resto do mapa. Mudar só com decisão do usuário.
