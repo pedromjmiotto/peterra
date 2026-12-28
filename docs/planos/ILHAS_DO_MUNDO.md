@@ -44,6 +44,8 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 598: 21 países divididos por estado. Total: 5359 ilhas em 366 quizzes. **Publicadas na 0.129.0: as partes dos 32 países não podem mais mudar de número.**
 - [x] Rodada 599: França (127) e China (141). Total: 5627 ilhas em 389 quizzes, 32 países. Territórios (`TERRITORIOS`) têm lugar e bandeira próprios: Polinésia Francesa, Nova Caledônia, Terras Austrais, Guiana Francesa, Guadalupe com Martinica, Hong Kong. Fora: Taiwan, Kinmen, Matsu, Pratas, Ilhas Esparsas e as de rio na fronteira com a Rússia. São Pedro e Miquelão, sozinhas, ficam só no mapa.
 - [ ] China: 159 ilhas têm só o nome em chinês na fonte. Entram se houver uma tabela aberta de pinyin para passar às letras latinas.
+- [x] Rodada 601: México, Panamá, Honduras, Venezuela, Argentina, Índia, Mianmar, Maldivas, Moçambique, Madagascar, Ilhas Salomão e Vanuatu. Total: 6201 ilhas em 440 quizzes, 44 países. Nos de língua espanhola e em Moçambique, o nome de lá vale antes do inglês (`LOCAL_PRIMEIRO`).
+- [ ] Depois: Micronésia, Marshall, Tonga, Palau, Seicheles, Belize, Nicarágua, Irã, Egito, Arábia Saudita, Tanzânia, Guiné-Bissau, Equador, Bangladesh, e a Groenlândia, que não está na lista da Dinamarca.
 - [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
 
 ## Como está feito
