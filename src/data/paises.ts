@@ -32,6 +32,15 @@ export const PAISES: Pais[] = (mundo as ContBruto[]).flatMap((c) =>
   ),
 )
 
+// Territórios com quiz de ilhas próprio. Não são países: ficam fora de todos os outros quizzes.
+export const TERRITORIOS_COM_ILHAS = [
+  { alpha2: 'GL', nome: 'Groenlândia', continente: 'Américas' },
+  { alpha2: 'TC', nome: 'Ilhas Turcas e Caicos', continente: 'Américas' },
+  { alpha2: 'VG', nome: 'Ilhas Virgens Britânicas', continente: 'Américas' },
+  { alpha2: 'FO', nome: 'Ilhas Faroé', continente: 'Europa' },
+  { alpha2: 'CK', nome: 'Ilhas Cook', continente: 'Oceania' },
+]
+
 // Chave: alpha-2 em maiúsculas (como em world.json), a partir do nome do arquivo em minúsculas.
 const arquivos = import.meta.glob('../../node_modules/flag-icons/flags/4x3/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 // Só os códigos de país (duas letras); bandeiras de regiões e de territórios com outro código ficam de fora.

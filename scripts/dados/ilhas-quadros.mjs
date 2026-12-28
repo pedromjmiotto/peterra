@@ -31,8 +31,10 @@ function separar(ilhas) {
   const d = ilhas.map((x) => ilhas.map((y) => vao(x, y)))
   const entre = (g, h) => Math.min(...g.flatMap((x) => h.map((y) => d[ilhas.indexOf(x)][ilhas.indexOf(y)])))
   const costa = new Map(ilhas.map((x) => [x, costasDe(x, cos)]))
+  // Com metade das ilhas abaixo de 4 pixels não dá para jogar: aí vale separar até na mesma costa (Coreia do Norte).
+  const miudas = km[km.length >> 1] / total < 4
   let grupos = []
-  for (const x of ilhas) { const perto = grupos.filter((g) => entre([x], g) < LONGE_KM || g.some((y) => costa.get(y).some((t) => costa.get(x).includes(t)))); grupos = [...grupos.filter((g) => !perto.includes(g)), [x, ...perto.flat()]] }
+  for (const x of ilhas) { const perto = grupos.filter((g) => entre([x], g) < LONGE_KM || (!miudas && g.some((y) => costa.get(y).some((t) => costa.get(x).includes(t))))); grupos = [...grupos.filter((g) => !perto.includes(g)), [x, ...perto.flat()]] }
   const candidatas = []
   while (grupos.length > 1) {
     const [principal, ...outros] = grupos.toSorted((a, b) => b.length - a.length)

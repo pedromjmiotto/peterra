@@ -95,3 +95,13 @@
 - **Disputadas:** Iturup, Kunashir, Shikotan e Habomai, reclamadas pelo Japão, ficam só no mapa (`docs/pendencias/decidir.md`).
 - **Verificação:** todas as etapas do `npm run check`, com teste novo para a linha de data. Fotos em 390 px do menu, de 10 quizzes da Rússia e de um de Fiji. Mexendo rápido: Arkhangelsk com 0 quadros perdidos e Sakha com 1. Não testado num celular de verdade.
 - **Commit:** "Ilhas do mundo: Rússia, e Fiji sem o risco da linha de data".
+
+### Rodada 612 — Groenlândia, Faroé e mais seis, e quizzes de ilhas que abrem mais perto
+
+- **O que mudou:** quizzes de ilhas de Groenlândia (472 ilhas em 31 quizzes), Ilhas Faroé (15), Kiribati (24), Turcas e Caicos (12), Ilhas Cook (13), Coreia do Norte (15), Ilhas Virgens Britânicas (9) e Tuvalu (7). Total: 8.385 ilhas em 607 quizzes, de 81 países e territórios. Os cinco territórios aparecem no menu de ilhas com nome e bandeira, sem entrar em nenhum outro quiz (`TERRITORIOS_COM_ILHAS`).
+- **Mapas que abriam longe demais:** quando metade das ilhas ficava com menos de 4 pixels, as distantes agora vão para um quadro mesmo na costa do mesmo continente (`ilhas-quadros.mjs`). Os quizzes com ilhas de menos de 5 pixels caíram de 69 para 52. Mudou o desenho de quizzes já publicados em 13 países, sem mudar a lista de ilhas nem a numeração.
+- **Rússia:** duas partes com dois montes de ilhas distantes foram divididas (38 quizzes, 539 ilhas). Tuzla, no estreito de Kerch, e a Crimeia saíram: são da Ucrânia.
+- **Correções na montagem:** num país só de ilhas pequenas, a maior era tratada como continente e sumia (Rarotonga). Streymoy, a maior das Faroé, está cadastrada como cais no OpenStreetMap e foi pedida pelo código.
+- **Falta:** South Caicos (Turcas e Caicos), Butaritari e Nonouti (Kiribati) não vieram com nome na lista da fonte; ver antes de publicar.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo do menu. Listas e numeração dos 72 países publicados iguais às da versão 0.130.0. Fotos em 390 px. Mexendo rápido: Groenlândia 0 quadros perdidos, Colômbia 1. Não testado num celular de verdade; nomes não revisados por falantes.
+- **Commit:** "Ilhas do mundo: Groenlândia, Faroé e mais seis; mapas abrem mais perto".

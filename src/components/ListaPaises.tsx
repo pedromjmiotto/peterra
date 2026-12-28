@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
-import { BANDEIRAS, PAISES } from '../data/paises'
+import { BANDEIRAS, PAISES, TERRITORIOS_COM_ILHAS } from '../data/paises'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeRegiao } from '../data/nomesRegioes'
 import SIGLAS from '../data/siglasPaises.json'
@@ -42,7 +42,7 @@ export function ListaPaises({ paises, onEscolher, detalhe, avanco, travado = () 
   const lista = useMemo(() => {
     const aqui = new Set(paises)
     const { compare } = new Intl.Collator(IDIOMA)
-    return PAISES.filter((p) => aqui.has(p.alpha2))
+    return [...PAISES, ...TERRITORIOS_COM_ILHAS].filter((p) => aqui.has(p.alpha2))
       .map((p) => ({ a: p.alpha2, continente: p.continente, nome: nomeDoPais(p.alpha2, p.nome), feito: avanco?.(p.alpha2) ?? 0 }))
       .sort((x, y) => y.feito - x.feito || compare(x.nome, y.nome))
   }, [paises, avanco])

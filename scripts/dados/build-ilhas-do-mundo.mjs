@@ -15,6 +15,8 @@ const POR_PARTE = 25
 // Quanto as duas caixas têm em comum. Abaixo disto, há troca com a ilha do lado.
 const IGUAL = 0.6
 // Parte com menos que isto não vira quiz: a ilha fica no mapa até haver companhia.
+// Os países da versão 0.130.0 já têm a numeração publicada: ficam como estão.
+const PUBLICADOS_ANTES = 'AE AR AU BD BH BR BS BZ CA CL CN CO CU CV DE DK EC EE EG ER ES FI FJ FM FR GB GR GW HN HR ID IE IN IR IS IT JP KH KM KR LK MG MH MM MV MX MY MZ NI NL NO NZ PA PG PH PT PW SA SB SC SE TH TO TR TT TZ US VC VE VN VU YE'
 const MENOR_PARTE = 4
 // Províncias com poucas ilhas, juntas num quiz só.
 const JUNTAS = {
@@ -63,6 +65,8 @@ const caixas = inteira.map((ps) => caixa([ps.flatMap((p) => p[0])]))
 // Os estados americanos ficam em outro formato no jogo, com o número do governo ("US-02" é o Alasca).
 const estados = (pais === 'US'
   ? ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features.filter((f) => f.properties.adm0_a3 === 'USA').map((f) => ({ id: f.properties.fips.replace(/^US/, 'US-'), g: f.geometry }))
+  // Sem estados no jogo (Groenlândia, Ilhas Faroé): o país inteiro é um lugar só.
+  : !existsSync(`src/data/estadosAmerica/${pais}.json`) ? [{ id: pais, g: dono.geometry }]
   : ler(`src/data/estadosAmerica/${pais}.json`).estados.map((e) => ({ id: e.id, g: e.geo.geometry }))
 ).flatMap((e) => poligonos(e.g).map((p) => p.map((anel) => anel.map(seguir))).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
 if (TERRITORIOS.length) for (const f of ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features) {
@@ -86,7 +90,7 @@ const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas
 // Idioma de cada país: quem joga nele vê o nome como é escrito lá.
 const LINGUA = { RU: 'ru', GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt', IR: 'fa', EG: 'ar', SA: 'ar', TZ: 'sw', GW: 'pt', EC: 'es', BD: 'bn', NI: 'es', CV: 'pt', AE: 'ar', YE: 'ar', CO: 'es', KM: 'fr', BH: 'ar' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
-for (const n of Object.values(rotulos)) if (n.pt === 'Ilha Maly lyakhovsky') n.pt = 'Ilha Maly Lyakhovsky'
+for (const n of Object.values(rotulos)) if (n.pt === 'Ilha Maly lyakhovsky') n.pt = 'Ilha Maly Lyakhovsky'; else if (n.pt === 'Store koldewey') n.pt = 'Store Koldewey'; else if (n.pt === 'Midt Caicos') n.pt = 'Middle Caicos'; else if (n.pt === 'Virgen Gorda') n.pt = 'Virgin Gorda'; else if (n.pt === 'Gronelândia') n.pt = 'Groenlândia'
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
 // Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, do Equador e da Colômbia, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
 // Estados Unidos: parques e reservas cadastrados como ilha, uma península e duas do rio Detroit. A reserva de Swains cobre o mar em volta.
@@ -101,8 +105,8 @@ const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6,
   ...(pais === 'FR' ? [[39.5, -22.6, 40.6, -21.2], [42.6, -17.2, 42.8, -17], [47.1, -11.7, 47.5, -11.4], [54.4, -16, 54.6, -15.8]] : []),
   // Abu Musa e as duas Tunb: do Irã e dos Emirados.
   ...(pais === 'IR' ? [[54.9, 25.8, 55.1, 25.95], [55.1, 26.2, 55.4, 26.3]] : []),
-  // Iturup, Kunashir, Shikotan e Habomai: da Rússia, reclamadas pelo Japão.
-  ...(pais === 'RU' ? [[145.3, 43.2, 149, 45.6]] : []),
+  // Iturup, Kunashir, Shikotan e Habomai: da Rússia, reclamadas pelo Japão. Crimeia e Tuzla: da Ucrânia, ocupadas pela Rússia.
+  ...(pais === 'RU' ? [[145.3, 43.2, 149, 45.6], [32.4, 44.3, 36.7, 46.2]] : []),
   // Triângulo de Halaib: do Egito e do Sudão.
   ...(pais === 'EG' ? [[35, 21.9, 37.2, 22.9]] : [])]
 const disputada = ([a, b, c, d]) => DISPUTADAS.some(([w, s, e, n]) => (a + c) / 2 > w && (a + c) / 2 < e && (b + d) / 2 > s && (b + d) / 2 < n)
@@ -128,7 +132,9 @@ const naCaixa = ([x, y], [a, b, c, d]) => x >= a && x <= c && y >= b && y <= d
 // Ilha que a fonte guarda só como ponto (Ilha do Sal): o contorno é o pedaço do Natural Earth em volta dele, se nenhuma outra ilha com nome estiver ali.
 const PONTOS = `data/fontes/ilhas/pontos-${pais}.json`
 const dosPontos = existsSync(PONTOS) ? ler(PONTOS).map((o) => ({ ...o, p: seguir(o.p) })).map((o) => ({ ...o, i: terra.findIndex((t, i) => naCaixa(o.p, caixas[i]) && dentroDe(o.p, t[0])) })) : []
-const maior = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
+// Num país só de ilhas pequenas (Ilhas Cook), a maior também é ilha, não o continente em volta. -1: não há continente.
+const maiorPedaco = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
+const maior = !PUBLICADOS_ANTES.includes(pais) && lado(caixas[maiorPedaco]) < 40 ? -1 : maiorPedaco
 for (const o of dosPontos) {
   if (o.i < 0 || o.i === maior || lado(caixas[o.i]) >= 300 || dosPontos.filter((x) => x.i === o.i).length > 1) continue
   if (doMapa.some((x) => comum(x.b, caixas[o.i]) > 0.1 || naCaixa([(x.b[0] + x.b[2]) / 2, (x.b[1] + x.b[3]) / 2], caixas[o.i]))) continue
@@ -167,7 +173,7 @@ for (const o of doMapa.sort((a, b) => lado(b.b) - lado(a.b))) {
 
 // O que é terra firme do mapa: o continente e as ilhas que já entraram. Pedaço do Natural Earth sem nome não conta, porque pode ser a própria ilha.
 // Pedaço de 300 km ou mais que não é ilha do quiz é outro continente (Guiana Francesa).
-const firme = [maior, ...usados, ...caixas.keys().filter((i) => i !== maior && !usados.has(i) && lado(caixas[i]) >= 300)]
+const firme = [...(maior < 0 ? [] : [maior]), ...usados, ...caixas.keys().filter((i) => i !== maior && !usados.has(i) && lado(caixas[i]) >= 300)]
 const amostra = (v, n) => v.filter((_, k) => k % Math.ceil(v.length / n) === 0)
 const parte = (v, f) => v.filter(f).length / v.length
 const cantos = estados.map((e) => ({ id: e.id, anel: e.anel }))
@@ -255,6 +261,20 @@ function porRegiao(lista) {
   juntar(2 * LARGURA_KM, (p, q) => Math.min(p.length, q.length) < MENOR_PARTE)
   return grupos.filter((p) => p.length >= MENOR_PARTE)
 }
+// Dois montes de ilhas miúdas longe um do outro (delta do Lena e o do Indigirka) viram dois quizzes, cada um aberto mais perto.
+const largura = (l) => Math.max(...l.flatMap((x) => l.map((y) => Math.hypot(...ponto(x).map((v, k) => v - ponto(y)[k])))))
+function dividir(p) {
+  // No celular em pé, 520 pixels para a largura toda: metade das ilhas com 9 ou mais já está bom.
+  if (PUBLICADOS_ANTES.includes(pais) || p.length < 2 * MENOR_PARTE || (p.toSorted((a, b) => a.km - b.km)[p.length >> 1].km / largura(p)) * 520 > 9) return [p]
+  let grupos = p.map((x) => [x])
+  const vao = (g, h) => Math.min(...g.flatMap((x) => h.map((y) => Math.hypot(...ponto(x).map((v, k) => v - ponto(y)[k])))))
+  while (grupos.length > 2) {
+    let m = { d: Infinity }
+    for (let i = 0; i < grupos.length; i++) for (let j = 0; j < i; j++) { const d = vao(grupos[i], grupos[j]); if (d < m.d) m = { d, i, j } }
+    grupos = [...grupos.filter((_, k) => k !== m.i && k !== m.j), [...grupos[m.i], ...grupos[m.j]]]
+  }
+  return grupos.every((g) => g.length >= MENOR_PARTE) ? grupos.flatMap(dividir) : [p]
+}
 function emPartes(todas) {
   const primeira = []
   // Sobrando menos que um quiz, a primeira cede ilhas para a segunda.
@@ -264,7 +284,7 @@ function emPartes(todas) {
   const maiores = todas.slice(0, POR_PARTE).map((x) => ({ x, p: ponto(x) }))
   const isoladas = new Set(maiores.filter(({ x, p }) => maiores.every((o) => o.x === x || Math.hypot(...p.map((v, k) => v - o.p[k])) > ISOLADA_KM)).map(({ x }) => x))
   for (const x of todas) (!isoladas.has(x) && primeira.length < cabem && !repete(primeira, x) ? primeira : resto).push(x)
-  return [primeira, ...porRegiao(resto).map((p) => p.sort((a, b) => b.km - a.km)).sort((p, q) => q[0].km - p[0].km)]
+  return [primeira, ...porRegiao(resto).flatMap(dividir).map((p) => p.sort((a, b) => b.km - a.km)).sort((p, q) => q[0].km - p[0].km)]
 }
 const partes = []
 const lugares = new Map(ilhas.map((x) => [x.lugar.join(), x.lugar]))

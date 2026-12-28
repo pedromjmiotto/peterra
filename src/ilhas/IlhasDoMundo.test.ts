@@ -3,6 +3,7 @@ import { feature } from 'topojson-client'
 import { expect, it } from 'vitest'
 import { caixaDaParte, enquadrarMapa, poligonos } from '../components/mapaGeometria'
 import PARTES from '../data/ilhasPartes.json'
+import { BANDEIRAS, PAISES, TERRITORIOS_COM_ILHAS } from '../data/paises'
 import { idIlhas } from '../game/catalogo'
 import { montar, parteDe, type Arquivo } from './IlhasDoMundo'
 
@@ -85,4 +86,10 @@ it('nenhuma ilha fica cortada na linha de data, com um risco reto no meio (Taveu
     for (const f of (feature(topo, topo.objects.i) as unknown as { features: Parameters<typeof poligonos>[0][] }).features)
       for (const [anel] of poligonos(f)) expect(anel.some((q, k) => k > 0 && naLinha(q) && naLinha(anel[k - 1]) && Math.abs(q[1] - anel[k - 1][1]) > 0.005), arquivo).toBe(false)
   }
+})
+
+it('todo país ou território com quiz de ilhas aparece no menu, com bandeira', () => {
+  const noMenu = new Set([...PAISES, ...TERRITORIOS_COM_ILHAS].map((p) => p.alpha2))
+  expect(Object.keys(PARTES).filter((a) => !noMenu.has(a) || !BANDEIRAS[a])).toEqual([])
+  expect(TERRITORIOS_COM_ILHAS.filter((t) => PAISES.some((p) => p.alpha2 === t.alpha2))).toEqual([])
 })

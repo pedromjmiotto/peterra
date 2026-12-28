@@ -14,9 +14,11 @@ mkdirSync(PASTA, { recursive: true })
 
 const lado = ([a, b, c, d]) => Math.max((c - a) * 111.2 * Math.cos(((b + d) / 2) * (Math.PI / 180)), (d - b) * 111.2)
 
+// Streymoy, a maior das Ilhas Faroé, está cadastrada como cais, não como ilha.
+const A_MAIS = { FO: 'relation(1423026);' }
 async function daFonte(tipo, arquivo) {
   if (existsSync(arquivo)) return
-  const data = `[out:json][timeout:100];area["ISO3166-1"="${pais}"][admin_level=2]->.a;(way["place"="${tipo}"]["name"](area.a);relation["place"="${tipo}"]["name"](area.a););out tags bb;`
+  const data = `[out:json][timeout:100];area["ISO3166-1"="${pais}"]->.a;(way["place"="${tipo}"]["name"](area.a);relation["place"="${tipo}"]["name"](area.a);${tipo === 'island' ? (A_MAIS[pais] ?? '') : ''});out tags bb;`
   const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: AGENTE, body: new URLSearchParams({ data }) })
   if (!r.ok) throw new Error(`Overpass: ${r.status}`)
   const grau = (n) => Math.round(n * 1e4) / 1e4
@@ -36,7 +38,7 @@ const ilhas = ARQUIVOS.filter((f) => existsSync(f)).flatMap((f) => JSON.parse(re
 // Ilhas que a fonte guarda só como ponto com nome (Ilha do Sal). Só com --pontos: país já publicado não ganha ilha no meio de uma parte.
 const arquivoPontos = `${PASTA}/pontos-${pais}.json`
 if (process.argv.includes('--pontos') && !existsSync(arquivoPontos)) {
-  const data = `[out:json][timeout:100];area["ISO3166-1"="${pais}"][admin_level=2]->.a;node["place"="island"]["name"](area.a);out;`
+  const data = `[out:json][timeout:100];area["ISO3166-1"="${pais}"]->.a;node["place"="island"]["name"](area.a);out;`
   const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: AGENTE, body: new URLSearchParams({ data }) })
   if (!r.ok) throw new Error(`Overpass: ${r.status}`)
   const linhas = (await r.json()).elements.map(({ id, lon, lat, tags: t }) => JSON.stringify({ id: `n${id}`, p: [lon, lat], nome: t.name, en: t['name:en'], fr: t['name:fr'], pt: t['name:pt'], q: t.wikidata, lat: t.int_name }))

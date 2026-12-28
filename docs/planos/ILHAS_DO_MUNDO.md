@@ -69,3 +69,5 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 610: Estados Unidos, com os territórios. Total: 7279 ilhas em 531 quizzes. **Publicadas na 0.130.0: as partes dos 72 países não podem mais mudar de número.**
 
 - [x] Rodada 611: Rússia. Total: 7819 ilhas em 567 quizzes.
+
+- [x] Rodada 612: Groenlândia, Faroé, Kiribati, Turcas e Caicos, Cook, Coreia do Norte, Virgens Britânicas e Tuvalu. Total: 8385 ilhas em 607 quizzes. Faltam South Caicos, Butaritari e Nonouti (conferir na fonte antes de publicar). Próximos: Omã, Haiti, Mauritânia e os outros da lista de `baixar-ilhas.mjs`.

@@ -19,7 +19,7 @@ import MAIORES from '../data/ilhasMaiores.json'
 import PARTES from '../data/ilhasPartes.json'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { countries, nomeDoPais } from '../data/nomesPaises'
-import { BANDEIRAS, PAISES } from '../data/paises'
+import { BANDEIRAS, PAISES, TERRITORIOS_COM_ILHAS } from '../data/paises'
 import { idIlhas } from '../game/catalogo'
 import { aliasesCidades } from '../game/dominio'
 import { ClickGame } from '../game/ClickGame'
@@ -55,7 +55,7 @@ const maiorDe = (pais: string, i: number) => {
 }
 const tituloDaParte = (p: Parte) => `${lugarDe(p)}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
 export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps]) => ps.map((parte, i) => ({ pais, parte, i }))).find(({ parte }) => idIlhas(parte) === id)
-const nomePais = (a: string) => nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)?.nome ?? countries.getName(a, 'pt') ?? a)
+const nomePais = (a: string) => nomeDoPais(a, [...PAISES, ...TERRITORIOS_COM_ILHAS].find((p) => p.alpha2 === a)?.nome ?? countries.getName(a, 'pt') ?? a)
 const juntar = (pais: string, lugar: string) => (lugar.startsWith(nomePais(pais)) ? lugar : `${nomePais(pais)} · ${lugar}`)
 
 const TERRITORIOS: Record<string, string[]> = { FR: ['NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'], US: ['PR', 'VI', 'GU', 'MP', 'AS'] }
