@@ -9,6 +9,7 @@ import { IconeContinente } from '../components/IconeContinente'
 import { ListaItens } from '../components/ListaItens'
 import { aoAlcance, fitaDaFronteira, poligonos } from '../components/mapaGeometria'
 import { LegendaMarcas, marcas } from '../components/Marca'
+import { AosPoucos } from '../components/AosPoucos'
 import { emGraus, formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
 import { lerPerto } from '../components/vizinhosPerto'
 import { BotaoBandeira, ListaPaises } from '../components/ListaPaises'
@@ -123,7 +124,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   const [mapa, setMapa] = useState<{ chave: string; mapa: Mapa }>()
   const [erro, setErro] = useState(false)
   useVoltaAndroid(tela, setTela)
-  const nomesLugares = tela.t === 'lugares' ? lugaresDe(tela.pais) : []
+  const nomesLugares = useMemo(() => (tela.t === 'lugares' ? lugaresDe(tela.pais) : []), [tela])
   const { grade, umaColuna, escala } = useDuasColunas(nomesLugares)
   const marcaDe = useMemo(() => marcas(), [tela.t]) // eslint-disable-line react-hooks/exhaustive-deps -- relê ao voltar de um quiz
   const abrirPais = (pais: string) => {
@@ -160,9 +161,11 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
       <section className="dominio">
         <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${nomePais(pais)}`} icone={<IconeContinente nome="Oceania" />} onVoltar={() => setTela({ t: 'paises' })} />
         <div ref={grade} className={`grade-opcoes grade-paises ilhas-lugares${umaColuna ? ' uma-coluna' : ''}`}>
-          {porLugar.map(({ lugar, partes }) => (
-            <BotaoBandeira key={lugar} nome={lugar} escala={escala(lugar)} bandeira={bandeiraDoLugar(pais, partes[0].estados)} detalhe={marcaDe(partes.map(idIlhas))} onClick={() => setTela({ t: 'partes', pais, lugar })} />
-          ))}
+          <AosPoucos porVez={6}>
+            {porLugar.map(({ lugar, partes }) => (
+              <BotaoBandeira key={lugar} nome={lugar} escala={escala(lugar)} bandeira={bandeiraDoLugar(pais, partes[0].estados)} detalhe={marcaDe(partes.map(idIlhas))} onClick={() => setTela({ t: 'partes', pais, lugar })} />
+            ))}
+          </AosPoucos>
         </div>
       </section>
     )

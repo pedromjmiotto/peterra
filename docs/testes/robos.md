@@ -29,6 +29,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `placar.mjs` | placar em idiomas, letras e larguras |
 | `folha.mjs` | junta fotos numa imagem só |
 | `album.mjs` | Fotos do quiz de estados de todos os países de um continente: `node ferramentas/album.mjs África 411 731 1/2`; `paginas.mjs` junta em folhas para olhar |
+| `botao-atualizar.mjs` | a cada versão, antes de publicar: abre a pasta da versão antiga, troca pela nova e confere que "Nova versão disponível" aparece e funciona |
 | `quadros.mjs` | fluidez em zoom fundo e puxões: placa de vídeo e quadros acima de 20 ms. `PERDIDOS=1` diz o que acontecia em cada quadro perdido, `DETALHE=5` mostra o que pesou, `VOLTAS=4` alonga, `CPU` muda a lentidão. Um mapa por visita: do segundo em diante entra a limpeza da página anterior |
 | `preto.mjs` | filma a abertura de um quiz e diz quanto da tela está preta e quanto é terra em cada quadro. `LENTO=4` freia o processador, `FOTOS=prefixo` guarda os quadros |
 | `nomealvo.mjs` | todos os nomes de países e estados, nos 19 idiomas, no quadro da pergunta do mapa: o que sai da tela ou encosta nos botões |

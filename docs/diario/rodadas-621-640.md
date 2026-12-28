@@ -92,3 +92,12 @@
 - **O que mudou:** versão nova com as rodadas 621 a 629: ilhas de mais cinco países, nomes de estados e capitais corrigidos, mapas de ilhas que abrem mais perto, botões de zoom que saem de cima das ilhas e lista de lugares mais rápida.
 - **Verificação:** todas as etapas do `npm run check`; as partes dos quizzes de ilhas da 0.131.0 continuam iguais. APK, exe e site são conferidos depois deste commit; o que falhar entra na rodada seguinte. Não testado num celular de verdade.
 - **Commit:** "Versão 0.132.0: mais ilhas, nomes corrigidos e mapas mais perto".
+
+### Rodada 631 — Lista de lugares das ilhas entra aos poucos
+
+- **O que mudou:** a lista de lugares entra em pedaços de seis, um por quadro (`AosPoucos`), e é posta em ordem uma vez só. Maior parada ao tocar no país, 4 vezes mais lento: Indonésia, 29 a 32 ms antes e 17 a 18 depois; Rússia, 22 a 30 antes e 20 a 22 depois; Japão, 22 a 24 antes e 17 a 18 depois (duas voltas).
+- **Tocar em Clicar:** o perfil em Portugal mostra o tempo espalhado (desenho do mapa, montagem da tela), sem uma parte grande para tirar. Ficou como estava.
+- **Varredura:** em 320 x 568, a parte 1 em mais países da África, Ásia e Oceania; em 390 x 800, todas as partes de Bahamas e Chile e parte das de Croácia e Finlândia. Fora as ilhas gigantes, cortadas de propósito, só uma de Miyagi, no Japão, fica 41% atrás dos botões em 320 x 568; do outro lado também há uma ilha, e ficou assim.
+- **Robô novo:** `ferramentas/botao-atualizar.mjs` confere o botão de versão nova; da 0.131.0 para a 0.132.0, apareceu e funcionou.
+- **Verificação:** todas as etapas do `npm run check`; fotos das listas da Indonésia e do Japão. Não testado num celular de verdade.
+- **Commit:** "Lista de lugares das ilhas entra aos poucos".
