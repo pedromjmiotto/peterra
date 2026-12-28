@@ -86,3 +86,12 @@
 - **Como:** as Aleutas do outro lado da linha de data ficam junto do Alasca. Saíram cinco cadastros que não são ilha ou têm contorno errado (duas reservas, um parque, a de Swains e a península de Barnegat) e duas ilhas do rio Detroit. Ilhas sem moradores longe dos estados (Midway, Wake e outras) e Navassa, que o Haiti reclama, ficam fora.
 - **Verificação:** todas as etapas do `npm run check`; lista completa de nomes lida; fotos em 390 px do menu e de 11 quizzes. Mexendo rápido: Alasca com 0 quadros perdidos e Washington com 1. APK e exe da 0.130.0 conferidos (assinatura, versão, e o exe abre). Não testado num celular de verdade.
 - **Commit:** "Versão 0.130.0: ilhas dos Estados Unidos e contornos finos".
+
+### Rodada 611 — Ilhas da Rússia, e o risco no meio de três ilhas de Fiji
+
+- **O que mudou:** 540 ilhas da Rússia em 36 quizzes, por região e com bandeira. Total: 7.819 ilhas em 567 quizzes, de 73 países.
+- **Nomes:** 1.429 ilhas só têm nome em russo na fonte. `scripts/dados/russo.mjs` passa para letras latinas pela regra BGN/PCGN, na forma comum. Nos 625 pares da fonte com nome em russo e em inglês, 389 saem iguais; nas 70 diferenças lidas, quase todas são nome traduzido, nome estrangeiro ou outra grafia. Na Terra de Francisco José, com nomes ingleses e alemães, a regra não é usada. Nomes não revisados por falantes.
+- **Correção em país publicado:** Taveuni, Rabi e Vanua Levu, em Fiji, apareciam cortadas por uma linha reta, na linha de data. O contorno fino da rodada 608 vinha cortado; agora é costurado (`ilhas-finas.mjs`), como em Wrangel. As listas de Fiji não mudaram.
+- **Disputadas:** Iturup, Kunashir, Shikotan e Habomai, reclamadas pelo Japão, ficam só no mapa (`docs/pendencias/decidir.md`).
+- **Verificação:** todas as etapas do `npm run check`, com teste novo para a linha de data. Fotos em 390 px do menu, de 10 quizzes da Rússia e de um de Fiji. Mexendo rápido: Arkhangelsk com 0 quadros perdidos e Sakha com 1. Não testado num celular de verdade.
+- **Commit:** "Ilhas do mundo: Rússia, e Fiji sem o risco da linha de data".

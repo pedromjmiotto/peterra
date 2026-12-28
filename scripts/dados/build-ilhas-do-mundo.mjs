@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process'
 import { topology } from 'topojson-server'
 import { romanizar } from './coreano.mjs'
 import { costurarNaLinhaDeData } from './linhaDeData.mjs'
+import { romanizarRusso, semOstrov } from './russo.mjs'
 
 const pais = process.argv[2]
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
@@ -83,8 +84,9 @@ const nomeLocal = (n) => {
 const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas|Islotes|Cayos|Cays|Keys|Arquipélago|Archipiélago|Adaları)\b/
 
 // Idioma de cada país: quem joga nele vê o nome como é escrito lá.
-const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt', IR: 'fa', EG: 'ar', SA: 'ar', TZ: 'sw', GW: 'pt', EC: 'es', BD: 'bn', NI: 'es', CV: 'pt', AE: 'ar', YE: 'ar', CO: 'es', KM: 'fr', BH: 'ar' }
+const LINGUA = { RU: 'ru', GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt', IR: 'fa', EG: 'ar', SA: 'ar', TZ: 'sw', GW: 'pt', EC: 'es', BD: 'bn', NI: 'es', CV: 'pt', AE: 'ar', YE: 'ar', CO: 'es', KM: 'fr', BH: 'ar' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
+for (const n of Object.values(rotulos)) if (n.pt === 'Ilha Maly lyakhovsky') n.pt = 'Ilha Maly Lyakhovsky'
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
 // Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, do Equador e da Colômbia, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
 // Estados Unidos: parques e reservas cadastrados como ilha, uma península e duas do rio Detroit. A reserva de Swains cobre o mar em volta.
@@ -99,6 +101,8 @@ const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6,
   ...(pais === 'FR' ? [[39.5, -22.6, 40.6, -21.2], [42.6, -17.2, 42.8, -17], [47.1, -11.7, 47.5, -11.4], [54.4, -16, 54.6, -15.8]] : []),
   // Abu Musa e as duas Tunb: do Irã e dos Emirados.
   ...(pais === 'IR' ? [[54.9, 25.8, 55.1, 25.95], [55.1, 26.2, 55.4, 26.3]] : []),
+  // Iturup, Kunashir, Shikotan e Habomai: da Rússia, reclamadas pelo Japão.
+  ...(pais === 'RU' ? [[145.3, 43.2, 149, 45.6]] : []),
   // Triângulo de Halaib: do Egito e do Sudão.
   ...(pais === 'EG' ? [[35, 21.9, 37.2, 22.9]] : [])]
 const disputada = ([a, b, c, d]) => DISPUTADAS.some(([w, s, e, n]) => (a + c) / 2 > w && (a + c) / 2 < e && (b + d) / 2 > s && (b + d) / 2 < n)
@@ -110,13 +114,13 @@ const grandes = []
 const usados = new Set()
 const ilhas = []
 const doOsm = []
+// O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
+const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 const contornos = Object.fromEntries(Object.entries(ler(`data/fontes/ilhas/contornos-${pais}.json`)).map(([id, aneis]) => [id, aneis?.map((anel) => anel.map(seguir))]))
 // Ilha cortada pela linha (Taveuni): a caixa da fonte dá a volta ao mundo; vale a do contorno.
 if (cruza) for (const o of doMapa) o.b = o.b[2] - o.b[0] > 180 && contornos[o.id] ? caixa([contornos[o.id].flat()]) : [seguir([o.b[0]])[0], o.b[1], seguir([o.b[2]])[0], o.b[3]]
 // Do grupo, some o rochedo menor que isto, em km: no zoom máximo útil não passa de um ponto.
 const MENOR_DO_GRUPO = 0.3
-// O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
-const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 // Países em que o nome inglês da fonte é tradução ao pé da letra ("Archangel Island" é Isla Ángel de la Guarda): vale o nome de lá. Os já publicados ficam como estão.
 const LOCAL_PRIMEIRO = new Set(['MX', 'PA', 'AR', 'VE', 'HN', 'MZ', 'GW', 'EC', 'NI', 'CV', 'CO'])
 const dentroDe = ([x, y], anel) => anel.reduce((d, [a, b], i) => { const [p, q] = anel.at(i - 1); return b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a ? !d : d }, false)
@@ -135,7 +139,9 @@ for (const o of doMapa.sort((a, b) => lado(b.b) - lado(a.b))) {
   if (FORA.has(o.id) || disputada(o.b)) continue
   const doWikidata = rotulos[o.q] ?? {}
   // Na Coreia, os nomes em inglês da fonte são antigos ou trocados ("Montressar Island" é Cheongsando).
-  const base = limpo([pais === 'KR' && romanizar(o.nome), LOCAL_PRIMEIRO.has(pais) && nomeLocal(o.nome), o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul].find((n) => n && latino(n)))
+  // Na Terra de Francisco José os nomes são ingleses e alemães escritos em russo: passar de volta pela regra daria errado.
+  const doRusso = pais === 'RU' && !(o.b[1] > 79.7 && o.b[0] > 44 && o.b[0] < 66) ? romanizarRusso(o.nome) : undefined
+  const base = limpo([pais === 'KR' && romanizar(o.nome), LOCAL_PRIMEIRO.has(pais) && nomeLocal(o.nome), o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul, doRusso].map((n) => (n && pais === 'RU' ? semOstrov(n) : n)).find((n) => n && latino(n)))
   if (!base && lado(o.b) >= 3) semNome.push(o.nome)
   if (!base || !latino(base) || /^(The )?(Island|Île)$/.test(base)) continue
   // Código repetido em duas ilhas: os nomes são de uma delas só. Nora, na Eritreia: em alguns idiomas, o nome é o da vizinha Nahaleg.

@@ -77,3 +77,12 @@ it('nenhum contorno vira do avesso: ao contrário, a ilha pintaria o mundo intei
     for (const o of ['i', 'resto']) for (const f of (feature(topo, topo.objects[o]) as unknown as GeoJSON.FeatureCollection).features) expect(geoArea(f), arquivo).toBeLessThan(6)
   }
 })
+
+it('nenhuma ilha fica cortada na linha de data, com um risco reto no meio (Taveuni, Wrangel)', () => {
+  const naLinha = ([x]: number[]) => Math.abs(Math.abs(x) - 180) < 0.002
+  for (const [arquivo, d] of Object.entries(ARQUIVOS)) {
+    const topo = JSON.parse(d.topo)
+    for (const f of (feature(topo, topo.objects.i) as unknown as { features: Parameters<typeof poligonos>[0][] }).features)
+      for (const [anel] of poligonos(f)) expect(anel.some((q, k) => k > 0 && naLinha(q) && naLinha(anel[k - 1]) && Math.abs(q[1] - anel[k - 1][1]) > 0.005), arquivo).toBe(false)
+  }
+})

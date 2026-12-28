@@ -53,7 +53,7 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 606: ilhas longe das outras em quadros (`ilhas-quadros.mjs`, chamado pelo build de cada país). Script pronto para os Estados Unidos (`US`), faltam os dados: o Overpass saiu do ar em 2026-12-28.
 - [ ] Antígua e Barbuda, Granada, São Cristóvão e Névis e Samoa têm menos de 4 ilhas de 3 km ou mais: juntar os do Caribe num quiz só, das Pequenas Antilhas.
 - [ ] Depois: a Groenlândia, que não está na lista da Dinamarca.
-- [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. A Rússia já foi baixada; cruza a linha de data, como os Estados Unidos.
+- [ ] Próximos países: os arquipélagos do Pacífico e do Caribe.
 
 ## Como está feito
 - `scripts/dados/baixar-ilhas.mjs CA` baixa nomes (OpenStreetMap, Wikidata) para `data/fontes/ilhas/`; `build-ilhas-do-mundo.mjs CA` gera `src/data/ilhas/CA.json` e o índice `src/data/ilhasPartes.json`. `src/ilhas/IlhasDoMundo.tsx` é a tela.
@@ -67,3 +67,5 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 609: ilhotas em MZ SB VU IR EG SA TZ GW EC BD NI BZ SC PW TO. Total: 6746 ilhas em 489 quizzes.
 
 - [x] Rodada 610: Estados Unidos, com os territórios. Total: 7279 ilhas em 531 quizzes. **Publicadas na 0.130.0: as partes dos 72 países não podem mais mudar de número.**
+
+- [x] Rodada 611: Rússia. Total: 7819 ilhas em 567 quizzes.

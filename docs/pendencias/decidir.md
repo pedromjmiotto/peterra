@@ -31,3 +31,4 @@
 - **Estudar em cada quiz (rodada 597):** [análise](../planos/ESTUDO_EM_CADA_QUIZ.md) pronta; falta o sim dele para construir.
 
 - **Ilhas disputadas (rodada 599):** Taiwan e as ilhas dele não entraram na lista da China; as Ilhas Esparsas não entraram na da França. Mayotte, reclamada por Comores, conta como França, como no resto do mapa. Mudar só com decisão do usuário.
+- **Curilas do sul (rodada 611):** Iturup, Kunashir, Shikotan e Habomai, da Rússia e reclamadas pelo Japão, ficaram fora do quiz de ilhas, como as outras disputadas. Mudar só com decisão do usuário.

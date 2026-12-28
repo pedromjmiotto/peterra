@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { geoArea } from 'd3-geo'
 import { feature } from 'topojson-client'
 import { topology } from 'topojson-server'
+import { costurarNaLinhaDeData } from './linhaDeData.mjs'
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
 const poligonos = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
 const caixa = (anel) => anel.reduce((c, [x, y]) => [Math.min(c[0], x), Math.min(c[1], y), Math.max(c[2], x), Math.max(c[3], y)], [Infinity, Infinity, -Infinity, -Infinity])
@@ -16,6 +17,8 @@ const comum = (p, q) => {
 const dentro = ([x, y], anel) => { let d = false; for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) { const [a, b] = anel[i]; const [p, q] = anel[j]; if (b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a) d = !d } return d }
 const dobro = (anel) => anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0)
 const horario = (anel) => (dobro(anel) > 0 ? anel : anel.toReversed())
+// O OpenStreetMap corta a ilha na linha de data (Wrangel, Taveuni): costura, para não sobrar um risco no meio dela.
+const semCorte = (aneis) => { const g = { type: 'MultiPolygon', coordinates: aneis.map((a) => [horario(a).map((p) => [...p])]) }; costurarNaLinhaDeData([g]); return g.coordinates.map(([a]) => a) }
 let trocadas = 0
 for (const pais of process.argv.length > 2 ? process.argv.slice(2) : readdirSync('src/data/ilhas').map((f) => f.slice(0, 2))) {
   const arquivo = `src/data/ilhas/${pais}.json`
@@ -36,7 +39,7 @@ for (const pais of process.argv.length > 2 ? process.argv.slice(2) : readdirSync
     let m = { v: 0.6 }
     for (const o of doMapa) {
       if (Math.abs(o.b[1] - c[1]) > 1) continue
-      const aneis = contornos[o.id].map(mesmoLado)
+      const aneis = semCorte(contornos[o.id]).map(mesmoLado)
       const v = comum(caixa(aneis.flat()), c)
       if (v > m.v) m = { v, aneis }
     }
