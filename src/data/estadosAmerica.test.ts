@@ -124,3 +124,11 @@ it('estados em português do Brasil: os nomes cortados, em russo ou de Portugal 
   expect(['SDN-5858', 'PAN-1958', 'MLI-2794'].map((id) => nomeEstadoAmerica(id, 'en'))).toEqual(['West Darfur', 'Bocas del Toro', 'Sikasso'])
   expect(nomeEstadoAmerica('MLI-2688', 'fr')).toBe('Tombouctou')
 })
+
+it('estado e capital de mesmo nome têm uma grafia só em português', () => {
+  const capitais = CAPITAIS as Record<string, { pt: string; en: string }>
+  const turquia = Object.keys(capitais).filter((id) => id.startsWith('TUR-') && nomeEstadoAmerica(id, 'en') === capitais[id].en)
+  expect(turquia.length).toBeGreaterThan(50)
+  for (const id of [...turquia, 'PER-586', 'EGY-1544', 'LKA-2448', 'SYR-139']) expect(capitais[id].pt, id).toBe(nomeEstadoAmerica(id, 'pt'))
+  expect(['SWZ-534', 'NIC-659', 'ZMB-520'].map((id) => capitais[id].pt)).toEqual(['Mbabane', 'Manágua', 'Lusaka'])
+})

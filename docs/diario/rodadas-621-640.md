@@ -28,3 +28,12 @@
 - **Mapas de ilhas medidos (processador 4 vezes mais lento):** Ilhas Riau e Nordland com 0 quadros perdidos. Abrindo sem esperar nada, o mapa de Nunavut leva 1,2 s depois do último toque, e o de Magalhães, 0,6 s. Cinco mapas vistos em 320 px de largura, bem enquadrados.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; nenhum nome repetido no mesmo país em 13 idiomas. Sem fotos dos nomes novos. Não testado num celular de verdade.
 - **Commit:** "Estados com o nome certo em inglês e espanhol".
+
+### Rodada 624 — Estado e capital com a mesma grafia
+
+- **O que mudou:** o estado e a capital de mesmo nome apareciam escritos de dois jeitos em português. A província turca era Kayseri, e a capital dela, "Caiseri"; Batman virava "Batmane"; Kahramanmaraş, "Cacramanemaraxe". Agora é uma forma só, sempre uma das duas que a fonte traz: 104 capitais e 21 estados mudaram.
+- **Capitais de país:** Mbabane, Manágua, Lusaka, Porto-Novo e outras 10 ficaram iguais ao quiz das capitais do mundo ("Mebabane", "Lusaca" saíram).
+- **Capitais conferidas:** 2.468 foram comparadas com a Wikidata em português, inglês e espanhol. Só Louga, no Senegal, estava errada em inglês. Saíram também um nome errado em tcheco para Adapazarı, outro para Bac Giang e um em holandês para Sacaca.
+- **Quizzes de estados medidos (processador 4 vezes mais lento):** Rússia com 0 quadros perdidos em duas medidas; Turquia com 0 a 2 em quatro, um deles de uns 65 ms. É a limpeza de memória do navegador, já estudada em `docs/codigo/desempenho.md`.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos dos menus da Etiópia, Grécia, Nauru, Croácia, Panamá e Papua Nova Guiné com os nomes das rodadas 622 e 623. As capitais novas não foram fotografadas. Não testado num celular de verdade.
+- **Commit:** "Estado e capital com a mesma grafia em português".
