@@ -134,3 +134,13 @@
 - **Fluidez, 4 vezes mais lento:** Bornéu com 0 quadros perdidos, o maior de 23 ms.
 - **Verificação:** todas as etapas do `npm run check`; fotos de antes e depois da Ilha Sul e foto de Bornéu; Nova Zelândia também em 320 x 568. Não testado num celular de verdade.
 - **Commit:** "Ilhas: Bornéu e Ilha Sul abrem mais perto".
+
+### Rodada 635 — Vizinhos com a forma de verdade nos quizzes de ilhas
+
+- **O que mudou:** nos quizzes de ilhas, a terra dos países vizinhos, em verde escuro, aparecia quadrada (Langkawi na Tailândia, Vanuatu ao lado da Nova Caledônia). O contorno era o do país inteiro, e as ilhas abrem bem mais perto. Agora 84 países e territórios têm vizinhos com o detalhe do tamanho de cada quiz.
+- **Como:** `build-vizinhos-perto.mjs` gera também `ilhasXX.json`, da mesma fonte (Natural Earth 10m). Os arquivos antigos saíram idênticos. China, Índia e Rússia seguem como antes: o desenho delas depende da escolha sobre territórios disputados.
+- **Peso:** 3,8 MB a mais no app (de 100,7 para 104,6), sem compressão.
+- **Varredura das ilhas:** Filipinas, Japão, Vietnã, Tailândia, Bangladesh, Coreia do Sul, Myanmar, Índia, Turquia, Argentina, Iêmen, Moçambique, Eritreia, Equador, Guiné-Bissau e EAU. Escondida, só uma do Iêmen (40%, atrás do zoom), além das gigantes cortadas de propósito.
+- **Fluidez, 4 vezes mais lento:** Nunavut igual (maior 19 e 18 ms, 0 perdidos). Finnmark perde um quadro de uns 85 ms, antes e depois, só quando o robô mede outro quiz antes: é a limpeza de memória da página que ele recarregou. Sozinho, 0 perdidos. O de Alexandre (rodada 632) também era o segundo da medida. Trocar de quiz sem recarregar, como faz uma pessoa, não foi medido.
+- **Verificação:** todas as etapas do `npm run check`; fotos de 10 quizzes, com fronteira de terra em Washington, Croácia, Alemanha, Haiti e Sabá. Não testado num celular de verdade.
+- **Commit:** "Ilhas: vizinhos com contorno detalhado".

@@ -148,7 +148,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     if (!chave || !paises.length || mapa?.chave === chave) return
     let vivo = true
     const [pais, parte] = chave.split(':')
-    Promise.all([ARQUIVOS[`../data/ilhas/${pais}.json`](), lerPerto(pais)]).then(([a, perto]) => emFatias(montar(a, Number(parte), pais, paises, perto))).then((m) => vivo && setMapa({ chave, mapa: m }), () => vivo && setErro(true))
+    Promise.all([ARQUIVOS[`../data/ilhas/${pais}.json`](), lerPerto(`ilhas${pais}`)]).then(([a, perto]) => emFatias(montar(a, Number(parte), pais, paises, perto))).then((m) => vivo && setMapa({ chave, mapa: m }), () => vivo && setErro(true))
     return () => { vivo = false }
   }, [chave, paises, mapa])
 

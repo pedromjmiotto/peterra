@@ -1,6 +1,7 @@
 // Vizinhos dos países pequenos e médios com a costa detalhada: no 50m, a Malásia em volta de Singapura era uma linha reta.
 // Fonte: world-atlas/countries-10m.json (Natural Earth 10m). Gera src/data/vizinhosPerto/XX.json: { país: geometria }, com o próprio país junto.
 // `chao`: terra sem linha, por baixo dos países de FORA que só aparecem ao arrastar; a divisa deles, do 50m, não casa com a do 10m e deixaria frestas de mar.
+// E ilhasXX.json: só os vizinhos, para os quizzes de ilhas, que abrem bem mais perto que o país; o detalhe segue o tamanho de cada parte (rodar depois de mudar src/data/ilhas).
 // O detalhe cai com a distância do país do quiz. Os arcos são os da fonte, divididos entre os vizinhos: a fronteira continua igual dos dois lados.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { geoArea } from 'd3-geo'
@@ -32,22 +33,13 @@ const inteiros = new Map([...porId].map(([id, gs]) => [id, partes(gs.length > 1 
 
 mkdirSync('src/data/vizinhosPerto', { recursive: true })
 let total = 0
-// Territórios com quiz de ilhas próprio (TERRITORIOS_COM_ILHAS). A Groenlândia passa do limite de tamanho.
-for (const pais of [...readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 2)), 'CK', 'FO', 'TC', 'VG']) {
-  if (!inteiros.has(pais) || FORA.includes(pais)) continue
-  const medida = ([a, b, d, e]) => Math.max(d - a, e - b)
-  const todo = caixa(inteiros.get(pais).flatMap(([a, b, d, e]) => [[a, b], [d, e]]))
-  // Portugal, Espanha, França e outros têm ilhas longe: conta a parte maior.
-  const c = LONGE.includes(pais) ? inteiros.get(pais).reduce((m, p) => (medida(p) > medida(m) ? p : m)) : todo
-  const lado = medida(c)
-  if (lado > MAIOR) continue
-  // O que o jogador alcança arrastando fica dentro de três vezes o país, para cada lado.
-  const alcance = [c[0] - 3 * lado, c[1] - 3 * lado, c[2] + 3 * lado, c[3] + 3 * lado]
-  const perto = [...inteiros].filter(([, l]) => l.some((p) => cruza(p, alcance))).map(([id]) => id)
-  if (perto.length < 2) continue
-  // Os médios guardam o detalhe dos de 6 graus: nos mapas de cidades eles aparecem de perto.
-  const tolerancia = ([x, y]) => ((lado > MEDIO ? Math.max(12, lado / 2) : Math.min(lado, 6)) / 600) * Math.max(1, (4 * Math.hypot(Math.max(c[0] - x, 0, x - c[2]), Math.max(c[1] - y, 0, y - c[3]))) / lado)
-  const casas = Math.max(3, Math.ceil(-Math.log10(lado / 1000)))
+const medida = ([a, b, d, e]) => Math.max(d - a, e - b)
+const distancia = (c, [x, y]) => Math.hypot(Math.max(c[0] - x, 0, x - c[2]), Math.max(c[1] - y, 0, y - c[3]))
+const caindo = (c, lado, [x, y]) => Math.max(1, (4 * distancia(c, [x, y])) / lado)
+// O que o jogador alcança arrastando fica dentro de três vezes o mapa, para cada lado.
+const alcanceDe = (c, lado) => [c[0] - 3 * lado, c[1] - 3 * lado, c[2] + 3 * lado, c[3] + 3 * lado]
+const noAlcance = (alcances) => [...inteiros].filter(([, l]) => l.some((p) => alcances.some((a) => cruza(p, a)))).map(([id]) => id)
+function gravar(pais, arquivo, perto, alcances, tolerancia, casas) {
   const leve = (pontos) => {
     const fica = new Set([0, pontos.length - 1])
     const pilha = [[0, pontos.length - 1]]
@@ -72,16 +64,53 @@ for (const pais of [...readdirSync('src/data/estadosAmerica').map((f) => f.slice
   for (const id of perto) {
     const gs = porId.get(id)
     const coordinates = partes(gs.length > 1 ? merge(topoPerto, gs) : feature(topoPerto, gs[0]).geometry)
-      .filter((p) => p[0].length > 3 && cruza(caixa(p[0]), alcance))
+      .filter((p) => p[0].length > 3 && alcances.some((a) => cruza(caixa(p[0]), a)))
       .map((p) => p.filter((r) => r.length > 3))
       .map((p) => (geoArea({ type: 'Polygon', coordinates: p }) > 2 * Math.PI ? p.map((r) => [...r].reverse()) : p))
     if (FORA.includes(id)) chao.push(...coordinates)
     else if (coordinates.length) saida[id] = { type: 'MultiPolygon', coordinates }
   }
   if (chao.length) saida.chao = { type: 'MultiPolygon', coordinates: chao }
+  // Nas ilhas, a terra do país já vem no arquivo delas: aqui só o que encosta num vizinho, para fechar a fronteira.
+  if (arquivo !== pais && saida[pais]) {
+    const deFora = new Set(Object.entries(saida).filter(([id]) => id !== pais).flatMap(([, g]) => g.coordinates.flat(2)).map(String))
+    saida[pais].coordinates = saida[pais].coordinates.filter((p) => p[0].some((q) => deFora.has(String(q))))
+    if (!saida[pais].coordinates.length) delete saida[pais]
+  }
   const texto = JSON.stringify(saida)
   total += texto.length
-  writeFileSync(`src/data/vizinhosPerto/${pais}.json`, texto + '\n')
-  console.log(pais, lado.toFixed(1), Object.keys(saida).join(' '), Math.round(texto.length / 1024) + ' KB')
+  writeFileSync(`src/data/vizinhosPerto/${arquivo}.json`, texto + '\n')
+  console.log(arquivo, Object.keys(saida).join(' '), Math.round(texto.length / 1024) + ' KB')
+}
+
+// Territórios com quiz de ilhas próprio (TERRITORIOS_COM_ILHAS). A Groenlândia passa do limite de tamanho.
+for (const pais of [...readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 2)), 'CK', 'FO', 'TC', 'VG']) {
+  if (!inteiros.has(pais) || FORA.includes(pais)) continue
+  const todo = caixa(inteiros.get(pais).flatMap(([a, b, d, e]) => [[a, b], [d, e]]))
+  // Portugal, Espanha, França e outros têm ilhas longe: conta a parte maior.
+  const c = LONGE.includes(pais) ? inteiros.get(pais).reduce((m, p) => (medida(p) > medida(m) ? p : m)) : todo
+  const lado = medida(c)
+  if (lado > MAIOR) continue
+  const alcances = [alcanceDe(c, lado)]
+  const perto = noAlcance(alcances)
+  if (perto.length < 2) continue
+  // Os médios guardam o detalhe dos de 6 graus: nos mapas de cidades eles aparecem de perto.
+  gravar(pais, pais, perto, alcances, (p) => ((lado > MEDIO ? Math.max(12, lado / 2) : Math.min(lado, 6)) / 600) * caindo(c, lado, p), Math.max(3, Math.ceil(-Math.log10(lado / 1000))))
+}
+for (const pais of readdirSync('src/data/ilhas').map((f) => f.slice(0, 2))) {
+  if (FORA.includes(pais) || !inteiros.has(pais)) continue
+  const { topo: texto, partes: listas, quadros, gigantes } = JSON.parse(readFileSync(`src/data/ilhas/${pais}.json`, 'utf8'))
+  const ilhas = JSON.parse(texto)
+  const formas = feature(ilhas, ilhas.objects.i).features.map((f) => caixa(partes(f.geometry).flatMap((p) => p[0])))
+  // O mapa abre sem as ilhas dos quadros e sem as gigantes.
+  const mapas = listas.map((l, i) => {
+    const fora = new Set([...(quadros?.[i] ?? []).flatMap(([ks]) => ks), ...(gigantes?.[i] ?? [])])
+    const c = caixa(l.filter((k) => !fora.has(k)).flatMap((k) => [formas[k].slice(0, 2), formas[k].slice(2)]))
+    return { c, lado: Math.max(medida(c), 0.2) }
+  }).filter((m) => m.lado < 180)
+  const alcances = mapas.map((m) => alcanceDe(m.c, m.lado))
+  const perto = noAlcance(alcances)
+  if (perto.some((id) => id !== pais && !FORA.includes(id)))
+    gravar(pais, `ilhas${pais}`, perto, alcances, (p) => Math.min(...mapas.map((m) => (m.lado / 600) * caindo(m.c, m.lado, p))), 4)
 }
 console.log('total', Math.round(total / 1024) + ' KB')

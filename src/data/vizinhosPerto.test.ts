@@ -7,7 +7,8 @@ const item = (pais: string, id: string): Item => ({ type: 'Feature', id, propert
 
 test('cada arquivo traz o próprio país e nenhum anel aberto', () => {
   for (const [nome, paises] of Object.entries(ARQUIVOS)) {
-    expect(paises, nome).toHaveProperty(nome.slice(-7, -5))
+    // Os das ilhas só trazem o próprio país quando ele encosta num vizinho.
+    if (!nome.includes('ilhas')) expect(paises, nome).toHaveProperty(nome.slice(-7, -5))
     for (const g of Object.values(paises)) for (const anel of (g as { coordinates: number[][][][] }).coordinates.flat()) expect(anel[0], nome).toEqual(anel.at(-1))
   }
 })
