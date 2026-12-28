@@ -164,3 +164,10 @@
 - **Revisão:** a lista de nomes que fogem dos outros idiomas (alfabeto latino) foi lida inteira. Ficaram alguns em dúvida, que não dá para confirmar sem fonte: Spitsbergen em húngaro e finlandês, e Isla Cook, que em espanhol aparece como "Isla London". Nos outros alfabetos, só a busca por palavras.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo. Fotos em 390 px dos menus do Panamá, Suécia, Chile, Canadá e Fiji.
 - **Commit:** "Ilhas do mundo: tira nome de parque, distrito e arquipélago".
+
+### Rodada 620 — Versão 0.131.0
+
+- **O que mudou:** versão nova com as rodadas 611 a 620: 11 países e territórios a mais nos quizzes de ilhas (Rússia, Groenlândia, Coreia do Norte, Omã, Haiti, Kiribati, Tuvalu, Faroé, Cook, Turcas e Caicos e Virgens Britânicas), nomes arrumados e mapas que abrem mais perto. São 8.407 ilhas em 610 quizzes.
+- **Progresso salvo:** nos 72 países já publicados, as partes e as ilhas de cada uma são idênticas às da 0.130.0.
+- **Verificação:** todas as etapas do `npm run check`; APK (assinatura e versão) e exe (abre) conferidos antes de publicar; site conferido depois no ar.
+- **Commit:** "Versão 0.131.0: ilhas da Rússia e da Groenlândia, e nomes arrumados".
