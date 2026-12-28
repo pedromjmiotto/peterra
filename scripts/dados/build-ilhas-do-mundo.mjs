@@ -65,8 +65,8 @@ const caixas = inteira.map((ps) => caixa([ps.flatMap((p) => p[0])]))
 // Os estados americanos ficam em outro formato no jogo, com o número do governo ("US-02" é o Alasca).
 const estados = (pais === 'US'
   ? ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features.filter((f) => f.properties.adm0_a3 === 'USA').map((f) => ({ id: f.properties.fips.replace(/^US/, 'US-'), g: f.geometry }))
-  // Sem estados no jogo (Groenlândia, Ilhas Faroé): o país inteiro é um lugar só.
-  : !existsSync(`src/data/estadosAmerica/${pais}.json`) ? [{ id: pais, g: dono.geometry }]
+  // Sem estados no jogo (Groenlândia, Ilhas Faroé), ou com um só e sem nome (Kiribati): o país inteiro é um lugar só.
+  : pais === 'KI' || !existsSync(`src/data/estadosAmerica/${pais}.json`) ? [{ id: pais, g: dono.geometry }]
   : ler(`src/data/estadosAmerica/${pais}.json`).estados.map((e) => ({ id: e.id, g: e.geo.geometry }))
 ).flatMap((e) => poligonos(e.g).map((p) => p.map((anel) => anel.map(seguir))).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
 if (TERRITORIOS.length) for (const f of ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features) {
@@ -90,7 +90,7 @@ const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas
 // Idioma de cada país: quem joga nele vê o nome como é escrito lá.
 const LINGUA = { RU: 'ru', GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt', IR: 'fa', EG: 'ar', SA: 'ar', TZ: 'sw', GW: 'pt', EC: 'es', BD: 'bn', NI: 'es', CV: 'pt', AE: 'ar', YE: 'ar', CO: 'es', KM: 'fr', BH: 'ar' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
-for (const n of Object.values(rotulos)) if (n.pt === 'Ilha Maly lyakhovsky') n.pt = 'Ilha Maly Lyakhovsky'; else if (n.pt === 'Store koldewey') n.pt = 'Store Koldewey'; else if (n.pt === 'Midt Caicos') n.pt = 'Middle Caicos'; else if (n.pt === 'Virgen Gorda') n.pt = 'Virgin Gorda'; else if (n.pt === 'Gronelândia') n.pt = 'Groenlândia'
+for (const n of Object.values(rotulos)) if (n.pt === 'Ilha Maly lyakhovsky') n.pt = 'Ilha Maly Lyakhovsky'; else if (n.pt === 'Store koldewey') n.pt = 'Store Koldewey'; else if (/^(Midt Caicos|Caicos (Sul|Oeste))$/.test(n.pt)) n.pt = n.en; else if (n.pt === 'Virgen Gorda') n.pt = 'Virgin Gorda'; else if (n.pt === 'Gronelândia') n.pt = 'Groenlândia'
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
 // Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, do Equador e da Colômbia, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
 // Estados Unidos: parques e reservas cadastrados como ilha, uma península e duas do rio Detroit. A reserva de Swains cobre o mar em volta.
@@ -140,6 +140,22 @@ for (const o of dosPontos) {
   if (doMapa.some((x) => comum(x.b, caixas[o.i]) > 0.1 || naCaixa([(x.b[0] + x.b[2]) / 2, (x.b[1] + x.b[3]) / 2], caixas[o.i]))) continue
   doMapa.push({ ...o, b: caixas[o.i] })
   console.log('do ponto:', o.en ?? o.nome, Math.round(lado(caixas[o.i])), 'km')
+}
+// Atóis que o OpenStreetMap não traz como ilha com nome. Nome e coordenada: Wikidata (P625). O contorno é o maior pedaço do Natural Earth a até 20 km dela.
+const ATOIS = { KI: [['Q867325', 'Butaritari', 172.826, 3.168], ['Q1059275', 'Nonouti', 174.333, -0.667], ['Q304887', 'Abaiang', 172.95, 1.833], ['Q909758', 'Marakei', 173.283, 2], ['Q318801', 'Abemama', 173.877, 0.4], ['Q909742', 'Maiana', 173, 0.917]] }[pais] ?? []
+for (const [q, nome, x, y] of ATOIS) {
+  const perto = caixas.filter(([a, b, c, d]) => Math.hypot(Math.max(0, a - x, x - c), Math.max(0, b - y, y - d)) * 111.2 < 20).sort((a, b) => lado(b) - lado(a))
+  if (!perto.length || doMapa.some((o) => comum(o.b, perto[0]) > 0.1)) throw new Error(`${nome}: sem contorno, ou já está na lista`)
+  doMapa.push({ id: q, q, nome, b: perto[0] })
+}
+// Turcas e Caicos: o cadastro de East Caicos inclui South Caicos e as Ambergris. Fica só o pedaço maior, e South Caicos (coordenada da Wikidata) vira ilha.
+if (pais === 'TC') {
+  const aneis = contornos.r4022028
+  const sul = aneis.find((a) => dentroDe([-71.518, 21.509], a))
+  const leste = aneis.toSorted((a, b) => lado(caixa([b])) - lado(caixa([a])))[0]
+  Object.assign(contornos, { r4022028: [leste], Q1814473: [sul] })
+  doMapa.find((o) => o.id === 'r4022028').b = caixa([leste])
+  doMapa.push({ id: 'Q1814473', q: 'Q1814473', nome: 'South Caicos', b: caixa([sul]) })
 }
 for (const o of doMapa.sort((a, b) => lado(b.b) - lado(a.b))) {
   if (FORA.has(o.id) || disputada(o.b)) continue

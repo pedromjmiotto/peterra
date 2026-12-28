@@ -105,3 +105,12 @@
 - **Falta:** South Caicos (Turcas e Caicos), Butaritari e Nonouti (Kiribati) não vieram com nome na lista da fonte; ver antes de publicar.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo do menu. Listas e numeração dos 72 países publicados iguais às da versão 0.130.0. Fotos em 390 px. Mexendo rápido: Groenlândia 0 quadros perdidos, Colômbia 1. Não testado num celular de verdade; nomes não revisados por falantes.
 - **Commit:** "Ilhas do mundo: Groenlândia, Faroé e mais seis; mapas abrem mais perto".
+
+### Rodada 613 — South Caicos, os atóis de Kiribati, Omã e Haiti
+
+- **O que mudou:** quizzes de ilhas de Omã (9) e Haiti (6). Total: 8.407 ilhas em 610 quizzes, de 83 países e territórios.
+- **Ilhas que faltavam:** South Caicos estava dentro do cadastro de East Caicos; agora são duas. Butaritari, Nonouti, Abaiang, Marakei, Abemama e Maiana entraram em Kiribati (30 ilhas em 2 quizzes), com nome e coordenada da Wikidata e contorno do Natural Earth.
+- **Defeito achado nas fotos:** com as ilhas novas, tocar em Kiribati não abria nada, porque elas ficavam sem lugar no menu. Corrigido antes de publicar, com teste para todos os países.
+- **Verificação:** todas as etapas do `npm run check`. Fotos em 390 px. Mexendo rápido: Kiribati e Haiti com 0 quadros perdidos. Não testado num celular de verdade; nomes não revisados por falantes.
+- **Falta:** em Tuvalu as ilhas aparecem muito pequenas. O download da Mauritânia, do Kuwait e da Tunísia falhou (serviço do OpenStreetMap sem resposta).
+- **Commit:** "Ilhas do mundo: Omã, Haiti, South Caicos e atóis de Kiribati".

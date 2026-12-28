@@ -48,7 +48,7 @@ const pontos = existsSync(arquivoPontos) ? JSON.parse(readFileSync(arquivoPontos
 
 const saida = `${PASTA}/wikidata-nomes-${pais}.json`
 const nomes = existsSync(saida) ? JSON.parse(readFileSync(saida, 'utf8')) : {}
-const faltam = [...new Set(ilhas.filter((i) => /^Q\d+$/.test(i.q) && lado(i.b) >= MENOR).map((i) => i.q)), ...pontos.map((i) => i.q).filter((q) => /^Q\d+$/.test(q)), ...(pais === 'IT' ? ['Q1460'] : [])].filter((q) => !nomes[q])
+const faltam = [...new Set(ilhas.filter((i) => /^Q\d+$/.test(i.q) && lado(i.b) >= MENOR).map((i) => i.q)), ...pontos.map((i) => i.q).filter((q) => /^Q\d+$/.test(q)), ...({ IT: ['Q1460'], KI: ['Q867325', 'Q1059275', 'Q304887', 'Q909758', 'Q318801', 'Q909742'], TC: ['Q1814473'] }[pais] ?? [])].filter((q) => !nomes[q])
 const idiomas = [...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0]).concat('mul', 'pt-br')
 for (let i = 0; i < faltam.length; i += 50) {
   const ids = faltam.slice(i, i + 50)
