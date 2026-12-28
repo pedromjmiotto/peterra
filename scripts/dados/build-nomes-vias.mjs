@@ -149,5 +149,9 @@ const PT_BR = {
   'Bridgewater Canal': 'Canal de Bridgewater', 'Grand Union Canal': 'Canal Grand Union', 'Forth and Clyde Canal': 'Canal Forth e Clyde',
 }
 for (const [nome, pt] of Object.entries(PT_BR)) saida[nome].pt = pt
+// Rótulos errados na Wikidata: uma rota turística em Milford Sound e o parque nacional em Chan Chan. "(alat musik)" é "(instrumento)".
+delete saida['Milford Sound'].uz
+delete saida['Chan Chan'].id
+for (const x of ['Koto', 'Duduk']) saida[x].id = saida[x].id.replace(' (alat musik)', '')
 writeFileSync('src/data/nomesVias.json', JSON.stringify(saida) + '\n')
 console.log(Object.keys(saida).length, 'nomes,', itens.length, 'vias e', Object.keys(CODIGOS).length, 'pontos;', JSON.stringify(conta))

@@ -57,6 +57,10 @@ for (const x of [...altos.flatMap((a) => [a.montanha, ...(a.tambem ?? [])].map((
   nomes.pt = x.m.replace('Quénia', 'Quênia') // o rótulo português é o de Portugal
   saida[x.m] = nomes
 }
+// Rótulos errados na Wikidata: uma aldeia da Armênia no Hérmon e a reserva natural no Richard-Molard.
+delete saida['Monte Hérmon'].uz
+delete saida['Monte Richard-Molard'].az
+saida['Aukštojas Hill'].pl = saida['Aukštojas Hill'].pl.replace(' (Litwa)', '')
 writeFileSync('src/data/nomesPicos.json', JSON.stringify(saida) + '\n')
 console.log(Object.keys(saida).length, 'picos; sem par:', faltam.length, faltam.join('; '))
 console.log(Object.fromEntries(IDIOMAS.map((l) => [l, picos.filter((p) => p.nomes[l]).length])))

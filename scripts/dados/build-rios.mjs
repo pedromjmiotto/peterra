@@ -100,5 +100,7 @@ for (const { e, linhas } of rios.values()) {
   saida.push({ id: e.id, pt: nome(e.nomes.pt), en: e.nomes.en, es: e.nomes.es, ...(INCOMPLETO.has(e.nomes.en) && { raro: true }), geometry: { type: 'MultiLineString', coordinates: dentro.map((t) => leve(t).map((c) => c.map((v) => Math.round(v * 100) / 100))) } })
 }
 if (saida.length < 60) throw new Error('poucos rios: ' + saida.length)
+// A Wikidata traz "río Ebro": na lista e na pergunta, o nome começa com maiúscula.
+for (const r of saida) for (const l of ['pt', 'en', 'es']) if (r[l]) r[l] = r[l][0].toUpperCase() + r[l].slice(1)
 writeFileSync('src/data/rios.json', JSON.stringify(saida) + '\n')
 console.log(saida.length, 'de', trechos.size, saida.map((r) => r.pt).join(' | '))

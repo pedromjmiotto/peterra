@@ -29,6 +29,8 @@ for (let i = 0; i < ids.length && pontos.length < 150; i += 50) {
     if (cc.length === 1 && l.pt && l.en && l.es && !paises.has(e.id)) pontos.push({ id: e.id, pais: cc[0], pt: l.pt.value, en: l.en.value, es: l.es.value })
   }
 }
+// A Wikidata traz "catedral de Chartres": na lista e na pergunta, o nome começa com maiúscula.
+for (const p of pontos) for (const l of ['pt', 'en', 'es']) if (p[l]) p[l] = p[l][0].toUpperCase() + p[l].slice(1)
 writeFileSync('src/data/pontos.json', JSON.stringify(pontos) + '\n')
 console.log('pontos', pontos.length, pontos.slice(0, 25).map((p) => `${p.pt}:${p.pais}`).join(' | '))
 

@@ -119,6 +119,7 @@ const INGLES = { 'Cruach nam Miseag': 'Grampian Mountains', 'Serra do Espinho': 
 const GRITADO = /(?!VIII)\p{Lu}{4}/u
 const MINUSCULAS = new Set(['de', 'del', 'd', 'górski', 'hegység', 'sivatag', 'félsziget', 'föld'])
 const semGritar = (n) => n.replace('CORD.', 'CORDILLERA').toLowerCase().replace(/\p{L}+/gu, (t, i) => (i > 0 && MINUSCULAS.has(t) ? t : t[0].toUpperCase() + t.slice(1)))
+const DE_OUTRO = { 'Serra da Ibiapaba': ['nl'], 'Serra da Capivara': ['nl'], Sudetes: ['cs'], 'Tannu-Ola mountains': ['fr'], 'Hamgyong Mountains': ['de'] }
 for (const x of lugares) {
   const p = propriedades.get(x.id)
   if (INGLES[x.en]) x.en = INGLES[x.en]
@@ -131,6 +132,8 @@ for (const x of lugares) {
   if (x.en === 'Chihuahuan Desert') x.es = 'Desierto de Chihuahua'
   // A fonte diz "Monte Wuyi", no singular: é uma cordilheira ("Wuyi Mountains", "Monts Wuyi", "Monti Wuyi").
   if (x.en === 'Wuyi Mountains') Object.assign(x, { pt: 'Montes Wuyi', es: 'Montes Wuyi', it: 'Monti Wuyi' })
+  // A fonte dá "Indocuche" também à cordilheira vizinha. A Wikidata não tem o nome em português: vale a grafia da fonte.
+  if (x.en === 'Paropamisus Mountains') x.pt = 'Montes Paropamisus'
   for (const l of ['es', ...IDIOMAS]) {
     const k = l === 'id' ? 'nomeId' : l
     if (!GRITADO.test(x[k] ?? '')) continue
@@ -149,6 +152,15 @@ for (const x of lugares) {
     const nome = n && lim(n.replace(/ \(.*\)$/, ''))
     if (nome && nome !== x.en) x[l === 'id' ? 'nomeId' : l] = nome
   }
+  // Nome de outro lugar (uma represa do Cazaquistão na serra da Ibiapaba), ou em inglês: sai, e vale o da fonte em inglês.
+  for (const l of DE_OUTRO[x.en] ?? []) delete x[l]
+  // A fonte abrevia: "S. do Cachimbo", "Tannu-Ola Ra.". Serra do Brasil é "Serra" em qualquer idioma; o resto, sem o nome inteiro, sai.
+  for (const l of ['es', 'hu', 'it', 'sv']) {
+    if (/ (Ra|Pen)\.$|^Cord\. /.test(x[l] ?? '')) delete x[l]
+    else if (x[l]) x[l] = x[l].replace(/^S\. (?=(do|dos|de|Dourada)\b)/, 'Serra ').replace(/\.$/, '')
+  }
+  // Em indonésio, "Kepulauan" é arquipélago; cordilheira é "Pegunungan", como nas outras.
+  if (x.id.startsWith('cord-')) x.nomeId = x.nomeId?.replace(/^Kepulauan /, 'Pegunungan ')
 }
 // Lago, cordilheira, deserto, ou península que quase ninguém conhece não vira pergunta ("raro"); o lago continua desenhado como água no mapa.
 // Medida: em quantas Wikipédias ele tem artigo (Wikidata, consulta salva; lugar sem número ali conta como raro).

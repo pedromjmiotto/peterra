@@ -31,5 +31,7 @@ for (const b of r.results.bindings) {
 }
 // Sebastopol (Q7525) não vem na consulta: é cidade federal reivindicada pela Rússia e pela Ucrânia (ver disputas.json).
 ;(saida.RU ??= []).push({ id: 'Q7525', regiao: { pt: 'Sebastopol', en: 'Sevastopol', es: 'Sebastopol' }, capital: { pt: 'Sebastopol', en: 'Sevastopol', es: 'Sebastopol' } })
+// A Wikidata traz "óblast de Kursk": na lista, o nome começa com maiúscula.
+for (const x of Object.values(saida).flat()) for (const n of [x.regiao, x.capital]) for (const l of Object.keys(n)) n[l] = n[l][0].toUpperCase() + n[l].slice(1)
 writeFileSync('src/data/capitaisRegioes.json', JSON.stringify(saida) + '\n')
 console.log(Object.entries(saida).map(([k, v]) => `${k}:${v.length}`).join(' '))

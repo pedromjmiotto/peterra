@@ -420,7 +420,6 @@
     "sv": "Malanje",
     "id": "Malanje",
     "sw": "Malanje",
-    "uz": "Malanje provinsiyasi",
     "fil": "Malanje"
   },
   "AGO-1879": {
@@ -664,7 +663,6 @@
     "id": "Huambo",
     "sw": "Huambo",
     "ha": "Huambo",
-    "uz": "Huambo provinsiyasi",
     "fil": "Huambo"
   },
   "AFG-1743": {
@@ -2146,8 +2144,7 @@
     "cs": "San Juan",
     "sv": "San Juan",
     "hu": "San Juan",
-    "id": "San Juan",
-    "fil": "Lalawigan ng San Juan"
+    "id": "San Juan"
   },
   "ARG-1310": {
     "pt": "Santa Fé",
@@ -4995,8 +4992,7 @@
     "id": "Belém",
     "sw": "Belém",
     "ha": "Belém",
-    "az": "Belen",
-    "uz": "Para"
+    "az": "Belen"
   },
   "BRA-1294": {
     "pt": "Goiânia",
@@ -5704,7 +5700,7 @@
   "CAN-635": {
     "pt": "Yellowknife",
     "en": "Yellowknife",
-    "es": "Cuchillo amarillo",
+    "es": "Yellowknife",
     "fr": "Yellowknife",
     "de": "Yellowknife",
     "it": "Yellowknife",
@@ -6196,7 +6192,7 @@
   },
   "COG-3343": {
     "pt": "Loango",
-    "en": "Loango, Republic of Congo",
+    "en": "Loango",
     "es": "Loango",
     "fr": "Loango",
     "de": "Loango",
@@ -6475,8 +6471,7 @@
     "pl": "Bria",
     "ro": "Bria",
     "sv": "Bria",
-    "id": "Bria",
-    "ha": "Kisan kiyashin Bria"
+    "id": "Bria"
   },
   "CIV-3448": {
     "pt": "San-Pédro",
@@ -8851,7 +8846,6 @@
     "hu": "Mainz",
     "id": "Mainz",
     "sw": "Mainz",
-    "ha": "Birnin Mainr",
     "yo": "Mainz",
     "az": "Mayns",
     "uz": "Mainz",
@@ -9869,7 +9863,6 @@
     "sv": "Tlemcen",
     "hu": "Tlemcen",
     "id": "Tlemcen",
-    "sw": "Wilaya ya Tlemcen",
     "ha": "Tlemcen",
     "az": "Timilsan",
     "uz": "Tilimsan"
@@ -10758,8 +10751,7 @@
     "id": "Chlef",
     "sw": "Chlef",
     "ha": "Chlef",
-    "uz": "Ash-Shalif",
-    "fil": "Lalawigan ng Chlef"
+    "uz": "Ash-Shalif"
   },
   "DZA-2146": {
     "pt": "Sidi Bel Abbès",
@@ -11145,7 +11137,6 @@
     "pl": "Umm al-Bawaki",
     "ro": "Oum El Bouaghi",
     "sv": "Oum El Bouaghi",
-    "sw": "Wilaya ya Oum el-Bouaghi",
     "az": "Umm-əl-Buaqi",
     "uz": "Oum El Bouaghi"
   },
@@ -16859,7 +16850,6 @@
     "id": "Maebashi",
     "sw": "Maebashi",
     "az": "Maebaşi",
-    "uz": "Tahrirlash Foydalanuvchi:Nafosatxon Otabekovna/Test",
     "fil": "Maebasyi"
   },
   "JPN-1848": {
@@ -19459,8 +19449,7 @@
     "pl": "Nuwara Eliya",
     "cs": "Nuwara Eliya",
     "sv": "Nuwara Eliya",
-    "id": "Nuwara Eliya",
-    "uz": "Nuwara Eliya tumani"
+    "id": "Nuwara Eliya"
   },
   "LAO-3283": {
     "pt": "Vienciana",
@@ -21682,7 +21671,6 @@
     "sv": "Koulikoro",
     "hu": "Koulikoro",
     "id": "Koulikoro",
-    "ha": "Tashar Jirgin Ƙasa Ta Koulikoro",
     "uz": "Koulikoro"
   },
   "MRT-2796": {
@@ -25254,7 +25242,6 @@
     "sv": "Cusco",
     "hu": "Cuzco",
     "id": "Cusco",
-    "sw": "Mahali pa Urithi wa Dunia wa Cusco",
     "az": "Kusko",
     "uz": "Kusko",
     "fil": "Cusco"
@@ -30652,7 +30639,6 @@
     "hu": "Port Szudán",
     "id": "Port Sudan",
     "sw": "Port Sudan",
-    "ha": "Tashar jiragen ruwa ta Sudan",
     "az": "Port Sudan",
     "uz": "Port-sudan"
   },
@@ -31116,7 +31102,6 @@
     "sw": "Mbabane",
     "ha": "Mbabane",
     "yo": "Mbabane",
-    "az": "Esvatini",
     "uz": "Mbabane",
     "fil": "Mbabane"
   },
@@ -32930,8 +32915,7 @@
     "hu": "Amasya",
     "id": "Amasya",
     "sw": "Amasya",
-    "az": "Amasya",
-    "uz": "Amasya tumani"
+    "az": "Amasya"
   },
   "TUR-3021": {
     "pt": "Acsarai",
@@ -33158,8 +33142,7 @@
     "hu": "Çorum",
     "id": "Çorum",
     "sw": "Çorum",
-    "az": "Çorum",
-    "uz": "Bayatköy"
+    "az": "Çorum"
   },
   "TUR-5519": {
     "pt": "Düzce",
@@ -33592,8 +33575,7 @@
     "sv": "Gafsa",
     "hu": "Gafsza",
     "id": "Gafsa",
-    "sw": "Gafsa",
-    "uz": "Gafsa gubernatorligi"
+    "sw": "Gafsa"
   },
   "TUN-116": {
     "pt": "Mahdia",
@@ -33703,8 +33685,7 @@
     "sv": "Beja",
     "hu": "Bezsa",
     "id": "Béja",
-    "sw": "Béja",
-    "uz": "Béja gubernatorligi"
+    "sw": "Béja"
   },
   "TUN-104": {
     "pt": "Ben Arous",
@@ -33719,8 +33700,7 @@
     "sv": "Ben Arous",
     "hu": "Ben Arous",
     "id": "Ben Arous",
-    "sw": "Ben Arous",
-    "uz": "Ben Arous gubernatorligi"
+    "sw": "Ben Arous"
   },
   "TUN-98": {
     "pt": "Tataouine",
@@ -34800,7 +34780,6 @@
     "sv": "Tanga",
     "hu": "Tanga",
     "id": "Tanga",
-    "sw": "Wilaya ya Tanga",
     "ha": "Tanga",
     "yo": "Tanga"
   },
@@ -34919,8 +34898,7 @@
     "id": "Morogoro",
     "sw": "Morogoro",
     "ha": "Morogoro",
-    "yo": "Morogoro",
-    "uz": "Andoza..Morogoro tumanlari"
+    "yo": "Morogoro"
   },
   "TZA-3363": {
     "pt": "Kigoma",
@@ -35147,7 +35125,6 @@
     "nl": "Wete",
     "ro": "Wete",
     "sv": "Wete",
-    "sw": "Wilaya ya Wete",
     "yo": "Wete"
   },
   "TTO-51": {
@@ -35168,7 +35145,6 @@
     "it": "Mkoani",
     "nl": "Mkoani",
     "ro": "Mkoani",
-    "sw": "Wilaya ya Mkoani",
     "yo": "Mkoani"
   },
   "TZA-3337": {

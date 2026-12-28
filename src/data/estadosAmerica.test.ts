@@ -110,3 +110,9 @@ it('país de uma região só usa na região o nome do país', () => {
   expect(['KIR+00?', 'SAH+00?', 'MCO+00?'].map((id) => nomeEstadoAmerica(id, 'pt'))).toEqual(['Kiribati', 'Saara Ocidental', 'Mônaco'])
   expect(['SAH+00?', 'MCO+00?'].map((id) => nomeEstadoAmerica(id, 'fr'))).toEqual(['Sahara occidental', 'Monaco'])
 })
+
+it('nome de estado e de capital não é página de usuário, categoria, predefinição nem código', () => {
+  for (const lista of [NOMES, CAPITAIS])
+    for (const [id, nomes] of Object.entries(lista)) for (const [idioma, nome] of Object.entries(nomes)) expect(nome, `${id} ${idioma}`).not.toMatch(/Foydalanuvchi|Turkum|Andoza|aholi punktlari|^[A-Z]{2}-[A-Z]{2}$/)
+  expect(CAPITAIS['CAN-635'].es).toBe('Yellowknife')
+})
