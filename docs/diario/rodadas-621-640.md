@@ -67,3 +67,12 @@
 - **Medido (processador 4 vezes mais lento, mapa andando):** Madagascar e Queensland parte 2 com 0 quadros perdidos.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos dos sete mapas em 390 x 800. Não testado num celular de verdade.
 - **Commit:** "Sete mapas de ilhas abrem mais perto".
+
+### Rodada 628 — Botões de zoom saem de cima das ilhas
+
+- **O que mudou:** nos quizzes de ilhas (Clicar), os botões de zoom vão para a esquerda quando cobrem ilhas na direita e a esquerda está mais livre, como já faziam nos quizzes de estados. Uma ilha de Guadalupe tinha 44% atrás deles, e uma da Carélia (Rússia), 62%.
+- **Como:** a escolha do canto saiu de dentro do mini-mapa (`useCantos`, em `src/components/MiniMapa.tsx`), e os quizzes de ilhas, que não têm mini-mapa, usam `CantoDoZoom`.
+- **Varredura:** `ferramentas/ilhas-tapadas.mjs` abriu a parte 1 dos lugares dos 88 países em 390 x 800. Falharam cerca de 7 aberturas na Rússia, e parte de Papua Nova Guiné ficou sem abrir por falta de tempo. Fora as gigantes, que saem da tela de propósito, sobrou uma ilhota do Iêmen com 40% atrás dos botões. As partes 2 em diante não foram varridas.
+- **Medido (processador 4 vezes mais lento):** Carélia e Nordland com 0 quadros perdidos, mapa andando. A maior parada logo depois de abrir Serra Leoa ficou igual: 55, 66 e 61 ms antes; 68, 63 e 61 depois.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos de Guadalupe, Carélia, Serra Leoa e Peru. Não testado num celular de verdade.
+- **Commit:** "Botões de zoom saem de cima das ilhas".

@@ -2,7 +2,7 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
-import { MiniMapa } from './MiniMapa'
+import { CantoDoZoom, MiniMapa } from './MiniMapa'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 afterEach(() => vi.restoreAllMocks())
@@ -40,5 +40,18 @@ it('botões de zoom vão para a esquerda quando cobrem regiões na direita, e o 
   await act(async () => raiz.render(<MiniMapa paises={[br] as never} pais="BR" />))
   await vi.waitFor(() => expect(zoom.className).toBe('geomap-zoom a-esquerda'))
   expect(document.querySelector('.mini-mapa')!.classList.contains('a-esquerda')).toBe(true)
+  await act(async () => raiz.unmount())
+})
+
+it('sem mini-mapa (quiz de ilhas), os botões de zoom também saem de cima da ilha', async () => {
+  document.body.innerHTML = '<div class="ajustada"><section class="clicar"><div class="geomap"><i class="regiao"></i><div class="geomap-zoom"></div></div></section><div id="raiz"></div></div>'
+  const [zoom, regiao] = [document.querySelector('.geomap-zoom')!, document.querySelector('.regiao')!]
+  const raiz = createRoot(document.getElementById('raiz')!)
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    return this === regiao ? new DOMRect(1000, 1000, 10, 10) : new DOMRect(this.classList.contains('a-esquerda') ? 10 : 110, 0, 40, 40)
+  })
+  document.elementFromPoint = (x) => (x > 100 ? regiao : null)
+  await act(async () => raiz.render(<CantoDoZoom quiz="ilhas:FR:0" />))
+  await vi.waitFor(() => expect(zoom.className).toBe('geomap-zoom a-esquerda'))
   await act(async () => raiz.unmount())
 })

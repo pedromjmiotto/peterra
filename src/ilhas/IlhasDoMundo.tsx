@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { CabecalhoTela } from '../components/Cabecalho'
+import { CantoDoZoom } from '../components/MiniMapa'
 import { emFatias } from '../components/folga'
 import { adiantarMapa } from '../components/GeoMap'
 import { IconeContinente } from '../components/IconeContinente'
@@ -206,5 +207,5 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   const { aliases, ...doMapa } = pronto
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => registrarPartida(id, modo, { tempoMs, acertos, total: parte.total, completo, valeTempo })
   const jogo = { onSair: () => setTela({ t: 'modo', pais, i }), tituloQuiz: titulo, pais: { alpha2: pais, nome: nomePais(pais) }, ...doMapa, onFim: aoFim }
-  return <div className="jogo-tela ajustada">{modo === 'clicar' ? <ClickGame {...jogo} /> : <TypeGame {...jogo} aliases={aliases} />}</div>
+  return <div className="jogo-tela ajustada">{modo === 'clicar' ? <><ClickGame {...jogo} /><CantoDoZoom quiz={id} /></> : <TypeGame {...jogo} aliases={aliases} />}</div>
 }

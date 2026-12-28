@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState, type RefObject } from 'react'
 import { geoPath } from 'd3-geo'
 import type { Item } from '../data/geo'
 import { maiorParte, projecaoDoMundo } from './mapaGeometria'
@@ -61,27 +61,12 @@ const MUITO_COBERTO = 3
 // Só aparece já no canto certo.
 const ESCONDIDO = { visibility: 'hidden' } as const
 
-// Mundo em miniatura com o país do quiz em destaque. Só nos quizzes de dentro de um país: não entrega resposta.
-export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[]; pais: string }) {
-  const ref = useRef<SVGSVGElement>(null)
-  const [, setTerra] = useState('')
-  const alvo = paises.find((f) => f.id === pais)
-  const [destaque, setDestaque] = useState<{ alvo: Item; d: string; anel?: [number, number] }>()
-  useEffect(() => {
-    if (!TERRA.has(paises)) desenharTerra(paises, setTerra)
-  }, [paises])
-  // Depois que o quiz já está na tela: o contorno do Canadá pesava na montagem.
-  useEffect(() => {
-    if (!alvo) return
-    const espera = setTimeout(() => setDestaque({ alvo, d: caminho(alvo.leve ?? alvo) ?? '', anel: anelDoPais(alvo) }), 200)
-    return () => clearTimeout(espera)
-  }, [alvo])
+function useCantos(quiz: string, ref?: RefObject<SVGSVGElement | null>) {
   // O país do quiz tem a vez: o mini-mapa e os botões de zoom vão para os cantos em que cobrem menos regiões.
   useEffect(() => {
     const conferir = () => {
-      const mini = ref.current
-      if (!mini) return
-      mini.style.visibility = ''
+      const mini = ref?.current ?? null
+      if (mini) mini.style.visibility = ''
       // No toque, com a placa de vídeo, as formas que se medem não recebem o dedo (GeoMap.css) e somem no gesto: voltam só durante a conta.
       const escondidas = [...document.querySelectorAll<SVGElement>('.clicar .mapa-formas > *')].filter((g) => g.style.display === 'none')
       for (const g of escondidas) g.style.display = ''
@@ -91,7 +76,7 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
       mapa?.classList.remove('medindo')
       for (const g of escondidas) g.style.display = 'none'
     }
-    const escolherCanto = (mini: SVGSVGElement) => {
+    const escolherCanto = (mini: SVGSVGElement | null) => {
       const zoom = document.querySelector('.clicar .geomap-zoom')
       // Canto = classe que leva até ele; '' é o de sempre.
       const levar = (e: Element | null, canto: string) => {
@@ -120,22 +105,46 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
       levar(zoom, melhor.lado)
       levar(mini, melhor.canto)
       // Em todo canto há uma região inteira: melhor sem mini-mapa do que com ela escondida.
-      if (melhor.mini >= 100) mini.style.visibility = 'hidden'
+      if (mini && melhor.mini >= 100) mini.style.visibility = 'hidden'
     }
     // O mapa entra depois da tela (GeoMap), e as formas que se medem só vão para o lugar com a tela parada: medido antes, o mini-mapa às vezes ficava em cima do país.
-    const lugar = (quiz: Element, grupo: string) => quiz.querySelector(grupo)?.getAttribute('transform')
+    const lugar = (tela: Element, grupo: string) => tela.querySelector(grupo)?.getAttribute('transform')
     const assentar = () => {
-      const quiz = ref.current?.closest('.ajustada')?.querySelector('.clicar')
-      if (!quiz || lugar(quiz, '.mapa-formas') === lugar(quiz, '.mapa-vista')) conferir()
+      const tela = document.querySelector('.ajustada .clicar')
+      if (!tela || lugar(tela, '.mapa-formas') === lugar(tela, '.mapa-vista')) conferir()
       else quadro = requestAnimationFrame(assentar)
     }
     const esperar = () => {
-      const quiz = ref.current?.closest('.ajustada')?.querySelector('.clicar')
-      if (quiz) quadro = requestAnimationFrame(quiz.querySelector('.regiao') ? () => { quadro = requestAnimationFrame(assentar) } : esperar)
+      const tela = document.querySelector('.ajustada .clicar')
+      if (tela) quadro = requestAnimationFrame(tela.querySelector('.regiao') ? () => { quadro = requestAnimationFrame(assentar) } : esperar)
     }
     let quadro = requestAnimationFrame(esperar)
     return () => cancelAnimationFrame(quadro)
-  }, [pais])
+  }, [quiz, ref])
+}
+
+// Quiz sem mini-mapa (ilhas): só os botões de zoom trocam de lado.
+export function CantoDoZoom({ quiz }: { quiz: string }) {
+  useCantos(quiz)
+  return null
+}
+
+// Mundo em miniatura com o país do quiz em destaque. Só nos quizzes de dentro de um país: não entrega resposta.
+export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[]; pais: string }) {
+  const ref = useRef<SVGSVGElement>(null)
+  const [, setTerra] = useState('')
+  const alvo = paises.find((f) => f.id === pais)
+  const [destaque, setDestaque] = useState<{ alvo: Item; d: string; anel?: [number, number] }>()
+  useEffect(() => {
+    if (!TERRA.has(paises)) desenharTerra(paises, setTerra)
+  }, [paises])
+  // Depois que o quiz já está na tela: o contorno do Canadá pesava na montagem.
+  useEffect(() => {
+    if (!alvo) return
+    const espera = setTimeout(() => setDestaque({ alvo, d: caminho(alvo.leve ?? alvo) ?? '', anel: anelDoPais(alvo) }), 200)
+    return () => clearTimeout(espera)
+  }, [alvo])
+  useCantos(pais, ref)
   if (!alvo) return null
   const { d, anel } = destaque?.alvo === alvo ? destaque : { d: '', anel: undefined }
   return (
