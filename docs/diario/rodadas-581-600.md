@@ -82,3 +82,11 @@
 - **Verificação:** todas as etapas do `npm run check`; fotos do fim de jogo em Clicar, Digitar e Bandeiras; cartão de resultado em português, alemão, húngaro, tâmil, malaiala e holandês em 360 x 640. O fim do desafio diário, de Mais quizzes e do Modo estudo não foi olhado em foto. Não testado num celular de verdade.
 - **Arquivos:** `src/perguntas/GruposRegiao.tsx`, `src/perguntas/Perguntas.tsx`, `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/extras/Extras.tsx`, `src/diario/Diario.tsx`, `src/estudo/Estudo.tsx`, `ferramentas/resultado.mjs`, docs.
 - **Commit:** "Continentes na mesma ordem e próximo passo claro no fim do jogo".
+
+### Rodada 590 — Três quizzes novos e versão 0.127.0
+
+- **Quizzes novos, em Mais quizzes:** "Capital mais ao sul", "Menor país" e "País intruso" (qual destes países não fica no continente?). Todos nos 79 idiomas.
+- **Versão:** 0.127.0, com as rodadas 581 a 590.
+- **Verificação:** teste novo compara as respostas de 60 rodadas de cada quiz com os dados de área, posição e continente; todas as etapas do `npm run check`; fotos dos três em português, "País intruso" em tâmil e "Menor país" em árabe. As traduções não foram revisadas por falantes. Não testado num celular de verdade.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/tipos.ts`, `src/extras/rodadas.test.ts`, `src/i18n/` (79 idiomas), docs.
+- **Commit:** "Três quizzes novos: capital ao sul, menor país e país intruso" e "Versão 0.127.0".

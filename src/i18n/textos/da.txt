@@ -99,6 +99,9 @@ Folketal
 Uden grænse på land
 Rigtigt land og hovedstad
 Hovedstad nær ækvator
+Sydligste hovedstad
+Mindste land
+Land, der ikke passer
 Fælles nabo
 @6
 Lignende areal
@@ -209,6 +212,9 @@ Hvor mange indbyggere har dette land? {0}
 Hvilket af disse lande har ingen grænse på land?
 I hvilket svar passer landet og hovedstaden sammen?
 Hvilken af disse hovedstæder ligger tættest på ækvator?
+Hvilken af disse hovedstæder ligger længst mod syd?
+Hvilket af disse lande har det mindste areal?
+{0}: hvilket af disse lande ligger ikke på dette kontinent?
 Hvilket af disse lande grænser op til begge? {0} – {1}
 @11
 {0}: hvilket af disse lande har det mest lignende areal?

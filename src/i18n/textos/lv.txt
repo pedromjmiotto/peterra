@@ -99,6 +99,9 @@ Iedzīvotāji
 Bez sauszemes robežas
 Valsts un tās galvaspilsēta
 Galvaspilsēta pie ekvatora
+Vistālāk dienvidos esošā galvaspilsēta
+Mazākā valsts
+Liekā valsts
 Kopīgs kaimiņš
 @6
 Līdzīga platība
@@ -209,6 +212,9 @@ Cik iedzīvotāju ir šajā valstī? {0}
 Kurai no šīm valstīm nav sauszemes robežas?
 Kurā atbildē valsts un galvaspilsēta atbilst viena otrai?
 Kura no šīm galvaspilsētām ir vistuvāk ekvatoram?
+Kura no šīm galvaspilsētām ir vistālāk dienvidos?
+Kurai no šīm valstīm ir vismazākā platība?
+{0}: kura no šīm valstīm nav šajā kontinentā?
 Kura no šīm valstīm robežojas ar abām? {0} – {1}
 @11
 {0}: kurai no šīm valstīm ir vislīdzīgākā platība?

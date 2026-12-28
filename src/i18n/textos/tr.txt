@@ -99,6 +99,9 @@ Nüfus
 Kara sınırı olmayan ülke
 Doğru ülke ve başkent
 Ekvator’a yakın başkent
+En güneydeki başkent
+En küçük ülke
+Uymayan ülke
 Ortak komşu
 @6
 Benzer yüzölçümü
@@ -209,6 +212,9 @@ Bu ülkenin nüfusu kaç? {0}
 Bu ülkelerden hangisinin kara sınırı yok?
 Hangi seçenekte ülke ve başkent eşleşiyor?
 Bu başkentlerden hangisi Ekvator’a en yakın?
+Bu başkentlerden hangisi en güneyde?
+Bu ülkelerden hangisinin yüzölçümü en küçük?
+{0}: bu ülkelerden hangisi bu kıtada değil?
 Bu ülkelerden hangisi ikisine de komşu? {0} – {1}
 @11
 {0}: bu ülkelerden hangisinin yüzölçümü en yakın?

@@ -99,6 +99,9 @@ Popolazzjoni
 Bla fruntiera tal-art
 Pajjiż u l-kapitali tiegħu
 Kapitali qrib l-ekwatur
+L-iktar kapitali fin-nofsinhar
+L-iżgħar pajjiż
+Il-pajjiż barrani
 Ġar komuni
 @6
 Erja simili
@@ -209,6 +212,9 @@ Kemm għandu abitanti dan il-pajjiż? {0}
 Liema minn dawn il-pajjiżi m’għandux fruntiera tal-art?
 F’liema risposta jaqblu l-pajjiż u l-kapitali?
 Liema minn dawn il-kapitali hija l-eqreb lejn l-ekwatur?
+Liema minn dawn il-kapitali hija l-iktar fin-nofsinhar?
+Liema minn dawn il-pajjiżi għandu l-iżgħar erja?
+{0}: liema minn dawn il-pajjiżi mhuwiex f’dan il-kontinent?
 Liema minn dawn il-pajjiżi jmiss mat-tnejn? {0} – {1}
 @11
 {0}: liema minn dawn il-pajjiżi għandu l-iktar erja simili?

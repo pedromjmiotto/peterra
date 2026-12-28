@@ -99,6 +99,9 @@ Počet obyvateľov
 Bez pozemnej hranice
 Krajina a jej hlavné mesto
 Hlavné mesto pri rovníku
+Najjužnejšie hlavné mesto
+Najmenšia krajina
+Krajina, ktorá nepatrí
 Spoločný sused
 @6
 Podobná rozloha
@@ -209,6 +212,9 @@ Koľko obyvateľov má táto krajina? {0}
 Ktorá z týchto krajín nemá pozemnú hranicu?
 V ktorej možnosti k sebe krajina a hlavné mesto patria?
 Ktoré z týchto hlavných miest leží najbližšie k rovníku?
+Ktoré z týchto hlavných miest je najjužnejšie?
+Ktorá z týchto krajín má najmenšiu rozlohu?
+{0}: ktorá z týchto krajín nie je na tomto kontinente?
 Ktorá z týchto krajín susedí s oboma? {0} – {1}
 @11
 {0}: ktorá z týchto krajín má najpodobnejšiu rozlohu?

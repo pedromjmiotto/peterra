@@ -99,6 +99,9 @@ Väkiluku
 Ei maarajaa
 Maa ja sen pääkaupunki
 Pääkaupunki lähellä päiväntasaajaa
+Eteläisin pääkaupunki
+Pienin maa
+Joukkoon kuulumaton maa
 Yhteinen naapuri
 @6
 Samankokoinen pinta-ala
@@ -209,6 +212,9 @@ Montako asukasta tässä maassa on? {0}
 Millä näistä maista ei ole maarajaa?
 Missä vaihtoehdossa maa ja pääkaupunki kuuluvat yhteen?
 Mikä näistä pääkaupungeista on lähimpänä päiväntasaajaa?
+Mikä näistä pääkaupungeista on eteläisin?
+Millä näistä maista on pienin pinta-ala?
+{0}: mikä näistä maista ei ole tässä maanosassa?
 Mikä näistä maista on molempien naapuri? {0} – {1}
 @11
 {0}: minkä näistä maista pinta-ala on lähimpänä?

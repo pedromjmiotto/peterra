@@ -74,9 +74,9 @@ export { TIPOS, type Tipo }
 const PROPRIOS = ['rota', 'ordem', 'ordemArea', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich'] as const
 // Agrupa os quizzes da lista por assunto (ver src/extras/grupos.test.ts).
 export const GRUPOS = {
-  mapas: ['vizinhos', 'porVizinhos', 'naoVizinho', 'vizinhoComum', 'capitalPerto', 'capitalNorte', 'capitalEquador', 'distanciaCapitais', 'direcaoCapital', 'hemisferioCapital', 'parCerto', 'capitalIntrusa', 'paisDaCidade', 'paisDoEstado', 'lugarIntruso', 'fronteirasCaminho', 'nomear', 'rota', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich', 'fronteiras', 'semFronteira', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
+  mapas: ['vizinhos', 'porVizinhos', 'naoVizinho', 'vizinhoComum', 'capitalPerto', 'capitalNorte', 'capitalSul', 'capitalEquador', 'distanciaCapitais', 'direcaoCapital', 'hemisferioCapital', 'parCerto', 'capitalIntrusa', 'paisIntruso', 'paisDaCidade', 'paisDoEstado', 'lugarIntruso', 'fronteirasCaminho', 'nomear', 'rota', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich', 'fronteiras', 'semFronteira', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
   fisica: ['rios', 'montanhas', 'cordilheiras', 'montanhaAlta', 'picoMaior', 'picoContinente', 'desertos', 'mares', 'lagos', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos', 'horaCapital'],
-  paises: ['maior', 'habitantes', 'cidadeMaior', 'maiorArea', 'areaParecida', 'vezesCabe', 'populacaoParecida', 'densidade', 'maisAoNorte', 'continentePais', 'ordem', 'ordemArea', 'governo', 'anoCriacao', 'anoIndependencia', 'independenteAntes', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'mesmaMoeda', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
+  paises: ['maior', 'habitantes', 'cidadeMaior', 'maiorArea', 'menorArea', 'areaParecida', 'vezesCabe', 'populacaoParecida', 'densidade', 'maisAoNorte', 'continentePais', 'ordem', 'ordemArea', 'governo', 'anoCriacao', 'anoIndependencia', 'independenteAntes', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'mesmaMoeda', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['nomeLocal', 'pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
 } as const satisfies Record<string, readonly Tipo[]>
@@ -233,7 +233,7 @@ export function diferencaDeHora(fuso: string, quando: Date): number | undefined 
 }
 
 // A pergunta não trata do território do país: a nota das Ilhas Kurilas não ajuda em "Osaka".
-const SEM_NOTAS = new Set<string>(['capitalNorte', 'distanciaCapitais', 'paisDaCidade', 'cidadeMaior', 'paisDoEstado', 'nomeLocal', 'hemisferioCapital', 'lugarIntruso', 'mesmaMoeda', 'independenteAntes', 'vizinhoComum', 'picoMaior', 'direcaoCapital', 'capitalIntrusa', 'horaCapital', 'habitantes', 'parCerto', 'capitalEquador'])
+const SEM_NOTAS = new Set<string>(['capitalNorte', 'distanciaCapitais', 'paisDaCidade', 'cidadeMaior', 'paisDoEstado', 'nomeLocal', 'hemisferioCapital', 'lugarIntruso', 'mesmaMoeda', 'independenteAntes', 'vizinhoComum', 'picoMaior', 'direcaoCapital', 'capitalIntrusa', 'horaCapital', 'habitantes', 'parCerto', 'capitalEquador', 'capitalSul', 'paisIntruso'])
 const nomeCidade = (c: { nomes: object }) => textoDe(c.nomes)
 const NOME_LOCAL = NOMES_LOCAIS as Record<string, { nome: string }>
 // Três países para errar: da mesma sub-região e, se faltar, do mesmo continente.
@@ -633,6 +633,17 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       return { texto: Q.parCerto, sobre: [p.alpha2], opcoes: embaralhar([par(p, p), ...[0, 1, 2].map((i) => par(outros[i], outros[i + 3]))]), certo: p.alpha2 }
     })
   }
+  if (tipo === 'menorArea') {
+    // A segunda menor tem pelo menos 1,3 vez a área; e nenhuma passa de 8 vezes, senão a resposta salta aos olhos.
+    const usados = new Set<string>()
+    return primeiras(PAISES.filter((p) => AREAS.has(p.alpha2)), ({ alpha2: a }) => {
+      if (usados.has(a)) return null
+      const erradas = embaralhar([...AREAS].filter(([x, n]) => !usados.has(x) && n >= AREAS.get(a)! * 1.3 && n <= AREAS.get(a)! * 8)).slice(0, 3).map(([x]) => x)
+      if (erradas.length < 3) return null
+      for (const x of [a, ...erradas]) usados.add(x)
+      return { texto: Q.menorArea, sobre: [a], opcoes: embaralhar([a, ...erradas]).map(pais), certo: a, detalhe: `${nome(a)}: \u2066${AREAS.get(a)!.toLocaleString(LOCALE_NUMEROS)} km²\u2069` }
+    })
+  }
   if (tipo === 'capitalEquador') {
     // Pelo menos 3 graus (uns 330 km) de folga para a segunda; dos dois lados da linha.
     const validos = PAISES.filter((p) => p.capitais.length === 1 && POSICAO_CAPITAL.has(p.alpha2))
@@ -648,18 +659,18 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       return { texto: Q.capitalEquador, sobre: [a], opcoes: embaralhar([a, ...erradas]).map((x) => ({ id: x, rotulo: capital(x) === nome(x) ? nome(x) : `${capital(x)} (${nome(x)})` })), certo: a, detalhe: `${capital(a)}: ${km.toLocaleString(LOCALE_NUMEROS)} km` }
     })
   }
-  if (tipo === 'capitalNorte') {
+  if (tipo === 'capitalNorte' || tipo === 'capitalSul') {
     // Do mesmo continente, com pelo menos 3 graus de folga para a segunda.
     const validos = PAISES.filter((p) => p.capitais.length === 1 && POSICAO_CAPITAL.has(p.alpha2))
     const capital = (a: string) => nomesCapitais(POR_CODIGO.get(a)!)[0]
-    const lat = (a: string) => POSICAO_CAPITAL.get(a)![1]
+    const lat = (a: string) => POSICAO_CAPITAL.get(a)![1] * (tipo === 'capitalSul' ? -1 : 1)
     const usadas = new Set<string>()
     return primeiras(validos, ({ alpha2: a, continente }) => {
       if (usadas.has(a)) return null
       const erradas = embaralhar(validos.filter((p) => p.continente === continente && !usadas.has(p.alpha2) && lat(p.alpha2) <= lat(a) - 3)).slice(0, 3).map((p) => p.alpha2)
       if (erradas.length < 3) return null
       for (const x of [a, ...erradas]) usadas.add(x)
-      return { texto: Q.capitalNorte, sobre: [a], opcoes: embaralhar([a, ...erradas]).map((x) => ({ id: x, rotulo: capital(x) === nome(x) ? nome(x) : `${capital(x)} (${nome(x)})` })), certo: a }
+      return { texto: Q[tipo], sobre: [a], opcoes: embaralhar([a, ...erradas]).map((x) => ({ id: x, rotulo: capital(x) === nome(x) ? nome(x) : `${capital(x)} (${nome(x)})` })), certo: a }
     })
   }
   if (tipo === 'distanciaCapitais') {
@@ -761,10 +772,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       return []
     })
   }
-  if (tipo === 'capitalIntrusa') {
-    // Fora os países entre dois continentes e o Timor-Leste, que cada fonte põe num lugar; e capital que traz o nome do país.
+  if (tipo === 'capitalIntrusa' || tipo === 'paisIntruso') {
+    // Fora os países entre dois continentes e o Timor-Leste, que cada fonte põe num lugar; capital que traz o nome do país; e país que traz o nome do continente.
     const regioes = TEXTOS.regioes as Record<string, string>
-    const validos = PAISES.filter((p) => p.capitais.length === 1 && !['RU', 'TR', 'CY', 'EG', 'KZ', 'AZ', 'GE', 'AM', 'ID', 'TL', 'IL', 'PS'].includes(p.alpha2) && !entregaPais(nomesCapitais(p)[0], p.alpha2))
+    const validos = PAISES.filter((p) => p.capitais.length === 1 && !['RU', 'TR', 'CY', 'EG', 'KZ', 'AZ', 'GE', 'AM', 'ID', 'TL', 'IL', 'PS'].includes(p.alpha2) && (tipo === 'paisIntruso' ? !['ZA', 'CF'].includes(p.alpha2) : !entregaPais(nomesCapitais(p)[0], p.alpha2)))
     const usados = new Set<string>()
     const continentes = embaralhar(['Américas', 'Américas', 'Europa', 'Europa', 'Europa', 'África', 'África', 'África', 'Ásia', 'Ásia'])
     return continentes.map((c) => {
@@ -772,7 +783,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       const certo = livres.find((p) => p.continente !== c)!
       const quatroDela = [certo, ...livres.filter((p) => p.continente === c).slice(0, 3)]
       for (const p of quatroDela) usados.add(p.alpha2)
-      return { texto: Q.capitalIntrusa(regioes[c] ?? c), sobre: [certo.alpha2], opcoes: embaralhar(quatroDela).map((p) => ({ id: p.alpha2, rotulo: nomesCapitais(p)[0] })), certo: certo.alpha2, detalhe: `${nomesCapitais(certo)[0]}: ${nome(certo.alpha2)}` }
+      return { texto: Q[tipo](regioes[c] ?? c), sobre: [certo.alpha2], opcoes: embaralhar(quatroDela).map((p) => (tipo === 'paisIntruso' ? pais(p.alpha2) : { id: p.alpha2, rotulo: nomesCapitais(p)[0] })), certo: certo.alpha2, detalhe: tipo === 'paisIntruso' ? `${nome(certo.alpha2)}: ${regioes[certo.continente] ?? certo.continente}` : `${nomesCapitais(certo)[0]}: ${nome(certo.alpha2)}` }
     })
   }
   if (tipo === 'hemisferioCapital') {

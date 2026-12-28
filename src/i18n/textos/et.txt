@@ -99,6 +99,9 @@ Rahvaarv
 Ilma maismaapiirita
 Riik ja selle pealinn
 Pealinn ekvaatori lähedal
+Lõunapoolseim pealinn
+Väikseim riik
+Üleliigne riik
 Ühine naaber
 @6
 Sarnane pindala
@@ -209,6 +212,9 @@ Kui palju elanikke on selles riigis? {0}
 Millisel neist riikidest pole maismaapiiri?
 Millises vastuses sobivad riik ja pealinn kokku?
 Milline neist pealinnadest on ekvaatorile kõige lähemal?
+Milline neist pealinnadest on kõige lõunapoolsem?
+Millisel neist riikidest on väikseim pindala?
+{0}: milline neist riikidest ei ole selles maailmajaos?
 Milline neist riikidest piirneb mõlemaga? {0} – {1}
 @11
 {0}: millise riigi pindala on kõige sarnasem?

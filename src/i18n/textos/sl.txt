@@ -99,6 +99,9 @@ Prebivalstvo
 Brez kopenske meje
 Država in njeno glavno mesto
 Glavno mesto blizu ekvatorja
+Najjužnejše glavno mesto
+Najmanjša država
+Vsiljena država
 Skupna soseda
 @6
 Podobna površina
@@ -209,6 +212,9 @@ Koliko prebivalcev ima ta država? {0}
 Katera od teh držav nima kopenske meje?
 V katerem odgovoru se država in glavno mesto ujemata?
 Katero od teh glavnih mest je najbližje ekvatorju?
+Katero od teh glavnih mest je najjužnejše?
+Katera od teh držav ima najmanjšo površino?
+{0}: katera od teh držav ni na tej celini?
 Katera od teh držav meji na obe? {0} – {1}
 @11
 {0}: katera od teh držav ima najbolj podobno površino?

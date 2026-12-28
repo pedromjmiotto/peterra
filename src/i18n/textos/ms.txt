@@ -99,6 +99,9 @@ Penduduk
 Tanpa sempadan darat
 Negara dan ibu kota sepadan
 Ibu kota dekat khatulistiwa
+Ibu kota paling selatan
+Negara paling kecil
+Negara yang tidak sepadan
 Jiran bersama
 @6
 Keluasan yang serupa
@@ -209,6 +212,9 @@ Berapakah penduduk negara ini? {0}
 Negara manakah yang tiada sempadan darat?
 Dalam jawapan manakah negara dan ibu kotanya sepadan?
 Ibu kota manakah yang paling dekat dengan khatulistiwa?
+Ibu kota manakah yang paling selatan?
+Negara manakah yang paling kecil keluasannya?
+{0}: negara manakah yang bukan di benua ini?
 Negara manakah yang bersempadan dengan kedua-duanya? {0} – {1}
 @11
 {0}: negara manakah yang paling serupa keluasannya?

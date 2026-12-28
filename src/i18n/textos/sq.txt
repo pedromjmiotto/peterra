@@ -99,6 +99,9 @@ Popullsia
 Pa kufi tokësor
 Vendi dhe kryeqyteti i tij
 Kryeqytet pranë ekuatorit
+Kryeqyteti më jugor
+Vendi më i vogël
+Shteti që nuk përshtatet
 Fqinji i përbashkët
 @6
 Sipërfaqe e ngjashme
@@ -209,6 +212,9 @@ Sa banorë ka ky vend? {0}
 Cili nga këto vende nuk ka kufi tokësor?
 Në cilën përgjigje përputhen vendi dhe kryeqyteti?
 Cili nga këto kryeqytete është më afër ekuatorit?
+Cili nga këto kryeqytete është më në jug?
+Cili nga këto vende ka sipërfaqen më të vogël?
+{0}: cili nga këto vende nuk është në këtë kontinent?
 Cili nga këto vende kufizohet me të dy? {0} – {1}
 @11
 {0}: cili nga këto vende ka sipërfaqen më të ngjashme?

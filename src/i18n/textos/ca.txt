@@ -99,6 +99,9 @@ Població
 Sense frontera terrestre
 País i capital correctes
 Capital a prop de l’equador
+Capital més al sud
+País més petit
+País intrús
 Veí en comú
 @6
 Superfície semblant
@@ -209,6 +212,9 @@ Quants habitants té aquest país? {0}
 Quin d’aquests països no té frontera terrestre?
 En quina opció coincideixen el país i la capital?
 Quina d’aquestes capitals és més a prop de l’equador?
+Quina d’aquestes capitals és més al sud?
+Quin d’aquests països té menys superfície?
+{0}: quin d’aquests països no és en aquest continent?
 Quin d’aquests països limita amb tots dos? {0} – {1}
 @11
 {0}: quin d’aquests països té la superfície més semblant?

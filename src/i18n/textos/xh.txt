@@ -99,6 +99,9 @@ Inani labantu
 Akukho mda womhlaba
 Ilizwe nekomkhulu lalo
 Ikomkhulu elikufuphi ne-ikhweyitha
+Ikomkhulu elisemzantsi kakhulu
+Elona lizwe lincinci
+Ilizwe elingangeniyo
 Ummelwane omnye
 @6
 Ummandla ofanayo ngobukhulu
@@ -209,6 +212,9 @@ Bangaphi abantu abahlala kweli lizwe? {0}
 Leliphi kula mazwe elingenamda womhlaba?
 Kweyiphi impendulo apho ilizwe nekomkhulu zihambelanayo?
 Leliphi kula makomkhulu elikufutshane kakhulu ne-ikhweyitha?
+Leliphi kula makomkhulu elisemzantsi kakhulu?
+Leliphi kula mazwe elinommandla omncinci?
+{0}: leliphi kula mazwe elingekho kweli lizwekazi?
 Leliphi kula mazwe elimelene nawo omabini? {0} – {1}
 @11
 {0}: leliphi kula mazwe elinobukhulu obusondeleyo?

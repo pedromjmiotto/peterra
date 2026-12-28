@@ -99,6 +99,9 @@ Stanovništvo
 Bez kopnene granice
 Država i njezin glavni grad
 Glavni grad blizu ekvatora
+Najjužniji glavni grad
+Najmanja država
+Država uljez
 Zajednički susjed
 @6
 Slična površina
@@ -209,6 +212,9 @@ Koliko stanovnika ima ova država? {0}
 Koja od ovih država nema kopnenu granicu?
 U kojem se odgovoru država i glavni grad podudaraju?
 Koji je od ovih glavnih gradova najbliži ekvatoru?
+Koji je od ovih glavnih gradova najjužniji?
+Koja od ovih država ima najmanju površinu?
+{0}: koja od ovih država nije na ovom kontinentu?
 Koja od ovih država graniči s objema? {0} – {1}
 @11
 {0}: koja od ovih država ima najsličniju površinu?

@@ -99,6 +99,9 @@ Population
 No land border
 Country and capital match
 Capital near the Equator
+Southernmost capital
+Smallest country
+Odd country out
 Shared neighbour
 @6
 Similar area
@@ -209,6 +212,9 @@ How many people live in this country? {0}
 Which of these countries has no land border?
 In which option do the country and capital match?
 Which of these capitals is closest to the Equator?
+Which of these capitals is farthest south?
+Which of these countries has the smallest area?
+{0}: which of these countries is not on this continent?
 Which of these countries borders both? {0} – {1}
 @11
 {0}: which of these countries has the most similar area?

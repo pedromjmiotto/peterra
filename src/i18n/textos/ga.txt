@@ -99,6 +99,9 @@ Daonra
 Gan teorainn talún
 Tír agus a príomhchathair
 Príomhchathair gar don mheánchiorcal
+An phríomhchathair is faide ó dheas
+An tír is lú
+An tír chorr
 Comharsa choiteann
 @6
 Achar cosúil
@@ -209,6 +212,9 @@ Cé mhéad duine atá ina gcónaí sa tír seo? {0}
 Cé acu de na tíortha seo nach bhfuil teorainn talún aici?
 Cén freagra ina bhfuil an tír agus an phríomhchathair ag teacht le chéile?
 Cé acu de na príomhchathracha seo is gaire don mheánchiorcal?
+Cé acu de na príomhchathracha seo is faide ó dheas?
+Cé acu de na tíortha seo a bhfuil an t-achar is lú aici?
+{0}: cé acu de na tíortha seo nach bhfuil sa mhór-roinn seo?
 Cé acu de na tíortha seo a bhfuil teorainn aici leis an dá cheann? {0} – {1}
 @11
 {0}: cé acu de na tíortha seo is cosúla achar?

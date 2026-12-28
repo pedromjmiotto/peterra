@@ -99,6 +99,9 @@ Biztanleria
 Lehorreko mugarik gabe
 Herrialdea eta hiriburua bat
 Ekuatoretik hurbileko hiriburua
+Hegoalderen dagoen hiriburua
+Herrialderik txikiena
+Sobera dagoen herrialdea
 Bizilagun komuna
 @6
 Antzeko azalera
@@ -209,6 +212,9 @@ Zenbat biztanle ditu herrialde honek? {0}
 Herrialde hauetako zeinek ez du lehorreko mugarik?
 Zein erantzunetan datoz bat herrialdea eta hiriburua?
 Hiriburu hauetako zein dago ekuatoretik hurbilen?
+Hiriburu hauetako zein dago hegoalderen?
+Herrialde hauetako zeinek du azalerarik txikiena?
+{0}: herrialde hauetako zein ez dago kontinente honetan?
 Herrialde hauetako zeinek du muga biekin? {0} – {1}
 @11
 {0}: herrialde hauetako zeinek du azalera antzekoena?

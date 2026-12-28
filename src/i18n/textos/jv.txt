@@ -99,6 +99,9 @@ Cacah jiwa
 Tanpa wates dharatan
 Negara lan ibukutha cocog
 Ibukutha cedhak khatulistiwa
+Ibukutha paling kidul
+Negara paling cilik
+Negara sing beda dhewe
 Tangga bebarengan
 @6
 Jembar sing mirip
@@ -209,6 +212,9 @@ Pira cacahe pendhudhuk negara iki? {0}
 Negara endi sing ora duwe wates dharatan?
 Ing jawaban endi negara lan ibukuthane cocog?
 Ibukutha endi sing paling cedhak karo khatulistiwa?
+Ibukutha endi sing paling kidul?
+Negara endi sing jembaré paling cilik?
+{0}: negara endi sing ora ana ing bawana iki?
 Negara endi sing wewatesan karo loro-lorone? {0} – {1}
 @11
 {0}: negara endi sing jembare paling mirip?

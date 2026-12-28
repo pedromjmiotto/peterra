@@ -691,3 +691,26 @@ it('hora na capital: diferença certa, inclusive no horário de verão, com meia
   expect(entre('Pacific/Pago_Pago', 'Pacific/Apia', '2026-01-15T12:00Z')).toBe(24 * 60)
   expect(diferencaDeHora('Nao/Existe', new Date())).toBeUndefined()
 })
+
+it('quizzes da rodada 590: rodada cheia, quatro opções diferentes e a resposta da fonte', () => {
+  const pais = (a: string) => PAISES.find((p) => p.alpha2 === a)!
+  const area = FICHAS as unknown as Record<string, { area: number }>
+  for (let i = 0; i < 60; i++)
+    for (const tipo of ['capitalSul', 'menorArea', 'paisIntruso'] as const) {
+      const rodada = montar(tipo, new Map())
+      expect(rodada, tipo).toHaveLength(10)
+      for (const p of rodada) {
+        expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${tipo}: ${p.texto}`).toBe(4)
+        const erradas = p.opcoes.filter((o) => o.id !== p.certo)
+        expect(erradas).toHaveLength(3)
+        for (const o of erradas) {
+          if (tipo === 'capitalSul') expect(pais(p.certo).posicao![1], o.rotulo).toBeLessThanOrEqual(pais(o.id).posicao![1] - 3)
+          if (tipo === 'menorArea') expect(area[p.certo].area * 1.2, o.rotulo).toBeLessThan(area[o.id].area)
+          if (tipo === 'paisIntruso') {
+            expect(pais(o.id).continente, o.rotulo).toBe(pais(erradas[0].id).continente)
+            expect(pais(o.id).continente, o.rotulo).not.toBe(pais(p.certo).continente)
+          }
+        }
+      }
+    }
+})

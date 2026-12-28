@@ -23,3 +23,5 @@
 - Menu de pausa (rodada 498): `usePausaSemRelogio`, em `src/components/usePausa.ts`. Mais quizzes e bandeiras de estados usam `TelaComPausa`, que troca a seta do cabeçalho pelo menu, e cada quiz avisa em que ponto está com `useAndamento`. No Desafio do Modo estudo não há menu: a seta é da tela de fora.
 
 - **Que horas são lá? (rodada 584):** `diferencaDeHora` em `Extras.tsx` compara a hora do aparelho com a do fuso da capital. Fuso que o navegador não conhece sai do sorteio. As opções vão de 2 em 2 horas, para uma regra velha de horário de verão não trocar a certa.
+
+- **Rodada 590:** "Capital mais ao sul" é o mesmo sorteio de "Capital mais ao norte", com a latitude trocada de sinal. "País intruso" divide o código com "Capital intrusa"; fora a África do Sul e a República Centro-Africana, que entregam o continente no nome. "Menor país" usa a área: a segunda menor tem pelo menos 1,3 vez a área da certa.

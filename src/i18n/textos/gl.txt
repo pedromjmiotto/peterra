@@ -99,6 +99,9 @@ Poboación
 Sen fronteira terrestre
 País e capital correctos
 Capital preto do ecuador
+Capital máis ao sur
+País máis pequeno
+País intruso
 Veciño en común
 @6
 Superficie parecida
@@ -209,6 +212,9 @@ Cantos habitantes ten este país? {0}
 Cal destes países non ten fronteira terrestre?
 En que opción coinciden o país e a capital?
 Cal destas capitais está máis preto do ecuador?
+Cal destas capitais está máis ao sur?
+Cal destes países ten menos superficie?
+{0}: cal destes países non está neste continente?
 Cal destes países limita cos dous? {0} – {1}
 @11
 {0}: cal destes países ten a superficie máis parecida?

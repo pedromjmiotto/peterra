@@ -99,6 +99,9 @@ Hvað er klukkan þar?
 Án landamæra á landi
 Land og höfuðborg þess
 Höfuðborg nálægt miðbaug
+Syðsta höfuðborgin
+Minnsta landið
+Landið sem passar ekki
 Sameiginlegur nágranni
 @6
 Svipað flatarmál
@@ -209,6 +212,9 @@ Hvað búa margir í þessu landi? {0}
 Hvert þessara landa á engin landamæri á landi?
 Í hvaða svari passa landið og höfuðborgin saman?
 Hver þessara höfuðborga er næst miðbaug?
+Hver þessara höfuðborga er syðst?
+Hvert þessara landa er minnst að flatarmáli?
+{0}: hvert þessara landa er ekki í þessari álfu?
 Hvert þessara landa liggur að báðum? {0} – {1}
 @11
 {0}: hvert þessara landa er líkast að flatarmáli?

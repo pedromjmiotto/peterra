@@ -99,6 +99,9 @@ Bevëlkerung
 Ouni Landgrenz
 Land an Haaptstad passen
 Haaptstad no beim Equator
+Südlechst Haaptstad
+Klengst Land
+Dat falscht Land
 Gemeinsamen Noper
 @6
 Ähnlech Fläch
@@ -209,6 +212,9 @@ Wéi vill Awunner huet dëst Land? {0}
 Wéi eent vun dëse Länner huet keng Landgrenz?
 Bei wéi enger Äntwert passen d’Land an d’Haaptstad zesummen?
 Wéi eng vun dësen Haaptstied läit am nooste beim Equator?
+Wéi eng vun dësen Haaptstied läit am südlechsten?
+Wéi eent vun dëse Länner huet déi klengst Fläch?
+{0}: wéi eent vun dëse Länner ass net op dësem Kontinent?
 Wéi eent vun dëse Länner huet eng Grenz mat deenen zwee? {0} – {1}
 @11
 {0}: wéi eent vun dëse Länner huet déi ähnlechst Fläch?

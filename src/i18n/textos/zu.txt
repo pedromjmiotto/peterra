@@ -99,6 +99,9 @@ Inani labantu
 Awukho umngcele wezwe
 Izwe nenhlokodolobha yalo
 Inhlokodolobha eduze kwe-Equator
+Inhlokodolobha eseningizimu kakhulu
+Izwe elincane kunawo wonke
+Izwe elingangeni
 Umakhelwane ofanayo
 @6
 Indawo elingana kanye
@@ -209,6 +212,9 @@ Bangaki abantu abahlala kuleli zwe? {0}
 Yiliphi kulawa mazwe elingenawo umngcele wezwe?
 Kuyiphi impendulo lapho izwe nenhlokodolobha kuhambisana khona?
 Iyiphi kulezi zinhlokodolobha eseduze kakhulu ne-Equator?
+Iyiphi kulezi zinhlokodolobha eseningizimu kakhulu?
+Yiliphi kulawa mazwe elinendawo encane kunawo wonke?
+{0}: yiliphi kulawa mazwe elingekho kuleli zwekazi?
 Yiliphi kulawa mazwe elinomngcele nawo womabili? {0} – {1}
 @11
 {0}: yiliphi kulawa mazwe elinobukhulu obuseduze?

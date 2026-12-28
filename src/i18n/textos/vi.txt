@@ -99,6 +99,9 @@ Dân số
 Không có biên giới đất liền
 Đúng nước, đúng thủ đô
 Thủ đô gần xích đạo
+Thủ đô ở xa nhất về phía nam
+Quốc gia nhỏ nhất
+Quốc gia lạc loài
 Láng giềng chung
 @6
 Diện tích tương tự
@@ -209,6 +212,9 @@ Quốc gia này có bao nhiêu dân? {0}
 Quốc gia nào sau đây không có biên giới trên đất liền?
 Ở đáp án nào quốc gia và thủ đô khớp nhau?
 Thủ đô nào sau đây gần xích đạo nhất?
+Thủ đô nào sau đây ở xa nhất về phía nam?
+Quốc gia nào sau đây có diện tích nhỏ nhất?
+{0}: quốc gia nào sau đây không thuộc châu lục này?
 Quốc gia nào sau đây giáp cả hai nước? {0} – {1}
 @11
 {0}: quốc gia nào sau đây có diện tích gần bằng nhất?

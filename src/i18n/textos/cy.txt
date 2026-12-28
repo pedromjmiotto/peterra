@@ -99,6 +99,9 @@ Poblogaeth
 Dim ffin ar dir
 Gwlad a’i phrifddinas
 Prifddinas ger y cyhydedd
+Y brifddinas fwyaf deheuol
+Y wlad leiaf
+Y wlad nad yw’n perthyn
 Cymydog cyffredin
 @6
 Arwynebedd tebyg
@@ -209,6 +212,9 @@ Faint o bobl sy’n byw yn y wlad hon? {0}
 Pa un o’r gwledydd hyn sydd heb ffin ar dir?
 Ym mha ateb y mae’r wlad a’r brifddinas yn cyfateb?
 Pa un o’r prifddinasoedd hyn sydd agosaf at y cyhydedd?
+Pa un o’r prifddinasoedd hyn sydd fwyaf deheuol?
+Pa un o’r gwledydd hyn sydd â’r arwynebedd lleiaf?
+{0}: pa un o’r gwledydd hyn nad yw ar y cyfandir hwn?
 Pa un o’r gwledydd hyn sy’n ffinio â’r ddwy? {0} – {1}
 @11
 {0}: pa un o’r gwledydd hyn sydd â’r arwynebedd tebycaf?
