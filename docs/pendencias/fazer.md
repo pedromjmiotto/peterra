@@ -1,12 +1,12 @@
 # Ainda por fazer
 
 **Pequeno, pode entrar num ciclo**
-- Abrir o mundo ainda prende a tela por 50 a 60 ms no toque em "Jogar" (4x mais lento, rodada 533): montar as formas (uns 30 ms) e o navegador calcular o estilo delas (uns 17). O que vinha depois, com a placa de vídeo, já está dividido.
+- Abrir o mundo: 34 ms no toque em "Jogar" na rodada 585 (eram 50 a 60 na 533; 4x mais lento): montar as formas (uns 30 ms) e o navegador calcular o estilo delas (uns 17). O que vinha depois, com a placa de vídeo, já está dividido.
 - Preparo dos mapas nos menus: a conta de cada mapa ainda segura a tela por uns 33 ms de uma vez (4x mais lento, rodada 579; a do mundo voltara a 75). O resto são pedaços de uns 30 ms, o tamanho escolhido na rodada 526.
 - Buscar: abrir logo depois do app ainda segura a tela por uns 50 ms de processador (4x mais lento; eram 72 até a rodada 582): 23 do React e uns 20 do navegador arrumando a tela.
 - Listas de países (Estados, Modo domínio): um quadro de 33 ms ao trocar de aba (4x mais lento, rodada 541; eram até 78 com o mapa).
 - Modo estudo: abrir uma região ainda para de 26 a 48 ms (4x mais lento, rodada 506; eram 50 a 75). Na América Central, o que sobra vem nos quadros em que os cartões entram; a causa não foi medida.
-- Mais quizzes: os 83 abertos na rodada 523 (4x mais lento) param no máximo 64 ms; os piores são os trópicos, o Equador e a OPEP (51 a 64).
+- Mais quizzes: os 83 abertos na rodada 523 (4x mais lento) param no máximo 64 ms; os piores são os trópicos, o Equador e a OPEP (51 a 64). Na rodada 585, Equador 47 e Trópico de Câncer 34 a 38.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.
 - **Próximo:** as 100 coisas mais antigas, da 1ª à 100ª: [mais-antigas.md](mais-antigas.md).

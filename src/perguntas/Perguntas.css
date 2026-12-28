@@ -156,15 +156,15 @@
   }
 }
 
-/* Texto grande em tela estreita: uma resposta por linha, para "República semipresidencialista" caber.
+/* Texto grande ou letra larga (dislexia) em tela estreita: uma resposta por linha, para "República semipresidencialista" e "Liechtenstein" caberem.
    Com mapa ou bandeira em cima, seguem duas: em uma coluna, a última resposta saía da tela. */
 @media (max-width: 420px) {
-  html[data-texto='grande'] .perg:not(:has(> svg, > img)) > .perg-opcoes:not(.perg-opcoes-bandeira) {
+  html:is([data-texto='grande'], [data-fonte='dislexia']) .perg:not(:has(> svg, > img)) > .perg-opcoes:not(.perg-opcoes-bandeira) {
     grid-template-columns: 1fr;
   }
 
   /* Letra grande e larga com mapa em cima: em duas colunas, "Champlain" partia no meio. */
-  html[data-texto='grande'][data-fonte='dislexia'] .perg:has(> svg, > img) > .perg-opcoes button {
+  html[data-fonte='dislexia'] .perg:has(> svg, > img) > .perg-opcoes button {
     padding-inline: 4px;
     font-size: 0.8em;
   }
@@ -180,6 +180,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+html[data-fonte='dislexia'] .perg-opcoes button {
+  line-height: 1.4;
 }
 
 /* Com mouse e teclado, cada opção mostra o número da tecla que a escolhe (useNumeros).

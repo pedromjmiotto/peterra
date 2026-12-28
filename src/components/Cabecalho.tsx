@@ -14,18 +14,35 @@ function Coracao({ id }: { id: string }) {
   )
 }
 
+// Largura da tela, lida só quando muda: ler `innerWidth` obriga o navegador a arrumar a página na hora (uns 7 ms por tela aberta, 4x mais lento).
+let larguraDaTela = 0
+const lerLargura = () => { larguraDaTela = window.innerWidth }
+
+// A letra do título só muda com a largura da tela, o idioma e os ajustes: lê uma vez, porque ler obriga o navegador a refazer a conta dos estilos.
+const letras = new Map<string, { fonte: string; tamanho: number }>()
+function letraDoTitulo(h1: HTMLElement) {
+  const { dataset, lang } = document.documentElement
+  const chave = [larguraDaTela, lang, dataset.texto, dataset.fonte].join()
+  let letra = letras.get(chave)
+  if (!letra) {
+    const { fontWeight, fontSize, fontFamily } = getComputedStyle(h1)
+    letras.set(chave, (letra = { fonte: `${fontWeight} ${fontSize} ${fontFamily}`, tamanho: parseFloat(fontSize) }))
+  }
+  return letra
+}
+
 // A palavra mais larga do título cabe inteira: encolhe um pouco ou, se faltar mais, toma o lugar do ícone, que é só enfeite.
 function ajustarTitulo(faixa: HTMLElement) {
   const h1 = faixa.querySelector('h1')!
   faixa.classList.remove('sem-icone')
-  h1.style.fontSize = ''
-  if (innerWidth > 480) return
-  const { fontWeight, fontSize, fontFamily } = getComputedStyle(h1)
-  const medir = medidor(`${fontWeight} ${fontSize} ${fontFamily}`)
+  if (h1.style.fontSize) h1.style.fontSize = ''
+  if (larguraDaTela > 480) return
+  const { fonte, tamanho } = letraDoTitulo(h1)
+  const medir = medidor(fonte)
   if (!medir) return
   const palavra = maiorPalavra(h1.textContent, medir) + 1
   // Quase todo título cabe: só os que podem não caber pagam a medida da página.
-  if (palavra < innerWidth - 230) return
+  if (palavra < larguraDaTela - 230) return
   const escala = () => {
     const { paddingInlineStart, paddingInlineEnd, columnGap } = getComputedStyle(faixa)
     const outros = [...faixa.children].filter((x) => x !== h1).map((x) => (x as HTMLElement).offsetWidth).filter(Boolean)
@@ -36,7 +53,7 @@ function ajustarTitulo(faixa: HTMLElement) {
     faixa.classList.add('sem-icone')
     e = escala()
   }
-  if (e < 1) h1.style.fontSize = `${Math.max(e, 0.6) * parseFloat(fontSize)}px`
+  if (e < 1) h1.style.fontSize = `${Math.max(e, 0.6) * tamanho}px`
 }
 
 // favorito: id do quiz, nas telas que têm o coração.
@@ -48,9 +65,12 @@ export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao }: { ti
   const faixa = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     const ajustar = () => ajustarTitulo(faixa.current!)
+    const aoMudar = () => { lerLargura(); ajustar() }
+    // A tela pode ter mudado de tamanho enquanto não havia cabeçalho (num jogo).
+    if (!larguraDaTela) { lerLargura(); window.addEventListener('resize', lerLargura) }
     ajustar()
-    window.addEventListener('resize', ajustar)
-    return () => window.removeEventListener('resize', ajustar)
+    window.addEventListener('resize', aoMudar)
+    return () => window.removeEventListener('resize', aoMudar)
   }, [titulo, favorito, comIcone])
   return (
     <header ref={faixa} className="hero hero-compacto">

@@ -78,3 +78,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Preparo com o mapa aberto (rodada 526):** use `fatiaDaFolga` de `folga.ts` dentro do `requestIdleCallback`; a folga chega a 50 ms e segura o dedo. No preparo feito nos menus (`comTelaParada`), não: fatiado, ele não termina a tempo e o mapa abre mais tarde.
 
 - **Letras atrasadas (rodada 582):** cada arquivo de letra que chega com a tela aberta faz o navegador arrumar a tela toda de novo. Símbolos (← → ✓ ○) têm a fonte `Simbolos` em `index.css`; as letras próprias do idioma vêm na folga da abertura (`letrasDoIdioma`). Símbolo novo num texto: acrescentar às duas.
+
+- **Ler `innerWidth` custa caro (rodada 585):** ao montar uma tela, a leitura obriga o navegador a arrumar a página na hora (7 a 9 ms, 4x mais lento). Guarde o valor e atualize no `resize`, como em `Cabecalho.tsx`.

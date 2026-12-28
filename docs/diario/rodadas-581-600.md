@@ -37,3 +37,13 @@
 - **Arquivos:** `src/extras/{Extras.tsx,tipos.ts,rodadas.test.ts}`, `src/data/fusosCapitais.json`, `scripts/dados/build-fusos-capitais.mjs`, `src/i18n/`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com três testes novos que conferem 40 rodadas de cada quiz com as fontes; as cinco telas em 320 px com texto grande em 12 idiomas, sem palavra partida. Traduções sem revisão de falantes. Não testado num celular de verdade.
 - **Commit:** "Cinco quizzes novos: hora, população, fronteiras e capitais".
+
+### Rodada 585 — Letra para dislexia sem palavras partidas
+
+- **Respostas:** com a letra para dislexia, nomes como "Liechtenstein" e "Afeganistão" partiam no meio. Em tela estreita, agora fica uma resposta por linha, como já era com o texto grande; com mapa ou bandeira em cima, seguem duas, com letra menor.
+- **Linhas:** títulos e respostas de duas linhas quase se encostavam com essa letra; ganharam mais espaço.
+- **Abas de Mapas:** em alemão, a primeira saía da tela com essa letra. Agora cabe, e com o texto grande junto a terceira aba vai para a linha de baixo.
+- **Título das telas:** medir a palavra (rodada 583) custava de 6 a 9 ms ao abrir cada tela, 4x mais lento; agora, no máximo 1. O tempo total de abrir a tela ficou parecido.
+- **Verificação:** todas as etapas do `npm run check`; varredura com a letra para dislexia em português, francês, polonês e alemão, em 320 e 360 px. Sobra "Zentralafrikanische" em alemão com texto grande. Não testado num celular de verdade.
+- **Arquivos:** `src/index.css`, `src/perguntas/Perguntas.css`, `src/components/Cabecalho.tsx`, `ferramentas/quebras.mjs`, docs.
+- **Commit:** "Letra para dislexia sem palavras partidas".
