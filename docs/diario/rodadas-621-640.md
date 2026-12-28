@@ -73,6 +73,16 @@
 - **O que mudou:** nos quizzes de ilhas (Clicar), os botões de zoom vão para a esquerda quando cobrem ilhas na direita e a esquerda está mais livre, como já faziam nos quizzes de estados. Uma ilha de Guadalupe tinha 44% atrás deles, e uma da Carélia (Rússia), 62%.
 - **Como:** a escolha do canto saiu de dentro do mini-mapa (`useCantos`, em `src/components/MiniMapa.tsx`), e os quizzes de ilhas, que não têm mini-mapa, usam `CantoDoZoom`.
 - **Varredura:** `ferramentas/ilhas-tapadas.mjs` abriu a parte 1 dos lugares dos 88 países em 390 x 800. Falharam cerca de 7 aberturas na Rússia, e parte de Papua Nova Guiné ficou sem abrir por falta de tempo. Fora as gigantes, que saem da tela de propósito, sobrou uma ilhota do Iêmen com 40% atrás dos botões. As partes 2 em diante não foram varridas.
-- **Medido (processador 4 vezes mais lento):** Carélia e Nordland com 0 quadros perdidos, mapa andando. A maior parada logo depois de abrir Serra Leoa ficou igual: 55, 66 e 61 ms antes; 68, 63 e 61 depois.
+- **Medido (processador 4 vezes mais lento):** Carélia e Nordland com 0 quadros perdidos, mapa andando. Abrir o aplicativo ficou igual: maior segunda parada de 55, 66 e 61 ms antes; 68, 63 e 61 depois. (Corrigido na 629: esse robô, `pressa.mjs`, conta desde o começo da página, e a parada não é a do quiz.)
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos de Guadalupe, Carélia, Serra Leoa e Peru. Não testado num celular de verdade.
 - **Commit:** "Botões de zoom saem de cima das ilhas".
+
+### Rodada 629 — Lista de lugares das ilhas abre mais rápido
+
+- **O que mudou:** tocar num país na lista de ilhas segurava a tela por 46 ms na Indonésia e 31 a 41 na Rússia; agora, 25 a 28 e 24 a 26 (4 vezes mais lento). Estados Unidos e Noruega ficam em 25.
+- **Causa:** cada nome de lugar era lido de um texto toda vez que a lista perguntava, milhares de vezes na Indonésia. Agora é guardado na primeira leitura (`lugarDe`, em `src/ilhas/IlhasDoMundo.tsx`).
+- **Abrir um quiz de ilhas:** uma parada de 31 ms em Serra Leoa e 34 em Portugal, medida com `tarefas.mjs`.
+- **Tentado e desfeito:** o mesmo na lista de estados do Modo domínio: a medida não mudou.
+- **Varredura:** os lugares da Rússia e de Papua Nova Guiné que faltavam na 628, em 390 x 800, e dez países das Américas e da Europa em 320 x 568 (faltaram os da África e da Oceania, por tempo). Nenhuma ilha atrás dos botões. Só a parte 1 de cada lugar.
+- **Verificação:** todas as etapas do `npm run check`; fotos das listas da Indonésia e da Rússia. Não testado num celular de verdade.
+- **Commit:** "Lista de lugares das ilhas abre mais rápido".

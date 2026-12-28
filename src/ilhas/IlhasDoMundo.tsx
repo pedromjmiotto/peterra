@@ -49,7 +49,10 @@ const NENHUM: Item[] = []
 
 // Províncias, ou o país inteiro (código de duas letras).
 // Muitas juntas: os três primeiros nomes bastam no menu.
-const lugarDe = (p: Parte) => p.estados.slice(0, 3).map((e) => (e.length === 2 ? nomePais(e) : nomeEstadoAmerica(e, IDIOMA))).join(virgula()) + (p.estados.length > 3 ? '…' : '')
+// Guardado: a lista da Indonésia pergunta o mesmo nome milhares de vezes, e cada um é lido de um texto.
+const LUGARES = new Map<Parte, string>()
+const montarLugar = (p: Parte) => p.estados.slice(0, 3).map((e) => (e.length === 2 ? nomePais(e) : nomeEstadoAmerica(e, IDIOMA))).join(virgula()) + (p.estados.length > 3 ? '…' : '')
+const lugarDe = (p: Parte) => LUGARES.get(p) ?? (LUGARES.set(p, montarLugar(p)), LUGARES.get(p)!)
 // A maior ilha da parte diz que pedaço do mapa é aquele.
 const maiorDe = (pais: string, i: number) => {
   const [base, nomes] = (MAIORES as unknown as Record<string, [string, Record<string, string>][]>)[pais][i]
