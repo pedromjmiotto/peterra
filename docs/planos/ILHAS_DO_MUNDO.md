@@ -49,12 +49,11 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - **Não refazer** Austrália, Canadá, Alemanha e Irlanda com o script de hoje: as ilhas das partes publicadas mudariam, e o script para sozinho (`--mudar` libera).
 - [x] Rodada 603: Micronésia, Marshall, Cabo Verde, Emirados, Iêmen, Eritreia, Camboja, Colômbia, Comores, Bahrein e Sri Lanka. Total: 6610 ilhas em 477 quizzes, 67 países.
 - [x] Rodada 604: Nova Zelândia, Fiji, Trinidad e Tobago e São Vicente e Granadinas. Total: 6735 ilhas em 488 quizzes, 71 países.
-- [ ] Antes de publicar: `baixar-ilhas.mjs XX --pontos` (pontos e ilhotas) e `build-ilhas-do-mundo.mjs XX --mudar` nos que faltam das rodadas 601 a 603: MZ SB VU IR EG SA TZ GW EC BD NI BZ SC PW TO.
 - [x] Rodada 605: ilhotas em CV AE YE ER FM MH KH CO KM BH LK MX PA HN VE AR IN MM MV. Total: 6741 ilhas em 489 quizzes.
 - [x] Rodada 606: ilhas longe das outras em quadros (`ilhas-quadros.mjs`, chamado pelo build de cada país). Script pronto para os Estados Unidos (`US`), faltam os dados: o Overpass saiu do ar em 2026-12-28.
 - [ ] Antígua e Barbuda, Granada, São Cristóvão e Névis e Samoa têm menos de 4 ilhas de 3 km ou mais: juntar os do Caribe num quiz só, das Pequenas Antilhas.
 - [ ] Depois: a Groenlândia, que não está na lista da Dinamarca.
-- [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
+- [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. A Rússia já foi baixada; cruza a linha de data, como os Estados Unidos.
 
 ## Como está feito
 - `scripts/dados/baixar-ilhas.mjs CA` baixa nomes (OpenStreetMap, Wikidata) para `data/fontes/ilhas/`; `build-ilhas-do-mundo.mjs CA` gera `src/data/ilhas/CA.json` e o índice `src/data/ilhasPartes.json`. `src/ilhas/IlhasDoMundo.tsx` é a tela.
@@ -66,4 +65,5 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 608: contorno do OpenStreetMap no lugar do grosso (`ilhas-finas.mjs`). Total: 6738 ilhas em 489 quizzes.
 
 - [x] Rodada 609: ilhotas em MZ SB VU IR EG SA TZ GW EC BD NI BZ SC PW TO. Total: 6746 ilhas em 489 quizzes.
-- [ ] Estados Unidos: o build funciona (535 ilhas). Falta separar os territórios (Porto Rico, Ilhas Virgens, Samoa, Guam e outros) dos estados.
+
+- [x] Rodada 610: Estados Unidos, com os territórios. Total: 7279 ilhas em 531 quizzes. **Publicadas na 0.130.0: as partes dos 72 países não podem mais mudar de número.**

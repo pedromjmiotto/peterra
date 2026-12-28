@@ -58,7 +58,7 @@ export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps
 const nomePais = (a: string) => nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)?.nome ?? countries.getName(a, 'pt') ?? a)
 const juntar = (pais: string, lugar: string) => (lugar.startsWith(nomePais(pais)) ? lugar : `${nomePais(pais)} · ${lugar}`)
 
-const TERRITORIOS: Record<string, string[]> = { FR: ['NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'] }
+const TERRITORIOS: Record<string, string[]> = { FR: ['NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'], US: ['PR', 'VI', 'GU', 'MP', 'AS'] }
 const COM_ILHAS = Object.keys(INDICE)
 // Várias províncias num lugar só, ou província sem bandeira guardada: a do país.
 const bandeiraDoLugar = (pais: string, estados: string[]) => (estados.length === 1 && (BANDEIRAS[estados[0]] || bandeiraDoEstado(pais, estados[0], nomeEstadoAmerica(estados[0], 'en'), nomeEstadoAmerica(estados[0], 'pt')))) || BANDEIRAS[pais]

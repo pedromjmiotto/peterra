@@ -47,9 +47,9 @@ const cruza = poligonos(dono.geometry).some(([anel]) => anel.some(([x]) => x > 1
 // Estados Unidos: só a ponta das Aleutas passa da linha. Ela vai para o lado das outras (até -188), e o país fica junto do Canadá.
 const paraOeste = pais === 'US'
 if (paraOeste) dono.geometry.coordinates = poligonos(dono.geometry).map((p) => p.map((anel) => anel.map(([x, y]) => [x - 360, y])))
-const seguir = ([x, ...resto]) => [paraOeste ? (x > 0 ? x - 360 : x) : cruza && x < 0 ? x + 360 : x, ...resto]
+const seguir = ([x, ...resto]) => [paraOeste ? (x > 0 && resto[0] > 40 ? x - 360 : x) : cruza && x < 0 ? x + 360 : x, ...resto]
 // Territórios que entram com o país, cada um com o seu lugar no menu.
-const TERRITORIOS = { FR: ['GP', 'MQ', 'GF', 'RE', 'YT', 'NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'] }[pais] ?? []
+const TERRITORIOS = { FR: ['GP', 'MQ', 'GF', 'RE', 'YT', 'NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'], US: ['PR', 'VI', 'GU', 'MP', 'AS'] }[pais] ?? []
 const terra = paises.filter((f) => f === dono || TERRITORIOS.includes(f.properties.ISO_A2_EH)).flatMap((f) => poligonos(f.geometry))
 // Ilha dividida entre países (Bornéu, Nova Guiné, Timor): o pedaço do país e os vizinhos que têm pontos da fronteira em comum com ele.
 const vizinhas = paises.filter((f) => f !== dono && !TERRITORIOS.includes(f.properties.ISO_A2_EH)).flatMap((f) => poligonos(f.geometry)).map((p) => ({ p, c: caixa(p) }))
@@ -66,7 +66,7 @@ const estados = (pais === 'US'
 ).flatMap((e) => poligonos(e.g).map((p) => p.map((anel) => anel.map(seguir))).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
 if (TERRITORIOS.length) for (const f of ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features) {
   // Os departamentos de fora da Europa vêm com o código da França.
-  const a = { GUF: 'GF', GLP: 'GP', MTQ: 'MQ', REU: 'RE', MYT: 'YT', HKG: 'HK', MAC: 'MO', PYF: 'PF', NCL: 'NC', ATF: 'TF', WLF: 'WF', SPM: 'PM', BLM: 'BL', MAF: 'MF' }[f.properties.gu_a3]
+  const a = { GUF: 'GF', GLP: 'GP', MTQ: 'MQ', REU: 'RE', MYT: 'YT', HKG: 'HK', MAC: 'MO', PYF: 'PF', NCL: 'NC', ATF: 'TF', WLF: 'WF', SPM: 'PM', BLM: 'BL', MAF: 'MF', PRI: 'PR', VIR: 'VI', GUM: 'GU', MNP: 'MP', ASM: 'AS' }[f.properties.gu_a3]
   if (a) estados.push(...poligonos(f.geometry).map((p) => ({ id: a, c: caixa(p), anel: p[0] })))
 }
 const caixasEstados = estados.map((e) => e.c)
@@ -87,12 +87,15 @@ const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE:
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
 // Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, do Equador e da Colômbia, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
+// Estados Unidos: parques e reservas cadastrados como ilha, uma península e duas do rio Detroit. A reserva de Swains cobre o mar em volta.
 // Conway (Fiji) é um recife a 450 km das outras: abria o mapa longe demais.
-const FORA = new Set(['r20665694', 'w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804', 'w96759710', 'w96764493'])
+const FORA = new Set(['r14903749', 'r18022650', 'r5180496', 'r8907714', 'r8818673', 'r10863921', 'r20665694', 'w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804', 'w96759710', 'w96764493'])
 // Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
 const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1],
   // Taiwan, Kinmen, Matsu e Pratas, na lista da China. Ilhas Esparsas (França e Madagascar; Tromelin, França e Maurício).
   ...(pais === 'CN' ? [[119.2, 21.7, 122.2, 25.4], [118.1, 24.35, 118.55, 24.56], [119.8, 25.9, 120.6, 26.5], [116.5, 20.5, 117, 21]] : []),
+  // Estados Unidos: ilhas sem moradores longe de todos os estados (Midway, Wake, Johnston, Howland, Baker, Jarvis, Palmyra) e Navassa, que o Haiti também reclama.
+  ...(pais === 'US' ? [[-177.6, 28.1, -177.2, 28.4], [166.4, 19.1, 166.8, 19.5], [-169.7, 16.6, -169.4, 16.9], [-176.8, 0.1, -176.4, 0.9], [-160.2, -0.5, -159.9, -0.3], [-162.6, 5.7, -161.9, 6.6], [-75.1, 18.3, -74.9, 18.5]] : []),
   ...(pais === 'FR' ? [[39.5, -22.6, 40.6, -21.2], [42.6, -17.2, 42.8, -17], [47.1, -11.7, 47.5, -11.4], [54.4, -16, 54.6, -15.8]] : []),
   // Abu Musa e as duas Tunb: do Irã e dos Emirados.
   ...(pais === 'IR' ? [[54.9, 25.8, 55.1, 25.95], [55.1, 26.2, 55.4, 26.3]] : []),

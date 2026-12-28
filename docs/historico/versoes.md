@@ -189,3 +189,5 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.128.0 | 2026-12-27 | ver `git log --grep="Versão 0.128.0"` | Versão 0.128.0: ilhas do mundo, com 1.265 ilhas e grupos do Canadá, e "Mais quizzes" com dois por linha (só site) |
 
 | 0.129.0 | 2026-12-28 | ver `git log --grep="Versão 0.129.0"` | Versão 0.129.0: 5.627 ilhas de 32 países, por estado e com bandeira; marcas de jogado e dominado; fontes só em Sobre; mapa sem piscar (site, APK e exe) |
+
+| 0.130.0 | 2026-12-28 | ver `git log --grep="Versão 0.130.0"` | Versão 0.130.0: 7.279 ilhas de 72 países, com os Estados Unidos; contornos mais finos; ilhas distantes em quadros e mapas que abrem mais perto; o toque em ilhas coladas aproxima (site, APK e exe) |

@@ -79,3 +79,10 @@
 - **Estados Unidos:** montam, com 535 ilhas em 39 quizzes, mas ainda não entraram: Porto Rico caiu junto da Flórida, e Samoa Americana junto do Havaí.
 - **Verificação:** todas as etapas do `npm run check`, com 4 testes novos. Toques de verdade no robô, em 390 px, em Maranhão, Buenos Aires, Guangdong e Queensland. Fotos de seis quizzes com quadros ainda não vistos e de seis países refeitos. Não testado num celular de verdade.
 - **Commit:** "Quiz de ilhas: o toque em ilhas coladas aproxima o mapa".
+
+### Rodada 610 — Ilhas dos Estados Unidos e versão 0.130.0
+
+- **O que mudou:** 533 ilhas dos Estados Unidos em 42 quizzes, por estado e com bandeira. Porto Rico, Ilhas Virgens Americanas, Samoa Americana e as Marianas com Guam têm quiz próprio. Total: 7.279 ilhas em 531 quizzes, de 72 países.
+- **Como:** as Aleutas do outro lado da linha de data ficam junto do Alasca. Saíram cinco cadastros que não são ilha ou têm contorno errado (duas reservas, um parque, a de Swains e a península de Barnegat) e duas ilhas do rio Detroit. Ilhas sem moradores longe dos estados (Midway, Wake e outras) e Navassa, que o Haiti reclama, ficam fora.
+- **Verificação:** todas as etapas do `npm run check`; lista completa de nomes lida; fotos em 390 px do menu e de 11 quizzes. Mexendo rápido: Alasca com 0 quadros perdidos e Washington com 1. APK e exe da 0.130.0 conferidos (assinatura, versão, e o exe abre). Não testado num celular de verdade.
+- **Commit:** "Versão 0.130.0: ilhas dos Estados Unidos e contornos finos".

@@ -562,5 +562,6 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Regiões da Tailândia (2026-12-28):** nomes da Wikidata (CC0), em `data/fontes/wikidata-regioes.json` e `data/fontes/wikidata-nomes-novos.json`.
 
 - **Ilhas de Nova Zelândia, Fiji, Trinidad e Tobago e São Vicente e Granadinas (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{NZ,FJ,TT,VC}.json`. Em `ilhotas-*.json`, as de 3 km ou mais que o OpenStreetMap (ODbL) marca como ilhota. Os `ilhotas-*.json` de TZ, GW, EC, BD, NI, BZ, SC, PW e TO foram baixados em 2026-12-28, da mesma fonte e com a mesma licença.
+- **Ilhas dos Estados Unidos (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-US.json`: © OpenStreetMap contributors (ODbL 1.0), Wikidata (CC0) e Natural Earth (domínio público).
 
 - **Noroeste e nordeste da Inglaterra, leste de Gales e Highlands and Islands (2026-12-28):** nomes da Wikidata (CC0), itens Q47967, Q47983, Q5329630 e Q729025, em `data/fontes/wikidata-regioes.json` e `wikidata-nomes-novos.json`.
