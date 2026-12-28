@@ -10,7 +10,7 @@ const pasta = `capturas/robo/${process.env.PASTA ?? 'album'}/${cont}`
 mkdirSync(pasta, { recursive: true })
 await c('Emulation.setDeviceMetricsOverride', { width: +l, height: +a, deviceScaleFactor: 1, mobile: +l < 768 })
 const abrir = () => ev(`for(const p of ${JSON.stringify(['Modo treino', 'Mapas', pais ? 'Modo domínio' : 'Estados', ...(pais ? [pais] : [])])}){for(let i=0;i<80&&!b(p);i++)await z(40);b(p).click();await z(120)};const l=await lista(${JSON.stringify(pais ? '' : continente)});window.L=()=>l;return l.map(nomeDe)`)
-const REGIOES = [['Mundo'], ...Object.entries({ Américas: ['Américas · ', 'América do Sul', 'América Central', 'América do Norte', 'América do Norte e Central', 'América do Sul e Caribe'], Europa: ['Europa · ', 'Europa Ocidental', 'Europa Oriental'], África: ['África · ', 'África (do centro ao norte)', 'África (do centro ao sul)'], Ásia: ['Ásia · ', 'Ásia Central', 'Ásia Oriental', 'Ásia do Sul', 'Sudeste Asiático', 'Ásia Ocidental'] }).flatMap(([a, l]) => l.map((r) => [a, r])), ['Oceania']]
+const REGIOES = [['Mundo'], ...Object.entries({ Américas: ['Américas · ', 'América do Sul', 'América Central', 'América do Norte', 'América do Norte e Central', 'América do Sul e Caribe'], Europa: ['Europa · ', 'Europa Ocidental', 'Europa Oriental'], África: ['África · ', 'África (do centro ao norte)', 'África (do centro ao sul)'], Ásia: ['Ásia · ', 'Ásia Central', 'Ásia Oriental', 'Ásia do Sul', 'Sudeste Asiático', 'Ásia Ocidental'] }).flatMap(([a, l]) => l.map((r) => [a, r])), ['Oceania', 'Oceania · ']]
 await c('Page.navigate', { url: URL_SITE }); await z(700)
 const nomes = cont === 'regioes' ? REGIOES.map((r) => r.at(-1).replace(' · ', '')) : await abrir()
 for (const [i, nome] of nomes.entries()) {
