@@ -154,3 +154,15 @@
 - **Varredura da primeira parte de cada lugar, em 1280 x 800, 768 x 1024 e 320 x 568:** nenhuma ilha escondida além das gigantes. Cada tamanho pegou só uma parte dos países, e algumas listas pararam no tempo limite.
 - **Verificação:** todas as etapas do `npm run check`; fotos de Bali, Niigata, Waikato, Pinar del Río e Sarawak. Não testado num celular de verdade.
 - **Commit:** "Ilha gigante abre inteira na tela grande".
+
+### Rodada 637 — Letras trocadas nos nomes
+
+- **O que mudou:** nomes que traziam da fonte letras de outra escrita, quase iguais na tela, foram corrigidos: "Архангельcк" com um c latino, "Αμoργός", "Korçula" com um o cirílico. Nos idiomas novos, 45 nomes mudaram; nas ilhas, 17. No macedônio, "сѐ" em 6 lugares. "ARAKAN" (vietnamita) e "YXLAN" deixaram de vir em maiúsculas.
+- **Por quê:** no modo Digitar, quem escrevia certo podia levar erro. Quando não dá para saber a letra certa, fica o nome em inglês.
+- **Como:** `scripts/dados/umaEscrita.mjs`, usado por `build-nomes-novos.mjs` e `ilhas-nomes.mjs`. O teste `umaEscrita.test.ts` impede que volte.
+- **Telas de ilhas em outros idiomas:** 15 idiomas com letra normal e 10 com letra grande, em 320 de largura, três países cada: nenhum texto para fora.
+- **Varredura das ilhas em 320 x 568 e em parte dos países em tablet e computador:** três ilhas ficam de 41% a 49% atrás dos botões de zoom, só em 320 x 568 (Lampung, Miyagi e Califórnia). Ficaram assim.
+- **Costa reta em Miyagi:** a fonte (Natural Earth 10m) tem 78 pontos no trecho, todos usados.
+- **Overpass voltou:** baixados NG, SN, KE, CM, SG, DO, MU e AG para a rodada 638. JM, QA, SD, ZA, AO, GQ, TL e MT falharam; tentar de novo.
+- **Verificação:** todas as etapas do `npm run check`. Os nomes não foram revisados por falantes. Não testado num celular de verdade.
+- **Commit:** "Nomes sem letras de outra escrita".

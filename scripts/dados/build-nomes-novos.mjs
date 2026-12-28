@@ -5,6 +5,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { normalizar } from '../../src/game/normalizar.ts'
 import { aceitosDe } from './nomes-aceitos.mjs'
+import { umaEscrita } from './umaEscrita.mjs'
 
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
 const IDIOMAS = readdirSync('src/i18n/textos').map((f) => f.slice(0, -4)).filter((l) => l !== 'en')
@@ -25,9 +26,11 @@ const ALFABETO = {
 }
 const escritaDe = (l) => (l === 'ja' ? '\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}' : `\\p{Script=${Object.keys(ALFABETO).find((a) => ALFABETO[a].split(' ').includes(l)) ?? 'Latin'}}`)
 // "Paris (Texas)" e "Santiago, Chile": sem o complemento que só desfaz ambiguidade. Também sai o endereço da Wikipédia grudado ("Categoria:X", "X_"); rascunho ("Wikipédia:Incubadora/X") não vale. O nome tem de estar na escrita do idioma.
+// Tudo em maiúsculas ("ARAKAN") é engano da fonte.
 const limpar = (n, l, letra) => {
   if (/^[^\s:]{3,}:.*\//u.test(n ?? '')) return undefined
-  const curto = n?.replace(/^[^\s:]{3,}:(?=\S)/u, '').replaceAll('_', ' ').replace(/\s*[(（].*$|\s*[,،、，].*$/u, '').replace(/[\u200e\u200f]/g, '').trim()
+  const curto = umaEscrita(n ?? '', l)?.replace(/^[^\s:]{3,}:(?=\S)/u, '').replaceAll('_', ' ').replace(/\s*[(（].*$|\s*[,،、，].*$/u, '').replace(/[\u200e\u200f]/g, '').trim()
+  if (l === 'vi' && /^\p{Lu}{5,}$/u.test(curto ?? '')) return curto.charAt(0) + curto.slice(1).toLocaleLowerCase(l)
   return curto && letra.test(curto) ? curto.charAt(0).toLocaleUpperCase(l) + curto.slice(1) : undefined
 }
 // Os nomes da Wikidata no idioma: { estados, capitais, nomes, completar }. Nome repetido no mesmo conjunto (os estados de um país, os lagos) sai, para não haver duas respostas iguais.

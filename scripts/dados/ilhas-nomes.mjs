@@ -2,6 +2,7 @@
 // uso: node scripts/dados/ilhas-nomes.mjs XX   (build-ilhas-do-mundo.mjs chama no fim)
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { umaEscrita } from './umaEscrita.mjs'
 
 // Todos os nomes por idioma saem, e vale o da fonte ("Isla Wollaston", em espanhol, fica). Suécia: traduzidos palavra por palavra (Öja virou "Olho"). Chile e Malásia: são os do arquipélago inteiro.
 const SEM_NOMES = {
@@ -25,6 +26,12 @@ export function limparNomes(pais, d) {
   for (const [base, nomes] of lidas) for (const l of Object.keys(nomes)) {
     if ((SEM_NOMES[pais]?.includes(base) && !nomes[l].startsWith('Isla ')) || DE_OUTRO[pais]?.test(nomes[l]) || NAO_E_ILHA.test(nomes[l]) || (UMA_SO.test(base) && PLURAL.test(nomes[l]))) delete nomes[l]
     else nomes[l] = nomes[l].replace(/^(Frøya) i Sør-Trøndela$/, '$1')
+  }
+  // Letra de outra escrita no meio da palavra (Αμoργός) e tudo em maiúsculas (YXLAN).
+  for (const [, nomes] of lidas) for (const l of Object.keys(nomes)) {
+    const certo = umaEscrita(nomes[l], l)
+    if (!certo || /^\p{Lu}{5,}$/u.test(certo)) delete nomes[l]
+    else nomes[l] = certo
   }
   const curto = (n) => n.replace(/\s*[,،(（].*$/, '')
   for (const [k, [, nomes]] of lidas.entries()) for (const l of Object.keys(nomes)) {
