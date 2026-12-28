@@ -117,3 +117,11 @@ it('trocar "Island" por "Ilha" não deixa dois nomes iguais no mesmo quiz', () =
     expect(new Set(nomes).size, `${arquivo} ${idioma} ${nomes.filter((n, i) => nomes.indexOf(n) !== i)}`).toBe(nomes.length)
   }
 })
+
+it('nome de ilha vem sem o lugar atrás da vírgula e sem tradução ao pé da letra', () => {
+  // Em Mianmar, dois nomes birmaneses só diferem no que vem depois do parêntese.
+  for (const [arquivo, d] of Object.entries(ARQUIVOS)) if (!arquivo.endsWith('MM.json')) for (const x of d.ilhas)
+    for (const nome of Object.values(JSON.parse(x)[1] as Record<string, string>)) expect(nome, arquivo).not.toMatch(/[,،(（]/)
+  const suecas = Object.entries(ARQUIVOS).find(([f]) => f.endsWith('SE.json'))![1].ilhas.map((x) => JSON.parse(x) as [string, object])
+  for (const nome of ['Öja', 'Fjärdlång']) expect(suecas.find(([base]) => base === nome)?.[1], nome).toEqual({})
+})

@@ -350,6 +350,7 @@ for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.ite
 execFileSync(process.execPath, ['scripts/dados/ilhas-sem-agua.mjs', pais], { stdio: 'inherit' })
 execFileSync(process.execPath, ['scripts/dados/ilhas-finas.mjs', pais], { stdio: 'inherit' })
 execFileSync(process.execPath, ['scripts/dados/ilhas-quadros.mjs', pais], { stdio: 'inherit' })
+execFileSync(process.execPath, ['scripts/dados/ilhas-nomes.mjs', pais], { stdio: 'inherit' })
 // Parte já publicada guarda o progresso de quem jogou: as ilhas dela não mudam sem querer. Se mudariam, tudo volta como estava.
 const porParte = (d) => d.partes.map((v) => v.map((k) => JSON.parse(d.ilhas[k])[0]).sort().join('; '))
 if (antes && !process.argv.includes('--mudar')) {

@@ -75,3 +75,5 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 613: Omã, Haiti, South Caicos e seis atóis de Kiribati. Total: 8407 ilhas em 610 quizzes. Baixar de novo: Mauritânia, Kuwait, Tunísia e os seguintes da lista.
 
 - Nomes: "X Island" aparece como "Ilha X" em português e em mais cinco idiomas, fora dos países em que o inglês é usado (`src/ilhas/nome.ts`, rodada 616). País novo de língua inglesa entra na lista `EM_INGLES`.
+
+- Nomes errados na Wikidata: entram em `scripts/dados/ilhas-nomes.mjs` (rodada 618), que também tira o lugar depois da vírgula.
