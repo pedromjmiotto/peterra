@@ -26,16 +26,24 @@ function comum(p, q) {
 const lado = ([a, b, c, d]) => Math.max((c - a) * 111.2 * Math.cos(((b + d) / 2) * (Math.PI / 180)), (d - b) * 111.2)
 const melhor = (b, caixas) => caixas.reduce((m, c, i) => { const v = comum(b, c); return v > m.v ? { v, i } : m }, { v: 0, i: -1 })
 
-const dono = ler('data/fontes/ne_10m_admin_0_countries.geojson').features.find((f) => f.properties.ISO_A2_EH === pais)
+const paises = ler('data/fontes/ne_10m_admin_0_countries.geojson').features
+const dono = paises.find((f) => f.properties.ISO_A2_EH === pais)
 const terra = poligonos(dono.geometry)
-const caixas = terra.map(caixa)
+// Ilha dividida entre países (Bornéu, Nova Guiné, Timor): o pedaço do país e os vizinhos que têm pontos da fronteira em comum com ele.
+const vizinhas = paises.filter((f) => f !== dono).flatMap((f) => poligonos(f.geometry)).map((p) => ({ p, c: caixa(p) }))
+const inteira = terra.map((t) => {
+  const pontos = new Set(t[0].map(String))
+  const c = caixa(t)
+  return [t, ...vizinhas.filter((v) => v.c[0] <= c[2] && v.c[2] >= c[0] && v.c[1] <= c[3] && v.c[3] >= c[1] && v.p[0].filter((q) => pontos.has(String(q))).length > 1).map((v) => v.p)]
+})
+const caixas = inteira.map((ps) => caixa([ps.flatMap((p) => p[0])]))
 const estados = ler(`src/data/estadosAmerica/${pais}.json`).estados.flatMap((e) => poligonos(e.geo.geometry).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
 const caixasEstados = estados.map((e) => e.c)
 
 const rotulos = ler(`data/fontes/ilhas/wikidata-nomes-${pais}.json`)
 const IDIOMAS = [...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0])
 const latino = (n) => !/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u2019ʻʼ]/.test(n)
-const limpo = (n) => n?.replace(/\s*\([^)]*\)$/, '').trim()
+const limpo = (n) => n?.split(';')[0].replace(/\s*\([^)]*\)$/, '').replace(/ island$/, ' Island').replace(/^Ilha (?!d[aeo]s? )(\p{Ll})/u, (_, l) => `Ilha ${l.toUpperCase()}`).trim()
 // "ᕿᑭᖅᑖᓗᒃ - Baffin Island - Île de Baffin": fica a parte em letras latinas, a inglesa primeiro.
 const nomeLocal = (n) => {
   const partes = n.split(/ [-/] /).map((p) => p.replace(/^[^\u0000-\u024f]+/, '').trim()).filter((p) => p && latino(p))
@@ -43,6 +51,9 @@ const nomeLocal = (n) => {
 }
 const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago)\b/
 
+const LINGUA = { GR: 'el', JP: 'ja' }
+const semNome = []
+const grandes = []
 const usados = new Set()
 const ilhas = []
 const doOsm = []
@@ -52,7 +63,9 @@ const MENOR_DO_GRUPO = 0.3
 // O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
 const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.b) - lado(a.b))) {
-  const base = limpo(o.en ?? nomeLocal(o.nome))
+  const doWikidata = rotulos[o.q] ?? {}
+  const base = limpo([o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul].find((n) => n && latino(n)))
+  if (!base && lado(o.b) >= 3) semNome.push(o.nome)
   if (!base || !latino(base) || /^(The )?(Island|Île)$/.test(base)) continue
   const r = rotulos[o.q] ?? {}
   const nomes = {}
@@ -61,12 +74,15 @@ for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.
     if (n && n !== base) nomes[l] = n
   }
   delete nomes.en
+  // Quem joga no idioma do país vê o nome como ele é escrito lá.
+  if (LINGUA[pais] && !latino(o.nome)) nomes[LINGUA[pais]] = limpo(o.nome)
   const grupo = GRUPO.test(base)
   const { v, i } = grupo ? { v: 0 } : melhor(o.b, caixas)
   if (v >= IGUAL && !usados.has(i)) {
     usados.add(i)
-    ilhas.push({ base, nomes, formas: [terra[i]], c: caixas[i], estado: estados[melhor(caixas[i], caixasEstados).i]?.id })
-  } else if (contornos[o.id]) doOsm.push({ base, nomes, grupo, formas: contornos[o.id].map((anel) => [horario(anel)]), c: o.b })
+    ilhas.push({ base, nomes, formas: inteira[i], c: caixas[i], estado: estados[melhor(caixas[i], caixasEstados).i]?.id })
+  } else if (!contornos[o.id] && lado(o.b) >= 3) grandes.push(`${base} ${Math.round(lado(o.b))} km (${v.toFixed(2)})`)
+  else if (contornos[o.id]) doOsm.push({ base, nomes, grupo, formas: contornos[o.id].map((anel) => [horario(anel)]), c: o.b })
 }
 
 // O que é terra firme do mapa: o continente e as ilhas que já entraram. Pedaço do Natural Earth sem nome não conta, porque pode ser a própria ilha.
@@ -86,7 +102,7 @@ function estadoDe([x, y]) {
 const novas = []
 // Primeiro as ilhas, depois os grupos: do grupo saem as que têm nome próprio.
 for (const x of doOsm.sort((p, q) => p.grupo - q.grupo || lado(q.c) - lado(p.c))) {
-  const jaTem = (c) => [...novas, ...ilhas].some((y) => y.formas.length === 1 && comum(c, y.c) > IGUAL)
+  const jaTem = (c) => [...novas, ...ilhas].some((y) => !y.grupo && comum(c, y.c) > IGUAL)
   if (x.grupo) x.formas = x.formas.filter((f) => lado(caixa(f)) >= MENOR_DO_GRUPO && !jaTem(caixa(f)))
   else if (jaTem(x.c)) continue
   if (!x.formas.length) continue
@@ -103,7 +119,8 @@ for (const x of novas) {
 }
 for (const x of ilhas) {
   x.km = lado(x.c)
-  x.lugar = JUNTAS[pais]?.find((j) => j.includes(x.estado)) ?? [x.estado]
+  // Só o Canadá vai por província. Nos outros, uma lista só: muita província tem uma ou duas ilhas.
+  x.lugar = pais === 'CA' ? (JUNTAS.CA.find((j) => j.includes(x.estado)) ?? [x.estado]) : [pais]
 }
 ilhas.sort((a, b) => b.km - a.km)
 
@@ -179,4 +196,5 @@ const maiores = existsSync(MAIORES) ? ler(MAIORES) : {}
 maiores[pais] = partes.map((p) => [p.itens[0].base, p.itens[0].nomes])
 writeFileSync(MAIORES, `${JSON.stringify(maiores)}\n`)
 console.log(pais, jogam.length, 'de', ilhas.length, 'ilhas em', partes.length, 'partes;', Math.round(saida.length / 1024), 'KB; sem casar:', resto.length, 'pedaços de terra;', jogam.filter((x) => x.grupo).length, 'grupos')
+console.log('sem nome em letras latinas:', semNome.length, semNome.slice(0, 15).join(', '), '| de 60 km ou mais, sem par no Natural Earth:', grandes.join(', '))
 for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.itens.length, `${Math.round(p.itens[0].km)}–${Math.round(p.itens.at(-1).km)} km`, p.itens.slice(0, 4).map((x) => x.nomes.pt ?? x.base).join(', '))

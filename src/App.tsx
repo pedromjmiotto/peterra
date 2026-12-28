@@ -184,7 +184,7 @@ function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): st
   // Progresso importado de outra versão pode trazer um quiz que esta não tem: fica o nome guardado no id.
   const [familia, qual, grupo] = id.split(':')
   if (id === 'cidades:mundo') return TEXTOS.maioresCidades
-  if (familia === 'ilhas') return `${TEXTOS.ilhasDoMundo} · ${nomes ? nomes.nomeEstadoAmerica(qual, idioma) : qual} · ${grupo}`
+  if (familia === 'ilhas') return `${TEXTOS.ilhasDoMundo} · ${qual.length === 2 ? nomeDoPais(qual, PAISES.find((p) => p.alpha2 === qual)?.nome ?? qual, idioma) : nomes ? nomes.nomeEstadoAmerica(qual, idioma) : qual} · ${grupo}`
   if (familia === 'extra') return (TEXTOS.extras.tipos as Record<string, string>)[qual] ?? qual
   if (familia === 'bandeiras') return `${TEXTOS.treinoBandeiras} · ${nomeDoPais(qual, PAISES.find((p) => p.alpha2 === qual)?.nome ?? qual, idioma)}`
   if (familia === 'perg') return `${qual === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} · ${TEXTOS.gruposRegiao[Number(grupo) - 1] ?? grupo}`

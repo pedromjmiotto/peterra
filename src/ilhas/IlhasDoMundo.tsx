@@ -26,7 +26,7 @@ import { IDIOMA, TEXTOS } from '../textos'
 import './IlhasDoMundo.css'
 
 // Um arquivo por país, trazido só ao abrir um quiz dele (scripts/dados/build-ilhas-do-mundo.mjs).
-interface Arquivo {
+export interface Arquivo {
   ilhas: string[]
   partes: number[][]
   topo: string
@@ -37,7 +37,8 @@ const INDICE = PARTES as Record<string, Parte[]>
 const FONTES = '© OpenStreetMap contributors (ODbL) · Wikidata (CC0) · Natural Earth'
 const NENHUM: Item[] = []
 
-const lugarDe = (p: Parte) => p.estados.map((e) => nomeEstadoAmerica(e, IDIOMA)).join(', ')
+// Províncias, ou o país inteiro (código de duas letras).
+const lugarDe = (p: Parte) => p.estados.map((e) => (e.length === 2 ? nomePais(e) : nomeEstadoAmerica(e, IDIOMA))).join(', ')
 // A maior ilha da parte diz que pedaço do mapa é aquele.
 const maiorDe = (pais: string, i: number) => {
   const [base, nomes] = (MAIORES as unknown as Record<string, [string, Record<string, string>][]>)[pais][i]
@@ -46,6 +47,7 @@ const maiorDe = (pais: string, i: number) => {
 const tituloDaParte = (p: Parte) => `${lugarDe(p)}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
 export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps]) => ps.map((parte, i) => ({ pais, parte, i }))).find(({ parte }) => idIlhas(parte) === id)
 const nomePais = (a: string) => nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)?.nome ?? a)
+const juntar = (pais: string, lugar: string) => (lugar.startsWith(nomePais(pais)) ? lugar : `${nomePais(pais)} · ${lugar}`)
 
 interface Mapa {
   features: Item[]
@@ -73,7 +75,7 @@ export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais
   // Ao digitar, vale também o nome da fonte, inteiro ou sem "Island".
   const aliases = aliasesCidades(features.map((f, n) => {
     const [base] = JSON.parse(ilhas[partes[i][n]]) as [string]
-    return { id: f.id, nome: f.properties.name, outros: [base, base.replace(/ (Island|Isle)$|^(Île|Isle) /, '')] }
+    return { id: f.id, nome: f.properties.name, outros: [base, base.replace(/ (Island|Isle)$|^(Île|Isle|Pulau) /, '')] }
   }))
   yield
   const minhas = new Set(partes[i])
@@ -88,18 +90,18 @@ export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais
   return { enquadramento: 'pais', aliases, features, contexto: [...volta.filter((f) => f.vao), terra, ...volta.filter((f) => !f.vao)] }
 }
 
-type Tela = { t: 'partes' } | { t: 'modo'; pais: string; i: number } | { t: 'jogo'; pais: string; i: number; modo: Modo }
+type Tela = { t: 'paises' } | { t: 'partes'; pais: string } | { t: 'modo'; pais: string; i: number } | { t: 'jogo'; pais: string; i: number; modo: Modo }
 
 // Clicar ilha por ilha, em partes de até 25. `direto`: aberto por um favorito.
 export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; direto?: string; onVoltar: () => void }) {
   const inicial = direto ? parteDe(direto) : undefined
-  const [tela, setTela] = useState<Tela>(inicial ? { t: 'modo', pais: inicial.pais, i: inicial.i } : { t: 'partes' })
+  const [tela, setTela] = useState<Tela>(inicial ? { t: 'modo', pais: inicial.pais, i: inicial.i } : { t: 'paises' })
   const [mapa, setMapa] = useState<{ chave: string; mapa: Mapa }>()
   const [erro, setErro] = useState(false)
   useVoltaAndroid(tela, setTela)
-  const chave = tela.t === 'partes' ? '' : `${tela.pais}:${tela.i}`
+  const chave = !('i' in tela) ? '' : `${tela.pais}:${tela.i}`
   useEffect(() => {
-    if (tela.t === 'partes' || !paises.length || mapa?.chave === chave) return
+    if (!('i' in tela) || !paises.length || mapa?.chave === chave) return
     let vivo = true
     const { pais, i } = tela
     ARQUIVOS[`../data/ilhas/${pais}.json`]().then((a) => emFatias(montar(a, i, pais, paises))).then((m) => vivo && setMapa({ chave, mapa: m }), () => vivo && setErro(true))
@@ -109,24 +111,35 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   // O mapa fica pronto enquanto a pessoa escolhe o modo.
   useEffect(() => (mapa ? adiantarMapa(mapa.mapa) : undefined), [mapa])
 
-  if (tela.t === 'partes') {
+  if (!('i' in tela)) {
     const marcaDe = marcas()
+    const doPais = tela.t === 'partes' ? tela.pais : undefined
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TEXTOS.ilhasDoMundo} icone={<IconeContinente nome="Oceania" />} onVoltar={onVoltar} />
-        {Object.entries(INDICE).map(([pais, partes]) => [...new Set(partes.map(lugarDe))].map((lugar) => (
+        <CabecalhoTela titulo={doPais ? `${TEXTOS.ilhasDoMundo} · ${nomePais(doPais)}` : TEXTOS.ilhasDoMundo} icone={<IconeContinente nome="Oceania" />} onVoltar={doPais ? () => setTela({ t: 'paises' }) : onVoltar} />
+        {!doPais && (
+          <div className="lista-botoes lista-quizzes">
+            {Object.keys(INDICE).sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA)).map((pais) => (
+              <button key={pais} type="button" onClick={() => setTela({ t: 'partes', pais })}>
+                {nomePais(pais)}
+                {marcaDe(INDICE[pais].map(idIlhas))}
+              </button>
+            ))}
+          </div>
+        )}
+        {doPais && [...new Set(INDICE[doPais].map(lugarDe))].map((lugar) => (
           <div key={lugar}>
-            <h2 className="grupo-titulo">{`${nomePais(pais)} · ${lugar}`}</h2>
+            {lugar !== nomePais(doPais) && <h2 className="grupo-titulo">{lugar}</h2>}
             <div className="lista-botoes lista-quizzes ilhas-partes">
-              {partes.map((p, i) => lugarDe(p) === lugar && (
-                <button key={idIlhas(p)} type="button" onClick={() => setTela({ t: 'modo', pais, i })}>
-                  <span>{`${p.n}. ${maiorDe(pais, i)}`}</span>
+              {INDICE[doPais].map((p, i) => lugarDe(p) === lugar && (
+                <button key={idIlhas(p)} type="button" onClick={() => setTela({ t: 'modo', pais: doPais, i })}>
+                  <span>{`${p.n}. ${maiorDe(doPais, i)}`}</span>
                   {marcaDe([idIlhas(p)])}
                 </button>
               ))}
             </div>
           </div>
-        )))}
+        ))}
         <p className="dominio-rodape" dir="ltr">{FONTES}</p>
       </section>
     )
@@ -135,12 +148,12 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   const { pais, i } = tela
   const parte = INDICE[pais][i]
   const id = idIlhas(parte)
-  const titulo = `${nomePais(pais)} · ${tituloDaParte(parte)}`
+  const titulo = juntar(pais, tituloDaParte(parte))
   const pronto = mapa?.chave === chave ? mapa.mapa : undefined
   if (tela.t === 'modo' || !pronto)
     return (
       <section className="dominio">
-        <CabecalhoTela favorito={id} titulo={titulo} icone={<IconeContinente nome="Oceania" />} onVoltar={direto ? onVoltar : () => setTela({ t: 'partes' })} />
+        <CabecalhoTela favorito={id} titulo={titulo} icone={<IconeContinente nome="Oceania" />} onVoltar={direto ? onVoltar : () => setTela({ t: 'partes', pais })} />
         {erro ? <p role="alert">{TEXTOS.erroDados}</p> : <ListaItens nomes={(pronto?.features ?? NENHUM).map((f) => f.properties.name)} />}
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">

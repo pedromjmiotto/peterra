@@ -1,6 +1,6 @@
 // Ilhas com nome de um país: node scripts/dados/baixar-ilhas.mjs CA
 // Nomes, caixa e código da Wikidata: OpenStreetMap (ODbL), pela Overpass. Nomes nos idiomas do app: Wikidata (CC0).
-// Contornos das ilhas de 3 a 60 km: OpenStreetMap, com um ponto a cada 30 m ou mais. As maiores usam o Natural Earth.
+// Contornos das ilhas de 3 a 100 km: OpenStreetMap, com um ponto a cada 30 m ou mais. As maiores usam o Natural Earth.
 // Salva em data/fontes/ilhas/ e não baixa de novo o que já está lá. Devagar de propósito: os dois são serviços públicos.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -8,7 +8,7 @@ const pais = process.argv[2]
 const PASTA = 'data/fontes/ilhas'
 const AGENTE = { 'User-Agent': 'geo-research/1.0' }
 // Só pergunta à Wikidata das ilhas deste tamanho para cima (lado maior, em km).
-const MENOR = 5
+const MENOR = 3
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 mkdirSync(PASTA, { recursive: true })
 
@@ -20,6 +20,8 @@ if (!existsSync(arquivo)) {
   const grau = (n) => Math.round(n * 1e4) / 1e4
   const linhas = (await r.json()).elements.map(({ type, id, bounds: b, tags: t }) => JSON.stringify({
     id: type[0] + id, b: [b.minlon, b.minlat, b.maxlon, b.maxlat].map(grau), nome: t.name, en: t['name:en'], fr: t['name:fr'], pt: t['name:pt'], q: t.wikidata,
+    // O nome local em letras latinas, quando a fonte traz.
+    lat: t.int_name ?? t['name:el-Latn'] ?? t['name:ja-Latn'] ?? t['name:ja_rm'] ?? t['name:ko-Latn'],
   }))
   writeFileSync(arquivo, `[\n${linhas.join(',\n')}\n]\n`)
 }
@@ -94,7 +96,7 @@ function leve(anel) {
 }
 const guardados = `${PASTA}/contornos-${pais}.json`
 const contornos = existsSync(guardados) ? JSON.parse(readFileSync(guardados, 'utf8')) : {}
-const semContorno = ilhas.filter((i) => lado(i.b) >= 3 && lado(i.b) < 60 && !(i.id in contornos)).map((i) => i.id)
+const semContorno = ilhas.filter((i) => lado(i.b) >= 3 && lado(i.b) < 100 && !(i.id in contornos)).map((i) => i.id)
 for (let i = 0; i < semContorno.length; i += 200) {
   const ids = semContorno.slice(i, i + 200)
   const de = (t) => ids.filter((x) => x[0] === t).map((x) => x.slice(1)).join(',')

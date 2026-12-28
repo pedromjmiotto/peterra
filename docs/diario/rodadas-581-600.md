@@ -113,3 +113,10 @@
 - **Fora por enquanto:** ilhas de lago e rio, porque o mapa não desenha essa água; ilhas de menos de 3 km.
 - **Verificação:** todas as etapas do `npm run check`; clique em Fox Islands marcou o grupo; fotos em 390 px em português, malaiala com letra grande e realista; nenhuma parada acima de 45 ms nas telas medidas (4x mais lento); ao mexer rápido, 0 quadros perdidos em 4 de 5 medições e 2 numa. Não testado num celular de verdade.
 - **Commit:** "Ilhas do Canadá: 1.265 ilhas, com os grupos".
+
+### Rodada 594 — Mais cinco países nas ilhas do mundo
+
+- **O que mudou:** entraram Grécia, Filipinas, Japão, Noruega e Indonésia: 1.787 ilhas a mais, 3.052 no total. A primeira tela agora é a lista de países, e cada um abre a sua lista de partes. Em grego e em japonês, as ilhas do próprio país aparecem na escrita local.
+- **Corrigido antes de salvar:** Bornéu aparecia só com o lado indonésio, e Nova Guiné e Timor faltavam; agora a ilha dividida entre países entra inteira.
+- **Verificação:** todas as etapas do `npm run check`; o teste das partes vale para os seis países; fotos em 390 px em português, grego, japonês, indonésio e realista. Uma parada de 55 ms ao entrar na parte 1 da Indonésia (4x mais lento); nas outras telas medidas, menos de 45 ms. Quadros ao mexer rápido: 1 perdido em 2 de 4 medições. Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo: Grécia, Filipinas, Japão, Noruega e Indonésia".

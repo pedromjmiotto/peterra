@@ -543,3 +543,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ilhas do Canadá (2026-12-27):** nomes, posição e código em `data/fontes/ilhas/osm-CA.json`: © OpenStreetMap contributors, licença ODbL 1.0, pela Overpass API. Nomes nos idiomas do app em `data/fontes/ilhas/wikidata-nomes-CA.json`: Wikidata (CC0). Contornos: Natural Earth 10m (domínio público), já no projeto. Sem nome no idioma, fica o inglês ou o nome local. A fonte aparece no rodapé do quiz. O texto "Ilhas do mundo" nos 79 idiomas é do modelo. ⚠ Revisar.
 
 - **Contornos de ilhas do Canadá (2026-12-27):** `data/fontes/ilhas/contornos-CA.json`, 1.837 ilhas de 3 a 60 km: © OpenStreetMap contributors, licença ODbL 1.0, pela Overpass API, simplificados a 30 m.
+
+- **Ilhas de Grécia, Filipinas, Japão, Noruega e Indonésia (2026-12-27):** as mesmas fontes e licenças das ilhas do Canadá (OpenStreetMap, ODbL 1.0; Wikidata, CC0; Natural Earth 10m), em `data/fontes/ilhas/*-{GR,PH,JP,NO,ID}.json`. Três ilhas do Japão sem nome em letras latinas ficaram de fora. ⚠ Revisar os nomes.
