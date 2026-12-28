@@ -32,7 +32,7 @@ export const BotaoBandeira = ({ nome, bandeira, detalhe, travado, piscar, escala
   </button>
 )
 
-const ORDEM = ['Américas', 'Europa', 'África', 'Ásia', 'Oceania']
+const ORDEM = ['Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Antártida']
 
 const sigla = (a: string): string | undefined => (SIGLAS as Record<string, Record<string, string>>)[IDIOMA]?.[a]
 

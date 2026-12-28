@@ -45,7 +45,8 @@ const melhor = (b, caixas) => caixas.reduce((m, c, i) => { const v = comum(b, c)
 const paises = ler('data/fontes/ne_10m_admin_0_countries.geojson').features
 const dono = paises.find((f) => f.properties.ISO_A2_EH === pais)
 // País que passa da linha de data (Fiji, Nova Zelândia): longitudes seguidas, até 190, como nos estados dele.
-costurarNaLinhaDeData([dono.geometry])
+// A Antártida dá a volta no polo: o contorno dela já vem aberto na linha, e costurado ganharia um risco de ponta a ponta.
+if (pais !== 'AQ') costurarNaLinhaDeData([dono.geometry])
 const cruza = poligonos(dono.geometry).some(([anel]) => anel.some(([x]) => x > 180))
 // Estados Unidos: só a ponta das Aleutas passa da linha. Ela vai para o lado das outras (até -188), e o país fica junto do Canadá.
 const paraOeste = pais === 'US'
@@ -130,14 +131,17 @@ const LOCAL_PRIMEIRO = new Set(['MX', 'PA', 'AR', 'VE', 'HN', 'MZ', 'GW', 'EC', 
 const dentroDe = ([x, y], anel) => anel.reduce((d, [a, b], i) => { const [p, q] = anel.at(i - 1); return b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a ? !d : d }, false)
 const naCaixa = ([x, y], [a, b, c, d]) => x >= a && x <= c && y >= b && y <= d
 // Ilha que a fonte guarda só como ponto (Ilha do Sal): o contorno é o pedaço do Natural Earth em volta dele, se nenhuma outra ilha com nome estiver ali.
+// O menor pedaço em volta.
+const emVolta = (p) => terra.reduce((m, t, i) => (naCaixa(p, caixas[i]) && dentroDe(p, t[0]) && (m < 0 || lado(caixas[i]) < lado(caixas[m])) ? i : m), -1)
 const PONTOS = `data/fontes/ilhas/pontos-${pais}.json`
-const dosPontos = existsSync(PONTOS) ? ler(PONTOS).map((o) => ({ ...o, p: seguir(o.p) })).map((o) => ({ ...o, i: terra.findIndex((t, i) => naCaixa(o.p, caixas[i]) && dentroDe(o.p, t[0])) })) : []
+const dosPontos = existsSync(PONTOS) ? ler(PONTOS).map((o) => ({ ...o, p: seguir(o.p) })).map((o) => ({ ...o, i: emVolta(o.p) })) : []
 // Num país só de ilhas pequenas (Ilhas Cook), a maior também é ilha, não o continente em volta. -1: não há continente.
 const maiorPedaco = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
 const maior = !PUBLICADOS_ANTES.includes(pais) && lado(caixas[maiorPedaco]) < 40 ? -1 : maiorPedaco
 for (const o of dosPontos) {
-  if (o.i < 0 || o.i === maior || lado(caixas[o.i]) >= 300 || dosPontos.filter((x) => x.i === o.i).length > 1) continue
-  if (doMapa.some((x) => comum(x.b, caixas[o.i]) > 0.1 || naCaixa([(x.b[0] + x.b[2]) / 2, (x.b[1] + x.b[3]) / 2], caixas[o.i]))) continue
+  if (o.i < 0 || o.i === maior || lado(caixas[o.i]) >= (pais === 'AQ' ? 500 : 300) || dosPontos.filter((x) => x.i === o.i).length > 1) continue
+  // As da Wikidata (pontos-da-wikidata.mjs) já vêm uma por pedaço: a caixa da Ilha Alexandre cobre outras.
+  if (doMapa.some((x) => x.id[0] !== 'Q' && (comum(x.b, caixas[o.i]) > 0.1 || naCaixa([(x.b[0] + x.b[2]) / 2, (x.b[1] + x.b[3]) / 2], caixas[o.i])))) continue
   doMapa.push({ ...o, b: caixas[o.i] })
   console.log('do ponto:', o.en ?? o.nome, Math.round(lado(caixas[o.i])), 'km')
 }
@@ -275,6 +279,8 @@ function porRegiao(lista) {
   juntar(LARGURA_KM, () => true)
   // Grupo pequeno demais para um quiz entra no mais perto, até o dobro da distância.
   juntar(2 * LARGURA_KM, (p, q) => Math.min(p.length, q.length) < MENOR_PARTE)
+  // Antártida: poucas ilhas, longe umas das outras.
+  if (pais === 'AQ') juntar(2500, (p, q) => Math.min(p.length, q.length) < MENOR_PARTE)
   return grupos.filter((p) => p.length >= MENOR_PARTE)
 }
 // Dois montes de ilhas miúdas longe um do outro (delta do Lena e o do Indigirka) viram dois quizzes, cada um aberto mais perto.
@@ -292,6 +298,8 @@ function dividir(p) {
   return grupos.every((g) => g.length >= MENOR_PARTE) ? grupos.flatMap(dividir) : [p]
 }
 function emPartes(todas) {
+  // Em volta do continente inteiro, as maiores não cabem num mapa que abra perto: só por região.
+  if (pais === 'AQ') return porRegiao(todas).map((p) => p.sort((a, b) => b.km - a.km)).sort((p, q) => q.length - p.length)
   const primeira = []
   // Sobrando menos que um quiz, a primeira cede ilhas para a segunda.
   const cabem = todas.length > POR_PARTE ? Math.min(POR_PARTE, todas.length - MENOR_PARTE) : POR_PARTE

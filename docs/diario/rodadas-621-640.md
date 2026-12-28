@@ -101,3 +101,15 @@
 - **Robô novo:** `ferramentas/botao-atualizar.mjs` confere o botão de versão nova; da 0.131.0 para a 0.132.0, apareceu e funcionou.
 - **Verificação:** todas as etapas do `npm run check`; fotos das listas da Indonésia e do Japão. Não testado num celular de verdade.
 - **Commit:** "Lista de lugares das ilhas entra aos poucos".
+
+### Rodada 632 — Ilhas da Antártida (conteúdo)
+
+- **O que mudou:** a Antártida entrou em "Ilhas do mundo", com título, ícone e bandeira próprios: 113 ilhas em 12 quizzes, por região. Total: 8.552 ilhas em 627 quizzes, 89 países e territórios.
+- **De onde vem:** nome e coordenada da Wikidata; contorno do Natural Earth. Uma ilha só entra quando a coordenada cai num pedaço de terra em que não há outra cadastrada, ou quando a área confirma qual é (`scripts/dados/pontos-da-wikidata.mjs`). Quijada e Novyy ficaram fora, por não dar para confirmar o tamanho. Outras 66 terras do mapa ficam sem nome, em verde escuro.
+- **Corrigido no caminho:**
+  - O gerador costurava o contorno da Antártida na linha de data e criava um risco de ponta a ponta; 40 ilhas pareciam presas em terra.
+  - Ilha solta que girava ao contrário do maior pedaço saía oca no mapa (`malha.ts`). Teste novo.
+- **Fluidez, 4 vezes mais lento:** parte 1, nenhum quadro perdido; parte 9 (Alexandre), 1 quadro de 61 ms.
+- **Ilhas escondidas:** nenhuma nos 12 quizzes, em 390 x 800; três têm uma ilha com menos de 4 pixels.
+- **Verificação:** todas as etapas do `npm run check`; foto dos 12 quizzes e do menu. A maioria das ilhas só tem nome em inglês na fonte, e os nomes não foram revisados por quem conhece o lugar. Não testado num celular de verdade.
+- **Commit:** "Ilhas do mundo: Antártida".

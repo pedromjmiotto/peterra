@@ -56,3 +56,8 @@ it('só a ilhota solta leva o tamanho na fração do número da peça', () => {
   const q = pecas[10] - 7
   expect(q / (0.99 - q)).toBeCloseTo(2 * Math.sqrt(4 / Math.PI), 2)
 })
+
+it('ilha que gira ao contrário do maior pedaço, fora dele, é terra e não furo (a Antártida cortada pela borda)', () => {
+  expect(areaDosTriangulos(malhar(['M0,0L10,0L10,10L0,10ZM20,0L20,2L22,2L22,0Z']), 0)).toBeCloseTo(104)
+  expect(areaDosTriangulos(malhar(['M0,0L10,0L10,10L0,10ZM2,2L2,4L4,4L4,2Z']), 0)).toBeCloseTo(96)
+})

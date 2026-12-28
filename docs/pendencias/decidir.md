@@ -32,3 +32,4 @@
 
 - **Ilhas disputadas (rodada 599):** Taiwan e as ilhas dele não entraram na lista da China; as Ilhas Esparsas não entraram na da França. Mayotte, reclamada por Comores, conta como França, como no resto do mapa. Mudar só com decisão do usuário.
 - **Curilas do sul (rodada 611):** Iturup, Kunashir, Shikotan e Habomai, da Rússia e reclamadas pelo Japão, ficaram fora do quiz de ilhas, como as outras disputadas. Mudar só com decisão do usuário. Tuzla e a Crimeia, da Ucrânia e ocupadas pela Rússia, também não entram na lista da Rússia (rodada 612).
+- **Malvinas e Geórgia do Sul (rodada 632):** dariam cerca de 15 e 11 ilhas com o que já está guardado, mas são do Reino Unido e reclamadas pela Argentina. Ficaram fora, como as outras disputadas. Entrar só com decisão do usuário.

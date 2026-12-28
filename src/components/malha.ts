@@ -85,7 +85,9 @@ export function malhar(ds: string[], primeira = 0, emendas: number[] = []): Malh
     for (const a of fechados) {
       if (Math.sign(a.area) === sentido) continue
       const dono = contornos.find((c) => Math.abs(c.area) > Math.abs(a.area) && dentroDoAnel(a.xy[0], a.xy[1], c.xy))
+      // Fora de todos, não é furo: é ilha. O corte na borda às vezes inverte o giro do maior (a Antártida), e as ilhas dela saíam ocas.
       if (dono) dono.furos.push(a)
+      else contornos.push({ ...a, furos: [] })
     }
     // Só ilha solta: o furo e o maior pedaço são fronteira e levam sempre o traço inteiro.
     for (const { xy, base, area } of contornos) {

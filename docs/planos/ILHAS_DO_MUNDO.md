@@ -79,3 +79,4 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - Nomes errados na Wikidata: entram em `scripts/dados/ilhas-nomes.mjs` (rodada 618), que também tira o lugar depois da vírgula.
 
 - [x] Rodada 626: Tunísia, Costa Rica, Peru, Serra Leoa e Guiné. Total: 8439 ilhas em 615 quizzes, 88 países e territórios. Mauritânia e Kuwait já foram baixados, mas têm menos de 4 ilhas que servem: ficam sem quiz. Falta baixar Nigéria e Senegal (veio só a lista), Quênia, Ucrânia e Camarões: o Overpass parou de responder no meio.
+- [x] Rodada 632: Antártida, 113 ilhas em 12 quizzes, só com a Wikidata e o Natural Earth (`pontos-da-wikidata.mjs`), porque o Overpass não respondeu. Total: 8552 ilhas em 627 quizzes, 89 países e territórios. Åland foi testada do mesmo jeito e não serve: cada pedaço de terra do mapa tem várias ilhas cadastradas.

@@ -85,4 +85,7 @@ for (const [cont, rotacao] of Object.entries(VISTA)) {
     console.log(n, d.length)
   }
 }
+// Vista do polo; só o menu das ilhas usa.
+const gelo = feature(topo, formas.find((f) => alpha(f) === 'AQ'))
+saida['Antártida'] = { terra: enxugar(geoPath(geoAzimuthalEqualArea().rotate([0, 90]).fitExtent([[1.5, 1.5], [46.5, 46.5]], gelo)).digits(1)(gelo)), subs: {} }
 writeFileSync('src/data/iconesContinentes.json', JSON.stringify(saida) + '\n')
