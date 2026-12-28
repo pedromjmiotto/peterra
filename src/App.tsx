@@ -816,7 +816,7 @@ function Jogo() {
             </button>
           </div>
           {dados.paises && <ListaItens key={tela.quizId} nomes={mapaDoQuiz(tela.quizId, dados).features.map((f) => f.properties.name)} />}
-          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} inicial={tela.ultimo} />
+          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} />
         </>
         )
       })()}

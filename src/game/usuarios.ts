@@ -58,7 +58,7 @@ export interface Resultado {
 }
 
 // Mais acerto vem primeiro; empatou, menos tempo. Resultado antigo, sem porcentagem, fica depois.
-const melhorPrimeiro = (a: Resultado, b: Resultado) => (b.fracao ?? -1) - (a.fracao ?? -1) || a.valor - b.valor || b.data - a.data
+export const melhorPrimeiro =(a: Resultado, b: Resultado) => (b.fracao ?? -1) - (a.fracao ?? -1) || a.valor - b.valor || b.data - a.data
 
 const chaveHistorico = (quizId: string, modo: string, dificuldade: string) => `seterra:hist:${quizId}:${modo}:${dificuldade}`
 

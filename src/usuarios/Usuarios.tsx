@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { adicionarUsuario, lerHistorico, nomeValido, trocarUsuario, type Usuarios, MAX_HISTORICO, MAX_USUARIOS } from '../game/usuarios'
+import { adicionarUsuario, lerHistorico, melhorPrimeiro, nomeValido, trocarUsuario, type Usuarios, MAX_HISTORICO, MAX_USUARIOS } from '../game/usuarios'
 import { porcento } from '../game/dominio'
 import { formatarTempo } from '../game/tempo'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -65,24 +65,17 @@ export function TelaUsuarios({ usuarios, onMudar, onVoltar }: { usuarios: Usuari
 }
 
 const MODOS_HISTORICO = ['clicar', 'digitar', 'relogio'] as const
-type ModoHistorico = (typeof MODOS_HISTORICO)[number]
 
-// Os 10 melhores resultados do quiz aberto (mais acerto; depois, menos tempo), com o nome de quem jogou. O filtro mostra só uma pessoa.
-// inicial: o modo da partida de onde a pessoa acabou de sair.
-export function Historico({ quizId, dificuldade, usuarios, inicial = 'clicar' }: { quizId: string; dificuldade: string; usuarios: Usuarios; inicial?: ModoHistorico }) {
-  const [modo, setModo] = useState<ModoHistorico>(inicial)
+// Os 10 melhores resultados do quiz aberto, nos três modos juntos (mais acerto; depois, menos tempo), com o nome de quem jogou. O filtro mostra só uma pessoa.
+export function Historico({ quizId, dificuldade, usuarios }: { quizId: string; dificuldade: string; usuarios: Usuarios }) {
   const [quem, setQuem] = useState('')
-  const lista = lerHistorico(quizId, modo, dificuldade).filter((r) => !quem || r.usuario === quem).slice(0, MAX_HISTORICO)
+  const lista = MODOS_HISTORICO.flatMap((modo) => lerHistorico(quizId, modo, dificuldade).map((r) => ({ ...r, modo })))
+    .sort(melhorPrimeiro)
+    .filter((r) => !quem || r.usuario === quem)
+    .slice(0, MAX_HISTORICO)
   return (
     <section className="historico">
       <h2>{TEXTOS.melhoresResultados}</h2>
-      <div className="lista-botoes">
-        {MODOS_HISTORICO.map((m) => (
-          <button key={m} type="button" aria-pressed={m === modo} className={m === modo ? 'ativo' : ''} onClick={() => setModo(m)}>
-            {TEXTOS.modoHistorico[m]}
-          </button>
-        ))}
-      </div>
       {usuarios.lista.length > 1 && (
         <div className="lista-botoes">
           <button type="button" aria-pressed={!quem} className={!quem ? 'ativo' : ''} onClick={() => setQuem('')}>{TEXTOS.todos}</button>
@@ -96,8 +89,8 @@ export function Historico({ quizId, dificuldade, usuarios, inicial = 'clicar' }:
       ) : (
         <ol>
           {lista.map((r) => (
-            <li key={r.data}>
-              <strong>{r.fracao !== undefined ? porcento(r.fracao) : modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong>{r.fracao !== undefined && ` · ${formatarTempo(r.valor)}`} · {r.usuario || TEXTOS.semNome} · <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small>
+            <li key={`${r.modo}-${r.data}`}>
+              <strong>{r.fracao !== undefined ? porcento(r.fracao) : r.modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong>{r.fracao !== undefined && ` ${formatarTempo(r.valor)}`} {r.usuario || TEXTOS.semNome} <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small> {TEXTOS.modoHistorico[r.modo]}
             </li>
           ))}
         </ol>
