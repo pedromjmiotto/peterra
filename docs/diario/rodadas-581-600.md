@@ -18,3 +18,13 @@
 - **Arquivos:** `src/components/{ListaPaises,useDuasColunas}`, `src/dominio/`, `src/fontes/letras.ts`, `src/index.css`, `src/data/siglasPaises.json`, `scripts/dados/build-siglas-paises.mjs`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 320 e 360 px, texto grande e árabe. Não testado num celular de verdade.
 - **Commit:** "Modo domínio em ordem de progresso e dois países por linha".
+
+### Rodada 583 — Títulos inteiros em celular pequeno
+
+- **O que mudou:** em tela de 320 px com texto grande, os títulos "Argentina", "Bandeiras" e "Europa Ocidental" (e "Nachbarn", "Pääkaupungit"...) quebravam no meio da palavra. Agora a palavra é medida: a letra encolhe um pouco ou o título toma o lugar do ícone. Antes, o código adivinhava pelo número de letras.
+- **Abas em alemão:** "Länder" saía da tela nas abas de Mapas; em telas de menos de 360 px, a letra das abas ficou menor.
+- **Perguntas:** uma palavra mais larga que a tela passa para a linha de baixo em vez de sair.
+- **Ferramenta nova:** `ferramentas/quebras.mjs` percorre as telas e lista palavras partidas ou fora da tela, em qualquer idioma.
+- **Verificação:** todas as etapas do `npm run check`; varredura em 320 px com texto grande: português (cerca de 100 telas) e alemão (57) sem palavra partida, e 19 telas cada em finlandês, russo, húngaro, búlgaro e luxemburguês. Malaiala e tâmil ainda têm algumas (em pendências). Abrir as telas leva o mesmo tempo. Não testado num celular de verdade.
+- **Arquivos:** `src/components/{Cabecalho.tsx,useDuasColunas.ts}`, `src/index.css`, `src/perguntas/Perguntas.css`, `ferramentas/quebras.mjs`, docs.
+- **Commit:** "Títulos inteiros em celular pequeno".

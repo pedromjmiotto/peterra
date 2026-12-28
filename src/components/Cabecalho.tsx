@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { alternarFavorito, lerFavoritos } from '../game/favoritos'
 import { TEXTOS } from '../textos'
-
+import { encolher, maiorPalavra, medidor } from './useDuasColunas'
 
 function Coracao({ id }: { id: string }) {
   const [marcado, setMarcado] = useState(() => lerFavoritos().includes(id))
@@ -14,16 +14,46 @@ function Coracao({ id }: { id: string }) {
   )
 }
 
+// A palavra mais larga do título cabe inteira: encolhe um pouco ou, se faltar mais, toma o lugar do ícone, que é só enfeite.
+function ajustarTitulo(faixa: HTMLElement) {
+  const h1 = faixa.querySelector('h1')!
+  faixa.classList.remove('sem-icone')
+  h1.style.fontSize = ''
+  if (innerWidth > 480) return
+  const { fontWeight, fontSize, fontFamily } = getComputedStyle(h1)
+  const medir = medidor(`${fontWeight} ${fontSize} ${fontFamily}`)
+  if (!medir) return
+  const palavra = maiorPalavra(h1.textContent, medir) + 1
+  // Quase todo título cabe: só os que podem não caber pagam a medida da página.
+  if (palavra < innerWidth - 230) return
+  const escala = () => {
+    const { paddingInlineStart, paddingInlineEnd, columnGap } = getComputedStyle(faixa)
+    const outros = [...faixa.children].filter((x) => x !== h1).map((x) => (x as HTMLElement).offsetWidth).filter(Boolean)
+    return encolher(palavra, faixa.clientWidth - parseFloat(paddingInlineStart) - parseFloat(paddingInlineEnd) - outros.reduce((s, l) => s + l + parseFloat(columnGap), 0))
+  }
+  let e = escala()
+  if (e < 0.85) {
+    faixa.classList.add('sem-icone')
+    e = escala()
+  }
+  if (e < 1) h1.style.fontSize = `${Math.max(e, 0.6) * parseFloat(fontSize)}px`
+}
+
 // favorito: id do quiz, nas telas que têm o coração.
 // Cabeçalho de tela: faixa azul-marinho com ícone, título e, se houver, o botão de voltar.
 // botao: o que vai no lugar da seta (menu de pausa).
 export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao }: { titulo: string; favorito?: string; icone?: ReactNode; onVoltar?: () => void; botao?: ReactNode }) {
-  // Com o coração sobra menos espaço: "independência" (13 letras) quebrava no meio.
-  const longo = favorito ? /[^\s-]{11}/ : /[^\s-]{14}/
-  // Em tela de 320, "Hauptstadt" (10 letras) já não cabe ao lado do ícone.
-  const medio = favorito && /[^\s-]{10}/.test(titulo)
+  // O coração e o ícone podem entrar depois, com o mesmo título.
+  const comIcone = !!icone
+  const faixa = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const ajustar = () => ajustarTitulo(faixa.current!)
+    ajustar()
+    window.addEventListener('resize', ajustar)
+    return () => window.removeEventListener('resize', ajustar)
+  }, [titulo, favorito, comIcone])
   return (
-    <header className={`hero hero-compacto${longo.test(titulo) ? ' titulo-longo' : medio ? ' titulo-medio' : ''}`}>
+    <header ref={faixa} className="hero hero-compacto">
       {botao}
       {onVoltar && (
         <button type="button" className="botao-voltar" onClick={onVoltar} aria-label={TEXTOS.voltar}>

@@ -8,6 +8,11 @@
 }
 
 /* Cabeçalho e lista na largura da tela, como nas outras telas; o centro vale só para o conteúdo da pergunta. */
+/* Palavra mais larga que a tela (malaiala com letra grande) continua na linha de baixo em vez de sair. */
+.perg :is(h2, p) {
+  overflow-wrap: anywhere;
+}
+
 .perg > .hero-compacto {
   align-self: stretch;
 }

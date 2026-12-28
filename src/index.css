@@ -789,15 +789,9 @@ body:has(.jogo-tela) .aviso-versao:disabled {
     font-size: calc(1.35rem * var(--escala-texto));
   }
 
-  /* O ícone é só enfeite: dá lugar à palavra longa, que assim cabe inteira. */
-  .titulo-longo .icone-cabecalho {
+  /* A palavra longa do título toma o lugar do ícone (Cabecalho.tsx). */
+  .sem-icone .icone-cabecalho {
     display: none;
-  }
-
-  @media (max-width: 340px) {
-    .titulo-medio .icone-cabecalho {
-      display: none;
-    }
   }
 
   .seletor-modo button {
@@ -823,6 +817,12 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 
   .hero:not(.hero-compacto) h1 {
     font-size: calc(1.8rem * var(--escala-texto));
+  }
+
+  /* As três abas em alemão com letra grande saíam da tela. */
+  .seletor-modo button {
+    padding-inline: 1vw;
+    font-size: calc(0.8rem * var(--escala-texto));
   }
 }
 

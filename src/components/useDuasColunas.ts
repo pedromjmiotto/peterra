@@ -10,6 +10,14 @@ const MENOR_LETRA = 11.5
 const QUEBRA_LIVRE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Myanmar}]/u
 
 let caneta: CanvasRenderingContext2D | null | undefined
+// Largura de um texto sem pôr na página. Sem canvas (testes), nada: tudo cabe.
+export function medidor(fonte: string): ((texto: string) => number) | undefined {
+  caneta ??= document.createElement('canvas').getContext('2d')
+  if (!caneta) return
+  caneta.font = fonte
+  return (texto) => caneta!.measureText(texto).width
+}
+
 export function maiorPalavra(nome: string, medir: (palavra: string) => number): number {
   return Math.max(0, ...nome.split(/\s+|(?<=-)/).map((p) => (QUEBRA_LIVRE.test(p) ? 0 : medir(p))))
 }
@@ -34,10 +42,9 @@ export function useDuasColunas(nomes: string[]) {
   const chave = nomes.join('|')
   const medida = useMemo(() => {
     const larguras = new Map<string, number>()
-    caneta ??= document.createElement('canvas').getContext('2d')
-    if (!caneta || !tela) return { larguras, umaColuna: false, cabe: Infinity }
-    caneta.font = tela.fonte
-    for (const n of chave.split('|')) larguras.set(n, maiorPalavra(n, (p) => caneta!.measureText(p).width))
+    const medir = tela && medidor(tela.fonte)
+    if (!medir) return { larguras, umaColuna: false, cabe: Infinity }
+    for (const n of chave.split('|')) larguras.set(n, maiorPalavra(n, medir))
     // A mesma conta do auto-fill de .grade-paises.
     const colunas = Math.max(1, Math.floor((tela.largura + ESPACO) / (Math.max(MINIMO, tela.largura * 0.22) + ESPACO)))
     const cabe = (tela.largura - ESPACO * (colunas - 1)) / colunas - FORA_DO_NOME
