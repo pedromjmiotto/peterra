@@ -303,6 +303,7 @@ console.log('ilhas de 15 km ou mais que ficaram só no mapa:', resto.map((t) => 
 console.log('sem nome em letras latinas:', semNome.length, semNome.slice(0, 15).join(', '), '| de 60 km ou mais, sem par no Natural Earth:', grandes.join(', '))
 for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.itens.length, `${Math.round(p.itens[0].km)}–${Math.round(p.itens.at(-1).km)} km`, p.itens.slice(0, 4).map((x) => x.nomes.pt ?? x.base).join(', '))
 execFileSync(process.execPath, ['scripts/dados/ilhas-sem-agua.mjs', pais], { stdio: 'inherit' })
+execFileSync(process.execPath, ['scripts/dados/ilhas-finas.mjs', pais], { stdio: 'inherit' })
 execFileSync(process.execPath, ['scripts/dados/ilhas-quadros.mjs', pais], { stdio: 'inherit' })
 // Parte já publicada guarda o progresso de quem jogou: as ilhas dela não mudam sem querer. Se mudariam, tudo volta como estava.
 const porParte = (d) => d.partes.map((v) => v.map((k) => JSON.parse(d.ilhas[k])[0]).sort().join('; '))

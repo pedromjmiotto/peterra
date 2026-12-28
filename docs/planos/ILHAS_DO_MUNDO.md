@@ -62,3 +62,5 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - País com mais de 30 ilhas vai por estado (rodada 598), com a bandeira do estado; estado com menos de 4 ilhas se junta ao mais perto, e aí a bandeira é a do país (`lugaresPorEstado`; `JUNTAS` para os escolhidos à mão). Com 30 ou menos, o toque na bandeira abre direto as partes.
 - Partes: a primeira de cada lugar tem as 25 maiores; as outras juntam ilhas próximas (até 450 km), para o mapa abrir perto. Separar só por tamanho deixava as pequenas invisíveis no celular.
 - `ilha: true` no item: a ilhota ganha traço grosso mesmo dentro da caixa do continente.
+
+- [x] Rodada 608: contorno do OpenStreetMap no lugar do grosso (`ilhas-finas.mjs`). Total: 6738 ilhas em 489 quizzes.

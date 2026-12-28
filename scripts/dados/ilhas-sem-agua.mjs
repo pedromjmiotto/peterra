@@ -13,6 +13,8 @@ const pedidos = process.argv.slice(2)
 const [INDICE, MAIORES] = ['src/data/ilhasPartes.json', 'src/data/ilhasMaiores.json']
 const [indice, maiores] = [ler(INDICE), ler(MAIORES)]
 const salvar = (f, d) => writeFileSync(f, `${JSON.stringify(d)}\n`)
+// Desenhadas dentro de outra ilha do mesmo quiz: tocar numa valia pela outra. Huahine Nui é a metade maior de Huahine; as duas das Marshall ficam no atol do mesmo nome.
+const REPETIDAS = { FR: ['Huahine Nui'], MH: ['Likiep', 'Sibylla Island'] }
 let achou = 0
 for (const pais of pedidos.length ? pedidos : readdirSync('src/data/ilhas').map((f) => f.slice(0, 2))) {
   const dado = ler(`src/data/ilhas/${pais}.json`)
@@ -27,8 +29,9 @@ for (const pais of pedidos.length ? pedidos : readdirSync('src/data/ilhas').map(
     // Pontos um pouco para fora do contorno: 5% do tamanho, para longe do centro.
     const soltos = ps.flatMap(([anel]) => { const [a, b, c, d] = caixa(anel); const [x, y] = [(a + c) / 2, (b + d) / 2]; return anel.filter((_, i) => i % Math.ceil(anel.length / 40) === 0).map(([p, q]) => [p + (p - x) * 0.1, q + (q - y) * 0.1]) })
     const f = soltos.filter(escura).length / soltos.length
-    if (f >= 0.7) fora.add(k)
-    return f >= 0.7 ? [`${JSON.parse(ilhas[k])[0]} ${Math.round(f * 100)}% (parte ${partes.findIndex((p) => p.includes(k))})`] : []
+    const sai = f >= 0.7 || REPETIDAS[pais]?.includes(JSON.parse(ilhas[k])[0])
+    if (sai) fora.add(k)
+    return sai ? [`${JSON.parse(ilhas[k])[0]} ${Math.round(f * 100)}% (parte ${partes.findIndex((p) => p.includes(k))})`] : []
   })
   achou += sem.length
   if (!sem.length) continue

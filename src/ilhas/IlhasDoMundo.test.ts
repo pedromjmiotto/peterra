@@ -1,4 +1,5 @@
-import { geoPath } from 'd3-geo'
+import { geoArea, geoPath } from 'd3-geo'
+import { feature } from 'topojson-client'
 import { expect, it } from 'vitest'
 import { caixaDaParte, enquadrarMapa, poligonos } from '../components/mapaGeometria'
 import PARTES from '../data/ilhasPartes.json'
@@ -67,5 +68,12 @@ it('ilha gigante é da própria parte e sobram outras para o mapa abrir', () => 
   for (const [parte, ks] of marcadas) {
     expect(ks.every((k) => parte.includes(k))).toBe(true)
     expect(parte.length - ks.length).toBeGreaterThanOrEqual(3)
+  }
+})
+
+it('nenhum contorno vira do avesso: ao contrário, a ilha pintaria o mundo inteiro', () => {
+  for (const [arquivo, d] of Object.entries(ARQUIVOS)) {
+    const topo = JSON.parse(d.topo)
+    for (const o of ['i', 'resto']) for (const f of (feature(topo, topo.objects[o]) as unknown as GeoJSON.FeatureCollection).features) expect(geoArea(f), arquivo).toBeLessThan(6)
   }
 })

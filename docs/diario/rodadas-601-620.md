@@ -59,3 +59,13 @@
 - **Fonte:** o Overpass continua fora do ar; o download espera.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo. Fotos em 390 px de 7 dos 10 quizzes (Papua Nova Guiné também afastada) e, em 1280 px, da Papua Nova Guiné e dos quadros da Holanda. Mexendo rápido: Papua Nova Guiné e Java com 0 quadros perdidos. Não testado num celular de verdade.
 - **Commit:** "Quiz de ilhas: com uma ilha gigante, o mapa abre nas pequenas".
+
+### Rodada 608 — Contorno fino em 1.669 ilhas
+
+- **O que mudou:** muitas ilhas vinham do Natural Earth, desenhadas com poucas retas. Agora 1.669 ilhas de 66 países usam o contorno do OpenStreetMap que já estava guardado no projeto. As ilhas com uma reta de mais de 40% do tamanho delas caíram de 425 para 24. A diferença aparece ao aproximar; com o mapa todo aberto quase não muda. A costa em verde escuro continua como era.
+- **Como:** `scripts/dados/ilhas-finas.mjs`, chamado pelo build de cada país. Só troca o desenho, e só se for a mesma ilha, sem subir na costa nem cobrir uma vizinha.
+- **Repetidas:** saíram Huahine Nui (metade de Huahine, em quiz já publicado da França), e Likiep e Sibylla (dentro dos atóis de mesmo nome ou lugar, nas Ilhas Marshall). Total: 6.738 ilhas em 489 quizzes. As outras listas de ilhas ficaram iguais.
+- **Peso:** os arquivos das ilhas foram de 2,4 para 4,0 MB comprimidos.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo do sentido dos contornos. Ele achou lascas de poucos metros viradas do avesso no Brasil, no Chile, em Cuba e na França (as de Cuba e da França já estavam lá); saíram. Fotos antes e depois de Cabo Verde, Grécia, Japão, Noruega e Chile em 390 px. Mexendo rápido, Chile, Canadá e Grécia com 0 quadros perdidos. A Noruega perde 0 a 1 (antes, 2 na medida feita): é a limpeza de memória do navegador, uns 5 segundos depois de abrir. Não testado num celular de verdade.
+- **Fonte:** o Overpass continua fora do ar.
+- **Commit:** "Ilhas do mundo: contorno fino em 1.669 ilhas".
