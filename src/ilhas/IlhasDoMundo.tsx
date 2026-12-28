@@ -61,6 +61,7 @@ const maiorDe = (pais: string, i: number) => {
 }
 const tituloDaParte = (p: Parte) => `${lugarDe(p)}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
 export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps]) => ps.map((parte, i) => ({ pais, parte, i }))).find(({ parte }) => idIlhas(parte) === id)
+const iconeDo = (a: string) => <IconeContinente nome={[...PAISES, ...TERRITORIOS_COM_ILHAS].find((p) => p.alpha2 === a)?.continente ?? 'Oceania'} />
 const nomePais = (a: string) => nomeDoPais(a, [...PAISES, ...TERRITORIOS_COM_ILHAS].find((p) => p.alpha2 === a)?.nome ?? countries.getName(a, 'pt') ?? a)
 const juntar = (pais: string, lugar: string) => (lugar.startsWith(nomePais(pais)) ? lugar : `${nomePais(pais)} · ${lugar}`)
 
@@ -115,6 +116,14 @@ export function* montar({ ilhas, partes, topo: texto, quadros, gigantes }: Arqui
 // País com mais de um lugar (estados, em ordem alfabética): escolhe o lugar antes das partes.
 const lugaresDe = (pais: string) => [...new Set(INDICE[pais].map(lugarDe))].sort(new Intl.Collator(IDIOMA).compare)
 
+// As partes de um lugar. Com uma só, a lista delas seria um toque à toa: abre direto o modo.
+const partesDe = (pais: string, lugar: string) => INDICE[pais].flatMap((p, i) => (lugarDe(p) === lugar ? [i] : []))
+const telaDoLugar = (pais: string, lugar: string): Tela => {
+  const partes = partesDe(pais, lugar)
+  return partes.length > 1 ? { t: 'partes', pais, lugar } : { t: 'modo', pais, i: partes[0] }
+}
+const antesDoLugar = (pais: string): Tela => (lugaresDe(pais).length > 1 ? { t: 'lugares', pais } : { t: 'paises' })
+
 type Tela = { t: 'paises' } | { t: 'lugares'; pais: string } | { t: 'partes'; pais: string; lugar: string } | { t: 'modo'; pais: string; i: number } | { t: 'jogo'; pais: string; i: number; modo: Modo }
 
 // Clicar ilha por ilha, em partes de até 25. `direto`: aberto por um favorito.
@@ -129,7 +138,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   const marcaDe = useMemo(() => marcas(), [tela.t]) // eslint-disable-line react-hooks/exhaustive-deps -- relê ao voltar de um quiz
   const abrirPais = (pais: string) => {
     const lugares = lugaresDe(pais)
-    if (lugares.length < 2) return setTela({ t: 'partes', pais, lugar: lugares[0] })
+    if (lugares.length < 2) return setTela(telaDoLugar(pais, lugares[0]))
     // As bandeiras das províncias vêm antes da lista, para não aparecerem depois dela. Sem elas, a lista abre assim mesmo.
     const abrir = () => setTela({ t: 'lugares', pais })
     trazerBandeiras(pais).then(abrir, abrir)
@@ -159,11 +168,11 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     const porLugar = nomesLugares.map((lugar) => ({ lugar, partes: INDICE[pais].filter((p) => lugarDe(p) === lugar) }))
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${nomePais(pais)}`} icone={<IconeContinente nome="Oceania" />} onVoltar={() => setTela({ t: 'paises' })} />
+        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${nomePais(pais)}`} icone={iconeDo(pais)} onVoltar={() => setTela({ t: 'paises' })} />
         <div ref={grade} className={`grade-opcoes grade-paises ilhas-lugares${umaColuna ? ' uma-coluna' : ''}`}>
           <AosPoucos porVez={6}>
             {porLugar.map(({ lugar, partes }) => (
-              <BotaoBandeira key={lugar} nome={lugar} escala={escala(lugar)} bandeira={bandeiraDoLugar(pais, partes[0].estados)} detalhe={marcaDe(partes.map(idIlhas))} onClick={() => setTela({ t: 'partes', pais, lugar })} />
+              <BotaoBandeira key={lugar} nome={lugar} escala={escala(lugar)} bandeira={bandeiraDoLugar(pais, partes[0].estados)} detalhe={marcaDe(partes.map(idIlhas))} onClick={() => setTela(telaDoLugar(pais, lugar))} />
             ))}
           </AosPoucos>
         </div>
@@ -174,7 +183,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     const { pais, lugar } = tela
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${lugar}`} icone={<IconeContinente nome="Oceania" />} onVoltar={() => setTela(lugaresDe(pais).length > 1 ? { t: 'lugares', pais } : { t: 'paises' })} />
+        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${lugar}`} icone={iconeDo(pais)} onVoltar={() => setTela(antesDoLugar(pais))} />
         <div className="lista-botoes lista-quizzes ilhas-partes">
           {INDICE[pais].map((p, i) => lugarDe(p) === lugar && (
             <button key={idIlhas(p)} type="button" onClick={() => setTela({ t: 'modo', pais, i })}>
@@ -195,10 +204,10 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   if (tela.t === 'modo' || !pronto)
     return (
       <section className="dominio">
-        <CabecalhoTela favorito={id} titulo={titulo} icone={<IconeContinente nome="Oceania" />} onVoltar={direto ? onVoltar : () => setTela({ t: 'partes', pais, lugar: lugarDe(parte) })} />
+        <CabecalhoTela favorito={id} titulo={titulo} icone={iconeDo(pais)} onVoltar={direto ? onVoltar : () => setTela(partesDe(pais, lugarDe(parte)).length > 1 ? { t: 'partes', pais, lugar: lugarDe(parte) } : antesDoLugar(pais))} />
         {erro ? <p role="alert">{TEXTOS.erroDados}</p> : <ListaItens nomes={(pronto?.features ?? NENHUM).map((f) => f.properties.name)} />}
         <p>{TEXTOS.escolhaModo}</p>
-        <div className="lista-botoes">
+        <div className="lista-botoes ilhas-modo">
           <button type="button" disabled={erro} aria-busy={tela.t === 'jogo' && tela.modo === 'clicar'} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'clicar' })}>
             {TEXTOS.modoClicar}
           </button>

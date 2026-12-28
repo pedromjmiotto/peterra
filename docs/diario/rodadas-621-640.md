@@ -113,3 +113,14 @@
 - **Ilhas escondidas:** nenhuma nos 12 quizzes, em 390 x 800; três têm uma ilha com menos de 4 pixels.
 - **Verificação:** todas as etapas do `npm run check`; foto dos 12 quizzes e do menu. A maioria das ilhas só tem nome em inglês na fonte, e os nomes não foram revisados por quem conhece o lugar. Não testado num celular de verdade.
 - **Commit:** "Ilhas do mundo: Antártida".
+
+### Rodada 633 — Um toque a menos nas ilhas
+
+- **O que mudou:**
+  - Nas ilhas, o lugar com um quiz só (280 dos 348) abre direto na escolha do modo. Antes, passava por uma lista com um botão só. Voltar leva à lista de onde a pessoa veio.
+  - O ícone no alto das telas de ilhas é o do continente do país. Antes, era sempre o da Oceania.
+- **Parada de 61 ms do quiz de Alexandre (rodada 632):** não se repetiu em duas medidas novas, com 0 quadros perdidos e o maior de 19 ms. Nada foi mudado por causa dela.
+- **Antártida conferida em foto:** modo realista (partes 1, 3 e 9), Digitar, tema escuro e tela larga. Nenhum defeito.
+- **Robô:** `ilhas-tapadas.mjs` aceita o país que abre direto no modo.
+- **Verificação:** todas as etapas do `npm run check`; teste novo do caminho de ida e volta; fotos da Antártida, de Hokkaido e de Portugal. Não testado num celular de verdade.
+- **Commit:** "Ilhas: lugar com um quiz só abre direto".

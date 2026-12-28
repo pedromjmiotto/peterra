@@ -161,6 +161,21 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('América do Sul e Caribe')).toBeTruthy()
   })
 
+  it('nas ilhas, o lugar com um quiz só abre direto no modo, e voltar leva à lista de onde veio', async () => {
+    await ativarComplexo()
+    const voltar = () => act(async () => tela.querySelector<HTMLElement>('header button, .cabecalho-tela button')!.click())
+    for (const t of ['Modo treino', 'Mapas', 'Ilhas do mundo', 'Portugal']) await tocar(t)
+    await vi.waitFor(() => expect(tela.querySelector('.ilhas-modo')).toBeTruthy())
+    await voltar()
+    for (const t of ['Japão', 'Hokkaido']) await tocar(t)
+    await vi.waitFor(() => expect(tela.querySelector('.ilhas-modo')).toBeTruthy())
+    await voltar()
+    expect(tela.querySelector('.ilhas-lugares')).toBeTruthy()
+    // Com mais de um, a lista das partes continua.
+    await tocar('Okinawa')
+    await vi.waitFor(() => expect(tela.querySelector('.ilhas-partes')).toBeTruthy())
+  })
+
   it('no modo simples, estados, domínio e extras aparecem bloqueados, e o aviso liga o modo complexo', async () => {
     const porTexto = (t: string) => [...tela.querySelectorAll('button')].find((b) => b.textContent!.includes(t))!
     await tocar('Modo treino')
