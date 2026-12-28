@@ -561,6 +561,6 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ilhas de Micronésia, Ilhas Marshall, Cabo Verde, Emirados, Iêmen, Eritreia, Camboja, Colômbia, Comores, Bahrein e Sri Lanka (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{FM,MH,CV,AE,YE,ER,KH,CO,KM,BH,LK}.json`. Em `pontos-*.json`, as ilhas que o OpenStreetMap (ODbL) guarda só como ponto.
 - **Regiões da Tailândia (2026-12-28):** nomes da Wikidata (CC0), em `data/fontes/wikidata-regioes.json` e `data/fontes/wikidata-nomes-novos.json`.
 
-- **Ilhas de Nova Zelândia, Fiji, Trinidad e Tobago e São Vicente e Granadinas (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{NZ,FJ,TT,VC}.json`. Em `ilhotas-*.json`, as de 3 km ou mais que o OpenStreetMap (ODbL) marca como ilhota.
+- **Ilhas de Nova Zelândia, Fiji, Trinidad e Tobago e São Vicente e Granadinas (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{NZ,FJ,TT,VC}.json`. Em `ilhotas-*.json`, as de 3 km ou mais que o OpenStreetMap (ODbL) marca como ilhota. Os `ilhotas-*.json` de TZ, GW, EC, BD, NI, BZ, SC, PW e TO foram baixados em 2026-12-28, da mesma fonte e com a mesma licença.
 
 - **Noroeste e nordeste da Inglaterra, leste de Gales e Highlands and Islands (2026-12-28):** nomes da Wikidata (CC0), itens Q47967, Q47983, Q5329630 e Q729025, em `data/fontes/wikidata-regioes.json` e `wikidata-nomes-novos.json`.
