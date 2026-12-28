@@ -116,3 +116,9 @@ it('nome de estado e de capital não é página de usuário, categoria, predefin
     for (const [id, nomes] of Object.entries(lista)) for (const [idioma, nome] of Object.entries(nomes)) expect(nome, `${id} ${idioma}`).not.toMatch(/Foydalanuvchi|Turkum|Andoza|aholi punktlari|^[A-Z]{2}-[A-Z]{2}$/)
   expect(CAPITAIS['CAN-635'].es).toBe('Yellowknife')
 })
+
+it('estados em português do Brasil: os nomes cortados, em russo ou de Portugal não voltam', () => {
+  const nomes = ['RUS-2364', 'RUS-2365', 'CAN-683', 'MEX-2737', 'NRU-4973', 'GRC-2885', 'IRQ-3063'].map((id) => nomeEstadoAmerica(id, 'pt'))
+  expect(nomes).toEqual(['Oblast de Moscou', 'Moscou', 'Quebec', 'Iucatã', 'Denigomodu', 'Peloponeso', 'Bagdá'])
+  expect(['RUS-2365', 'DNK-3419'].map((id) => nomeEstadoAmerica(id, 'en'))).toEqual(['Moscow', 'Capital Region'])
+})

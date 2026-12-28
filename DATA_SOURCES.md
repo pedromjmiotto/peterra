@@ -568,3 +568,4 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - **Noroeste e nordeste da Inglaterra, leste de Gales e Highlands and Islands (2026-12-28):** nomes da Wikidata (CC0), itens Q47967, Q47983, Q5329630 e Q729025, em `data/fontes/wikidata-regioes.json` e `wikidata-nomes-novos.json`.
 - **Nomes errados da Wikidata e da Natural Earth (2026-12-28):** nenhum dado novo. Páginas de usuário, categorias, códigos e nomes de outro lugar saíram de capitais, estados, lugares, picos e vias; sem o do idioma, vale o inglês. "Montes Paropamisus" usa a grafia da fonte, porque a Wikidata não tem o nome em português; para revisão.
+- **Estados em português (2026-12-28):** 53 estados e regiões corrigidos com nomes da Wikidata (CC0) e títulos da Wikipédia em português, consulta de 2026-12-28; lista em `scripts/dados/limpar-nomes-estados.mjs`. "Cidade de Buenos Aires" traduz só a palavra do tipo, como já era em Kiev e Minsk.

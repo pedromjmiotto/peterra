@@ -9,3 +9,13 @@
 - **Verificação:** todas as etapas do `npm run check`; cada nome mudado foi comparado com o anterior. O `build-extras.mjs` baixa tudo de novo e mudaria o quiz: o `pontos.json` foi voltado e só teve a inicial corrigida. Sem fotos novas das telas. Nomes não revisados por falantes.
 - **Ainda em dúvida, sem mudar:** Louga em inglês ("Nguer Malal"), Sacaca em holandês ("Al Jawf") e Bac Giang em tcheco ("Phu Lang Thuong").
 - **Commit:** "Nomes errados da fonte corrigidos em capitais, estados e lugares".
+
+### Rodada 622 — Estados com o nome certo em português
+
+- **O que mudou:** 53 estados e regiões ganharam o nome certo em português do Brasil. Moscou aparecia como "Moskva" e a região dela como "Moskovskaya"; um distrito de Nauru se chamava "Distritos de Nauru"; uma região da Etiópia, só "Das Nações". Também: Ática, Peloponeso, Ilhas Jônicas, Quebec, Iucatã, Baixa Califórnia, Bagdá, Grande Manila, Terras Altas (Papua Nova Guiné), Kivu do Norte e do Sul.
+- **Nos outros idiomas:** a região da capital da Dinamarca se chamava "Denmark" em inglês, e Moscou, "Moskva" em inglês e em espanhol. Quatro nomes antigos deram lugar aos atuais: La Guaira, Elías Piña, Sarpang e Gagaúzia.
+- **Como:** os 2.900 estados com código da Wikidata foram comparados com ela, no rótulo e no título do artigo. As formas raras ("Quinxassa", "Utar Pradexe") não entraram. A lista fica em `scripts/dados/limpar-nomes-estados.mjs`.
+- **Mapas pesados de ilhas, medidos (processador 4 vezes mais lento):** Nunavut e Magalhães com 0 quadros perdidos; Svalbard com 2 na primeira medida e 0 na segunda; a parte 2 de Svalbard, 1. Seis mapas vistos em 390 px, bem enquadrados. Nada mudou neles.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; nenhum estado do mesmo país ficou com nome repetido em português, inglês e espanhol; fotos dos menus da Grécia, do Canadá e da Papua Nova Guiné. Não testado num celular de verdade.
+- **Ainda em inglês, sem nome em português na fonte:** as regiões da Irlanda, o oeste da Tailândia, o sudoeste da Macedônia do Norte e as cinco regiões da Gâmbia.
+- **Commit:** "Estados com o nome certo em português".
