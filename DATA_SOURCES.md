@@ -547,3 +547,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ilhas de Grécia, Filipinas, Japão, Noruega e Indonésia (2026-12-27):** as mesmas fontes e licenças das ilhas do Canadá (OpenStreetMap, ODbL 1.0; Wikidata, CC0; Natural Earth 10m), em `data/fontes/ilhas/*-{GR,PH,JP,NO,ID}.json`. Três ilhas do Japão sem nome em letras latinas ficaram de fora. ⚠ Revisar os nomes.
 
 - **Ilhas de Portugal, Espanha, Itália, Croácia, Dinamarca, Estônia, Reino Unido, Suécia e Finlândia (2026-12-27):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{PT,ES,IT,HR,DK,EE,GB,SE,FI}.json`. Os nomes da Sicília vêm também do item da região na Wikidata. ⚠ Revisar os nomes.
+
+- **Ilhas de Brasil, Irlanda, Coreia do Sul, Turquia, Chile, Austrália, Bahamas e Cuba (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{BR,IE,KR,TR,CL,AU,BS,CU}.json`. Os nomes coreanos em letras latinas são a romanização do nome local do OpenStreetMap, feita por `scripts/dados/coreano.mjs`. ⚠ Revisar os nomes.

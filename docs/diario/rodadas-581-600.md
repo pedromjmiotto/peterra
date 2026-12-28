@@ -127,3 +127,11 @@
 - **Nomes corrigidos:** Sicília, Formentera (vinha com o nome do conselho da ilha) e Sant'Antioco. Fora: duas ilhas disputadas do Danúbio.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 390 px de onze mapas; 0 quadros perdidos no Reino Unido e na Suécia; maior parada medida ao abrir uma parte, 49 ms (4x mais lento). Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: nove países da Europa e costas vizinhas detalhadas".
+
+### Rodada 596 — Ilhas do Brasil e de mais sete países
+
+- **O que mudou:** entraram Brasil, Irlanda, Coreia do Sul, Turquia, Chile, Austrália, Bahamas e Cuba. São 4995 ilhas em 293 partes, de 23 países. A lista de países ficou em duas colunas.
+- **Corrigido antes de salvar:** nomes ingleses antigos ou trocados na Coreia ("Montressar Island" virou Cheongsando); nome do arquipélago repetido em ilhas do Chile; Great Abaco, a maior das Bahamas em extensão, tinha ficado de fora; a Austrália abria longe demais por causa de duas ilhas perto da Antártida.
+- **Fora:** Ilha Brasileira (disputada), Bananal e outras ilhas de rio.
+- **Verificação:** todas as etapas do `npm run check`; teste novo da romanização; fotos em 390 px dos oito países em português e da Coreia em coreano; 0 quadros perdidos mexendo rápido no Brasil e no Chile; nenhuma parada acima de 45 ms em três telas do Chile. Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo: Brasil e mais sete países".

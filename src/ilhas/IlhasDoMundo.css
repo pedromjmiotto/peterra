@@ -1,4 +1,4 @@
-/* Dois ou mais por linha: um país pode ter dezenas de partes. */
+/* Dois ou mais por linha: são dezenas de países, e um país pode ter dezenas de partes. */
 .ilhas-partes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));

@@ -4,6 +4,7 @@
 // Ficam de fora as que caem dentro da terra do mapa (lago e rio): o mapa não desenha a água em volta.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { topology } from 'topojson-server'
+import { romanizar } from './coreano.mjs'
 
 const pais = process.argv[2]
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
@@ -43,21 +44,23 @@ const caixasEstados = estados.map((e) => e.c)
 const rotulos = ler(`data/fontes/ilhas/wikidata-nomes-${pais}.json`)
 const IDIOMAS = [...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0])
 const latino = (n) => !/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u2019ʻʼ]/.test(n)
-const limpo = (n) => n?.split(';')[0].split('/').at(-1).replace(/\s*\([^)]*\)$/, '').replace(/ island$/, ' Island').replace(/^Ilha (?!d[aeo]s? )(\p{Ll})/u, (_, l) => `Ilha ${l.toUpperCase()}`).trim()
+const limpo = (n) => n?.replace(/^Category:/, '').split(';')[0].split('/').at(-1).replace(/\s*\([^)]*\)$/, '').replace(/ National Park$/, '').replace(/ island$/, ' Island').replace(/^ilha /, 'Ilha ').replace(/^Ilha (?!d[aeo]s? )(\p{Ll})/u, (_, l) => `Ilha ${l.toUpperCase()}`).trim()
 // "ᕿᑭᖅᑖᓗᒃ - Baffin Island - Île de Baffin": fica a parte em letras latinas, a inglesa primeiro.
 const nomeLocal = (n) => {
   const partes = n.split(/ [-/] /).map((p) => p.replace(/^[^\u0000-\u024f]+/, '').trim()).filter((p) => p && latino(p))
   return partes.find((p) => /Island|Isle/.test(p)) ?? partes[0]
 }
-const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago)\b/
+const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas|Islotes|Cayos|Cays|Keys|Arquipélago|Archipiélago|Adaları)\b/
 
 // Idioma de cada país: quem joga nele vê o nome como é escrito lá.
-const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv' }
+const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
-// Ilhas do Danúbio que Croácia e Sérvia disputam: fora, até haver decisão.
-const FORA = new Set(['w587469820', 'r11591882'])
+// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa.
+const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255'])
 const semNome = []
+const codigos = ler(`data/fontes/ilhas/osm-${pais}.json`).filter((o) => lado(o.b) >= 3).map((o) => o.q)
+const repetidos = new Set(codigos.filter((q, i) => q && codigos.indexOf(q) !== i))
 const grandes = []
 const usados = new Set()
 const ilhas = []
@@ -70,21 +73,25 @@ const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.a
 for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.b) - lado(a.b))) {
   if (FORA.has(o.id)) continue
   const doWikidata = rotulos[o.q] ?? {}
-  const base = limpo([o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul].find((n) => n && latino(n)))
+  // Na Coreia, os nomes em inglês da fonte são antigos ou trocados ("Montressar Island" é Cheongsando).
+  const base = limpo([pais === 'KR' && romanizar(o.nome), o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul].find((n) => n && latino(n)))
   if (!base && lado(o.b) >= 3) semNome.push(o.nome)
   if (!base || !latino(base) || /^(The )?(Island|Île)$/.test(base)) continue
-  const r = rotulos[o.q] ?? {}
+  // Código repetido em duas ilhas: os nomes são de uma delas só.
+  const r = (pais === 'KR' && repetidos.has(o.q) ? undefined : rotulos[o.q]) ?? {}
   const nomes = {}
   for (const l of IDIOMAS) {
     const n = limpo(l === 'pt' ? (r['pt-br'] ?? r.pt ?? o.pt) : (r[l] ?? (l === 'fr' ? o.fr : undefined)))
-    if (n && n !== base) nomes[l] = n
+    // "Arquipélago de Chonos" numa ilha só é o nome do conjunto, não o dela.
+    if (n && n !== base && (GRUPO.test(base) || !GRUPO.test(n))) nomes[l] = n
   }
   delete nomes.en
   const l = LINGUA[pais]
   if (l && limpo(o.nome) !== base && (!latino(o.nome) || !nomes[l])) nomes[l] = limpo(o.nome)
   const grupo = GRUPO.test(base)
   const { v, i } = grupo ? { v: 0 } : melhor(o.b, caixas)
-  if (v >= IGUAL && !usados.has(i)) {
+  // Ilha grande não tem outra do mesmo tamanho ao lado para confundir: basta metade (Great Abaco, 0,57).
+  if (v >= (lado(o.b) >= 100 ? 0.5 : IGUAL) && !usados.has(i)) {
     usados.add(i)
     ilhas.push({ base, nomes, formas: inteira[i], c: caixas[i], estado: estados[melhor(caixas[i], caixasEstados).i]?.id })
   } else if (!contornos[o.id] && lado(o.b) >= 3) grandes.push(`${base} ${Math.round(lado(o.b))} km (${v.toFixed(2)})`)
@@ -132,6 +139,7 @@ ilhas.sort((a, b) => b.km - a.km)
 
 // Na primeira parte de cada lugar, as maiores; o resto vai por região, para o mapa abrir perto. O nome não se repete numa parte, em idioma nenhum.
 const LARGURA_KM = 450
+const ISOLADA_KM = 1200
 const ponto = ({ c: quina }) => { const [a, b, c, d] = quina.map((v) => v * (Math.PI / 180)); const [x, y] = [(a + c) / 2, (b + d) / 2]; return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)].map((v) => v * 6371) }
 const nomesDe = (y) => [y.base, ...Object.values(y.nomes)].map((n) => n.toLowerCase())
 const repete = (parte, x) => { const meus = new Set(nomesDe(x)); return parte.some((y) => nomesDe(y).some((n) => meus.has(n))) }
@@ -165,7 +173,10 @@ function porRegiao(lista) {
 function emPartes(todas) {
   const primeira = []
   const resto = []
-  for (const x of todas) (primeira.length < POR_PARTE && !repete(primeira, x) ? primeira : resto).push(x)
+  // Ilha isolada (Heard e Macquarie, perto da Antártida) faria o mapa das maiores abrir longe demais.
+  const maiores = todas.slice(0, POR_PARTE).map((x) => ({ x, p: ponto(x) }))
+  const isoladas = new Set(maiores.filter(({ x, p }) => maiores.every((o) => o.x === x || Math.hypot(...p.map((v, k) => v - o.p[k])) > ISOLADA_KM)).map(({ x }) => x))
+  for (const x of todas) (!isoladas.has(x) && primeira.length < POR_PARTE && !repete(primeira, x) ? primeira : resto).push(x)
   return [primeira, ...porRegiao(resto).map((p) => p.sort((a, b) => b.km - a.km)).sort((p, q) => q[0].km - p[0].km)]
 }
 const partes = []

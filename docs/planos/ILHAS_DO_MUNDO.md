@@ -38,7 +38,9 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 593 publicada na 0.128.0: as partes do Canadá não podem mais mudar de número. Não rodar de novo `build-ilhas-do-mundo.mjs CA` sem comparar `ilhasPartes.json`.
 - [x] Rodada 594: Grécia (129 ilhas, 7 partes), Filipinas (300, 17), Japão (184, 14), Noruega (391, 21) e Indonésia (783, 47). Total: 3.052 ilhas em 182 quizzes. Ilha dividida entre países (Bornéu, Nova Guiné, Timor) entra inteira.
 - [x] Rodada 595: Portugal, Espanha, Itália, Croácia, Dinamarca, Estônia, Reino Unido, Suécia e Finlândia. Total: 3723 ilhas em 221 quizzes, 15 países. Os vizinhos usam a costa detalhada do quiz de estados (`src/components/vizinhosPerto.ts`).
-- [ ] Próximos países: França, Irlanda, Chile, Austrália, Brasil, Turquia, Coreia do Sul e os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
+- [x] Rodada 596: Brasil, Irlanda, Coreia do Sul, Turquia, Chile, Austrália, Bahamas e Cuba. Total: 4995 ilhas em 293 quizzes, 23 países. Na Coreia, o nome em letras latinas vem da escrita local (`scripts/dados/coreano.mjs`). Ilha a mais de 1.200 km das outras sai da primeira parte (Heard e Macquarie ficaram sem quiz).
+- [ ] Ilhas de rio: Bananal (336 km, a maior do Brasil) só entra quando o mapa desenhar a água em volta. Isla Riesco (Chile) está colada ao continente no contorno usado.
+- [ ] Próximos países: França, Islândia, Alemanha, Países Baixos, China, Vietnã, Tailândia, Malásia, Papua-Nova Guiné e os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
 
 ## Como está feito
 - `scripts/dados/baixar-ilhas.mjs CA` baixa nomes (OpenStreetMap, Wikidata) para `data/fontes/ilhas/`; `build-ilhas-do-mundo.mjs CA` gera `src/data/ilhas/CA.json` e o índice `src/data/ilhasPartes.json`. `src/ilhas/IlhasDoMundo.tsx` é a tela.

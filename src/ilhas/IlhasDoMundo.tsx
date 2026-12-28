@@ -119,7 +119,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
       <section className="dominio">
         <CabecalhoTela titulo={doPais ? `${TEXTOS.ilhasDoMundo} · ${nomePais(doPais)}` : TEXTOS.ilhasDoMundo} icone={<IconeContinente nome="Oceania" />} onVoltar={doPais ? () => setTela({ t: 'paises' }) : onVoltar} />
         {!doPais && (
-          <div className="lista-botoes lista-quizzes">
+          <div className="lista-botoes lista-quizzes ilhas-partes">
             {Object.keys(INDICE).sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA)).map((pais) => (
               <button key={pais} type="button" onClick={() => setTela({ t: 'partes', pais })}>
                 {nomePais(pais)}
