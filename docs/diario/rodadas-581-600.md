@@ -163,3 +163,9 @@
 - **Fora:** 159 ilhas chinesas só com nome em chinês; ilhas disputadas.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 390 px de seis mapas, em português e francês, claro e escuro. Nenhuma parada acima de 45 ms em 8 telas da França (4x mais lento). Mexendo rápido: 0 quadros perdidos em Zhejiang; na Polinésia, 1 em cada uma de 3 medições (até 55 ms; o de 55 ms é a limpeza de memória do navegador, já anotada em pendências). Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: França, com os territórios, e China".
+
+### Rodada 600 — Versão 0.129.0
+
+- **O que mudou:** as rodadas 594 a 599 viraram a versão 0.129.0, no site, no APK e no exe.
+- **Verificação:** todas as etapas do `npm run check`; assinatura do APK igual à das versões anteriores; exe aberto até um mapa. APK não instalado num celular de verdade.
+- **Commit:** "Versão 0.129.0: ilhas de 32 países e marcas de jogado e dominado".
