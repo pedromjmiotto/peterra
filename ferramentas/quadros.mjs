@@ -1,5 +1,5 @@
 // Fluidez de verdade: aproxima do inicial até bem perto e volta, com puxões rápidos no meio, e mede a placa de vídeo e os quadros. Meta: nenhuma tarefa acima de 16 ms, com folga.
-// node ferramentas/quadros.mjs '[["norte",["Começar","Américas","…","Clicar","Jogar"]]]'
+// node ferramentas/quadros.mjs '[["norte",["Começar","Américas","…","Clicar"]]]'
 // Passo que começa com [ é um seletor: '[aria-label=Pausa]', "Sair do quiz", '[aria-label=Voltar]' trocam de quiz sem recarregar a página.
 // Com o mapa parado (no limite do zoom), o navegador espaça os quadros sozinho em 33 ms: esses saem à parte e não são travada.
 // Perdido: acima de 25 ms (dois tempos de tela são 33; de 20 a 22 é oscilação da medida).

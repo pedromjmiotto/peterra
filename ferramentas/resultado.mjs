@@ -3,7 +3,7 @@ import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 mkdirSync('capturas/robo',{recursive:true})
 await c('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:true})
-let idx;const CAM=['Modo treino','Mapas','Américas','América do Sul','Clicar','Jogar']
+let idx;const CAM=['Modo treino','Mapas','Américas','América do Sul','Clicar']
 for(const l of (process.argv[2]??'pt,en,es,fr,de,it,nl,pl,ro,cs,sv,hu,id,sw,ha,yo,az,uz,fil').split(',')){try{await c('Page.addScriptToEvaluateOnNewDocument',{source:"localStorage.setItem('seterra:config',JSON.stringify({modoComplexo:true,idioma:'"+l+"'}))"});await c('Page.navigate',{url:URL_SITE});await z(500)
 const B="[...document.querySelectorAll('button')].filter(b=>b.offsetParent)"
 if(!idx){idx=JSON.parse(await ev("const o=[];for(const p of "+JSON.stringify(CAM)+"){let k=-1,L;for(let q=0;q<40&&k<0;q++){await z(50);L="+B+";k=L.indexOf(b(p))}o.push(k);L[k]?.click();await z(300)}return JSON.stringify(o)"));console.log('indices',idx.join())}

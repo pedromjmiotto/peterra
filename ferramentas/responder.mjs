@@ -1,5 +1,5 @@
 // Quadros ao responder: 8 toques por mapa, 4x mais lento; "P" é o toque na resposta que pisca.
-// node ferramentas/responder.mjs '[["mundo",["Começar","Mundo","Clicar","Jogar"]]]'
+// node ferramentas/responder.mjs '[["mundo",["Começar","Mundo","Clicar"]]]'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 await c('Emulation.setDeviceMetricsOverride',{width:411,height:870,deviceScaleFactor:2.6,mobile:true})
 await c('Page.addScriptToEvaluateOnNewDocument', { source: `{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647}` })

@@ -1,7 +1,6 @@
 # Ainda por fazer
 
 **Aprovado pelo usuário em 2026-12-28: fazer primeiro, uma parte por vez**
-1. **Tirar o botão "Jogar".** Clicar, Digitar e Cronômetro abrem o jogo direto. Hoje os quizzes do mundo, dos continentes e das regiões ainda param numa tela com "Jogar"; os de ilhas e de estados já abrem direto. Ver o que essa tela oferece antes de tirá-la, para nenhuma opção ficar sem lugar. Os robôs de `ferramentas/` que terminam em `"Clicar","Jogar"`, os exemplos em `docs/testes/robos.md` e `docs/telas/clicar.md` mudam junto.
 2. **Continentes abrem mais perto** dos países do quiz. Afastar continua indo só até os polos, e nenhum mar além deles aparece (`ferramentas/mar-falso.mjs`). Todos os países do quiz inteiros na tela e fora dos botões, em 320x568, 390x800, 768x1024 e 1280x800. O mundo inteiro não muda. Atualizar `docs/mapas/regras.md`.
 3. **Ilhas Malvinas e Geórgia do Sul.** O que já está guardado dá cerca de 15 e 11 ilhas. Passo a passo em `docs/planos/ILHAS_DO_MUNDO.md`. Ver como o jogo mostra outros lugares disputados (nota só com "Disputas entre países" ligado).
 4. **Estudar dentro de cada quiz.** Plano e ordem em `docs/planos/ESTUDO_EM_CADA_QUIZ.md`. É o maior dos quatro.

@@ -68,22 +68,21 @@ const MODOS_HISTORICO = ['clicar', 'digitar', 'relogio'] as const
 type ModoHistorico = (typeof MODOS_HISTORICO)[number]
 
 // Os 10 melhores resultados do quiz aberto (mais acerto; depois, menos tempo), com o nome de quem jogou. O filtro mostra só uma pessoa.
-// modoFixo: quando a tela de modo já escolheu um, o histórico segue essa escolha e some o seletor próprio.
-export function Historico({ quizId, dificuldade, usuarios, modoFixo }: { quizId: string; dificuldade: string; usuarios: Usuarios; modoFixo?: ModoHistorico }) {
-  const [modoLocal, setModo] = useState<ModoHistorico>('clicar')
-  const modo = modoFixo ?? modoLocal
+// inicial: o modo da partida de onde a pessoa acabou de sair.
+export function Historico({ quizId, dificuldade, usuarios, inicial = 'clicar' }: { quizId: string; dificuldade: string; usuarios: Usuarios; inicial?: ModoHistorico }) {
+  const [modo, setModo] = useState<ModoHistorico>(inicial)
   const [quem, setQuem] = useState('')
   const lista = lerHistorico(quizId, modo, dificuldade).filter((r) => !quem || r.usuario === quem).slice(0, MAX_HISTORICO)
   return (
     <section className="historico">
       <h2>{TEXTOS.melhoresResultados}</h2>
-      {!modoFixo && <div className="lista-botoes">
+      <div className="lista-botoes">
         {MODOS_HISTORICO.map((m) => (
           <button key={m} type="button" aria-pressed={m === modo} className={m === modo ? 'ativo' : ''} onClick={() => setModo(m)}>
             {TEXTOS.modoHistorico[m]}
           </button>
         ))}
-      </div>}
+      </div>
       {usuarios.lista.length > 1 && (
         <div className="lista-botoes">
           <button type="button" aria-pressed={!quem} className={!quem ? 'ativo' : ''} onClick={() => setQuem('')}>{TEXTOS.todos}</button>

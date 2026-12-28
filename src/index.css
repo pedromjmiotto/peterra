@@ -1314,13 +1314,6 @@ summary > .icone-inicio {
   min-height: 48px;
 }
 
-.botao-principal.jogar {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  margin: var(--espaco-3) auto 0;
-}
-
 /* Os mesmos ideogramas têm desenho japonês e chinês. */
 html:lang(ja) {
   --fonte-escritas: 'Simbolos', 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR';

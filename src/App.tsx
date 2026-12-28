@@ -134,7 +134,7 @@ type Tela =
   | { tipo: 'codigos' }
   | { tipo: 'extras'; direto?: TipoExtra; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
   | { tipo: 'continente'; nome: string; pai: Tela }
-  | { tipo: 'modo'; quizId: string; pai: Tela; escolhido?: Modo | 'relogio' }
+  | { tipo: 'modo'; quizId: string; pai: Tela; ultimo?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
 
 const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
@@ -777,7 +777,7 @@ function Jogo() {
       {tela.tipo === 'modo' && (() => {
         // Recorde de tempo do quiz: é o limite da contagem regressiva.
         const recordeTempo = lerRecorde(tela.quizId, 'clicar', dificuldade)
-        const escolhido: Modo | 'relogio' = tela.escolhido ?? 'clicar'
+        const jogar = (modo: Modo | 'relogio') => setTela({ tipo: 'jogo', quizId: tela.quizId, modo, pai: tela.pai })
         return (
         <>
           <CabecalhoTela favorito={tela.quizId} titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId)} onVoltar={() => setTela(tela.pai)} />
@@ -786,26 +786,23 @@ function Jogo() {
               {TEXTOS.jogandoComo}: {usuarios.lista[usuarios.atual]}
             </button>
           )}
-          {/* Dificuldade fica nas configurações; aqui só o modo, o recorde dele e o botão de jogar. */}
+          {/* Dificuldade fica nas configurações; tocar no modo já abre o jogo. */}
           <p>{TEXTOS.escolhaModo}</p>
           <div className="lista-botoes modos-linha">
             {modos().map(({ modo, rotulo }) => (
-              <button key={modo} type="button" aria-pressed={modo === escolhido} className={modo === escolhido ? 'ativo' : ''} onClick={() => setTela({ ...tela, escolhido: modo })}>
+              <button key={modo} type="button" onClick={() => jogar(modo)}>
                 {rotulo}
               </button>
             ))}
             {/* Só aparece depois de concluir o quiz uma vez: o recorde de tempo vira o limite. */}
             {recordeTempo !== null && (
-              <button type="button" aria-pressed={escolhido === 'relogio'} className={escolhido === 'relogio' ? 'ativo' : ''} onClick={() => setTela({ ...tela, escolhido: 'relogio' })}>
+              <button type="button" onClick={() => jogar('relogio')}>
                 {TEXTOS.contrarrelogio}
               </button>
             )}
           </div>
-          <button type="button" className="botao-principal jogar" disabled={escolhido === 'relogio' && recordeTempo === null} onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: escolhido, pai: tela.pai })}>
-            {TEXTOS.jogar}
-          </button>
           {dados.paises && <ListaItens key={tela.quizId} nomes={mapaDoQuiz(tela.quizId, dados).features.map((f) => f.properties.name)} />}
-          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} modoFixo={escolhido} />
+          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} inicial={tela.ultimo} />
         </>
         )
       })()}
@@ -838,7 +835,7 @@ function Jogo() {
             {tela.modo !== 'digitar' ? (
               <ClickGame
                 key={`c-${tela.quizId}-${tela.modo}`}
-                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}
+                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: tela.modo })}
                 limiteMs={tela.modo === 'relogio' ? lerRecorde(tela.quizId, 'clicar', dificuldade) ?? undefined : undefined}
                 aoItem={aoItem}
                 features={features}
@@ -853,7 +850,7 @@ function Jogo() {
             ) : (
               <TypeGame
                 key={`d-${tela.quizId}`}
-                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}
+                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: tela.modo })}
                 aoItem={aoItem}
                 aliases={info.estados ? APELIDOS_EUA : aliasesDe(idioma)}
                 features={features}
