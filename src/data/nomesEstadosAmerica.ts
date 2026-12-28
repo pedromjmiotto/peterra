@@ -16,6 +16,7 @@ export function nomeEstadoAmerica(id: string, idioma: Idioma): string {
     const a2 = paisDoEstado(id)!
     return nomeDoPais(a2, (PAISES as Record<string, string>)[a2], idioma)
   }
+  if (/^US-\d/.test(id)) return nomeEstado(id.slice(3), idioma)
   const nomes = deTexto<Partial<Record<Idioma, string>> | undefined>((NOMES as Record<string, unknown>)[id])
   // Nos idiomas com arquivo de nomes, sem o do estado vale o inglês: o mapa geral daria o da capital de mesmo nome (Buenos Aires).
   const novos = nomesDe(idioma)

@@ -51,6 +51,7 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 604: Nova Zelândia, Fiji, Trinidad e Tobago e São Vicente e Granadinas. Total: 6735 ilhas em 488 quizzes, 71 países.
 - [ ] Antes de publicar: `baixar-ilhas.mjs XX --pontos` (pontos e ilhotas) e `build-ilhas-do-mundo.mjs XX --mudar` nos que faltam das rodadas 601 a 603: MZ SB VU IR EG SA TZ GW EC BD NI BZ SC PW TO.
 - [x] Rodada 605: ilhotas em CV AE YE ER FM MH KH CO KM BH LK MX PA HN VE AR IN MM MV. Total: 6741 ilhas em 489 quizzes.
+- [x] Rodada 606: ilhas longe das outras em quadros (`ilhas-quadros.mjs`, chamado pelo build de cada país). Script pronto para os Estados Unidos (`US`), faltam os dados: o Overpass saiu do ar em 2026-12-28.
 - [ ] Antígua e Barbuda, Granada, São Cristóvão e Névis e Samoa têm menos de 4 ilhas de 3 km ou mais: juntar os do Caribe num quiz só, das Pequenas Antilhas.
 - [ ] Depois: a Groenlândia, que não está na lista da Dinamarca.
 - [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.

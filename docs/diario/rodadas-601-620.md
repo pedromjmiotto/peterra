@@ -42,3 +42,12 @@
 - **Correção da 604:** Antígua e Barbuda não ficou de fora por falta de nome na fonte, e sim por ter menos de 4 ilhas de 3 km ou mais. O mesmo vale para Granada, São Cristóvão e Névis e Samoa.
 - **Verificação:** todas as etapas do `npm run check`; as ilhas dos quizzes publicados não mudaram. Fotos em 390 px de Marshall, Maldivas, Argentina, Venezuela e do menu do Reino Unido. Mexendo rápido: Maldivas 0 quadros perdidos; Marshall 1, 1, 0 e 0 em quatro medidas, sem trabalho do navegador nos quadros perdidos. Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: ilhotas grandes e regiões da Inglaterra em português".
+
+### Rodada 606 — Ilhas distantes em quadros: o mapa abre perto
+
+- **O que mudou:** em 22 quizzes de ilhas de 17 países, o mapa abria longe demais por causa de poucas ilhas distantes. A Holanda abria no Atlântico inteiro, por causa do Caribe holandês. Agora as distantes ficam em quadros no mar, como nas regiões da Espanha, e o mapa abre de 2 a 26 vezes mais perto (Holanda 26, Terras Austrais Francesas 14, Rio de Janeiro 3,7, Portugal 3,7).
+- **Regra:** só vai para quadro ilha a mais de 200 km das outras e sem a mesma costa, com 40% ou mais das ilhas no mapa principal, nunca com menos de 0,3 do tamanho, e se o mapa abrir umas duas vezes mais perto. As Maldivas ficaram sem quadro: são uma corrente só.
+- **Progresso:** nenhuma ilha mudou de quiz nem de número.
+- **Estados Unidos:** o script e os nomes dos estados no menu estão prontos. Os dados não: o Overpass, do OpenStreetMap, parou de responder na Tanzânia. Um download espera ele voltar.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo (quadro dentro da tela, sem cobrir ilha do quiz nem outro quadro). Fotos em 390 px de 13 dos 22 quizzes, e da Holanda no escuro e no realista. Toque dentro do quadro conferido em Curaçao. Mexendo rápido: Holanda e Espanha com 0 quadros perdidos. Não fotografado no computador nem testado num celular de verdade.
+- **Commit:** "Quiz de ilhas: as distantes ficam em quadros e o mapa abre perto".

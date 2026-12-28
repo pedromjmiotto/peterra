@@ -34,6 +34,8 @@ import './IlhasDoMundo.css'
 export interface Arquivo {
   ilhas: string[]
   partes: number[][]
+  // Por parte: as ilhas longe das outras, a longitude, a latitude e a escala do quadro delas.
+  quadros?: Record<string, [number[], number, number, number][]>
   topo: string
 }
 const ARQUIVOS = import.meta.glob<Arquivo>('../data/ilhas/*.json', { import: 'default' })
@@ -66,7 +68,8 @@ interface Mapa {
   aliases: Record<string, string>
 }
 // Em passos, para a tela não parar enquanto o mapa é preparado (emFatias).
-export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais: string, paises: Item[], perto: Awaited<ReturnType<typeof lerPerto>>): Generator<void, Mapa> {
+export function* montar({ ilhas, partes, topo: texto, quadros }: Arquivo, i: number, pais: string, paises: Item[], perto: Awaited<ReturnType<typeof lerPerto>>): Generator<void, Mapa> {
+  const noQuadro = new Map((quadros?.[i] ?? []).flatMap(([ks, lon, lat, escala]) => ks.map((k) => [k, { lugar: [lon, lat] as [number, number], escala }] as const)))
   const cru = JSON.parse(texto) as Topology
   yield
   const topo = emGraus(cru)
@@ -74,12 +77,12 @@ export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais
   const [todas, resto] = ['i', 'resto'].map((o) => feature(topo, topo.objects[o] as GeometryCollection).features.map((f) => f.geometry as Item['geometry']))
   yield
   // Contorno leve, para o mapa inteiro na tela: um ponto por pixel, conforme o tamanho da região.
-  const arcs = yield* simplificarAosPoucos(topo, 'i', tamanhoEmGraus(partes[i].map((k) => todas[k])) / 800)
+  const arcs = yield* simplificarAosPoucos(topo, 'i', tamanhoEmGraus(partes[i].filter((k) => !noQuadro.has(k)).map((k) => todas[k])) / 800)
   const [leves, restoLeve] = ['i', 'resto'].map((o) => formas(topo, o, arcs))
   yield
   const item = (k: number): Item => {
     const [base, nomes] = JSON.parse(ilhas[k]) as [string, Record<string, string>]
-    return { type: 'Feature', id: `${pais}-${k}`, properties: { name: nomes[IDIOMA] ?? base }, geometry: todas[k], leve: (leves[k].geometry ?? undefined) as Item['leve'], ilha: true }
+    return { type: 'Feature', id: `${pais}-${k}`, properties: { name: nomes[IDIOMA] ?? base }, geometry: todas[k], leve: (leves[k].geometry ?? undefined) as Item['leve'], ilha: true, quadro: noQuadro.get(k) }
   }
   const features = partes[i].map(item)
   // Ao digitar, vale também o nome da fonte, inteiro ou sem "Island".
@@ -95,7 +98,7 @@ export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais
   const fita = dono ? fitaDaFronteira([perto?.[pais] ? { ...dono, geometry: perto[pais] } : dono], vizinhos, perto ? 0.02 : 0.1) : []
   yield
   // O que está longe demais para aparecer, mesmo arrastando, nem entra no mapa.
-  const regiao: Item = { ...features[0], geometry: { type: 'MultiPolygon', coordinates: features.flatMap(poligonos) } }
+  const regiao: Item = { ...features[0], geometry: { type: 'MultiPolygon', coordinates: features.filter((f) => !f.quadro).flatMap(poligonos) } }
   const volta = aoAlcance(regiao, [...fita, ...vizinhos, ...partes.flat().filter((k) => !minhas.has(k)).map(item)])
   const terra: Item = { type: 'Feature', id: pais, properties: { name: '' }, geometry: resto[0], leve: (restoLeve[0].geometry ?? undefined) as Item['leve'] }
   return { enquadramento: 'pais', aliases, features, contexto: [...volta.filter((f) => f.vao), terra, ...volta.filter((f) => !f.vao)] }

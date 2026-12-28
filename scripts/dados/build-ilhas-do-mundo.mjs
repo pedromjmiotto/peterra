@@ -44,7 +44,10 @@ const dono = paises.find((f) => f.properties.ISO_A2_EH === pais)
 // País que passa da linha de data (Fiji, Nova Zelândia): longitudes seguidas, até 190, como nos estados dele.
 costurarNaLinhaDeData([dono.geometry])
 const cruza = poligonos(dono.geometry).some(([anel]) => anel.some(([x]) => x > 180))
-const seguir = ([x, ...resto]) => [cruza && x < 0 ? x + 360 : x, ...resto]
+// Estados Unidos: só a ponta das Aleutas passa da linha. Ela vai para o lado das outras (até -188), e o país fica junto do Canadá.
+const paraOeste = pais === 'US'
+if (paraOeste) dono.geometry.coordinates = poligonos(dono.geometry).map((p) => p.map((anel) => anel.map(([x, y]) => [x - 360, y])))
+const seguir = ([x, ...resto]) => [paraOeste ? (x > 0 ? x - 360 : x) : cruza && x < 0 ? x + 360 : x, ...resto]
 // Territórios que entram com o país, cada um com o seu lugar no menu.
 const TERRITORIOS = { FR: ['GP', 'MQ', 'GF', 'RE', 'YT', 'NC', 'PF', 'WF', 'PM', 'BL', 'MF', 'TF'], CN: ['HK', 'MO'] }[pais] ?? []
 const terra = paises.filter((f) => f === dono || TERRITORIOS.includes(f.properties.ISO_A2_EH)).flatMap((f) => poligonos(f.geometry))
@@ -56,7 +59,11 @@ const inteira = terra.map((t) => {
   return [t, ...vizinhas.filter((v) => v.c[0] <= c[2] && v.c[2] >= c[0] && v.c[1] <= c[3] && v.c[3] >= c[1] && v.p[0].filter((q) => pontos.has(String(q))).length > 1).map((v) => v.p)]
 })
 const caixas = inteira.map((ps) => caixa([ps.flatMap((p) => p[0])]))
-const estados = ler(`src/data/estadosAmerica/${pais}.json`).estados.flatMap((e) => poligonos(e.geo.geometry).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
+// Os estados americanos ficam em outro formato no jogo, com o número do governo ("US-02" é o Alasca).
+const estados = (pais === 'US'
+  ? ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features.filter((f) => f.properties.adm0_a3 === 'USA').map((f) => ({ id: f.properties.fips.replace(/^US/, 'US-'), g: f.geometry }))
+  : ler(`src/data/estadosAmerica/${pais}.json`).estados.map((e) => ({ id: e.id, g: e.geo.geometry }))
+).flatMap((e) => poligonos(e.g).map((p) => p.map((anel) => anel.map(seguir))).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
 if (TERRITORIOS.length) for (const f of ler('data/fontes/ne_10m_admin_1_states_provinces.geojson').features) {
   // Os departamentos de fora da Europa vêm com o código da França.
   const a = { GUF: 'GF', GLP: 'GP', MTQ: 'MQ', REU: 'RE', MYT: 'YT', HKG: 'HK', MAC: 'MO', PYF: 'PF', NCL: 'NC', ATF: 'TF', WLF: 'WF', SPM: 'PM', BLM: 'BL', MAF: 'MF' }[f.properties.gu_a3]
@@ -296,6 +303,7 @@ console.log('ilhas de 15 km ou mais que ficaram só no mapa:', resto.map((t) => 
 console.log('sem nome em letras latinas:', semNome.length, semNome.slice(0, 15).join(', '), '| de 60 km ou mais, sem par no Natural Earth:', grandes.join(', '))
 for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.itens.length, `${Math.round(p.itens[0].km)}–${Math.round(p.itens.at(-1).km)} km`, p.itens.slice(0, 4).map((x) => x.nomes.pt ?? x.base).join(', '))
 execFileSync(process.execPath, ['scripts/dados/ilhas-sem-agua.mjs', pais], { stdio: 'inherit' })
+execFileSync(process.execPath, ['scripts/dados/ilhas-quadros.mjs', pais], { stdio: 'inherit' })
 // Parte já publicada guarda o progresso de quem jogou: as ilhas dela não mudam sem querer. Se mudariam, tudo volta como estava.
 const porParte = (d) => d.partes.map((v) => v.map((k) => JSON.parse(d.ilhas[k])[0]).sort().join('; '))
 if (antes && !process.argv.includes('--mudar')) {

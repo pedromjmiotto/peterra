@@ -1,4 +1,6 @@
+import { geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
+import { caixaDaParte, enquadrarMapa, poligonos } from '../components/mapaGeometria'
 import PARTES from '../data/ilhasPartes.json'
 import { idIlhas } from '../game/catalogo'
 import { montar, parteDe, type Arquivo } from './IlhasDoMundo'
@@ -33,4 +35,28 @@ it.each(Object.entries(PARTES))('%s: cada parte tem no máximo 25 ilhas, todas c
     expect(parteDe(idIlhas(indice[i]))?.i).toBe(i)
   })
   expect(vistas.size).toBe(dado.partes.flat().length)
+})
+
+it('ilha longe das outras fica num quadro: dentro da tela, sem cobrir ilha do quiz nem outro quadro', () => {
+  let contados = 0
+  for (const [arquivo, dado] of Object.entries(ARQUIVOS)) for (const [i, lista] of Object.entries(dado.quadros ?? {})) {
+    const passos = montar(dado, +i, arquivo.slice(-7, -5), [], undefined)
+    let passo = passos.next()
+    while (!passo.done) passo = passos.next()
+    const { features } = passo.value
+    const { projecao, quadros = [], vbW, vbH } = enquadrarMapa(features, 'pais')
+    const nome = `${arquivo} ${i}`
+    expect(quadros.length, nome).toBe(lista.length)
+    expect(quadros.flatMap((q) => q.ids).length, nome).toBe(lista.flatMap(([ks]) => ks).length)
+    const cruza = ([a, b, c, d]: number[], [e, f, g, h]: number[]) => a < g && c > e && b < h && d > f
+    const caixas = quadros.map(({ caixa: [x, y, w, h] }) => [x, y, x + w, y + h])
+    const soltas = features.filter((f) => !f.quadro).flatMap((f) => poligonos(f).map((p) => caixaDaParte(geoPath(projecao), p).flat()))
+    caixas.forEach((c, n) => {
+      expect(c[0] >= 0 && c[1] >= 0 && c[2] <= vbW && c[3] <= vbH, nome).toBe(true)
+      expect(caixas.some((o, m) => m !== n && cruza(c, o)), nome).toBe(false)
+      expect(soltas.some((o) => cruza(c, o)), nome).toBe(false)
+    })
+    contados += lista.length
+  }
+  expect(contados).toBeGreaterThan(20)
 })

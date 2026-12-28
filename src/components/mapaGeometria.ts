@@ -529,6 +529,9 @@ export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
 // Okinawa, Svalbard e Niuas na metade: são quase tão compridas quanto o resto do país.
 const ESCALA_DAS_ILHAS: Record<string, number> = { 'JPN-3502': 0.5, 'NOR-901': 0.5, 'TON-4947': 0.42, 'GRD-5069': 0.8, 'SYC-5204': 0.35, 'SYC-5197': 0.25, 'ES-R-Canary Is.': 0.6, 'ECU-1270': 0.55, 'PRT-735': 0.35, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
 
+// O quiz de ilhas traz o lugar em cada item, calculado por ilhas-quadros.mjs.
+const lugarDoQuadro = (f: Item): [number, number] | undefined => f.quadro?.lugar ?? LUGAR_DAS_ILHAS[f.id]
+
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
   const itens = [...perto.map((f) => (SEM_ILHOTA_LONGE.has(f.id) ? partePrincipal(f) : f)), ...contorno]
@@ -539,17 +542,17 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
   const k = Math.min(largura / (a1 - a0), altura / (b1 - b0))
   const [kx, ky] = [MARGEM + (largura - k * (a0 + a1)) / 2, MARGEM + (altura - k * (b0 + b1)) / 2]
   projecao.scale(projecao.scale() * k).translate([kx, ky])
-  const lugares = [...new Set(longe.map((f) => String(LUGAR_DAS_ILHAS[f.id])))]
+  const lugares = [...new Set(longe.map((f) => String(lugarDoQuadro(f))))]
   const quadros: Quadro[] = lugares.map((lugar) => {
-    const grupo = longe.filter((f) => String(LUGAR_DAS_ILHAS[f.id]) === lugar)
+    const grupo = longe.filter((f) => String(lugarDoQuadro(f)) === lugar)
     const f = { type: 'FeatureCollection' as const, features: grupo }
     const [lon, lat] = grupo.length === 1 ? centroDe(grupo[0]) : geoCentroid(f)
-    const p = projecaoDoPais(lat).rotate([-lon, 0]).scale(projecao.scale() * (grupo.map((g) => ESCALA_DAS_ILHAS[g.id]).find(Boolean) ?? 1)).translate([0, 0])
+    const p = projecaoDoPais(lat).rotate([-lon, 0]).scale(projecao.scale() * (grupo.map((g) => g.quadro?.escala ?? ESCALA_DAS_ILHAS[g.id]).find(Boolean) ?? 1)).translate([0, 0])
     // Arquipélago mais largo que o próprio país (Ilhas Exteriores): o quadro mostra só a ilha maior.
     const caminho = geoPath(p)
     const inteiro = unirCaixas(grupo.flatMap(poligonos).map((c) => caixaDaParte(caminho, c)))
     const [[a, b], [c, d]] = inteiro[1][0] - inteiro[0][0] > LARGURA ? geoPath(p).bounds(maiorParte(grupo[0])) : inteiro
-    const [lx, ly] = projecao(LUGAR_DAS_ILHAS[grupo[0].id])!
+    const [lx, ly] = projecao(lugarDoQuadro(grupo[0])!)!
     p.translate([lx - (a + c) / 2, ly - (b + d) / 2])
     const w = c - a + 2 * FOLGA_DO_QUADRO
     const h = d - b + 2 * FOLGA_DO_QUADRO
@@ -694,7 +697,7 @@ export function medidasDoPaisAdiantadas(features: Item[], contorno: Item[], cont
   const fila: (() => unknown)[] = []
   const itens = [...features, ...contorno]
   const partes = [...itens, ...contexto].flatMap(poligonos)
-  const perto = features.filter((f) => !(f.id in LUGAR_DAS_ILHAS))
+  const perto = features.filter((f) => !lugarDoQuadro(f))
   if (perto.length && perto.length < features.length) {
     fila.push(() => {
       const { medir } = medidorDosQuadros(perto)
@@ -781,8 +784,8 @@ export function medidasAdiantadas(features: Item[], contorno: Item[], centro?: [
 
 export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
   if (enquadramento === 'eua') return enquadrarEua([...features, ...contorno], pontos)
-  const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
-  if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
+  const longe = features.filter(lugarDoQuadro)
+  if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !lugarDoQuadro(f)), longe, contorno)
   if (enquadramento === 'pais') return enquadrarPais([...features, ...contorno], centro, pontos)
   const { projecao, medir, grandes } = medidorDoCentro(lonDoCentro(features, centro))
   // Cada parte de cada país é medida uma vez só, na escala padrão; o resto é conta. Projetar tudo três vezes era quase metade da espera ao abrir o mundo.
