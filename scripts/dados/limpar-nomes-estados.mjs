@@ -21,18 +21,28 @@ const CERTOS = {
   'NIC-657': ['Costa Caribe Norte', undefined, 'Costa Caribe Norte'], 'NIC-644': ['Costa Caribe Sul', undefined, 'Costa Caribe Sur'],
   'BIH-2226': ['Bósnia Central'], 'GRC-2884': ['Ática'], 'GRC-2885': ['Peloponeso'], 'GRC-2883': ['Ilhas Jônicas'], 'CAN-683': ['Quebec'], 'IRQ-3063': ['Bagdá'], 'MHL-4968': ['Cadeia Ralik'],
   'MEX-2706': ['Baixa Califórnia'], 'MEX-2707': ['Baixa Califórnia do Sul'], 'MEX-2737': ['Iucatã'], 'COD-1898': ['Kivu do Norte'], 'COD-1894': ['Kivu do Sul'], 'TGO-87': ['Marítimo'], 'TGO-89': ['Central'],
-  'TCD-1486': ['Mayo-Kebbi Leste'], 'TCD-4858': ['Mayo-Kebbi Oeste'], 'SLE-790': ['Leste'], 'SLE-762': ['Norte'], 'SLE-761': ['Área do Oeste'], 'ZWE-530': ['Matabelelândia Sul'], 'BOL-1293': ['Beni'], 'KHM-1783': ['Pailin'],
+  'TCD-1486': ['Mayo-Kebbi Leste'], 'TCD-4858': ['Mayo-Kebbi Oeste'], 'SLE-790': ['Leste'], 'SLE-762': ['Norte'], 'SLE-761': ['Área do Oeste'], 'ZWE-530': ['Matabelelândia Sul'], 'BOL-1293': ['Beni'],
   'PNG-1239': ['Sepik Oriental'], 'PNG-1243': ['Terras Altas Orientais'], 'PNG-1246': ['Terras Altas do Sul'], 'PNG-1247': ['Terras Altas Ocidentais'], 'PNG-1252': ['Baía Milne'],
-  'TZA-3383': ['Unguja Norte'], 'TZA-3337': ['Unguja Sul'], 'TZA-3384': ['Unguja Ocidental'], 'COM-4935': ['Grande Comore'], 'CPV-5057': ['Ribeira Brava'],
+  'TZA-3383': ['Unguja Norte'], 'TZA-3337': ['Unguja Sul'], 'TZA-3384': ['Unguja Ocidental'], 'CPV-5057': ['Ribeira Brava'],
   'ARG-5493': ['Cidade de Buenos Aires'], 'CHL-2698': ['Região Metropolitana de Santiago'],
   'PH-R-National Capital Region': ['Grande Manila'], 'PH-R-Northern Mindanao (Region X)': ['Mindanao Setentrional'], 'PH-R-Zamboanga Peninsula (Region IX)': ['Península de Zamboanga'],
   'PH-R-Cordillera Administrative Region (CAR)': ['Região Administrativa de Cordillera'], 'PH-R-Dinagat Islands (Region XIII)': ['Ilhas de Dinagat'],
+  'PAN-1958': ['Bocas del Toro', 'Bocas del Toro', 'Bocas del Toro'], 'MLI-2794': ['Sikasso', 'Sikasso', 'Sikasso'], 'SDN-5858': ['Darfur Ocidental', 'West Darfur', 'Darfur del Oeste'],
+  'COM-4935': ['Grande Comore', 'Grande Comore', 'Gran Comora'], 'BGR-2243': ['Província da Cidade de Sófia', 'Sofia City'], 'HRV-1589': ['Cidade de Zagreb', 'City of Zagreb', 'Ciudad de Zagreb'], 'HRV-1586': ['Litoral-Serrano', 'Primorje-Gorski Kotar', 'Primorje-Gorski Kotar'],
+  'RUS-2399': ['Krai de Altai', 'Altai Krai', 'Krai de Altái'], 'RUS-2400': ['Altai', 'Altai Republic', 'Altái'], 'RUS-2389': ['Chuváchia', 'Chuvashia'], 'RUS-2387': ['Udmúrtia', 'Udmurtia'],
+  'GRC-3001': ['Macedônia Oriental e Trácia', 'Eastern Macedonia and Thrace'], 'GRC-2892': ['Macedônia Ocidental', 'Western Macedonia'], 'GRC-2991': ['Macedônia Central', 'Central Macedonia'],
+  'KAZ-3251': ['Turquestão', 'Turkistan', 'Turkestán'], 'LKA-2448': ['Cândia', 'Kandy', 'Kandy'], 'KHM-1783': ['Pailin', 'Pailin'], 'TCD-4857': ['Jamena', "N'Djamena"], 'PER-571': ['Cusco', 'Cusco'], 'TTO-61': ['Tunapuna-Piarco', 'Tunapuna-Piarco'],
+  'OMN-2404': ['Ad Dakhiliyah', 'Ad Dakhiliyah', 'Ad Dajilía'], 'IDN-540': ['Yogyakarta', 'Yogyakarta', 'Yogyakarta'],
   'MK-R-Eastern': ['Região Leste'], 'MK-R-Northeastern': ['Região Nordeste'], 'MK-R-Southeastern': ['Região Sudeste'],
 }
+// Aqui o inglês antigo é o nome certo em outros idiomas ("Tombouctou" em francês, "Kiev" em italiano): muda só o inglês, e o português de Tombuctu.
+const SO_INGLES = { 'UKR-321': 'Kyiv', 'UKR-4826': 'Kyiv City', 'MLI-2688': 'Timbuktu', 'DZA-2189': 'Tamanrasset', 'GRC-2900': 'Thessaly' }
 const corrigir = (d) => {
+  for (const [id, en] of Object.entries(SO_INGLES)) d[id].en = en
+  d['MLI-2688'].pt = 'Tombuctu'
   for (const [id, [pt, en, es]] of Object.entries(CERTOS)) {
     const antigo = d[id].en
-    if (en && en !== antigo) for (const l of Object.keys(d[id])) if (d[id][l] === antigo) delete d[id][l]
+    if (en && en !== antigo) for (const l of Object.keys(d[id])) if (!['pt', 'en', 'es'].includes(l) && d[id][l] === antigo) delete d[id][l]
     Object.assign(d[id], { pt, en: en ?? antigo, es: es ?? d[id].es })
   }
   return d

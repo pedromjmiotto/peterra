@@ -121,4 +121,6 @@ it('estados em português do Brasil: os nomes cortados, em russo ou de Portugal 
   const nomes = ['RUS-2364', 'RUS-2365', 'CAN-683', 'MEX-2737', 'NRU-4973', 'GRC-2885', 'IRQ-3063'].map((id) => nomeEstadoAmerica(id, 'pt'))
   expect(nomes).toEqual(['Oblast de Moscou', 'Moscou', 'Quebec', 'Iucatã', 'Denigomodu', 'Peloponeso', 'Bagdá'])
   expect(['RUS-2365', 'DNK-3419'].map((id) => nomeEstadoAmerica(id, 'en'))).toEqual(['Moscow', 'Capital Region'])
+  expect(['SDN-5858', 'PAN-1958', 'MLI-2794'].map((id) => nomeEstadoAmerica(id, 'en'))).toEqual(['West Darfur', 'Bocas del Toro', 'Sikasso'])
+  expect(nomeEstadoAmerica('MLI-2688', 'fr')).toBe('Tombouctou')
 })

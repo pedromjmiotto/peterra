@@ -19,3 +19,12 @@
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; nenhum estado do mesmo país ficou com nome repetido em português, inglês e espanhol; fotos dos menus da Grécia, do Canadá e da Papua Nova Guiné. Não testado num celular de verdade.
 - **Ainda em inglês, sem nome em português na fonte:** as regiões da Irlanda, o oeste da Tailândia, o sudoeste da Macedônia do Norte e as cinco regiões da Gâmbia.
 - **Commit:** "Estados com o nome certo em português".
+
+### Rodada 623 — Estados com o nome certo em inglês e espanhol
+
+- **O que mudou:** 27 estados corrigidos. Em inglês, Darfur Ocidental era "West Soudan"; Sikasso, no Mali, era "Wassoulou"; e Bocas del Toro, no Panamá, tinha o nome da comarca vizinha. O inglês também aparece nos outros idiomas quando falta a tradução, então a correção vale para eles.
+- **Também:** Kyiv, Timbuktu, Thessaly, Central Macedonia, Altai Krai e Altai Republic em inglês; em português, Tombuctu, Turquestão (nome atual do Cazaquistão do Sul) e Cidade de Zagreb.
+- **Como:** os mesmos 2.900 estados da rodada 622, agora comparados em inglês e espanhol com o rótulo e os apelidos da Wikidata.
+- **Mapas de ilhas medidos (processador 4 vezes mais lento):** Ilhas Riau e Nordland com 0 quadros perdidos. Abrindo sem esperar nada, o mapa de Nunavut leva 1,2 s depois do último toque, e o de Magalhães, 0,6 s. Cinco mapas vistos em 320 px de largura, bem enquadrados.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; nenhum nome repetido no mesmo país em 13 idiomas. Sem fotos dos nomes novos. Não testado num celular de verdade.
+- **Commit:** "Estados com o nome certo em inglês e espanhol".
