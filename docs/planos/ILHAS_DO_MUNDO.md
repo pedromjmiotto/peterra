@@ -27,15 +27,18 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - Quiz por número, com as ilhas que os países numeram. Falta achar a fonte aberta de cada país.
 
 ## Falta resolver
-- Baixar os contornos do OpenStreetMap (autorizado) para as ilhas que o Natural Earth não tem. Com eles entram também os grupos: hoje só 2 dos 434 grupos do Canadá têm contorno.
+- Ilhas de lago e de rio (cerca de 650 no Canadá, de 3 km ou mais): o mapa não desenha a água, e a ilha apareceria no meio da terra. Precisa dos lagos no mapa.
+- Ilhas de menos de 3 km: decidir se entram, pelo peso e pelo tamanho do toque.
+- Depois de publicado, refazer as partes muda o que cada `ilhas:<província>:<parte>` quer dizer. Guardar as partes antigas ou acrescentar só no fim.
 
 ## Andamento
 - [x] Lista do Canadá baixada e medida.
 - [x] Rodada 592: 305 ilhas do Canadá em 23 quizzes, por província, clicando ou digitando. Peso: 0,7 MB no pacote, lido só ao abrir um quiz de ilhas.
-- [ ] Grupos com um nome só e ilhas menores do Canadá, com o contorno do OpenStreetMap.
+- [x] Rodada 593: ilhas de mar de 3 km ou mais e 43 grupos, com o contorno do OpenStreetMap: 1.265 em 76 quizzes; 1,5 MB no pacote.
+- [ ] Segundo país.
 
 ## Como está feito
 - `scripts/dados/baixar-ilhas.mjs CA` baixa nomes (OpenStreetMap, Wikidata) para `data/fontes/ilhas/`; `build-ilhas-do-mundo.mjs CA` gera `src/data/ilhas/CA.json` e o índice `src/data/ilhasPartes.json`. `src/ilhas/IlhasDoMundo.tsx` é a tela.
-- Contorno: pedaços do Natural Earth 10m, casados pela caixa da ilha (60% ou mais em comum).
-- Partes: a primeira de cada lugar tem as 25 maiores; as outras juntam ilhas próximas (até 700 km), para o mapa abrir perto. Separar só por tamanho deixava as pequenas invisíveis no celular.
+- Contorno: pedaços do Natural Earth 10m, casados pela caixa da ilha (60% ou mais em comum). Sem par, contorno do OpenStreetMap (`contornos-CA.json`, um ponto a cada 30 m ou mais). Do grupo saem as ilhas com nome próprio e os rochedos de menos de 300 m.
+- Partes: a primeira de cada lugar tem as 25 maiores; as outras juntam ilhas próximas (até 450 km), para o mapa abrir perto. Separar só por tamanho deixava as pequenas invisíveis no celular.
 - `ilha: true` no item: a ilhota ganha traço grosso mesmo dentro da caixa do continente.

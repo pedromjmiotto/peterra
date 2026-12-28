@@ -11,6 +11,7 @@ import { marcas } from '../components/Marca'
 import { emGraus, formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import type { Item } from '../data/geo'
+import MAIORES from '../data/ilhasMaiores.json'
 import PARTES from '../data/ilhasPartes.json'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -22,6 +23,7 @@ import { registrarPartida } from '../game/estatisticas'
 import type { Modo } from '../game/recordes'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
+import './IlhasDoMundo.css'
 
 // Um arquivo por país, trazido só ao abrir um quiz dele (scripts/dados/build-ilhas-do-mundo.mjs).
 interface Arquivo {
@@ -35,7 +37,13 @@ const INDICE = PARTES as Record<string, Parte[]>
 const FONTES = '© OpenStreetMap contributors (ODbL) · Wikidata (CC0) · Natural Earth'
 const NENHUM: Item[] = []
 
-export const tituloDaParte = (p: Parte) => `${p.estados.map((e) => nomeEstadoAmerica(e, IDIOMA)).join(', ')}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
+const lugarDe = (p: Parte) => p.estados.map((e) => nomeEstadoAmerica(e, IDIOMA)).join(', ')
+// A maior ilha da parte diz que pedaço do mapa é aquele.
+const maiorDe = (pais: string, i: number) => {
+  const [base, nomes] = (MAIORES as unknown as Record<string, [string, Record<string, string>][]>)[pais][i]
+  return nomes[IDIOMA] ?? base
+}
+const tituloDaParte = (p: Parte) => `${lugarDe(p)}${p.de > 1 ? ` · ${p.n}/${p.de}` : ''}`
 export const parteDe = (id: string) => Object.entries(INDICE).flatMap(([pais, ps]) => ps.map((parte, i) => ({ pais, parte, i }))).find(({ parte }) => idIlhas(parte) === id)
 const nomePais = (a: string) => nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)?.nome ?? a)
 
@@ -106,19 +114,19 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.ilhasDoMundo} icone={<IconeContinente nome="Oceania" />} onVoltar={onVoltar} />
-        {Object.entries(INDICE).map(([pais, partes]) => (
-          <div key={pais}>
-            <h2 className="grupo-titulo">{nomePais(pais)}</h2>
-            <div className="lista-botoes lista-quizzes">
-              {partes.map((p, i) => (
+        {Object.entries(INDICE).map(([pais, partes]) => [...new Set(partes.map(lugarDe))].map((lugar) => (
+          <div key={lugar}>
+            <h2 className="grupo-titulo">{`${nomePais(pais)} · ${lugar}`}</h2>
+            <div className="lista-botoes lista-quizzes ilhas-partes">
+              {partes.map((p, i) => lugarDe(p) === lugar && (
                 <button key={idIlhas(p)} type="button" onClick={() => setTela({ t: 'modo', pais, i })}>
-                  {tituloDaParte(p)}
+                  <span>{`${p.n}. ${maiorDe(pais, i)}`}</span>
                   {marcaDe([idIlhas(p)])}
                 </button>
               ))}
             </div>
           </div>
-        ))}
+        )))}
         <p className="dominio-rodape" dir="ltr">{FONTES}</p>
       </section>
     )

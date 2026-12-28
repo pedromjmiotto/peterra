@@ -106,3 +106,10 @@
 - **Decisão nova:** grupo de ilhas com um nome só vale; quiz por número fica para depois.
 - **Verificação:** todas as etapas do `npm run check`; uma parte jogada até o fim nos dois modos; fotos em 390 px em português, árabe, tâmil com letra grande e no realista; quadros ao mexer rápido: de 0 a 1 perdido por medição, na limpeza de memória do navegador. Não testado num celular de verdade; nomes não revisados por falantes.
 - **Commit:** "Ilhas do mundo: 305 ilhas do Canadá em 23 quizzes".
+
+### Rodada 593 — Mais ilhas do Canadá e os grupos
+
+- **O que mudou:** o quiz "Ilhas do mundo" passou de 305 para 1.265 ilhas do Canadá, em 76 partes. Entraram 43 grupos com um nome só, como Fox Islands: tocar em qualquer ilha do grupo acerta e marca todas. O menu ficou separado por província, em duas colunas, com o nome da maior ilha de cada parte.
+- **Fora por enquanto:** ilhas de lago e rio, porque o mapa não desenha essa água; ilhas de menos de 3 km.
+- **Verificação:** todas as etapas do `npm run check`; clique em Fox Islands marcou o grupo; fotos em 390 px em português, malaiala com letra grande e realista; nenhuma parada acima de 45 ms nas telas medidas (4x mais lento); ao mexer rápido, 0 quadros perdidos em 4 de 5 medições e 2 numa. Não testado num celular de verdade.
+- **Commit:** "Ilhas do Canadá: 1.265 ilhas, com os grupos".

@@ -1,6 +1,7 @@
 // Quizzes de clicar ilha por ilha: node scripts/dados/build-ilhas-do-mundo.mjs CA → src/data/ilhas/CA.json
 // Nome: OpenStreetMap (ODbL) e Wikidata (CC0), de baixar-ilhas.mjs. Contorno: Natural Earth 10m (domínio público), o mesmo do resto do mapa.
-// Uma ilha entra quando a caixa dela no OpenStreetMap casa com a de um pedaço de terra do Natural Earth. As outras esperam o contorno do OpenStreetMap.
+// Quando a caixa da ilha no OpenStreetMap casa com a de um pedaço de terra do Natural Earth, vale o contorno dele. As outras, de 3 km ou mais, usam o do OpenStreetMap.
+// Ficam de fora as que caem dentro da terra do mapa (lago e rio): o mapa não desenha a água em volta.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { topology } from 'topojson-server'
 
@@ -28,7 +29,7 @@ const melhor = (b, caixas) => caixas.reduce((m, c, i) => { const v = comum(b, c)
 const dono = ler('data/fontes/ne_10m_admin_0_countries.geojson').features.find((f) => f.properties.ISO_A2_EH === pais)
 const terra = poligonos(dono.geometry)
 const caixas = terra.map(caixa)
-const estados = ler(`src/data/estadosAmerica/${pais}.json`).estados.flatMap((e) => poligonos(e.geo.geometry).map((p) => ({ id: e.id, c: caixa(p) })))
+const estados = ler(`src/data/estadosAmerica/${pais}.json`).estados.flatMap((e) => poligonos(e.geo.geometry).map((p) => ({ id: e.id, c: caixa(p), anel: p[0] })))
 const caixasEstados = estados.map((e) => e.c)
 
 const rotulos = ler(`data/fontes/ilhas/wikidata-nomes-${pais}.json`)
@@ -44,12 +45,15 @@ const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago)\b/
 
 const usados = new Set()
 const ilhas = []
+const doOsm = []
+const contornos = ler(`data/fontes/ilhas/contornos-${pais}.json`)
+// Do grupo, some o rochedo menor que isto, em km: no zoom máximo útil não passa de um ponto.
+const MENOR_DO_GRUPO = 0.3
+// O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
+const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.b) - lado(a.b))) {
-  const base = o.en ?? nomeLocal(o.nome)
-  if (!base || !latino(base) || GRUPO.test(base)) continue
-  const { v, i } = melhor(o.b, caixas)
-  if (v < IGUAL || usados.has(i)) continue
-  usados.add(i)
+  const base = limpo(o.en ?? nomeLocal(o.nome))
+  if (!base || !latino(base) || /^(The )?(Island|Île)$/.test(base)) continue
   const r = rotulos[o.q] ?? {}
   const nomes = {}
   for (const l of IDIOMAS) {
@@ -57,31 +61,77 @@ for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.
     if (n && n !== base) nomes[l] = n
   }
   delete nomes.en
-  const estado = estados[melhor(caixas[i], caixasEstados).i]?.id
-  ilhas.push({ i, base, nomes, km: lado(caixas[i]), lugar: JUNTAS[pais]?.find((j) => j.includes(estado)) ?? [estado] })
+  const grupo = GRUPO.test(base)
+  const { v, i } = grupo ? { v: 0 } : melhor(o.b, caixas)
+  if (v >= IGUAL && !usados.has(i)) {
+    usados.add(i)
+    ilhas.push({ base, nomes, formas: [terra[i]], c: caixas[i], estado: estados[melhor(caixas[i], caixasEstados).i]?.id })
+  } else if (contornos[o.id]) doOsm.push({ base, nomes, grupo, formas: contornos[o.id].map((anel) => [horario(anel)]), c: o.b })
 }
 
+// O que é terra firme do mapa: o continente e as ilhas que já entraram. Pedaço do Natural Earth sem nome não conta, porque pode ser a própria ilha.
+const maior = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
+const firme = [maior, ...usados]
+const dentroDe = ([x, y], anel) => anel.reduce((d, [a, b], i) => { const [p, q] = anel.at(i - 1); return b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a ? !d : d }, false)
+const naCaixa = ([x, y], [a, b, c, d]) => x >= a && x <= c && y >= b && y <= d
+const amostra = (v, n) => v.filter((_, k) => k % Math.ceil(v.length / n) === 0)
+const parte = (v, f) => v.filter(f).length / v.length
+const cantos = estados.map((e) => ({ id: e.id, anel: e.anel }))
+function estadoDe([x, y]) {
+  const cos = Math.cos(y * (Math.PI / 180))
+  let m = { d: Infinity }
+  for (const { id, anel } of cantos) for (const [a, b] of anel) { const d = ((a - x) * cos) ** 2 + (b - y) ** 2; if (d < m.d) m = { d, id } }
+  return m.id
+}
+const novas = []
+// Primeiro as ilhas, depois os grupos: do grupo saem as que têm nome próprio.
+for (const x of doOsm.sort((p, q) => p.grupo - q.grupo || lado(q.c) - lado(p.c))) {
+  const jaTem = (c) => [...novas, ...ilhas].some((y) => y.formas.length === 1 && comum(c, y.c) > IGUAL)
+  if (x.grupo) x.formas = x.formas.filter((f) => lado(caixa(f)) >= MENOR_DO_GRUPO && !jaTem(caixa(f)))
+  else if (jaTem(x.c)) continue
+  if (!x.formas.length) continue
+  if (parte(amostra(x.formas.flat(2), 40), (p) => firme.some((i) => naCaixa(p, caixas[i]) && dentroDe(p, terra[i][0]))) >= 0.3) continue
+  // Duas metades do mesmo grupo, cadastradas em separado: um item só.
+  const irmao = x.grupo && novas.find((y) => y.grupo && y.base === x.base && lado([Math.min(x.c[0], y.c[0]), Math.min(x.c[1], y.c[1]), Math.max(x.c[2], y.c[2]), Math.max(x.c[3], y.c[3])]) < 60)
+  if (irmao) irmao.formas.push(...x.formas.filter((f) => !irmao.formas.some((g) => comum(caixa(f), caixa(g)) > IGUAL)))
+  else novas.push(x)
+}
+for (const x of novas) {
+  if (x.grupo && x.formas.length < 2) continue
+  x.c = caixa([x.formas.flat(2)])
+  ilhas.push({ ...x, estado: estadoDe(x.formas[0][0][0]) })
+}
+for (const x of ilhas) {
+  x.km = lado(x.c)
+  x.lugar = JUNTAS[pais]?.find((j) => j.includes(x.estado)) ?? [x.estado]
+}
+ilhas.sort((a, b) => b.km - a.km)
+
 // Na primeira parte de cada lugar, as maiores; o resto vai por região, para o mapa abrir perto. O nome não se repete numa parte, em idioma nenhum.
-const LARGURA_KM = 700
-const ponto = ({ i }) => { const [a, b, c, d] = caixas[i].map((v) => v * (Math.PI / 180)); const [x, y] = [(a + c) / 2, (b + d) / 2]; return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)].map((v) => v * 6371) }
+const LARGURA_KM = 450
+const ponto = ({ c: quina }) => { const [a, b, c, d] = quina.map((v) => v * (Math.PI / 180)); const [x, y] = [(a + c) / 2, (b + d) / 2]; return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)].map((v) => v * 6371) }
 const nomesDe = (y) => [y.base, ...Object.values(y.nomes)].map((n) => n.toLowerCase())
 const repete = (parte, x) => { const meus = new Set(nomesDe(x)); return parte.some((y) => nomesDe(y).some((n) => meus.has(n))) }
 // Junta sempre os dois grupos mais próximos (pela ilha mais longe de cada um), enquanto couberem numa parte.
 function porRegiao(lista) {
-  const pontos = new Map(lista.map((x) => [x, ponto(x)]))
-  const longe = (p, q) => Math.max(...p.flatMap((x) => q.map((y) => Math.hypot(...pontos.get(x).map((v, k) => v - pontos.get(y)[k])))))
+  const pontos = lista.map(ponto)
   const grupos = lista.map((x) => [x])
+  // Distâncias entre grupos; nome repetido nunca se junta.
+  const D = lista.map((x, i) => lista.map((y, j) => (i === j || repete([x], y) ? Infinity : Math.hypot(...pontos[i].map((v, k) => v - pontos[j][k])))))
   const juntar = (limite, vale) => {
     for (;;) {
       let m = { d: limite }
       for (let i = 0; i < grupos.length; i++) for (let j = i + 1; j < grupos.length; j++) {
-        const [p, q] = [grupos[i], grupos[j]]
-        if (p.length + q.length > POR_PARTE || !vale(p, q) || q.some((x) => repete(p, x))) continue
-        const d = longe(p, q)
-        if (d < m.d) m = { d, i, j }
+        if (D[i][j] < m.d && grupos[i].length + grupos[j].length <= POR_PARTE && vale(grupos[i], grupos[j])) m = { d: D[i][j], i, j }
       }
       if (m.i === undefined) return
       grupos[m.i].push(...grupos.splice(m.j, 1)[0])
+      D[m.i] = D[m.i].map((v, k) => Math.max(v, D[m.j][k]))
+      D.splice(m.j, 1)
+      for (const [k, l] of D.entries()) {
+        l.splice(m.j, 1)
+        l[m.i] = D[m.i][k]
+      }
     }
   }
   juntar(LARGURA_KM, () => true)
@@ -104,10 +154,11 @@ for (const [chave, estados] of lugares) {
 }
 // As que ficaram sem parte são só terra em volta.
 const jogam = partes.flatMap((p) => p.itens)
-usados.clear()
-for (const x of jogam) usados.add(x.i)
+const formasDoOsm = jogam.flatMap((x) => x.formas).filter((f) => !terra.includes(f)).map((f) => ({ anel: f[0], c: caixa(f) }))
+// Sai do resto o que já é ilha do quiz, e o pedaço do Natural Earth que é a mesma terra, desenhada grosso, de uma ilha do OpenStreetMap.
+const resto = terra.filter((t, i) => !jogam.some((x) => x.formas[0] === t) && (i === maior || parte(amostra(t[0], 40), (p) => formasDoOsm.some((o) => naCaixa(p, o.c) && dentroDe(p, o.anel))) < 0.4))
 const geo = (coordinates) => ({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates } })
-const topo = topology({ i: { type: 'FeatureCollection', features: jogam.map((x) => geo([terra[x.i]])) }, resto: { type: 'FeatureCollection', features: [geo(terra.filter((_, i) => !usados.has(i)))] } }, 1e5)
+const topo = topology({ i: { type: 'FeatureCollection', features: jogam.map((x) => geo(x.formas)) }, resto: { type: 'FeatureCollection', features: [geo(resto)] } }, 1e5)
 const lugar = new Map(jogam.map((x, k) => [x, k]))
 mkdirSync('src/data/ilhas', { recursive: true })
 const saida = JSON.stringify({
@@ -122,5 +173,10 @@ const INDICE = 'src/data/ilhasPartes.json'
 const indice = existsSync(INDICE) ? ler(INDICE) : {}
 indice[pais] = partes.map((p) => ({ estados: p.estados, n: p.n, de: p.de, total: p.itens.length }))
 writeFileSync(INDICE, `${JSON.stringify(indice)}\n`)
-console.log(pais, jogam.length, 'de', ilhas.length, 'ilhas em', partes.length, 'partes;', Math.round(saida.length / 1024), 'KB; sem casar:', terra.length - usados.size, 'pedaços de terra')
+// A maior ilha de cada parte, para o menu dizer que pedaço do mapa é aquele.
+const MAIORES = 'src/data/ilhasMaiores.json'
+const maiores = existsSync(MAIORES) ? ler(MAIORES) : {}
+maiores[pais] = partes.map((p) => [p.itens[0].base, p.itens[0].nomes])
+writeFileSync(MAIORES, `${JSON.stringify(maiores)}\n`)
+console.log(pais, jogam.length, 'de', ilhas.length, 'ilhas em', partes.length, 'partes;', Math.round(saida.length / 1024), 'KB; sem casar:', resto.length, 'pedaços de terra;', jogam.filter((x) => x.grupo).length, 'grupos')
 for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.itens.length, `${Math.round(p.itens[0].km)}–${Math.round(p.itens.at(-1).km)} km`, p.itens.slice(0, 4).map((x) => x.nomes.pt ?? x.base).join(', '))

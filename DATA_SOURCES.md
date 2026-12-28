@@ -541,3 +541,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quizzes da rodada 590 (2026-12-27):** nada foi baixado. "Capital mais ao sul", "Menor país" e "País intruso" usam as posições, áreas e continentes que o projeto já tinha. Os textos nos 79 idiomas são do modelo e ficam marcados para revisão.
 
 - **Ilhas do Canadá (2026-12-27):** nomes, posição e código em `data/fontes/ilhas/osm-CA.json`: © OpenStreetMap contributors, licença ODbL 1.0, pela Overpass API. Nomes nos idiomas do app em `data/fontes/ilhas/wikidata-nomes-CA.json`: Wikidata (CC0). Contornos: Natural Earth 10m (domínio público), já no projeto. Sem nome no idioma, fica o inglês ou o nome local. A fonte aparece no rodapé do quiz. O texto "Ilhas do mundo" nos 79 idiomas é do modelo. ⚠ Revisar.
+
+- **Contornos de ilhas do Canadá (2026-12-27):** `data/fontes/ilhas/contornos-CA.json`, 1.837 ilhas de 3 a 60 km: © OpenStreetMap contributors, licença ODbL 1.0, pela Overpass API, simplificados a 30 m.
