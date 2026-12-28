@@ -124,3 +124,13 @@
 - **Robô:** `ilhas-tapadas.mjs` aceita o país que abre direto no modo.
 - **Verificação:** todas as etapas do `npm run check`; teste novo do caminho de ida e volta; fotos da Antártida, de Hokkaido e de Portugal. Não testado num celular de verdade.
 - **Commit:** "Ilhas: lugar com um quiz só abre direto".
+
+### Rodada 634 — Ilhas pequenas em volta de uma gigante
+
+- **O que mudou:** dois quizzes abrem 2,1 vezes mais perto, nas ilhas pequenas, com a gigante cortada pela borda: Bornéu (Kalimantan Oriental) e Ilha Sul (Marlborough, Wellington, Tasman). A regra, em `ilhas-quadros.mjs`: nove outras ilhas ou mais, metade delas abaixo de 5 pixels, e o mapa pelo menos 2 vezes mais perto sem a gigante.
+- **Varredura em 390 x 800, todas as partes:** Canadá, Rússia, Groenlândia, Grécia, Chile, Noruega, Austrália, Brasil, Finlândia, Suécia, Holanda, Dinamarca, Papua Nova Guiné, Ilhas Salomão, China, França, Reino Unido, Itália, Croácia, Cuba, Vanuatu, Venezuela, México, Fiji e Panamá. Em parte: EUA (faltaram os últimos lugares da lista), Indonésia, Filipinas, Japão, Coreia do Sul, Myanmar, Vietnã, Índia e Malásia. Escondidas ao abrir, só as gigantes, cortadas de propósito.
+- **Testado e desfeito:** quadros com grupo principal de só um quarto das ilhas (Quebec, Irã, Omã). Aproximava o mapa de 2,8 a 13 vezes, mas tirava quase todas do lugar; Ormuz ia parar longe do estreito.
+- **Continuam com muitas ilhas abaixo de 4 pixels:** Maldivas (14 de 17), Quebec parte 1 (16 de 23), Índia/Tamil Nadu (4 de 5), Nova Caledônia, Polinésia Francesa, Irã, Rússia parte 1 (RUS-2616), Ilhas Marshall. São correntes compridas: dividir em mais quizzes resolveria, mas muda a lista já publicada.
+- **Fluidez, 4 vezes mais lento:** Bornéu com 0 quadros perdidos, o maior de 23 ms.
+- **Verificação:** todas as etapas do `npm run check`; fotos de antes e depois da Ilha Sul e foto de Bornéu; Nova Zelândia também em 320 x 568. Não testado num celular de verdade.
+- **Commit:** "Ilhas: Bornéu e Ilha Sul abrem mais perto".

@@ -120,9 +120,9 @@ function gigantesDe(ilhas) {
     if (resto.length < 3) return
     const v = unir(resto.map((x) => x.c))
     const aVista = ({ c }) => (Math.max(0, Math.min(c[2], v[2]) - Math.max(c[0], v[0])) * Math.max(0, Math.min(c[3], v[3]) - Math.max(c[1], v[1]))) / ((v[2] - v[0]) * (v[3] - v[1]))
-    // Com metade das outras abaixo de 3 pixels, 2,5 vezes já vale (Madagascar, em que elas ficam quase todas no norte).
+    // Com nove outras ou mais abaixo de 5 pixels, 2 vezes já vale (Bornéu, Nova Zelândia). Com metade das outras abaixo de 3 pixels, 2,5 vezes já vale (Madagascar, em que elas ficam quase todas no norte).
     const pontinhos = km(resto[resto.length >> 1]) / longe(tudo, cos)
-    if (longe(tudo, cos) >= (pontinhos < 3 ? 2.5 : 2.95) * longe(v, cos) && pontinhos < 10 && g.every((x) => aVista(x) > 0.2)) return { g, ganho: longe(tudo, cos) / longe(v, cos) }
+    if (longe(tudo, cos) >= (pontinhos < 3 ? 2.5 : pontinhos < 5 && resto.length >= 9 ? 2 : 2.95) * longe(v, cos) && pontinhos < 10 && g.every((x) => aVista(x) > 0.2)) return { g, ganho: longe(tudo, cos) / longe(v, cos) }
   }
 }
 
