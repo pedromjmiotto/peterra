@@ -193,3 +193,5 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.130.0 | 2026-12-28 | ver `git log --grep="Versão 0.130.0"` | Versão 0.130.0: 7.279 ilhas de 72 países, com os Estados Unidos; contornos mais finos; ilhas distantes em quadros e mapas que abrem mais perto; o toque em ilhas coladas aproxima (site, APK e exe) |
 
 | 0.131.0 | 2026-12-28 | ver `git log --grep="Versão 0.131.0"` | Versão 0.131.0: 8.407 ilhas de 83 países e territórios, com a Rússia e a Groenlândia; mapas que abrem mais perto; mais de 2.700 nomes de ilhas arrumados; o toque em Clicar vale antes de o mapa chegar (site, APK e exe) |
+
+| 0.132.0 | 2026-12-28 | ver `git log --grep="Versão 0.132.0"` | Versão 0.132.0: ilhas da Tunísia, Costa Rica, Peru, Serra Leoa e Guiné (8.439 ilhas de 88 países e territórios); nomes de estados e capitais corrigidos em vários idiomas; sete mapas de ilhas abrem mais perto; botões de zoom saem de cima das ilhas (site, APK e exe) |

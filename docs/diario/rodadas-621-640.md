@@ -86,3 +86,9 @@
 - **Varredura:** os lugares da Rússia e de Papua Nova Guiné que faltavam na 628, em 390 x 800, e dez países das Américas e da Europa em 320 x 568 (faltaram os da África e da Oceania, por tempo). Nenhuma ilha atrás dos botões. Só a parte 1 de cada lugar.
 - **Verificação:** todas as etapas do `npm run check`; fotos das listas da Indonésia e da Rússia. Não testado num celular de verdade.
 - **Commit:** "Lista de lugares das ilhas abre mais rápido".
+
+### Rodada 630 — Versão 0.132.0
+
+- **O que mudou:** versão nova com as rodadas 621 a 629: ilhas de mais cinco países, nomes de estados e capitais corrigidos, mapas de ilhas que abrem mais perto, botões de zoom que saem de cima das ilhas e lista de lugares mais rápida.
+- **Verificação:** todas as etapas do `npm run check`; as partes dos quizzes de ilhas da 0.131.0 continuam iguais. APK, exe e site são conferidos depois deste commit; o que falhar entra na rodada seguinte. Não testado num celular de verdade.
+- **Commit:** "Versão 0.132.0: mais ilhas, nomes corrigidos e mapas mais perto".
