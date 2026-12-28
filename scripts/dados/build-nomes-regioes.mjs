@@ -12,9 +12,10 @@ const rotulo = (labels, l) => (CODIGOS_WD[l] ?? [l]).map((c) => labels[c]?.value
 // Itens escolhidos à mão: o da província das Baleares não tem nome em português; o da comunidade autônoma (mesmo território) tem.
 const ITEM = { 'ES-R-Islas Baleares': 'Q5765' }
 // Países em que quase todas as regiões têm par; nos outros a lista ficaria misturada (Eslovênia: 3 de 12) ou só ganharia "Município de" (Macedônia do Norte).
-const PAISES = ['ES', 'FR', 'IT', 'GB', 'UG', 'PH']
+const PAISES = ['ES', 'FR', 'IT', 'GB', 'UG', 'PH', 'TH']
 // Filipinas: as formas em português são raras ("Calabarção", "Lução") e há erro em italiano ("Davai"); fica o nome da Natural Earth.
 const SEM = { PH: ['pt', 'it'] }
+// Tailândia: as regiões não são o P131 das províncias; os seis itens foram postos à mão na fonte (2026-12-28), e --baixar não os traz.
 const FONTE = 'data/fontes/wikidata-regioes.json'
 const SAIDA = 'src/data/estadosAmericaNomes.json'
 const nomes = JSON.parse(readFileSync(SAIDA, 'utf8'))

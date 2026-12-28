@@ -2044,5 +2044,93 @@
    "sw": "Mkoa wa Magharibi",
    "az": "Qərb bölgəsi"
   }
+ },
+ "TH-R-Southern": {
+  "q": "Q1069853",
+  "provincias": 0,
+  "nomes": {
+   "pt": "Região Sul",
+   "en": "Southern Thailand",
+   "es": "Tailandia del Sur",
+   "fr": "Thaïlande du Sud",
+   "de": "Südthailand",
+   "it": "Thailandia del Sud",
+   "nl": "Zuid-Thailand",
+   "pl": "Południowa Tajlandia",
+   "ro": "Thailanda de Sud",
+   "cs": "Jižní Thajsko",
+   "id": "Thailand Selatan"
+  }
+ },
+ "TH-R-Eastern": {
+  "q": "Q1045682",
+  "provincias": 0,
+  "nomes": {
+   "pt": "Leste",
+   "en": "Eastern Thailand",
+   "es": "Tailandia del Este",
+   "fr": "Thaïlande orientale",
+   "de": "Ostthailand",
+   "it": "Thailandia dell'Est",
+   "nl": "Oost-Thailand",
+   "sv": "östra Thailand"
+  }
+ },
+ "TH-R-Northern": {
+  "q": "Q750014",
+  "provincias": 0,
+  "nomes": {
+   "pt": "Região Norte",
+   "en": "Northern Thailand",
+   "es": "Tailandia del Norte",
+   "fr": "Thaïlande septentrionale",
+   "de": "Nordthailand",
+   "it": "Thailandia del Nord",
+   "nl": "Noord-Thailand",
+   "pl": "Północna Tajlandia",
+   "ro": "Thailanda de Nord",
+   "cs": "Severní Thajsko",
+   "id": "Thailand Utara",
+   "fil": "Hilagang Thailand"
+  }
+ },
+ "TH-R-Central": {
+  "q": "Q190829",
+  "provincias": 0,
+  "nomes": {
+   "pt": "Região Central (Tailândia)",
+   "en": "Central Thailand",
+   "es": "Tailandia Central",
+   "fr": "Plaines centrales",
+   "de": "Zentralthailand",
+   "it": "Thailandia Centrale",
+   "nl": "Centraal-Thailand",
+   "ro": "Thailanda Centrală",
+   "sv": "centrala Thailand",
+   "id": "Thailand Tengah",
+   "fil": "Gitnang Taylandiya"
+  }
+ },
+ "TH-R-Western": {
+  "q": "Q1045913",
+  "provincias": 0,
+  "nomes": {
+   "en": "Western Thailand",
+   "fr": "Thaïlande occidentale",
+   "it": "Thailandia dell'Ovest"
+  }
+ },
+ "TH-R-Northeastern": {
+  "q": "Q381897",
+  "provincias": 0,
+  "nomes": {
+   "pt": "Região Nordeste",
+   "en": "Isan",
+   "es": "Tailandia del Nordeste",
+   "it": "Thailandia del Nordest",
+   "nl": "Isaan",
+   "cs": "Isán",
+   "hu": "Iszán"
+  }
  }
 }

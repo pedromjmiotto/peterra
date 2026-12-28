@@ -557,3 +557,6 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ilhas de México, Panamá, Honduras, Venezuela, Argentina, Índia, Mianmar, Maldivas, Moçambique, Madagascar, Ilhas Salomão e Vanuatu (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{MX,PA,HN,VE,AR,IN,MM,MV,MZ,MG,SB,VU}.json`.
 
 - **Ilhas de Irã, Egito, Arábia Saudita, Tanzânia, Guiné-Bissau, Equador, Bangladesh, Nicarágua, Belize, Seicheles, Palau e Tonga (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{IR,EG,SA,TZ,GW,EC,BD,NI,BZ,SC,PW,TO}.json`.
+
+- **Ilhas de Micronésia, Ilhas Marshall, Cabo Verde, Emirados, Iêmen, Eritreia, Camboja, Colômbia, Comores, Bahrein e Sri Lanka (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{FM,MH,CV,AE,YE,ER,KH,CO,KM,BH,LK}.json`. Em `pontos-*.json`, as ilhas que o OpenStreetMap (ODbL) guarda só como ponto.
+- **Regiões da Tailândia (2026-12-28):** nomes da Wikidata (CC0), em `data/fontes/wikidata-regioes.json` e `data/fontes/wikidata-nomes-novos.json`.

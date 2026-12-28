@@ -67,11 +67,11 @@ const nomeLocal = (n) => {
 const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas|Islotes|Cayos|Cays|Keys|Arquipélago|Archipiélago|Adaları)\b/
 
 // Idioma de cada país: quem joga nele vê o nome como é escrito lá.
-const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt', IR: 'fa', EG: 'ar', SA: 'ar', TZ: 'sw', GW: 'pt', EC: 'es', BD: 'bn', NI: 'es' }
+const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt', IR: 'fa', EG: 'ar', SA: 'ar', TZ: 'sw', GW: 'pt', EC: 'es', BD: 'bn', NI: 'es', CV: 'pt', AE: 'ar', YE: 'ar', CO: 'es', KM: 'fr', BH: 'ar' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
-// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela e do Equador, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
-const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804'])
+// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, do Equador e da Colômbia, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
+const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804', 'w96759710', 'w96764493'])
 // Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
 const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1],
   // Taiwan, Kinmen, Matsu e Pratas, na lista da China. Ilhas Esparsas (França e Madagascar; Tromelin, França e Maurício).
@@ -95,16 +95,29 @@ const MENOR_DO_GRUPO = 0.3
 // O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
 const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 // Países em que o nome inglês da fonte é tradução ao pé da letra ("Archangel Island" é Isla Ángel de la Guarda): vale o nome de lá. Os já publicados ficam como estão.
-const LOCAL_PRIMEIRO = new Set(['MX', 'PA', 'AR', 'VE', 'HN', 'MZ', 'GW', 'EC', 'NI'])
-for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.b) - lado(a.b))) {
+const LOCAL_PRIMEIRO = new Set(['MX', 'PA', 'AR', 'VE', 'HN', 'MZ', 'GW', 'EC', 'NI', 'CV', 'CO'])
+const dentroDe = ([x, y], anel) => anel.reduce((d, [a, b], i) => { const [p, q] = anel.at(i - 1); return b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a ? !d : d }, false)
+const naCaixa = ([x, y], [a, b, c, d]) => x >= a && x <= c && y >= b && y <= d
+// Ilha que a fonte guarda só como ponto (Ilha do Sal): o contorno é o pedaço do Natural Earth em volta dele, se nenhuma outra ilha com nome estiver ali.
+const doMapa = ler(`data/fontes/ilhas/osm-${pais}.json`)
+const PONTOS = `data/fontes/ilhas/pontos-${pais}.json`
+const dosPontos = existsSync(PONTOS) ? ler(PONTOS).map((o) => ({ ...o, i: terra.findIndex((t, i) => naCaixa(o.p, caixas[i]) && dentroDe(o.p, t[0])) })) : []
+const maior = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
+for (const o of dosPontos) {
+  if (o.i < 0 || o.i === maior || lado(caixas[o.i]) >= 300 || dosPontos.filter((x) => x.i === o.i).length > 1) continue
+  if (doMapa.some((x) => comum(x.b, caixas[o.i]) > 0.1 || naCaixa([(x.b[0] + x.b[2]) / 2, (x.b[1] + x.b[3]) / 2], caixas[o.i]))) continue
+  doMapa.push({ ...o, b: caixas[o.i] })
+  console.log('do ponto:', o.en ?? o.nome, Math.round(lado(caixas[o.i])), 'km')
+}
+for (const o of doMapa.sort((a, b) => lado(b.b) - lado(a.b))) {
   if (FORA.has(o.id) || disputada(o.b)) continue
   const doWikidata = rotulos[o.q] ?? {}
   // Na Coreia, os nomes em inglês da fonte são antigos ou trocados ("Montressar Island" é Cheongsando).
   const base = limpo([pais === 'KR' && romanizar(o.nome), LOCAL_PRIMEIRO.has(pais) && nomeLocal(o.nome), o.en, o.lat, nomeLocal(o.nome), doWikidata.en, doWikidata.mul].find((n) => n && latino(n)))
   if (!base && lado(o.b) >= 3) semNome.push(o.nome)
   if (!base || !latino(base) || /^(The )?(Island|Île)$/.test(base)) continue
-  // Código repetido em duas ilhas: os nomes são de uma delas só.
-  const r = (pais === 'KR' && repetidos.has(o.q) ? undefined : rotulos[o.q]) ?? {}
+  // Código repetido em duas ilhas: os nomes são de uma delas só. Nora, na Eritreia: em alguns idiomas, o nome é o da vizinha Nahaleg.
+  const r = ((pais === 'KR' && repetidos.has(o.q)) || o.id === 'r9611011' ? undefined : rotulos[o.q]) ?? {}
   const nomes = {}
   for (const l of IDIOMAS) {
     const n = limpo(l === 'pt' ? (r['pt-br'] ?? r.pt ?? o.pt) : (r[l] ?? (l === 'fr' ? o.fr : undefined)))
@@ -125,11 +138,8 @@ for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.
 }
 
 // O que é terra firme do mapa: o continente e as ilhas que já entraram. Pedaço do Natural Earth sem nome não conta, porque pode ser a própria ilha.
-const maior = caixas.reduce((m, c, i) => (area(c) > area(caixas[m]) ? i : m), 0)
 // Pedaço de 300 km ou mais que não é ilha do quiz é outro continente (Guiana Francesa).
 const firme = [maior, ...usados, ...caixas.keys().filter((i) => i !== maior && !usados.has(i) && lado(caixas[i]) >= 300)]
-const dentroDe = ([x, y], anel) => anel.reduce((d, [a, b], i) => { const [p, q] = anel.at(i - 1); return b > y !== q > y && x < ((p - a) * (y - b)) / (q - b) + a ? !d : d }, false)
-const naCaixa = ([x, y], [a, b, c, d]) => x >= a && x <= c && y >= b && y <= d
 const amostra = (v, n) => v.filter((_, k) => k % Math.ceil(v.length / n) === 0)
 const parte = (v, f) => v.filter(f).length / v.length
 const cantos = estados.map((e) => ({ id: e.id, anel: e.anel }))
@@ -164,10 +174,10 @@ ilhas.sort((a, b) => b.km - a.km)
 const LARGURA_KM = 450
 const ISOLADA_KM = 1200
 const ponto = ({ c: quina }) => { const [a, b, c, d] = quina.map((v) => v * (Math.PI / 180)); const [x, y] = [(a + c) / 2, (b + d) / 2]; return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)].map((v) => v * 6371) }
-// Lugares do menu. País de até 30 ilhas: um só (menos Moçambique, Equador e Arábia Saudita, espalhados demais para um mapa). Nos outros, por estado; o que tem poucas ilhas para um quiz se junta ao mais perto.
+// Lugares do menu. País de até 30 ilhas: um só (menos Moçambique, Equador, Arábia Saudita, Iêmen e Micronésia, espalhados demais para um mapa). Nos outros, por estado; o que tem poucas ilhas para um quiz se junta ao mais perto.
 const LONGE_KM = 1500
 function lugaresPorEstado() {
-  if (ilhas.length <= 30 && !['MZ', 'EC', 'SA'].includes(pais)) return [[pais]]
+  if (ilhas.length <= 30 && !['MZ', 'EC', 'SA', 'FM', 'YE'].includes(pais)) return [[pais]]
   const grupos = [...Map.groupBy(ilhas, (x) => x.estado)].map(([e, lista]) => ({ estados: [e], pontos: lista.map(ponto), n: lista.length }))
   const longe = (g, h) => Math.min(...g.pontos.flatMap((p) => h.pontos.map((q) => Math.hypot(...p.map((v, k) => v - q[k])))))
   for (;;) {
@@ -275,6 +285,7 @@ const maiores = existsSync(MAIORES) ? ler(MAIORES) : {}
 maiores[pais] = partes.map((p) => [p.itens[0].base, p.itens[0].nomes])
 writeFileSync(MAIORES, `${JSON.stringify(maiores)}\n`)
 console.log(pais, jogam.length, 'de', ilhas.length, 'ilhas em', partes.length, 'partes;', Math.round(saida.length / 1024), 'KB; sem casar:', resto.length, 'pedaços de terra;', jogam.filter((x) => x.grupo).length, 'grupos')
+console.log('ilhas de 15 km ou mais que ficaram só no mapa:', resto.map((t) => caixa(t)).filter((c) => lado(c) >= 15 && lado(c) < 300).map((c) => `${Math.round(lado(c))} km em ${((c[1] + c[3]) / 2).toFixed(1)}, ${((c[0] + c[2]) / 2).toFixed(1)}`).slice(0, 12).join('; '))
 console.log('sem nome em letras latinas:', semNome.length, semNome.slice(0, 15).join(', '), '| de 60 km ou mais, sem par no Natural Earth:', grandes.join(', '))
 for (const p of partes) console.log(p.estados.join('+'), `${p.n}/${p.de}`, p.itens.length, `${Math.round(p.itens[0].km)}–${Math.round(p.itens.at(-1).km)} km`, p.itens.slice(0, 4).map((x) => x.nomes.pt ?? x.base).join(', '))
 execFileSync(process.execPath, ['scripts/dados/ilhas-sem-agua.mjs', pais], { stdio: 'inherit' })

@@ -15,3 +15,12 @@
 - **Ficaram de fora:** Abu Musa e as duas Tunb (Irã e Emirados) e as do Triângulo de Halaib (Egito e Sudão), por disputa; um distrito de Tonga; uma ilha de rio do Equador. As duas ilhas sauditas do Golfo ficam só no mapa.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 390 px dos doze e dos quatro que faltavam da 601. Medidos mexendo rápido: Bangladesh e Tonga com 0 quadros perdidos, México 0 e 1 em duas medidas, Myanmar 1. Não testado num celular de verdade; nomes não revisados.
 - **Commit:** "Ilhas do mundo: mais doze países e ilhas sem sombra".
+
+### Rodada 603 — Mais onze países, a Ilha do Sal e as regiões da Tailândia
+
+- **O que mudou:** entraram Micronésia, Ilhas Marshall, Cabo Verde, Emirados, Iêmen, Eritreia, Camboja, Colômbia, Comores, Bahrein e Sri Lanka. São 6610 ilhas em 477 quizzes, de 67 países. As partes já publicadas não mudaram.
+- **Ilhas que faltavam:** o OpenStreetMap guarda algumas só como ponto com nome, sem contorno (Ilha do Sal), e o script as ignorava. Agora o nome do ponto vale para o pedaço do mapa em volta dele (`baixar-ilhas.mjs --pontos`), nos países ainda não publicados.
+- **Tailândia:** as seis regiões apareciam em inglês. Os nomes vieram da Wikidata; onde ela não traz (a Oeste em português, por exemplo), fica o inglês. Uganda já estava certa: o aviso da 602 estava errado.
+- **Ficaram de fora:** a Ucrânia (quase só ilhas de rio, e a Crimeia em disputa); a ilha principal do Bahrein, sem nome na fonte, aparece só no mapa; duas ilhas de rio da Colômbia.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 390 px de oito dos onze mapas (não vistos: Micronésia depois do ajuste, Emirados e Bahrein). Mexendo rápido: Cabo Verde 0 quadros perdidos; Eritreia 1 na primeira medida e 0 nas duas seguintes. Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo: mais onze países e as que são só ponto na fonte".

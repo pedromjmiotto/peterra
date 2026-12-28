@@ -30,4 +30,4 @@
 
 - Malaiala e tâmil com texto grande em tela de 320 px: algumas palavras muito longas ainda quebram no meio nas opções das perguntas, nos cartões do estudo e na tela inicial (rodada 583, `ferramentas/quebras.mjs`).
 
-- [ ] **Regiões com nome em inglês:** Tailândia e Uganda mostram "Eastern", "Southern" em todos os idiomas, no quiz de estados e no menu das ilhas. Buscar os nomes na Wikidata.
+- [ ] **Regiões com nome em inglês:** as do Reino Unido ("Highlands and Islands", "South Western") no menu das ilhas. A Tailândia saiu na rodada 603.

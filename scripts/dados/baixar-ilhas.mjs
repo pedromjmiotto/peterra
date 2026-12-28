@@ -28,9 +28,20 @@ if (!existsSync(arquivo)) {
 const ilhas = JSON.parse(readFileSync(arquivo, 'utf8'))
 const lado = ([a, b, c, d]) => Math.max((c - a) * 111.2 * Math.cos(((b + d) / 2) * (Math.PI / 180)), (d - b) * 111.2)
 
+// Ilhas que a fonte guarda só como ponto com nome (Ilha do Sal). Só com --pontos: país já publicado não ganha ilha no meio de uma parte.
+const arquivoPontos = `${PASTA}/pontos-${pais}.json`
+if (process.argv.includes('--pontos') && !existsSync(arquivoPontos)) {
+  const data = `[out:json][timeout:100];area["ISO3166-1"="${pais}"][admin_level=2]->.a;node["place"="island"]["name"](area.a);out;`
+  const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: AGENTE, body: new URLSearchParams({ data }) })
+  if (!r.ok) throw new Error(`Overpass: ${r.status}`)
+  const linhas = (await r.json()).elements.map(({ id, lon, lat, tags: t }) => JSON.stringify({ id: `n${id}`, p: [lon, lat], nome: t.name, en: t['name:en'], fr: t['name:fr'], pt: t['name:pt'], q: t.wikidata, lat: t.int_name }))
+  writeFileSync(arquivoPontos, `[\n${linhas.join(',\n')}\n]\n`)
+}
+const pontos = existsSync(arquivoPontos) ? JSON.parse(readFileSync(arquivoPontos, 'utf8')) : []
+
 const saida = `${PASTA}/wikidata-nomes-${pais}.json`
 const nomes = existsSync(saida) ? JSON.parse(readFileSync(saida, 'utf8')) : {}
-const faltam = [...new Set(ilhas.filter((i) => /^Q\d+$/.test(i.q) && lado(i.b) >= MENOR).map((i) => i.q)), ...(pais === 'IT' ? ['Q1460'] : [])].filter((q) => !nomes[q])
+const faltam = [...new Set(ilhas.filter((i) => /^Q\d+$/.test(i.q) && lado(i.b) >= MENOR).map((i) => i.q)), ...pontos.map((i) => i.q).filter((q) => /^Q\d+$/.test(q)), ...(pais === 'IT' ? ['Q1460'] : [])].filter((q) => !nomes[q])
 const idiomas = [...readdirSync('src/i18n').filter((f) => /^[a-z]{2,3}\.ts$/.test(f)), ...readdirSync('src/i18n/textos')].map((f) => f.split('.')[0]).concat('mul', 'pt-br')
 for (let i = 0; i < faltam.length; i += 50) {
   const ids = faltam.slice(i, i + 50)
