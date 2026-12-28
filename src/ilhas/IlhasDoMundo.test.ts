@@ -2,6 +2,7 @@ import { geoArea, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import { expect, it } from 'vitest'
 import { caixaDaParte, enquadrarMapa, poligonos } from '../components/mapaGeometria'
+import MAIORES from '../data/ilhasMaiores.json'
 import PARTES from '../data/ilhasPartes.json'
 import { nomeDaIlha } from './nome'
 import { BANDEIRAS, PAISES, TERRITORIOS_COM_ILHAS } from '../data/paises'
@@ -124,4 +125,12 @@ it('nome de ilha vem sem o lugar atrás da vírgula e sem tradução ao pé da l
     for (const nome of Object.values(JSON.parse(x)[1] as Record<string, string>)) expect(nome, arquivo).not.toMatch(/[,،(（]/)
   const suecas = Object.entries(ARQUIVOS).find(([f]) => f.endsWith('SE.json'))![1].ilhas.map((x) => JSON.parse(x) as [string, object])
   for (const nome of ['Öja', 'Fjärdlång']) expect(suecas.find(([base]) => base === nome)?.[1], nome).toEqual({})
+})
+
+it('nome de ilha não é o do parque, do distrito nem do vulcão, e o menu usa os mesmos nomes do quiz', () => {
+  for (const [arquivo, d] of Object.entries(ARQUIVOS)) {
+    for (const x of d.ilhas) for (const nome of Object.values(JSON.parse(x)[1] as Record<string, string>)) expect(nome, arquivo).not.toMatch(/nationalpark|parque nacional|parc national|^distri[ck]|^provin[cs]|^gunung berapi|wiki$/i)
+    const doQuiz = new Set(d.ilhas)
+    for (const m of (MAIORES as unknown as Record<string, unknown[]>)[arquivo.slice(-7, -5)]) expect(doQuiz.has(JSON.stringify(m)), `${arquivo} ${JSON.stringify(m).slice(0, 40)}`).toBe(true)
+  }
 })

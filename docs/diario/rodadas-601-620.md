@@ -155,3 +155,12 @@
 - **Download:** o serviço do OpenStreetMap (overpass-api.de) não aceita conexão, nem pelo `curl`: fora do ar ou recusando o nosso acesso. Uma tentativa por rodada, sem insistir nem usar outro caminho. Faltam MR, KW, TN, CR, PE, NG, SL, GN, SN, KE, UA e CM.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo.
 - **Commit:** "Ilhas do mundo: nomes errados da fonte corrigidos".
+
+### Rodada 619 — Ilhas com o nome do parque, do distrito ou do arquipélago
+
+- **O que mudou:** 205 nomes errados saíram, em 20 países, quase todos fora do português. Coiba era "Parque Nacional Coiba" em espanhol e em mais nove idiomas; Phuket, "Provincia de Phuket"; em malaio, oito ilhas dos Estados Unidos eram "vulcão"; uma ilha da Tailândia se chamava "frwiki" em francês. Dez ilhas do Chile e uma da Malásia tinham o nome do arquipélago inteiro. Nesses casos vale o nome da fonte.
+- **Por quê:** no OpenStreetMap, a ilha aponta para a ficha da Wikidata do parque ou do arquipélago.
+- **Como:** regras em `scripts/dados/ilhas-nomes.mjs`. As listas de ilhas e os contornos não mudaram, e nenhum quiz ficou com dois nomes iguais em nenhum idioma.
+- **Revisão:** a lista de nomes que fogem dos outros idiomas (alfabeto latino) foi lida inteira. Ficaram alguns em dúvida, que não dá para confirmar sem fonte: Spitsbergen em húngaro e finlandês, e Isla Cook, que em espanhol aparece como "Isla London". Nos outros alfabetos, só a busca por palavras.
+- **Verificação:** todas as etapas do `npm run check`, com um teste novo. Fotos em 390 px dos menus do Panamá, Suécia, Chile, Canadá e Fiji.
+- **Commit:** "Ilhas do mundo: tira nome de parque, distrito e arquipélago".

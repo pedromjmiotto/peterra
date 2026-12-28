@@ -3,16 +3,27 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
-// Nomes traduzidos palavra por palavra na Wikidata: Öja virou "Olho" e Fjärdlång, "Quarto comprimento".
-const TRADUZIDOS = { SE: ['Öja', 'Fjärdlång'] }
-// Nome de outro lugar: aldeias de Karnataka nas ilhas Nicobar, em vietnamita; Terra Nova numa ilhota do Labrador, em holandês.
-const DE_OUTRO = { IN: /Kanakapura|Magadi/, CA: /^Newfoundland Island, Labrador$/ }
+// Todos os nomes por idioma saem, e vale o da fonte ("Isla Wollaston", em espanhol, fica). Suécia: traduzidos palavra por palavra (Öja virou "Olho"). Chile e Malásia: são os do arquipélago inteiro.
+const SEM_NOMES = {
+  SE: ['Öja', 'Fjärdlång'],
+  CL: ['Isla Manuel Rodríguez', 'Isla Ramírez', 'Isla Juan Guillermos', 'Isla Pacheco', 'Isla Hermite', 'Wollaston Island', 'Isla Melchor', 'Benjamin Island', 'Isla James', 'Isla Cuptana'],
+  MY: ['Lesser Perhentian Island'],
+}
+// Nome de outro lugar ou descrição, conferidos um a um.
+const DE_OUTRO = {
+  IN: /Kanakapura|Magadi/, CA: /^Newfoundland Island, Labrador$/, GB: /^(Barajas|바라흐|বার্নাই)/, SE: /^(Hönö och Öckerö|Uşak)$/, US: /^Island of whales$/, TR: /諸島$/, JP: /[市村시]$/,
+}
+// O parque, o distrito, a província ou o vulcão, em vez da ilha: "Parque Nacional Coiba", "Gunung Berapi Tutuila", "frwiki".
+const NAO_E_ILHA = /nationalpark|parque nacional|parc national|nationaal park|parco nazionale|park narodowy|rahvuspark|kansallispuisto|milli parkı|park nazzjonali|parke nazional|naturreservat|ecological station|национальный парк|національний парк|^(kecamatan|distri[ck]|provin[cs])|province$|^محافظة|^gunung berapi|vulkaan$|火山$|^\w{2,3}wiki$/i
+// "Balut-Inseln" para uma ilha só.
+const PLURAL = /adaları$|-inseln$|-szigetek$|-?saaret$|öarna$|^(îles|islas|ilhas|isole) /i
+const UMA_SO = /\bIsland$|^(Isla|Pulau) /
 
 // "Santiago, Cabo Verde" vira "Santiago": quem joga já está em Cabo Verde. Fica inteiro se, sem isso, duas perguntas do quiz ficariam iguais.
 export function limparNomes(pais, d) {
   const lidas = d.ilhas.map((x) => JSON.parse(x))
   for (const [base, nomes] of lidas) for (const l of Object.keys(nomes)) {
-    if (TRADUZIDOS[pais]?.includes(base) || DE_OUTRO[pais]?.test(nomes[l])) delete nomes[l]
+    if ((SEM_NOMES[pais]?.includes(base) && !nomes[l].startsWith('Isla ')) || DE_OUTRO[pais]?.test(nomes[l]) || NAO_E_ILHA.test(nomes[l]) || (UMA_SO.test(base) && PLURAL.test(nomes[l]))) delete nomes[l]
     else nomes[l] = nomes[l].replace(/^(Frøya) i Sør-Trøndela$/, '$1')
   }
   const curto = (n) => n.replace(/\s*[,،(（].*$/, '')
@@ -33,7 +44,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const mudou = new Map(antes.ilhas.map((x, k) => [x, depois.ilhas[k]]))
   const maiores = JSON.parse(readFileSync(MAIORES, 'utf8'))
   maiores[pais] = maiores[pais].map((m) => JSON.parse(mudou.get(JSON.stringify(m)) ?? JSON.stringify(m)))
-  writeFileSync(ARQUIVO, `${JSON.stringify(depois)}\n`)
+  // O menu primeiro: se a gravação parar no meio, rodar de novo conserta.
   writeFileSync(MAIORES, `${JSON.stringify(maiores)}\n`)
+  writeFileSync(ARQUIVO, `${JSON.stringify(depois)}\n`)
   console.log(pais, antes.ilhas.filter((x, k) => x !== depois.ilhas[k]).length, 'ilhas com nome corrigido')
 }
