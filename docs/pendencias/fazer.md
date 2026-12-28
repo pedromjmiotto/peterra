@@ -29,3 +29,5 @@
 - Quizzes de estados com algo ainda 20% ou mais escondido ao abrir (rodada 521): só em 320 x 568, Guiné Equatorial (40% de uma província sob os botões), Reino Unido e EUA (20% de um estado sob a régua).
 
 - Malaiala e tâmil com texto grande em tela de 320 px: algumas palavras muito longas ainda quebram no meio nas opções das perguntas, nos cartões do estudo e na tela inicial (rodada 583, `ferramentas/quebras.mjs`).
+
+- [ ] **Regiões com nome em inglês:** Tailândia e Uganda mostram "Eastern", "Southern" em todos os idiomas, no quiz de estados e no menu das ilhas. Buscar os nomes na Wikidata.

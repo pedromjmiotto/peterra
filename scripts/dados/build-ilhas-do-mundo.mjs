@@ -19,6 +19,8 @@ const JUNTAS = {
   CA: [['CAN-685', 'CAN-684', 'CAN-687'], ['CAN-635', 'CAN-636']],
   // Escócia com a Irlanda do Norte; Inglaterra com Gales.
   GB: [['GB-R-Highlands and Islands', 'GB-R-Northern Ireland', 'GB-R-South Western'], ['GB-R-South West', 'GB-R-South East', 'GB-R-East Wales', 'GB-R-North West', 'GB-R-North East', 'GB-R-East']],
+  // Mar Vermelho do sul e do norte. As duas ilhas do Golfo ficam só no mapa.
+  SA: [['SAU-887', 'SAU-888'], ['SAU-848']],
 }
 
 const poligonos = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
@@ -65,16 +67,20 @@ const nomeLocal = (n) => {
 const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas|Islotes|Cayos|Cays|Keys|Arquipélago|Archipiélago|Adaları)\b/
 
 // Idioma de cada país: quem joga nele vê o nome como é escrito lá.
-const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt' }
+const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh', MX: 'es', PA: 'es', AR: 'es', VE: 'es', HN: 'es', MM: 'my', MZ: 'pt', IR: 'fa', EG: 'ar', SA: 'ar', TZ: 'sw', GW: 'pt', EC: 'es', BD: 'bn', NI: 'es' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
-// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela, são de rio, e só elas davam nome ao estado no menu. Península Viedma não é ilha.
-const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233'])
+// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja, São Manoel e as do rio Amur e do Argun (China e Rússia), e as de Misiones e do Amazonas da Venezuela e do Equador, são de rio, e só elas davam nome ao estado no menu. Península Viedma e Vahe Mu'omu'a (distrito de Tonga) não são ilhas.
+const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073', 'r2296541', 'r5467777', 'r5467778', 'r14385919', 'w69123690', 'w69124154', 'w50127673', 'w69907190', 'r18456233', 'w25093836', 'r4656804'])
 // Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
 const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1],
   // Taiwan, Kinmen, Matsu e Pratas, na lista da China. Ilhas Esparsas (França e Madagascar; Tromelin, França e Maurício).
   ...(pais === 'CN' ? [[119.2, 21.7, 122.2, 25.4], [118.1, 24.35, 118.55, 24.56], [119.8, 25.9, 120.6, 26.5], [116.5, 20.5, 117, 21]] : []),
-  ...(pais === 'FR' ? [[39.5, -22.6, 40.6, -21.2], [42.6, -17.2, 42.8, -17], [47.1, -11.7, 47.5, -11.4], [54.4, -16, 54.6, -15.8]] : [])]
+  ...(pais === 'FR' ? [[39.5, -22.6, 40.6, -21.2], [42.6, -17.2, 42.8, -17], [47.1, -11.7, 47.5, -11.4], [54.4, -16, 54.6, -15.8]] : []),
+  // Abu Musa e as duas Tunb: do Irã e dos Emirados.
+  ...(pais === 'IR' ? [[54.9, 25.8, 55.1, 25.95], [55.1, 26.2, 55.4, 26.3]] : []),
+  // Triângulo de Halaib: do Egito e do Sudão.
+  ...(pais === 'EG' ? [[35, 21.9, 37.2, 22.9]] : [])]
 const disputada = ([a, b, c, d]) => DISPUTADAS.some(([w, s, e, n]) => (a + c) / 2 > w && (a + c) / 2 < e && (b + d) / 2 > s && (b + d) / 2 < n)
 const semNome = []
 const codigos = ler(`data/fontes/ilhas/osm-${pais}.json`).filter((o) => lado(o.b) >= 3).map((o) => o.q)
@@ -89,7 +95,7 @@ const MENOR_DO_GRUPO = 0.3
 // O desenho pede o anel de fora no sentido do relógio; o OpenStreetMap traz nos dois.
 const horario = (anel) => (anel.reduce((s, [x, y], i) => { const [p, q] = anel.at(i - 1); return s + (x - p) * (y + q) }, 0) > 0 ? anel : anel.toReversed())
 // Países em que o nome inglês da fonte é tradução ao pé da letra ("Archangel Island" é Isla Ángel de la Guarda): vale o nome de lá. Os já publicados ficam como estão.
-const LOCAL_PRIMEIRO = new Set(['MX', 'PA', 'AR', 'VE', 'HN', 'MZ'])
+const LOCAL_PRIMEIRO = new Set(['MX', 'PA', 'AR', 'VE', 'HN', 'MZ', 'GW', 'EC', 'NI'])
 for (const o of ler(`data/fontes/ilhas/osm-${pais}.json`).sort((a, b) => lado(b.b) - lado(a.b))) {
   if (FORA.has(o.id) || disputada(o.b)) continue
   const doWikidata = rotulos[o.q] ?? {}
@@ -158,10 +164,10 @@ ilhas.sort((a, b) => b.km - a.km)
 const LARGURA_KM = 450
 const ISOLADA_KM = 1200
 const ponto = ({ c: quina }) => { const [a, b, c, d] = quina.map((v) => v * (Math.PI / 180)); const [x, y] = [(a + c) / 2, (b + d) / 2]; return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)].map((v) => v * 6371) }
-// Lugares do menu. País de até 30 ilhas: um só (menos Moçambique, comprido demais para um mapa). Nos outros, por estado; o que tem poucas ilhas para um quiz se junta ao mais perto.
+// Lugares do menu. País de até 30 ilhas: um só (menos Moçambique, Equador e Arábia Saudita, espalhados demais para um mapa). Nos outros, por estado; o que tem poucas ilhas para um quiz se junta ao mais perto.
 const LONGE_KM = 1500
 function lugaresPorEstado() {
-  if (ilhas.length <= 30 && pais !== 'MZ') return [[pais]]
+  if (ilhas.length <= 30 && !['MZ', 'EC', 'SA'].includes(pais)) return [[pais]]
   const grupos = [...Map.groupBy(ilhas, (x) => x.estado)].map(([e, lista]) => ({ estados: [e], pontos: lista.map(ponto), n: lista.length }))
   const longe = (g, h) => Math.min(...g.pontos.flatMap((p) => h.pontos.map((q) => Math.hypot(...p.map((v, k) => v - q[k])))))
   for (;;) {
@@ -235,7 +241,9 @@ for (const [chave, estados] of lugares) {
 const jogam = partes.flatMap((p) => p.itens)
 const formasDoOsm = jogam.flatMap((x) => x.formas).filter((f) => !terra.includes(f)).map((f) => ({ anel: f[0], c: caixa(f) }))
 // Sai do resto o que já é ilha do quiz, e o pedaço do Natural Earth que é a mesma terra, desenhada grosso, de uma ilha do OpenStreetMap.
-const resto = terra.filter((t, i) => !jogam.some((x) => x.formas[0] === t) && (i === maior || parte(amostra(t[0], 40), (p) => formasDoOsm.some((o) => naCaixa(p, o.c) && dentroDe(p, o.anel))) < 0.4)
+// Desenhos deslocados da mesma ilha: caixas parecidas e um quarto de um dentro do outro (Peleliu, em Palau).
+const mesmaIlha = (t, i) => i !== maior && formasDoOsm.some((o) => comum(caixas[i], o.c) > 0.3 && Math.max(parte(amostra(o.anel, 40), (p) => dentroDe(p, t[0])), parte(amostra(t[0], 40), (p) => dentroDe(p, o.anel))) >= 0.25)
+const resto = terra.filter((t, i) => !jogam.some((x) => x.formas[0] === t) && !mesmaIlha(t, i) && (i === maior || parte(amostra(t[0], 40), (p) => formasDoOsm.some((o) => naCaixa(p, o.c) && dentroDe(p, o.anel))) < 0.4)
   // O mesmo quando o pedaço é maior que a ilha e a cobre (Corvo): sem isto, ela aparecia cercada de terra.
   && !formasDoOsm.some((o) => i !== maior && lado(caixas[i]) < 3 * lado(o.c) && comum(caixas[i], o.c) > 0.1 && parte(amostra(o.anel, 40), (p) => naCaixa(p, caixas[i]) && dentroDe(p, t[0])) >= 0.5))
 const geo = (coordinates) => ({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates } })
@@ -248,7 +256,14 @@ const saida = JSON.stringify({
   partes: partes.map((p) => p.itens.map((x) => lugar.get(x))),
   topo: JSON.stringify(topo),
 })
-writeFileSync(`src/data/ilhas/${pais}.json`, `${saida}\n`)
+const ARQUIVO = `src/data/ilhas/${pais}.json`
+// Parte já publicada guarda o progresso de quem jogou: as ilhas dela não mudam sem querer.
+const porParte = (d) => JSON.stringify(d.partes.map((v) => v.map((k) => JSON.parse(d.ilhas[k])[0]).sort()))
+if (existsSync(ARQUIVO) && !process.argv.includes('--mudar') && porParte(ler(ARQUIVO)) !== porParte(JSON.parse(saida))) {
+  console.error(`${pais}: as ilhas de alguma parte mudariam; nada foi gravado. Se o país ainda não foi publicado, use --mudar.`)
+  process.exit(1)
+}
+writeFileSync(ARQUIVO, `${saida}\n`)
 // O índice, leve, vai com o app: menus, favoritos e estatísticas não abrem os contornos.
 const INDICE = 'src/data/ilhasPartes.json'
 const indice = existsSync(INDICE) ? ler(INDICE) : {}

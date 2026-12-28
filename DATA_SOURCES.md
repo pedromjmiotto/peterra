@@ -555,3 +555,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ilhas de França e China (2026-12-28):** as mesmas fontes e licenças, em `data/fontes/ilhas/*-{FR,CN}.json`. Contornos dos territórios: `ne_10m_admin_1_states_provinces.geojson` (Natural Earth, domínio público, já registrado). Bandeiras dos territórios: `flag-icons`, já registrado.
 
 - **Ilhas de México, Panamá, Honduras, Venezuela, Argentina, Índia, Mianmar, Maldivas, Moçambique, Madagascar, Ilhas Salomão e Vanuatu (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{MX,PA,HN,VE,AR,IN,MM,MV,MZ,MG,SB,VU}.json`.
+
+- **Ilhas de Irã, Egito, Arábia Saudita, Tanzânia, Guiné-Bissau, Equador, Bangladesh, Nicarágua, Belize, Seicheles, Palau e Tonga (2026-12-28):** as mesmas fontes e licenças das ilhas do Canadá, em `data/fontes/ilhas/*-{IR,EG,SA,TZ,GW,EC,BD,NI,BZ,SC,PW,TO}.json`.
