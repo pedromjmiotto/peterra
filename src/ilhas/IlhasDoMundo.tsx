@@ -130,14 +130,14 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   }
   const chave = !('i' in tela) ? '' : `${tela.pais}:${tela.i}`
   useEffect(() => {
-    if (!('i' in tela) || !paises.length || mapa?.chave === chave) return
+    if (!chave || !paises.length || mapa?.chave === chave) return
     let vivo = true
-    const { pais, i } = tela
-    Promise.all([ARQUIVOS[`../data/ilhas/${pais}.json`](), lerPerto(pais)]).then(([a, perto]) => emFatias(montar(a, i, pais, paises, perto))).then((m) => vivo && setMapa({ chave, mapa: m }), () => vivo && setErro(true))
+    const [pais, parte] = chave.split(':')
+    Promise.all([ARQUIVOS[`../data/ilhas/${pais}.json`](), lerPerto(pais)]).then(([a, perto]) => emFatias(montar(a, Number(parte), pais, paises, perto))).then((m) => vivo && setMapa({ chave, mapa: m }), () => vivo && setErro(true))
     return () => { vivo = false }
-  }, [tela, chave, paises, mapa])
+  }, [chave, paises, mapa])
 
-  // O mapa fica pronto enquanto a pessoa escolhe o modo.
+  // O mapa fica pronto enquanto a pessoa escolhe o modo. Quem toca antes não toca de novo: o jogo abre assim que ele chega.
   useEffect(() => (mapa ? adiantarMapa(mapa.mapa) : undefined), [mapa])
 
   if (tela.t === 'paises')
@@ -191,10 +191,10 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
         {erro ? <p role="alert">{TEXTOS.erroDados}</p> : <ListaItens nomes={(pronto?.features ?? NENHUM).map((f) => f.properties.name)} />}
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">
-          <button type="button" disabled={!pronto} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'clicar' })}>
+          <button type="button" disabled={erro} aria-busy={tela.t === 'jogo' && tela.modo === 'clicar'} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'clicar' })}>
             {TEXTOS.modoClicar}
           </button>
-          <button type="button" disabled={!pronto} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'digitar' })}>
+          <button type="button" disabled={erro} aria-busy={tela.t === 'jogo' && tela.modo === 'digitar'} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'digitar' })}>
             {TEXTOS.modoDigitar}
           </button>
         </div>

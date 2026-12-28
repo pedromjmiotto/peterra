@@ -32,7 +32,8 @@ const inteiros = new Map([...porId].map(([id, gs]) => [id, partes(gs.length > 1 
 
 mkdirSync('src/data/vizinhosPerto', { recursive: true })
 let total = 0
-for (const pais of readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 2))) {
+// Territórios com quiz de ilhas próprio (TERRITORIOS_COM_ILHAS). A Groenlândia passa do limite de tamanho.
+for (const pais of [...readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 2)), 'CK', 'FO', 'TC', 'VG']) {
   if (!inteiros.has(pais) || FORA.includes(pais)) continue
   const medida = ([a, b, d, e]) => Math.max(d - a, e - b)
   const todo = caixa(inteiros.get(pais).flatMap(([a, b, d, e]) => [[a, b], [d, e]]))

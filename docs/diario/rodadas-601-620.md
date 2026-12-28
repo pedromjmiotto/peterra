@@ -123,3 +123,11 @@
 - **Verificação:** todas as etapas do `npm run check`. Fotos em 390 px de 10 mapas. Mexendo rápido: Flórida com 0 quadros perdidos e Sakha com 1. Não testado num celular de verdade.
 - **Falta:** 40 quizzes ainda abrem com ilhas miúdas, quase todos arquipélagos contínuos (Maldivas, Madagascar, Guangdong), em que não há ilha distante para separar.
 - **Commit:** "Ilhas do mundo: mais quizzes abrem perto, com as distantes num quadro".
+
+### Rodada 615 — O toque em "Clicar" vale na hora nos quizzes de ilhas
+
+- **O que mudou:** nos quizzes de ilhas, "Clicar" e "Digitar" ficavam desligados até o mapa carregar: até 1 segundo num celular fraco, e o toque dado antes se perdia. Agora o toque vale, o botão fica mais claro e o jogo abre sozinho quando o mapa chega. A troca de tela também não recomeça mais o preparo do mapa.
+- **Vizinhos com o contorno certo:** nas Ilhas Virgens Britânicas, a ilha vizinha era um losango. Turcas e Caicos, Virgens Britânicas, Faroé e Cook ganharam o contorno detalhado do que fica em volta (`build-vizinhos-perto.mjs`, 70 KB ao todo). A Groenlândia passa do limite de tamanho e fica como estava.
+- **Medido (6 vezes mais lento, sem esperar nada entre os toques):** do toque em "Clicar" até o mapa, 2,0 s no Canadá, 1,6 s no Alasca e 1,0 s em Sakha, com o arquivo inteiro do país no meio. `ferramentas/pressa.mjs` procurava um mapa que não existe mais e foi corrigido. Os arquivos de ilhas somam 5,2 MB comprimidos, de 51 MB do app.
+- **Verificação:** todas as etapas do `npm run check`. Fotos em 390 px de 6 mapas. Não testado num celular de verdade.
+- **Commit:** "Quizzes de ilhas: o toque em Clicar vale na hora; vizinhos detalhados nos territórios".
