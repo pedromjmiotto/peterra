@@ -266,6 +266,7 @@ export const az = {
   exportarEstatisticas: 'Statistikanı yüklə',
   fonteDislexia: 'Disleksiya üçün şrift',
   mostrarRios: 'Xəritədə çaylar və göllər',
+  mostrarDisputas: 'Ərazi mübahisələri',
   tonsNoMapa: 'Hər ölkə fərqli çalarda',
   idioma: 'Dil',
   estatisticas: 'Statistika',

@@ -266,6 +266,7 @@ export const en: Textos = {
     exportarEstatisticas: 'Download statistics',
     fonteDislexia: 'Dyslexia-friendly font',
     mostrarRios: 'Rivers and lakes on the map',
+    mostrarDisputas: 'Territorial disputes',
     tonsNoMapa: 'A different shade for each country',
   idioma: 'Language',
   estatisticas: 'Statistics',

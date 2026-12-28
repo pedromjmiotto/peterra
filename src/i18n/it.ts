@@ -266,6 +266,7 @@ export const it = {
   exportarEstatisticas: 'Scarica le statistiche',
   fonteDislexia: 'Carattere per la dislessia',
   mostrarRios: 'Fiumi e laghi sulla mappa',
+  mostrarDisputas: 'Dispute territoriali',
   tonsNoMapa: 'Una tonalità diversa per ogni paese',
   idioma: 'Lingua',
   estatisticas: 'Statistiche',

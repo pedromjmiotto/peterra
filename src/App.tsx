@@ -600,6 +600,7 @@ function Jogo() {
                 <Chave rotulo={TEXTOS.mapaLimpo} marcado={config.mapaLimpo} onChange={(v) => mudarConfig({ ...config, mapaLimpo: v })} />
                 <Chave rotulo={TEXTOS.tonsNoMapa} marcado={config.tons} onChange={(v) => mudarConfig({ ...config, tons: v })} />
                 <Chave rotulo={TEXTOS.mostrarRios} marcado={config.mostrarRios} onChange={(v) => mudarConfig({ ...config, mostrarRios: v })} />
+                <Chave rotulo={TEXTOS.mostrarDisputas} marcado={config.mostrarDisputas} onChange={(v) => mudarConfig({ ...config, mostrarDisputas: v })} />
                 <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
                 <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
               </section>

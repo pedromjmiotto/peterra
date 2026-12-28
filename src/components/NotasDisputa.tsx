@@ -16,8 +16,12 @@ export function campoDisputa(d: object, campo: 'nome' | 'nota'): string {
   return v[campo + sufixo] ?? v[campo + 'En'] ?? v[campo]
 }
 
+// Só com o ajuste "Disputas entre países" ligado; vem desligado (pedido do usuário, 2026-12-27).
+const ligadas = () => document.documentElement.dataset.disputas === 'sim'
+
 // Notas dos territórios em disputa em que algum dos países aparece, no idioma atual.
 export function NotasDisputa({ paises }: { paises: string[] }) {
+  if (!ligadas()) return null
   return (
     <>
       {DISPUTAS.filter((d) => d.paises.some((a) => paises.includes(a))).map((d) => (
@@ -32,7 +36,7 @@ export function NotasDisputa({ paises }: { paises: string[] }) {
 // No quiz de mapa não há pausa entre as respostas: só os nomes das disputas do último país; tocar abre as notas.
 export function DisputaNoMapa({ alpha2, nome }: { alpha2: string; nome: string }) {
   const disputas = DISPUTAS.filter((d) => d.paises.includes(alpha2))
-  if (disputas.length === 0) return null
+  if (disputas.length === 0 || !ligadas()) return null
   return (
     <details className="disputa-mapa">
       <summary><IconeInicio nome="aviso" /> {nome}: {disputas.map((d) => campoDisputa(d, 'nome')).join(virgula())}</summary>

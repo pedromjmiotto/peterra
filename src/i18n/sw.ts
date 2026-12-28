@@ -266,6 +266,7 @@ export const sw = {
   exportarEstatisticas: 'Pakua takwimu',
   fonteDislexia: 'Fonti kwa dyslexia',
   mostrarRios: 'Mito na maziwa kwenye ramani',
+  mostrarDisputas: 'Migogoro ya mipaka',
   tonsNoMapa: 'Rangi tofauti kwa kila nchi',
   idioma: 'Lugha',
   estatisticas: 'Takwimu',

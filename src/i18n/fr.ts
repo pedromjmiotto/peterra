@@ -266,6 +266,7 @@ export const fr = {
   exportarEstatisticas: 'Télécharger les statistiques',
   fonteDislexia: 'Police pour la dyslexie',
   mostrarRios: 'Fleuves et lacs sur la carte',
+  mostrarDisputas: 'Différends territoriaux',
   tonsNoMapa: 'Une nuance différente pour chaque pays',
   idioma: 'Langue',
   estatisticas: 'Statistiques',

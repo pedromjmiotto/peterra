@@ -432,6 +432,7 @@ Grár
 Sækja tölfræði
 Letur fyrir lesblinda
 Ár og vötn á kortinu
+Landamæradeilur
 Ólíkur litblær fyrir hvert land
 Tungumál
 Tölfræði

@@ -266,6 +266,7 @@ export const sv = {
   exportarEstatisticas: 'Ladda ner statistik',
   fonteDislexia: 'Typsnitt för dyslexi',
   mostrarRios: 'Floder och sjöar på kartan',
+  mostrarDisputas: 'Territoriella tvister',
   tonsNoMapa: 'Olika nyans för varje land',
   idioma: 'Språk',
   estatisticas: 'Statistik',

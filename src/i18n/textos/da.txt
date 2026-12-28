@@ -432,6 +432,7 @@ Grå
 Hent statistik
 Skrifttype til ordblinde
 Floder og søer på kortet
+Territoriale stridigheder
 En forskellig nuance til hvert land
 Sprog
 Statistik

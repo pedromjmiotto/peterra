@@ -432,6 +432,7 @@ Gris
 Baixa les estadístiques
 Lletra per a la dislèxia
 Rius i llacs al mapa
+Disputes territorials
 Un to diferent per a cada país
 Llengua
 Estadístiques

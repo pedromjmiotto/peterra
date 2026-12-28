@@ -21,7 +21,6 @@ import './Estudo.css'
 import FICHAS_JSON from '../data/fichasPaises.json'
 import NOMES_LINGUAS_JSON from '../data/nomesLinguas.json'
 import NOMES_MOEDAS_JSON from '../data/nomesMoedas.json'
-import DISPUTAS from '../data/disputas.json'
 import NOMES_SIMBOLOS from '../data/nomesSimbolos.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { focarEVoltar } from '../components/focar'
@@ -41,7 +40,7 @@ import { tocar } from '../game/som'
 import { CAMPO_DE_NOME, desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe, virgula } from '../textos'
-import { campoDisputa, NotasDisputa } from '../components/NotasDisputa'
+import { NotasDisputa } from '../components/NotasDisputa'
 
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
 const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
@@ -254,11 +253,7 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
         </button>
         <h3>{nomeDoPais(pais.alpha2, pais.nome)}</h3>
         <p>{nomesCapitais(pais).join(virgula()) || TEXTOS.semCapital}</p>
-        {DISPUTAS.filter((d) => d.paises.includes(pais.alpha2)).map((d) => (
-          <p key={d.nome} className="ficha-disputa">
-            <strong>{campoDisputa(d, 'nome')}.</strong> {campoDisputa(d, 'nota')}
-          </p>
-        ))}
+        <NotasDisputa paises={[pais.alpha2]} />
         <Numeros alpha2={pais.alpha2} />
         {pistas.length > 0 && (
           <>

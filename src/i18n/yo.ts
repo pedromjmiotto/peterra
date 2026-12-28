@@ -266,6 +266,7 @@ export const yo = {
   exportarEstatisticas: 'Gba ìṣirò wọlé',
   fonteDislexia: 'Fọ́ńtì fún dyslexia',
   mostrarRios: 'Àwọn odò àti adágún lórí maapu',
+  mostrarDisputas: 'Ìjiyàn lórí agbègbè',
   tonsNoMapa: 'Àwọ̀ tó yàtọ̀ fún orílẹ̀-èdè kọ̀ọ̀kan',
   idioma: 'Èdè',
   estatisticas: 'Ìṣirò',

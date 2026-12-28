@@ -73,7 +73,7 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: **mais 60 idiomas**, com a lista em ordem alfabética e todos conferidos. Só publicar quando tudo isso acabar; o sim já foi dado para essa versão. Lista e andamento em `docs/planos/IDIOMAS_60.md`.
 - 2026-12-26: escolher país é sempre por lista com bandeira, em duas colunas, sem mapa: Bandeiras, Capitais (aba Estados), Mapas > Estados e Modo domínio. No domínio, o país abre a lista dos estados com a bandeira de cada um. A cor no mapa pode sumir.
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.
-- Depois de pergunta sobre país em disputa, aparece a nota da disputa.
+- 2026-12-27: as notas de disputa entre países só aparecem se a pessoa ligar "Disputas entre países" (Ajustes > Mapas), desligado de fábrica. Vale para quizzes, perguntas e fichas.
 
 ## Guardado para depois
 - Caixa de sugestões (2026-12-25): fazer, juntando a semana inteira num arquivo que chegue ao Claude pelo GitHub ou outro lugar. Não usar o Drive nem o e-mail dele; ele não quer participar: o Claude lê, anota e conta. Em 2026-12-26 ele autorizou o envio trancado pelo ntfy.sh (desenho em `planos/CAIXA_DE_SUGESTOES.md`). O serviço recusa envios de páginas da web; o destino novo espera a escolha dele.

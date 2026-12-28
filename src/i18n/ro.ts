@@ -266,6 +266,7 @@ export const ro = {
   exportarEstatisticas: 'Descarcă statisticile',
   fonteDislexia: 'Font pentru dislexie',
   mostrarRios: 'Râuri și lacuri pe hartă',
+  mostrarDisputas: 'Dispute teritoriale',
   tonsNoMapa: 'O nuanță diferită pentru fiecare țară',
   idioma: 'Limba',
   estatisticas: 'Statistici',

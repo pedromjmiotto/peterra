@@ -432,6 +432,7 @@ Grisa
 Deskargatu estatistikak
 Dislexiarako letra-tipoa
 Ibaiak eta lakuak mapan
+Lurralde-gatazkak
 Tonu desberdina herrialde bakoitzari
 Hizkuntza
 Estatistikak

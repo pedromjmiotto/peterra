@@ -266,6 +266,7 @@ export const fil = {
   exportarEstatisticas: 'I-download ang estadistika',
   fonteDislexia: 'Font para sa dyslexia',
   mostrarRios: 'Mga ilog at lawa sa mapa',
+  mostrarDisputas: 'Mga alitan sa teritoryo',
   tonsNoMapa: 'Magkaibang kulay ang bawat bansa',
   idioma: 'Wika',
   estatisticas: 'Estadistika',

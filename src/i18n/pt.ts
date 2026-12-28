@@ -271,6 +271,7 @@ export const pt = {
     exportarEstatisticas: 'Baixar estatísticas',
     fonteDislexia: 'Fonte para dislexia',
     mostrarRios: 'Rios e lagos no mapa',
+    mostrarDisputas: 'Disputas entre países',
     tonsNoMapa: 'Um tom de cor para cada país',
   idioma: 'Idioma',
   estatisticas: 'Estatísticas',

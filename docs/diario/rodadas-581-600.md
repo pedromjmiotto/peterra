@@ -65,3 +65,11 @@
 - **Verificação:** todas as etapas do `npm run check`; fotos de antes e depois dos 20 quizzes de países em 390 x 800; América do Sul, Oceania e África em 320, 768 e 1280 px sem país escondido; América do Sul sem mar além dos polos ao arrastar. Não testado num celular de verdade.
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/Bloqueado.tsx`, `src/usuarios/Usuarios.css`, `ferramentas/novato.mjs`, docs.
 - **Commit:** "América do Sul abre no meio da tela".
+
+### Rodada 588 — Disputas entre países só para quem quiser ver
+
+- **Pedido do usuário:** os avisos de disputa ("Venezuela: Essequibo") só aparecem se a pessoa ligar o ajuste "Disputas entre países", em Ajustes > Mapas. Vem desligado, também para quem já usa o app. Vale para os mapas, as perguntas e as fichas do Modo estudo. O nome do ajuste está nos 79 idiomas, traduzido pelo modelo (para revisão).
+- **Abas dos ajustes:** em tâmil, num celular de 320 px, a última saía da tela; agora a barra rola para o lado.
+- **Verificação:** todas as etapas do `npm run check`; teste novo em `NotasDisputa.test.tsx`; fotos do mapa ligado e desligado e do ajuste em português, alemão e tâmil. Não testado num celular de verdade.
+- **Arquivos:** `src/components/NotasDisputa.tsx`, `src/config.ts`, `src/App.tsx`, `src/estudo/Estudo.tsx`, `src/components/Abas.css`, `src/i18n/`, docs.
+- **Commit:** "Disputas entre países só com o ajuste ligado".

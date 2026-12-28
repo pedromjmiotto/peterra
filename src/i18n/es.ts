@@ -266,6 +266,7 @@ export const es: Textos = {
     exportarEstatisticas: 'Descargar estadísticas',
     fonteDislexia: 'Fuente para dislexia',
     mostrarRios: 'Ríos y lagos en el mapa',
+    mostrarDisputas: 'Disputas territoriales',
     tonsNoMapa: 'Un tono distinto para cada país',
   idioma: 'Idioma',
   estatisticas: 'Estadísticas',

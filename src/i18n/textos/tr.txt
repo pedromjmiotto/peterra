@@ -432,6 +432,7 @@ Gri
 İstatistikleri indir
 Disleksi dostu yazı tipi
 Haritada nehirler ve göller
+Toprak anlaşmazlıkları
 Her ülkeye ayrı bir ton
 Dil
 İstatistikler

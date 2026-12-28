@@ -266,6 +266,7 @@ export const ha = {
   exportarEstatisticas: 'Sauke ƙididdiga',
   fonteDislexia: 'Rubutu ga dyslexia',
   mostrarRios: 'Koguna da tafkuna a taswira',
+  mostrarDisputas: 'Rikicin iyakoki',
   tonsNoMapa: 'Launi daban ga kowace ƙasa',
   idioma: 'Harshe',
   estatisticas: 'Ƙididdiga',

@@ -266,6 +266,7 @@ export const uz = {
   exportarEstatisticas: 'Statistikani yuklab olish',
   fonteDislexia: 'Disleksiya uchun shrift',
   mostrarRios: 'Xaritada daryolar va ko‘llar',
+  mostrarDisputas: 'Hududiy bahslar',
   tonsNoMapa: 'Har bir davlat boshqa tusda',
   idioma: 'Til',
   estatisticas: 'Statistika',

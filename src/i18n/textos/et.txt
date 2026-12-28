@@ -432,6 +432,7 @@ Hall
 Laadi statistika alla
 Kiri düsleksia korral
 Jõed ja järved kaardil
+Territoriaalvaidlused
 Igal riigil oma toon
 Keel
 Statistika

@@ -6,6 +6,9 @@
   padding: 4px;
   border-radius: 18px;
   background: #13305c;
+  /* Em 320 px, as cinco abas em tâmil não cabem: a barra rola para o lado. */
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .abas button {
   /* Cada aba cresce pelo tamanho da palavra: em partes iguais, "Képernyő" quebrava no meio. */

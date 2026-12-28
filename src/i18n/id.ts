@@ -266,6 +266,7 @@ export const id = {
   exportarEstatisticas: 'Unduh statistik',
   fonteDislexia: 'Huruf untuk disleksia',
   mostrarRios: 'Sungai dan danau di peta',
+  mostrarDisputas: 'Sengketa wilayah',
   tonsNoMapa: 'Warna berbeda untuk tiap negara',
   idioma: 'Bahasa',
   estatisticas: 'Statistik',

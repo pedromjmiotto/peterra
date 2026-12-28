@@ -278,6 +278,7 @@ export const nl = {
   exportarEstatisticas: 'Statistieken downloaden',
   fonteDislexia: 'Lettertype voor dyslexie',
   mostrarRios: 'Rivieren en meren op de kaart',
+  mostrarDisputas: 'Territoriale geschillen',
   tonsNoMapa: 'Elk land een andere tint',
   idioma: 'Taal',
   estatisticas: 'Statistieken',

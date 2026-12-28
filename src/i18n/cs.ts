@@ -266,6 +266,7 @@ export const cs = {
   exportarEstatisticas: 'Stáhnout statistiky',
   fonteDislexia: 'Písmo pro dyslexii',
   mostrarRios: 'Řeky a jezera na mapě',
+  mostrarDisputas: 'Územní spory',
   tonsNoMapa: 'Každá země jiným odstínem',
   idioma: 'Jazyk',
   estatisticas: 'Statistiky',

@@ -266,6 +266,7 @@ export const hu = {
   exportarEstatisticas: 'Statisztikák letöltése',
   fonteDislexia: 'Betűtípus diszlexiához',
   mostrarRios: 'Folyók és tavak a térképen',
+  mostrarDisputas: 'Területi viták',
   tonsNoMapa: 'Minden ország más árnyalatban',
   idioma: 'Nyelv',
   estatisticas: 'Statisztikák',
