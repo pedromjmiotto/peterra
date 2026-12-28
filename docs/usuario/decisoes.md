@@ -77,3 +77,5 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 
 ## Guardado para depois
 - Caixa de sugestões (2026-12-25): fazer, juntando a semana inteira num arquivo que chegue ao Claude pelo GitHub ou outro lugar. Não usar o Drive nem o e-mail dele; ele não quer participar: o Claude lê, anota e conta. Em 2026-12-26 ele autorizou o envio trancado pelo ntfy.sh (desenho em `planos/CAIXA_DE_SUGESTOES.md`). O serviço recusa envios de páginas da web; o destino novo espera a escolha dele.
+
+- 2026-12-27: **quizzes de ilhas do mundo**: todas as ilhas com nome, aos poucos, clicando ilha por ilha, cada uma com o seu próprio nome (nunca um nome para duas ilhas), separadas por arquipélago e em partes. Aceita o app um pouco mais pesado. Baixar nomes e contornos do OpenStreetMap está autorizado. Começa pelo Canadá. Plano em `docs/planos/ILHAS_DO_MUNDO.md`.
