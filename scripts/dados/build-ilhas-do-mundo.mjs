@@ -15,7 +15,11 @@ const IGUAL = 0.6
 // Parte com menos que isto não vira quiz: a ilha fica no mapa até haver companhia.
 const MENOR_PARTE = 4
 // Províncias com poucas ilhas, juntas num quiz só.
-const JUNTAS = { CA: [['CAN-685', 'CAN-684', 'CAN-687'], ['CAN-635', 'CAN-636']] }
+const JUNTAS = {
+  CA: [['CAN-685', 'CAN-684', 'CAN-687'], ['CAN-635', 'CAN-636']],
+  // Escócia com a Irlanda do Norte; Inglaterra com Gales.
+  GB: [['GB-R-Highlands and Islands', 'GB-R-Northern Ireland', 'GB-R-South Western'], ['GB-R-South West', 'GB-R-South East', 'GB-R-East Wales', 'GB-R-North West', 'GB-R-North East', 'GB-R-East']],
+}
 
 const poligonos = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
 const caixa = ([anel]) => anel.reduce((c, [x, y]) => [Math.min(c[0], x), Math.min(c[1], y), Math.max(c[2], x), Math.max(c[3], y)], [Infinity, Infinity, -Infinity, -Infinity])
@@ -57,8 +61,8 @@ const GRUPO = /\b(Islands|Îles|Isles|Islets|Rocks|Group|Archipelago|Ilhas|Islas
 const LINGUA = { GR: 'el', JP: 'ja', PT: 'pt', IT: 'it', HR: 'hr', DK: 'da', EE: 'et', SE: 'sv', BR: 'pt', IE: 'ga', TR: 'tr', KR: 'ko', CL: 'es', CU: 'es', IS: 'is', DE: 'de', NL: 'nl', FR: 'fr', TH: 'th', MY: 'ms', VN: 'vi', CN: 'zh' }
 // Código da Wikidata errado ou pobre no OpenStreetMap. Sicília: a ilha tem poucos nomes, a região tem todos. Formentera: apontava para o conselho insular.
 Object.assign(rotulos, { Q4951156: { ...rotulos.Q1460, ...rotulos.Q4951156 }, Q8349974: rotulos.Q31916364 })
-// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa.
-const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255'])
+// Disputadas, fora até haver decisão: duas do Danúbio (Croácia e Sérvia) e a Ilha Brasileira (Brasil e Uruguai). Ilêt Jonc é da Guiana Francesa. Tanja e São Manoel são de rio, e só elas davam nome ao estado no menu.
+const FORA = new Set(['w587469820', 'r11591882', 'r17889377', 'w12569255', 'w16610253', 'w198508073'])
 // Do mar da China: Spratly, Paracel e Senkaku, reclamadas por vários países.
 const DISPUTADAS = [[111, 7, 116.5, 12.5], [111, 15.5, 113, 17.5], [123.3, 25.6, 124.7, 26.1]]
 const disputada = ([a, b, c, d]) => DISPUTADAS.some(([w, s, e, n]) => (a + c) / 2 > w && (a + c) / 2 < e && (b + d) / 2 > s && (b + d) / 2 < n)
@@ -135,17 +139,32 @@ for (const x of novas) {
   x.c = caixa([x.formas.flat(2)])
   ilhas.push({ ...x, estado: estadoDe(x.formas[0][0][0]) })
 }
-for (const x of ilhas) {
-  x.km = lado(x.c)
-  // Só o Canadá vai por província. Nos outros, uma lista só: muita província tem uma ou duas ilhas.
-  x.lugar = pais === 'CA' ? (JUNTAS.CA.find((j) => j.includes(x.estado)) ?? [x.estado]) : [pais]
-}
+for (const x of ilhas) x.km = lado(x.c)
 ilhas.sort((a, b) => b.km - a.km)
 
 // Na primeira parte de cada lugar, as maiores; o resto vai por região, para o mapa abrir perto. O nome não se repete numa parte, em idioma nenhum.
 const LARGURA_KM = 450
 const ISOLADA_KM = 1200
 const ponto = ({ c: quina }) => { const [a, b, c, d] = quina.map((v) => v * (Math.PI / 180)); const [x, y] = [(a + c) / 2, (b + d) / 2]; return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)].map((v) => v * 6371) }
+// Lugares do menu. País de até 30 ilhas: um só. Nos outros, por estado; o que tem poucas ilhas para um quiz se junta ao mais perto.
+function lugaresPorEstado() {
+  if (ilhas.length <= 30) return [[pais]]
+  const grupos = [...Map.groupBy(ilhas, (x) => x.estado)].map(([e, lista]) => ({ estados: [e], pontos: lista.map(ponto), n: lista.length }))
+  const longe = (g, h) => Math.min(...g.pontos.flatMap((p) => h.pontos.map((q) => Math.hypot(...p.map((v, k) => v - q[k])))))
+  for (;;) {
+    const g = grupos.toSorted((a, b) => a.n - b.n)[0]
+    if (g.n >= MENOR_PARTE || grupos.length < 2) break
+    grupos.splice(grupos.indexOf(g), 1)
+    const perto = grupos.reduce((m, h) => { const d = longe(g, h); return d < m.d ? { d, h } : m }, { d: Infinity }).h
+    // O estado com mais ilhas dá o nome primeiro (e a bandeira e o código do quiz).
+    perto.estados = g.n > perto.n ? [...g.estados, ...perto.estados] : [...perto.estados, ...g.estados]
+    perto.pontos.push(...g.pontos)
+    perto.n += g.n
+  }
+  return grupos.sort((a, b) => b.n - a.n).map((g) => g.estados)
+}
+const LUGARES = JUNTAS[pais] ?? lugaresPorEstado()
+for (const x of ilhas) x.lugar = LUGARES.find((j) => j.includes(x.estado)) ?? (LUGARES[0][0] === pais ? LUGARES[0] : [x.estado])
 const nomesDe = (y) => [y.base, ...Object.values(y.nomes)].map((n) => n.toLowerCase())
 const repete = (parte, x) => { const meus = new Set(nomesDe(x)); return parte.some((y) => nomesDe(y).some((n) => meus.has(n))) }
 // Junta sempre os dois grupos mais próximos (pela ilha mais longe de cada um), enquanto couberem numa parte.
@@ -177,11 +196,13 @@ function porRegiao(lista) {
 }
 function emPartes(todas) {
   const primeira = []
+  // Sobrando menos que um quiz, a primeira cede ilhas para a segunda.
+  const cabem = todas.length > POR_PARTE ? Math.min(POR_PARTE, todas.length - MENOR_PARTE) : POR_PARTE
   const resto = []
   // Ilha isolada (Heard e Macquarie, perto da Antártida) faria o mapa das maiores abrir longe demais.
   const maiores = todas.slice(0, POR_PARTE).map((x) => ({ x, p: ponto(x) }))
   const isoladas = new Set(maiores.filter(({ x, p }) => maiores.every((o) => o.x === x || Math.hypot(...p.map((v, k) => v - o.p[k])) > ISOLADA_KM)).map(({ x }) => x))
-  for (const x of todas) (!isoladas.has(x) && primeira.length < POR_PARTE && !repete(primeira, x) ? primeira : resto).push(x)
+  for (const x of todas) (!isoladas.has(x) && primeira.length < cabem && !repete(primeira, x) ? primeira : resto).push(x)
   return [primeira, ...porRegiao(resto).map((p) => p.sort((a, b) => b.km - a.km)).sort((p, q) => q[0].km - p[0].km)]
 }
 const partes = []
@@ -189,7 +210,9 @@ const lugares = new Map(ilhas.map((x) => [x.lugar.join(), x.lugar]))
 for (const [chave, estados] of lugares) {
   const doEstado = emPartes(ilhas.filter((y) => y.lugar.join() === chave))
   const boas = doEstado.filter((p) => p.length >= MENOR_PARTE)
-  partes.push(...boas.map((itens, n) => ({ estados, n: n + 1, de: boas.length, itens })))
+  // Estado que ficou sem ilha nos quizzes não aparece no nome do lugar. Canadá: já publicado, não muda.
+  const comIlha = pais === 'CA' || estados[0] === pais ? estados : estados.filter((e) => boas.flat().some((x) => x.estado === e))
+  partes.push(...boas.map((itens, n) => ({ estados: comIlha, n: n + 1, de: boas.length, itens })))
 }
 // As que ficaram sem parte são só terra em volta.
 const jogam = partes.flatMap((p) => p.itens)

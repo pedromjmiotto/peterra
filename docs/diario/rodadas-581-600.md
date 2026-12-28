@@ -148,3 +148,10 @@
   - "Mapa com fundo escuro" não fazia efeito, porque o mapa novo pintava o mar por cima. Voltou a funcionar.
 - **Verificação:** todas as etapas do `npm run check`; oito aberturas filmadas sem quadro preto (`ferramentas/preto.mjs`); fotos em 390 px em português, claro e escuro; 0 quadros perdidos em Nunavut e no Vietnã; nenhuma parada acima de 45 ms em dez telas de ilhas. Não testado num celular de verdade; nomes das ilhas não revisados; telas novas não fotografadas em outros idiomas.
 - **Commit:** "Marcas de jogado e dominado, ilhas por bandeira e mapa sem piscar".
+
+### Rodada 598 — Ilhas por estado em todos os países grandes
+
+- **O que mudou:** o caminho país, estado e lista de quizzes, que só existia no Canadá, vale agora em mais 21 países, como Brasil, Indonésia e Japão. Estados com menos de quatro ilhas ficam juntos do mais perto. Oito países com até 30 ilhas continuam abrindo direto. São 5359 ilhas em 366 quizzes.
+- **Corrigido:** bandeira em branco quando o estado não tem bandeira guardada (agora a do país); palavra comprida partida ao meio em alemão com letra grande; lista de estados colada no cabeçalho.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 390 px em português, alemão, malaiala, árabe e japonês, claro e escuro. Mexendo rápido, 0 quadros perdidos nas Molucas e 1 (32 ms) no Pará; nenhuma parada acima de 45 ms em 8 telas da Indonésia (4x mais lento). Não testado num celular de verdade; nomes não revisados.
+- **Commit:** "Ilhas do mundo por estado, com bandeira".

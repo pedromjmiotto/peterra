@@ -41,11 +41,13 @@ Pedido do usuário em 2026-12-27: quizzes de clicar ilha por ilha, de todas as i
 - [x] Rodada 596: Brasil, Irlanda, Coreia do Sul, Turquia, Chile, Austrália, Bahamas e Cuba. Total: 4995 ilhas em 293 quizzes, 23 países. Na Coreia, o nome em letras latinas vem da escrita local (`scripts/dados/coreano.mjs`). Ilha a mais de 1.200 km das outras sai da primeira parte (Heard e Macquarie ficaram sem quiz).
 - [ ] Ilhas de rio: Bananal (336 km, a maior do Brasil) só entra quando o mapa desenhar a água em volta. Isla Riesco (Chile) está colada ao continente no contorno usado.
 - [x] Rodada 597: Islândia, Alemanha, Países Baixos, Tailândia, Malásia, Vietnã e Papua-Nova Guiné. Total: 5363 ilhas em 319 quizzes, 30 países. Saíram 33 ilhas sem água em volta no mapa (de rio), como Hill Island, no rio São Lourenço (`scripts/dados/ilhas-sem-agua.mjs`); os números das partes não mudaram. O menu vai de país para província, com bandeiras, e só depois as partes.
-- [ ] Próximos países: França e China (já baixadas; na China, conferir ilhas disputadas e 159 nomes só em chinês), e os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
+- [x] Rodada 598: 21 países divididos por estado. Total: 5359 ilhas em 366 quizzes. **Ao publicar, estas partes não podem mais mudar de número.**
+- [ ] França: já baixada; falta separar os territórios de fora da Europa (Guadalupe, Martinica, Polinésia, Nova Caledônia), que não têm estado no arquivo. China: já baixada; Hong Kong e Macau caem em Guangdong, entrou uma ilha de Taiwan (Lieuchieu) e 159 nomes só em chinês ficam de fora.
+- [ ] Próximos países: os arquipélagos do Pacífico e do Caribe. Estados Unidos, Rússia, Fiji e Nova Zelândia cruzam a linha de data: a conta das caixas precisa mudar antes.
 
 ## Como está feito
 - `scripts/dados/baixar-ilhas.mjs CA` baixa nomes (OpenStreetMap, Wikidata) para `data/fontes/ilhas/`; `build-ilhas-do-mundo.mjs CA` gera `src/data/ilhas/CA.json` e o índice `src/data/ilhasPartes.json`. `src/ilhas/IlhasDoMundo.tsx` é a tela.
 - Contorno: pedaços do Natural Earth 10m, casados pela caixa da ilha (60% ou mais em comum). Sem par, contorno do OpenStreetMap (`contornos-CA.json`, um ponto a cada 30 m ou mais). Do grupo saem as ilhas com nome próprio e os rochedos de menos de 300 m.
-- Só o Canadá vai por província; nos outros países, o toque na bandeira abre direto as partes.
+- País com mais de 30 ilhas vai por estado (rodada 598), com a bandeira do estado; estado com menos de 4 ilhas se junta ao mais perto, e aí a bandeira é a do país (`lugaresPorEstado`; `JUNTAS` para os escolhidos à mão). Com 30 ou menos, o toque na bandeira abre direto as partes.
 - Partes: a primeira de cada lugar tem as 25 maiores; as outras juntam ilhas próximas (até 450 km), para o mapa abrir perto. Separar só por tamanho deixava as pequenas invisíveis no celular.
 - `ilha: true` no item: a ilhota ganha traço grosso mesmo dentro da caixa do continente.

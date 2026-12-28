@@ -9,7 +9,8 @@
   overflow-wrap: anywhere;
 }
 
-/* Sem o nome da província em cima, os botões encostavam no título. */
-.ilhas-partes:first-child {
+/* Sem título de grupo em cima, os botões encostavam no cabeçalho. */
+.ilhas-lugares,
+.ilhas-partes {
   margin-top: var(--espaco-3);
 }

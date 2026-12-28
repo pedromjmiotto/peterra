@@ -11,8 +11,9 @@ import { LegendaMarcas, marcas } from '../components/Marca'
 import { emGraus, formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
 import { lerPerto } from '../components/vizinhosPerto'
 import { BotaoBandeira, ListaPaises } from '../components/ListaPaises'
+import { useDuasColunas } from '../components/useDuasColunas'
 import { useVoltaAndroid } from '../components/voltaAndroid'
-import { bandeiraDoEstado, COM_BANDEIRAS, trazerBandeiras } from '../data/bandeirasEstados'
+import { bandeiraDoEstado, trazerBandeiras } from '../data/bandeirasEstados'
 import type { Item } from '../data/geo'
 import MAIORES from '../data/ilhasMaiores.json'
 import PARTES from '../data/ilhasPartes.json'
@@ -40,7 +41,8 @@ const INDICE = PARTES as Record<string, Parte[]>
 const NENHUM: Item[] = []
 
 // Províncias, ou o país inteiro (código de duas letras).
-const lugarDe = (p: Parte) => p.estados.map((e) => (e.length === 2 ? nomePais(e) : nomeEstadoAmerica(e, IDIOMA))).join(', ')
+// Muitas juntas: os três primeiros nomes bastam no menu.
+const lugarDe = (p: Parte) => p.estados.slice(0, 3).map((e) => (e.length === 2 ? nomePais(e) : nomeEstadoAmerica(e, IDIOMA))).join(', ') + (p.estados.length > 3 ? '…' : '')
 // A maior ilha da parte diz que pedaço do mapa é aquele.
 const maiorDe = (pais: string, i: number) => {
   const [base, nomes] = (MAIORES as unknown as Record<string, [string, Record<string, string>][]>)[pais][i]
@@ -52,8 +54,8 @@ const nomePais = (a: string) => nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)
 const juntar = (pais: string, lugar: string) => (lugar.startsWith(nomePais(pais)) ? lugar : `${nomePais(pais)} · ${lugar}`)
 
 const COM_ILHAS = Object.keys(INDICE)
-// Várias províncias num lugar só: a bandeira do país.
-const bandeiraDoLugar = (pais: string, estados: string[]) => (estados.length === 1 && COM_BANDEIRAS.has(pais) ? (bandeiraDoEstado(pais, estados[0], nomeEstadoAmerica(estados[0], 'en'), nomeEstadoAmerica(estados[0], 'pt')) ?? null) : BANDEIRAS[pais])
+// Várias províncias num lugar só, ou província sem bandeira guardada: a do país.
+const bandeiraDoLugar = (pais: string, estados: string[]) => (estados.length === 1 && bandeiraDoEstado(pais, estados[0], nomeEstadoAmerica(estados[0], 'en'), nomeEstadoAmerica(estados[0], 'pt'))) || BANDEIRAS[pais]
 
 interface Mapa {
   features: Item[]
@@ -96,8 +98,8 @@ export function* montar({ ilhas, partes, topo: texto }: Arquivo, i: number, pais
   return { enquadramento: 'pais', aliases, features, contexto: [...volta.filter((f) => f.vao), terra, ...volta.filter((f) => !f.vao)] }
 }
 
-// País com mais de um lugar (Canadá, por província): escolhe o lugar antes das partes.
-const lugaresDe = (pais: string) => [...new Set(INDICE[pais].map(lugarDe))]
+// País com mais de um lugar (estados, em ordem alfabética): escolhe o lugar antes das partes.
+const lugaresDe = (pais: string) => [...new Set(INDICE[pais].map(lugarDe))].sort(new Intl.Collator(IDIOMA).compare)
 
 type Tela = { t: 'paises' } | { t: 'lugares'; pais: string } | { t: 'partes'; pais: string; lugar: string } | { t: 'modo'; pais: string; i: number } | { t: 'jogo'; pais: string; i: number; modo: Modo }
 
@@ -108,6 +110,8 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   const [mapa, setMapa] = useState<{ chave: string; mapa: Mapa }>()
   const [erro, setErro] = useState(false)
   useVoltaAndroid(tela, setTela)
+  const nomesLugares = tela.t === 'lugares' ? lugaresDe(tela.pais) : []
+  const { grade, umaColuna, escala } = useDuasColunas(nomesLugares)
   const marcaDe = useMemo(() => marcas(), [tela.t]) // eslint-disable-line react-hooks/exhaustive-deps -- relê ao voltar de um quiz
   const abrirPais = (pais: string) => {
     const lugares = lugaresDe(pais)
@@ -138,13 +142,13 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     )
   if (tela.t === 'lugares') {
     const { pais } = tela
-    const porLugar = lugaresDe(pais).map((lugar) => ({ lugar, partes: INDICE[pais].filter((p) => lugarDe(p) === lugar) }))
+    const porLugar = nomesLugares.map((lugar) => ({ lugar, partes: INDICE[pais].filter((p) => lugarDe(p) === lugar) }))
     return (
       <section className="dominio">
         <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${nomePais(pais)}`} icone={<IconeContinente nome="Oceania" />} onVoltar={() => setTela({ t: 'paises' })} />
-        <div className="grade-opcoes grade-paises ilhas-lugares">
+        <div ref={grade} className={`grade-opcoes grade-paises ilhas-lugares${umaColuna ? ' uma-coluna' : ''}`}>
           {porLugar.map(({ lugar, partes }) => (
-            <BotaoBandeira key={lugar} nome={lugar} bandeira={bandeiraDoLugar(pais, partes[0].estados)} detalhe={marcaDe(partes.map(idIlhas))} onClick={() => setTela({ t: 'partes', pais, lugar })} />
+            <BotaoBandeira key={lugar} nome={lugar} escala={escala(lugar)} bandeira={bandeiraDoLugar(pais, partes[0].estados)} detalhe={marcaDe(partes.map(idIlhas))} onClick={() => setTela({ t: 'partes', pais, lugar })} />
           ))}
         </div>
       </section>
