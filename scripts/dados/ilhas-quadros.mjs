@@ -31,10 +31,12 @@ function separar(ilhas) {
   const d = ilhas.map((x) => ilhas.map((y) => vao(x, y)))
   const entre = (g, h) => Math.min(...g.flatMap((x) => h.map((y) => d[ilhas.indexOf(x)][ilhas.indexOf(y)])))
   const costa = new Map(ilhas.map((x) => [x, costasDe(x, cos)]))
-  // Com metade das ilhas abaixo de 4 pixels não dá para jogar: aí vale separar até na mesma costa (Coreia do Norte).
-  const miudas = km[km.length >> 1] / total < 4
+  // Com metade das ilhas abaixo de 5 pixels não dá para jogar: aí vale separar até na mesma costa (Coreia do Norte).
+  const miudas = km[km.length >> 1] / total < 5
+  // E a distância que separa acompanha o tamanho do mapa: num arquipélago de 300 km, 60 já é longe.
+  const junto = miudas ? Math.min(LONGE_KM, total * 520 * 0.15) : LONGE_KM
   let grupos = []
-  for (const x of ilhas) { const perto = grupos.filter((g) => entre([x], g) < LONGE_KM || (!miudas && g.some((y) => costa.get(y).some((t) => costa.get(x).includes(t))))); grupos = [...grupos.filter((g) => !perto.includes(g)), [x, ...perto.flat()]] }
+  for (const x of ilhas) { const perto = grupos.filter((g) => entre([x], g) < junto || (!miudas && g.some((y) => costa.get(y).some((t) => costa.get(x).includes(t))))); grupos = [...grupos.filter((g) => !perto.includes(g)), [x, ...perto.flat()]] }
   const candidatas = []
   while (grupos.length > 1) {
     const [principal, ...outros] = grupos.toSorted((a, b) => b.length - a.length)
@@ -143,7 +145,8 @@ for (const pais of pedidos.length ? pedidos : readdirSync('src/data/ilhas').map(
     const { cos } = candidatas[0]
     const antigo = longe(unir(ilhas.map((x) => x.c)), cos)
     // Só vale se o mapa abrir umas duas vezes mais perto: nas Maldivas, uma corrente só, o quadro atrapalhava.
-    const r = candidatas.map((c) => colocar(c, mundo)).find((x) => x && longe(x.tela, cos) <= antigo * 0.51)
+    // E se as ilhas dos quadros não encolherem: as do Golfo Pérsico viravam pontinhos.
+    const r = candidatas.map((c) => colocar(c, mundo)).find((x) => x && longe(x.tela, cos) <= antigo * 0.51 && x.quadros.every(([, , , e]) => (e * antigo) / longe(x.tela, cos) >= 0.97))
     if (!r) return
     quadros[i] = r.quadros
     console.log(pais, `parte ${i + 1}: ${(antigo / longe(r.tela, cos)).toFixed(1)}x mais perto;`, r.quadros.map(([ks, , , e]) => `${ks.map((k) => JSON.parse(dado.ilhas[k])[0]).slice(0, 4).join(', ')}${ks.length > 4 ? '…' : ''} (${e}x)`).join(' | '))

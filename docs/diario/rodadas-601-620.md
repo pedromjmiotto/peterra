@@ -114,3 +114,12 @@
 - **Verificação:** todas as etapas do `npm run check`. Fotos em 390 px. Mexendo rápido: Kiribati e Haiti com 0 quadros perdidos. Não testado num celular de verdade; nomes não revisados por falantes.
 - **Falta:** em Tuvalu as ilhas aparecem muito pequenas. O download da Mauritânia, do Kuwait e da Tunísia falhou (serviço do OpenStreetMap sem resposta).
 - **Commit:** "Ilhas do mundo: Omã, Haiti, South Caicos e atóis de Kiribati".
+
+### Rodada 614 — Mais quizzes de ilhas abrem perto
+
+- **O que mudou:** quizzes de 12 países em que as ilhas abriam minúsculas agora abrem de 2 a 8 vezes mais perto, com as distantes num quadro: Florida Keys, Baixa Califórnia, Okinawa, Taiti, litoral do Nordeste, norte da Sibéria, Tuvalu e outros. Os quizzes com ilhas de menos de 5 pixels caíram de 52 para 40.
+- **Como:** em `ilhas-quadros.mjs`, com as ilhas miúdas, a distância que separa um grupo acompanha o tamanho do mapa (15% dele, no máximo 200 km). Um quadro só vale se as ilhas dentro dele não encolherem: no Golfo Pérsico viravam pontinhos, e o mapa do Irã ficou como estava.
+- **Não mudou:** a lista de ilhas, os contornos e a numeração de todos os quizzes (comparados um a um).
+- **Verificação:** todas as etapas do `npm run check`. Fotos em 390 px de 10 mapas. Mexendo rápido: Flórida com 0 quadros perdidos e Sakha com 1. Não testado num celular de verdade.
+- **Falta:** 40 quizzes ainda abrem com ilhas miúdas, quase todos arquipélagos contínuos (Maldivas, Madagascar, Guangdong), em que não há ilha distante para separar.
+- **Commit:** "Ilhas do mundo: mais quizzes abrem perto, com as distantes num quadro".
