@@ -37,3 +37,13 @@
 - **Quizzes de estados medidos (processador 4 vezes mais lento):** Rússia com 0 quadros perdidos em duas medidas; Turquia com 0 a 2 em quatro, um deles de uns 65 ms. É a limpeza de memória do navegador, já estudada em `docs/codigo/desempenho.md`.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos dos menus da Etiópia, Grécia, Nauru, Croácia, Panamá e Papua Nova Guiné com os nomes das rodadas 622 e 623. As capitais novas não foram fotografadas. Não testado num celular de verdade.
 - **Commit:** "Estado e capital com a mesma grafia em português".
+
+### Rodada 625 — A mesma cidade com o mesmo nome em todos os quizzes
+
+- **O que mudou:** em português, Abidjan era "Abidjã" e Xian era "Xiam" no quiz das maiores cidades, e certas no das capitais dos estados. Agora são iguais nos dois.
+- **Outros idiomas:** quatro capitais ficaram iguais ao quiz das capitais do mundo: Gitega, Abu Dabi e Andorra la Vella em espanhol, e Freetown (Antígua) em alemão.
+- **O que foi comparado:** as 100 maiores cidades com as capitais de países e estados; e, em 11 idiomas, o estado com a capital de mesmo nome. Uma parte das diferenças é gramática da língua ("Varenská oblast" e "Varna"); outras são grafias diferentes, que ficaram como a fonte traz.
+- **Tentado e desfeito:** copiar todos os nomes das capitais de país pelo nome em inglês. Misturava cidades (Trípoli da Grécia com a da Líbia) e trocava Porto-Novo por Cotonou.
+- **Ficou diferente de propósito:** Kochi é "Cochim" na lista das maiores cidades (Índia) e "Kochi" na capital da província do Japão. São duas cidades.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; fotos em 390 px dos quizzes de capitais da Turquia, Sri Lanka, Uzbequistão e Moldávia, com o país inteiro na tela. Fluidez não medida nesta rodada (só nomes mudaram). Não testado num celular de verdade.
+- **Commit:** "Mesma cidade com o mesmo nome em todos os quizzes".

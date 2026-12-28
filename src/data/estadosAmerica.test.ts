@@ -1,3 +1,4 @@
+import MAIORES from './maioresCidades.json'
 import NOMES from './estadosAmericaNomes.json'
 import { describe, expect, it } from 'vitest'
 import CAPITAIS from './capitaisEstados.json'
@@ -131,4 +132,14 @@ it('estado e capital de mesmo nome têm uma grafia só em português', () => {
   expect(turquia.length).toBeGreaterThan(50)
   for (const id of [...turquia, 'PER-586', 'EGY-1544', 'LKA-2448', 'SYR-139']) expect(capitais[id].pt, id).toBe(nomeEstadoAmerica(id, 'pt'))
   expect(['SWZ-534', 'NIC-659', 'ZMB-520'].map((id) => capitais[id].pt)).toEqual(['Mbabane', 'Manágua', 'Lusaka'])
+})
+
+it('a mesma cidade tem o mesmo nome no quiz das maiores cidades e no das capitais dos estados', () => {
+  const capitais = Object.values(CAPITAIS as Record<string, { pt: string; en: string; es: string; de?: string }>)
+  const maiores = MAIORES as { nomes: { en: string; pt?: string } }[]
+  for (const en of ['Abidjan', "Xi'an"]) {
+    const cidade = maiores.find((c) => c.nomes.en === en)!
+    expect(capitais.find((c) => c.en === en)!.pt).toBe(cidade.nomes.pt ?? en)
+  }
+  expect(capitais.filter((c) => ['Guitega', 'Abu Dhabi', 'Andorra la Vieja'].includes(c.es) || c.de === 'Free Town')).toEqual([])
 })

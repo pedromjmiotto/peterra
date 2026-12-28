@@ -73,5 +73,7 @@ for (const id of ['RUS-2371', 'RUS-2603']) capitais[id].pt = estados[id].pt.repl
 // Capital do estado que é também a do país: a mesma forma do quiz das capitais ("Mbabane", e não "Mebabane"). Victoria, em Granada e na Malásia, é outra cidade.
 const doPais = new Map(JSON.stringify(JSON.parse(readFileSync('src/data/world.json', 'utf8'))).matchAll(/"nome":"([^"]+)","nomePt":"([^"]+)","lat"/g).map((m) => [m[1], m[2]]))
 for (const c of Object.values(capitais)) if (c.en !== 'Victoria' && doPais.has(c.en)) c.pt = doPais.get(c.en)
+// Nos outros idiomas, só estas quatro. Uma regra geral pelo nome mistura cidades (Trípoli da Grécia com a da Líbia).
+for (const c of Object.values(capitais)) for (const [l, errado, certo] of [['es', 'Guitega', 'Gitega'], ['es', 'Abu Dhabi', 'Abu Dabi'], ['es', 'Andorra la Vieja', 'Andorra la Vella'], ['de', 'Free Town', 'Freetown']]) if (c[l] === errado) c[l] = certo
 writeFileSync('src/data/estadosAmericaNomes.json', `${JSON.stringify(estados)}\n`)
 writeFileSync('src/data/capitaisEstados.json', `${JSON.stringify(capitais, null, 2)}\n`)

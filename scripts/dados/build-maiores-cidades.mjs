@@ -52,6 +52,8 @@ if (process.argv.includes('--baixar')) {
 }
 const rotulos = JSON.parse(readFileSync(ROTULOS, 'utf8'))
 const faltam = []
+// Em português, a forma que o quiz das capitais dos estados usa.
+const IGUAL = { Abidjã: 'Abidjan', Xiam: 'Xian' }
 const saida = cidades.map(({ gn, onu, ...c }) => {
   // Mais de um item com o mesmo código: vale o que tem nome em mais idiomas.
   const r = Object.values(rotulos[gn] ?? {}).sort((a, b) => Object.keys(b).length - Object.keys(a).length)[0]
@@ -70,6 +72,7 @@ const saida = cidades.map(({ gn, onu, ...c }) => {
   // "Hong Kong ." e "Santiago, Tsile": sem o ponto solto nem o país; "Lungsod ng Lima" é só "cidade de Lima".
   const limpo = (n) => n?.replace(/ \.$|, .*$/, '').replace(`Lungsod ng ${r.en}`, r.en)
   const nomes = Object.fromEntries(IDIOMAS.map((i) => [i, limpo(doIdioma(i))]).filter(([, n]) => n))
+  nomes.pt = IGUAL[nomes.pt] ?? nomes.pt
   if (!nomes.en) nomes.en = r.en
   for (const i of IDIOMAS) if (i !== 'en' && nomes[i] === nomes.en) delete nomes[i]
   return { id: gn, ...c, nomes }
