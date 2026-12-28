@@ -6,3 +6,16 @@
 .lista-quizzes button { position: relative; }
 .lista-quizzes button:has(> .marca-quiz) { padding-inline: 44px; }
 .lista-quizzes .marca-quiz { position: absolute; inset-inline-end: 12px; top: 50%; translate: 0 -50%; }
+
+/* "Mais quizzes" no celular: a mesma conta de colunas de useDuasColunas. */
+@media (max-width: 767px) {
+  .quizzes-em-grade .lista-quizzes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(130px, 22%), 1fr));
+    gap: var(--espaco-2);
+    max-width: none;
+  }
+  .quizzes-em-grade .lista-quizzes button { padding: var(--espaco-2); }
+  .quizzes-em-grade .lista-quizzes button:has(> .marca-quiz) { padding-inline: 26px; }
+  .quizzes-em-grade .marca-quiz { inset-inline-end: 4px; }
+}

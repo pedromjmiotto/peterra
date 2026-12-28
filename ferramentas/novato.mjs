@@ -2,7 +2,7 @@
 // Passos: texto do botão; '#x,y' toque; '~ms' espera; '@nome' foto em capturas/robo/n<nome>.png; '?' lista os botões; '!código' roda na página.
 import { writeFileSync } from 'node:fs'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
-await c('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 1.5, mobile: true })
+await c('Emulation.setDeviceMetricsOverride', { width: +(process.env.W ?? 390), height: 800, deviceScaleFactor: 1.5, mobile: true })
 for (const i of ['1', '2']) await c('Page.removeScriptToEvaluateOnNewDocument', { identifier: i })
 await c('Network.clearBrowserCache'); await ev('localStorage.clear();sessionStorage.clear()'); await c('Page.navigate', { url: URL_SITE }); await z(1800)
 for (const p of JSON.parse(process.argv[2])) try {

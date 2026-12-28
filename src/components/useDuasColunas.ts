@@ -25,7 +25,7 @@ export function maiorPalavra(nome: string, medir: (palavra: string) => number): 
 export const encolher = (largura: number, cabe: number) => (largura > cabe ? cabe / largura : 1)
 
 // Dois por linha quando os nomes cabem, medidos com a letra e o tamanho que a pessoa usa. Devolve o quanto cada nome precisa encolher.
-export function useDuasColunas(nomes: string[]) {
+export function useDuasColunas(nomes: string[], foraDoNome = FORA_DO_NOME) {
   const [grade, setGrade] = useState<HTMLElement | null>(null)
   const [tela, setTela] = useState<{ largura: number; fonte: string }>()
   useLayoutEffect(() => {
@@ -47,9 +47,9 @@ export function useDuasColunas(nomes: string[]) {
     for (const n of chave.split('|')) larguras.set(n, maiorPalavra(n, medir))
     // A mesma conta do auto-fill de .grade-paises.
     const colunas = Math.max(1, Math.floor((tela.largura + ESPACO) / (Math.max(MINIMO, tela.largura * 0.22) + ESPACO)))
-    const cabe = (tela.largura - ESPACO * (colunas - 1)) / colunas - FORA_DO_NOME
+    const cabe = (tela.largura - ESPACO * (colunas - 1)) / colunas - foraDoNome
     const umaColuna = encolher(Math.max(...larguras.values()), cabe) * parseFloat(tela.fonte) < MENOR_LETRA
-    return { larguras, umaColuna, cabe: umaColuna ? tela.largura - FORA_DO_NOME : cabe }
-  }, [tela, chave])
+    return { larguras, umaColuna, cabe: umaColuna ? tela.largura - foraDoNome : cabe }
+  }, [tela, chave, foraDoNome])
   return { grade: setGrade, umaColuna: medida.umaColuna, escala: (nome: string) => encolher(medida.larguras.get(nome) ?? 0, medida.cabe) }
 }

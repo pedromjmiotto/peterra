@@ -1,6 +1,7 @@
 import { AosPoucos } from '../components/AosPoucos'
 import { Reacao } from '../components/Reacao'
 import { marcas } from '../components/Marca'
+import { useDuasColunas } from '../components/useDuasColunas'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useEffect, useRef, useState, type ReactElement } from 'react'
@@ -80,6 +81,8 @@ export const GRUPOS = {
   cultura: ['nomeLocal', 'pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
 } as const satisfies Record<string, readonly Tipo[]>
+
+const TITULOS = TIPOS.map((t) => TEXTOS.extras.tipos[t])
 
 const ALVO_FRONTEIRA: Record<string, 'BR' | 'CN' | 'RU' | 'IN' | 'DE'> = { fronteiraBR: 'BR', fronteiraCN: 'CN', fronteiraRU: 'RU', fronteiraIN: 'IN', fronteiraDE: 'DE' }
 
@@ -1438,6 +1441,10 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
   useEffect(() => {
     if (!tipo) return adiantarMapas(TIPOS.flatMap((t) => { const certos = certosNoMapa(t); return certos ? [() => mapaDosMembros(certos, [...formas.values()], LINHA_DISCUTIVEL[t])] : [] }))
   }, [tipo, formas])
+  // 54: o lugar da marca de terminado, dos dois lados, e as bordas. Com todos os títulos, a busca não muda as colunas.
+  const { grade, umaColuna, escala } = useDuasColunas(TITULOS, 54)
+  // Letras muito diferentes na mesma lista ficam feias: aí é um por linha, no tamanho normal.
+  const emGrade = !umaColuna && TITULOS.every((t) => escala(t) >= 0.75)
   if (tipo)
     return (
       <TelaComPausa favorito={`extra:${tipo}`} titulo={TEXTOS.extras.tipos[tipo]} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={sair}>
@@ -1453,12 +1460,13 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
         <input type="search" maxLength={60} value={busca} placeholder={TEXTOS.rotuloBusca} aria-label={TEXTOS.rotuloBusca} onChange={(ev) => setBusca(ev.target.value)} />
       </div>
       {busca.trim() && <p role="status">{TEXTOS.busca.resultados(grupos.reduce((n, { lista }) => n + lista.length, 0))}</p>}
+      <div ref={grade} className={emGrade ? 'quizzes-em-grade' : undefined}>
       <AosPoucos porVez={1}>{grupos.map(({ g, lista }) => (
         <div key={g}>
           <h3 className="grupo-titulo">{TEXTOS.extras.grupos[g]}</h3>
           <div className="lista-botoes lista-quizzes">
             {lista.map((t) => (
-              <button key={t} type="button" onClick={() => setTipo(t)}>
+              <button key={t} type="button" style={emGrade && escala(TEXTOS.extras.tipos[t]) < 1 ? { fontSize: `${escala(TEXTOS.extras.tipos[t])}em` } : undefined} onClick={() => setTipo(t)}>
                 {TEXTOS.extras.tipos[t]}
                 {marcaDe([`extra:${t}`])}
               </button>
@@ -1466,6 +1474,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
           </div>
         </div>
       ))}</AosPoucos>
+      </div>
     </section>
   )
 }

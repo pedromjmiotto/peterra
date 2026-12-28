@@ -25,3 +25,5 @@
 - **Que horas são lá? (rodada 584):** `diferencaDeHora` em `Extras.tsx` compara a hora do aparelho com a do fuso da capital. Fuso que o navegador não conhece sai do sorteio. As opções vão de 2 em 2 horas, para uma regra velha de horário de verão não trocar a certa.
 
 - **Rodada 590:** "Capital mais ao sul" é o mesmo sorteio de "Capital mais ao norte", com a latitude trocada de sinal. "País intruso" divide o código com "Capital intrusa"; fora a África do Sul e a República Centro-Africana, que entregam o continente no nome. "Menor país" usa a área: a segunda menor tem pelo menos 1,3 vez a área da certa.
+
+- **Lista de "Mais quizzes" (rodada 591):** no celular, dois ou mais por linha, com a medição de `useDuasColunas`. Se algum título precisar encolher para menos de 75%, a lista toda fica com um por linha (tâmil). O gancho fica antes do `if (tipo)`: depois dele, abrir um quiz derruba a tela.

@@ -90,3 +90,11 @@
 - **Verificação:** teste novo compara as respostas de 60 rodadas de cada quiz com os dados de área, posição e continente; todas as etapas do `npm run check`; fotos dos três em português, "País intruso" em tâmil e "Menor país" em árabe. As traduções não foram revisadas por falantes. Não testado num celular de verdade.
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/tipos.ts`, `src/extras/rodadas.test.ts`, `src/i18n/` (79 idiomas), docs.
 - **Commit:** "Três quizzes novos: capital ao sul, menor país e país intruso" e "Versão 0.127.0".
+
+### Rodada 591 — "Mais quizzes" com dois por linha
+
+- **O que mudou:** no celular, os 103 quizzes ficavam um por linha. Agora ficam dois por linha, e a lista tem 31% menos altura (de 5.711 para 3.912 px em 390 de largura). Em idioma de palavras muito longas, como o tâmil, continua um por linha.
+- **Defeito pego antes de salvar:** a primeira versão derrubava a tela ao abrir um quiz; corrigida e conferida jogando uma rodada inteira.
+- **Verificação:** todas as etapas do `npm run check`; fotos em português (320, 360 e 390 px, e texto grande em 390), alemão, tâmil, árabe e francês; nenhum título sai do botão. Não testado num celular de verdade.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/components/useDuasColunas.ts`, `src/components/Marca.css`, `ferramentas/novato.mjs` (largura por `W`), docs.
+- **Commit:** "Mais quizzes com dois por linha no celular".
