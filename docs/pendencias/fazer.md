@@ -1,10 +1,6 @@
 # Ainda por fazer
 
-**Aprovado pelo usuário em 2026-12-28: fazer primeiro, uma parte por vez**
-4. **Estudar dentro de cada quiz.** Plano e ordem em `docs/planos/ESTUDO_EM_CADA_QUIZ.md`. É o maior dos quatro.
-
-Ilhas sem nome: nada a construir; já aparecem em verde escuro, sem pergunta.
-Textos novos vão nos 79 idiomas. Ele quer uma versão só no fim, publicada no site ("lançar só depois de tudo").
+Os quatro pedidos de 2026-12-28 foram feitos na rodada 641 e **ainda não foram publicados**.
 
 **Pequeno, pode entrar num ciclo**
 - Abrir o mundo: 34 ms no toque em "Jogar" na rodada 585 (eram 50 a 60 na 533; 4x mais lento): montar as formas (uns 30 ms) e o navegador calcular o estilo delas (uns 17). O que vinha depois, com a placa de vídeo, já está dividido.

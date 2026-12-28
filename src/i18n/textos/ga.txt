@@ -636,6 +636,8 @@ Níorbh fhéidir do shuíomh a aimsiú.
 nua
 á fhoghlaim
 máistrithe
+Staidéar
+Taispeáin gach ainm
 @fim
 Dearg:
 Oráiste:

@@ -636,6 +636,8 @@ Tvoje lokacije ni bilo mogoče določiti.
 novo
 se učim
 obvladano
+Uči se
+Pokaži vsa imena
 @fim
 Rdeča:
 Oranžna:

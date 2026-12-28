@@ -26,6 +26,7 @@ import { BANDEIRAS, PAISES, TERRITORIOS_COM_ILHAS } from '../data/paises'
 import { idIlhas } from '../game/catalogo'
 import { aliasesCidades } from '../game/dominio'
 import { ClickGame } from '../game/ClickGame'
+import { EstudarMapa } from '../game/EstudarMapa'
 import { registrarPartida } from '../game/estatisticas'
 import type { Modo } from '../game/recordes'
 import { TypeGame } from '../game/TypeGame'
@@ -128,7 +129,7 @@ const telaDoLugar = (pais: string, lugar: string): Tela => {
 }
 const antesDoLugar = (pais: string): Tela => (lugaresDe(pais).length > 1 ? { t: 'lugares', pais } : { t: 'paises' })
 
-type Tela = { t: 'paises' } | { t: 'lugares'; pais: string } | { t: 'partes'; pais: string; lugar: string } | { t: 'modo'; pais: string; i: number } | { t: 'jogo'; pais: string; i: number; modo: Modo }
+type Tela = { t: 'paises' } | { t: 'lugares'; pais: string } | { t: 'partes'; pais: string; lugar: string } | { t: 'modo'; pais: string; i: number } | { t: 'jogo'; pais: string; i: number; modo: Modo | 'estudar' }
 
 // Clicar ilha por ilha, em partes de até 25. `direto`: aberto por um favorito.
 export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; direto?: string; onVoltar: () => void }) {
@@ -219,12 +220,16 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
           <button type="button" disabled={erro} aria-busy={tela.t === 'jogo' && tela.modo === 'digitar'} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'digitar' })}>
             {TEXTOS.modoDigitar}
           </button>
+          <button type="button" disabled={erro} aria-busy={tela.t === 'jogo' && tela.modo === 'estudar'} onClick={() => setTela({ t: 'jogo', pais, i, modo: 'estudar' })}>
+            {TEXTOS.estudar}
+          </button>
         </div>
       </section>
     )
 
   const { modo } = tela
   const { aliases, ...doMapa } = pronto
+  if (modo === 'estudar') return <div className="jogo-tela ajustada"><EstudarMapa onSair={() => setTela({ t: 'modo', pais, i })} {...doMapa} /><CantoDoZoom quiz={id} /></div>
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => registrarPartida(id, modo, { tempoMs, acertos, total: parte.total, completo, valeTempo })
   const jogo = { onSair: () => setTela({ t: 'modo', pais, i }), tituloQuiz: titulo, pais: { alpha2: pais, nome: nomePais(pais) }, ...doMapa, onFim: aoFim }
   return <div className="jogo-tela ajustada">{modo === 'clicar' ? <><ClickGame {...jogo} /><CantoDoZoom quiz={id} /></> : <TypeGame {...jogo} aliases={aliases} />}</div>

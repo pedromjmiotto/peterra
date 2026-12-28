@@ -447,4 +447,6 @@ export const hu = {
   novo: 'új',
   aprendendo: 'tanulás alatt',
   dominado: 'elsajátítva',
+  estudar: 'Tanulás',
+  todosOsNomes: 'Minden név megjelenítése',
 }

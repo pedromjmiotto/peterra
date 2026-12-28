@@ -4,11 +4,11 @@
 
 - **Versão:** 0.133.0 no site, no APK e no exe desde 2026-12-28 (rodadas até a 640). **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/. O antigo (`/seterra/`) saiu do ar, e APK até o 0.112.2 abre o antigo.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
-- **Ciclos: pausados pelo usuário em 2026-12-28.** Última rodada: 640. Só recomeçam quando ele pedir. A próxima seria a 641; conteúdo novo na 644, 650...; APK, exe e site na 650. Nenhuma tarefa ficou pela metade.
+- **Ciclos: pausados pelo usuário em 2026-12-28.** Última rodada: 641 (pedidos aprovados, feitos a pedido, fora de ciclo). Só recomeçam quando ele pedir. A próxima seria a 642; conteúdo novo na 644, 650...; APK, exe e site na 650. Nenhuma tarefa ficou pela metade.
 - **Direção:** cinco rodadas de melhora e uma de conteúdo novo (512, 518, 524...). Sempre: enquadramento dos mapas, fluidez no celular e visual humano.
 - **Pronto:** todos os modos de jogo, 79 idiomas, site instalável, Android e Windows.
-- **Ainda não publicado:** nada do jogo. A 0.133.0 tem tudo até a rodada 640; só estes documentos são mais novos.
-- **Próximo:** os quatro pedidos aprovados em 2026-12-28, no topo de [pendencias/fazer.md](pendencias/fazer.md). Depois, continuar as ilhas do mundo ([plano](planos/ILHAS_DO_MUNDO.md)).
+- **Ainda não publicado:** a rodada 641 (sem o botão "Jogar", continentes mais perto, Malvinas e Geórgia do Sul, "Estudar" em cada quiz). Publicar pede um sim.
+- **Próximo:** publicar, se o usuário quiser; depois, as ilhas do mundo ([plano](planos/ILHAS_DO_MUNDO.md)).
 - **Depende do usuário:** [pendencias/decidir.md](pendencias/decidir.md). A conta na Cloudflare já existe (2026-12-26); falta ligar este computador a ela, com o usuário apertando "Allow" na página que `wrangler login` abre. Serve à caixa de sugestões ([plano](planos/CAIXA_DE_SUGESTOES.md)).
 - **Sem resposta:** o jogo travou no celular do usuário (2 a 3 segundos) e isso nunca foi reproduzido. Falta saber se "Mapa realista" estava ligado.
 - **Nunca testado:** celular ou tablet de verdade. Todas as medidas são de celular simulado.

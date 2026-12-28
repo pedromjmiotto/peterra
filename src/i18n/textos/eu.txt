@@ -636,6 +636,8 @@ Ezin izan da zure kokapena zehaztu.
 berria
 ikasten
 menderatuta
+Ikasi
+Erakutsi izen guztiak
 @fim
 Gorria:
 Laranja:

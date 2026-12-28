@@ -447,4 +447,6 @@ export const sw = {
   novo: 'mpya',
   aprendendo: 'inajifunza',
   dominado: 'imemudu',
+  estudar: 'Jifunze',
+  todosOsNomes: 'Onyesha majina yote',
 }

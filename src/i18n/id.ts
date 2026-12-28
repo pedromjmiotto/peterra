@@ -447,4 +447,6 @@ export const id = {
   novo: 'baru',
   aprendendo: 'sedang dipelajari',
   dominado: 'dikuasai',
+  estudar: 'Pelajari',
+  todosOsNomes: 'Tampilkan semua nama',
 }

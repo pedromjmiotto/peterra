@@ -445,4 +445,6 @@ export const en: Textos = {
   novo: 'new',
   aprendendo: 'learning',
   dominado: 'mastered',
+  estudar: 'Study',
+  todosOsNomes: 'Show all names',
 }

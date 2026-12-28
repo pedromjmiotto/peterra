@@ -447,4 +447,6 @@ export const az = {
   novo: 'yeni',
   aprendendo: 'öyrənilir',
   dominado: 'mənimsənilib',
+  estudar: 'Öyrən',
+  todosOsNomes: 'Bütün adları göstər',
 }

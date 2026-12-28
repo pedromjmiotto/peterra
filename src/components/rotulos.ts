@@ -43,7 +43,7 @@ export function areaLivre(svg: SVGSVGElement): Caixa {
   const r = svg.getBoundingClientRect()
   const jogo = svg.closest('.jogo-tela')
   const topo = Math.max(r.top, jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? r.top)
-  const base = Math.min(r.bottom, jogo?.querySelector('.clicar-alvo')?.getBoundingClientRect().top ?? r.bottom)
+  const base = Math.min(r.bottom, jogo?.querySelector('.clicar-alvo, .estudar-rodape')?.getBoundingClientRect().top ?? r.bottom)
   // Computador ou celular deitado, com a barra fora do mapa: vale o mapa inteiro.
   return base > topo ? { x: r.left, y: topo, w: r.width, h: base - topo } : { x: r.left, y: r.top, w: r.width, h: r.height }
 }

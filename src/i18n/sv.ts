@@ -447,4 +447,6 @@ export const sv = {
   novo: 'ny',
   aprendendo: 'under inlärning',
   dominado: 'behärskat',
+  estudar: 'Studera',
+  todosOsNomes: 'Visa alla namn',
 }

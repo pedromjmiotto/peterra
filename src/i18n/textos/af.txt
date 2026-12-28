@@ -636,6 +636,8 @@ Kon nie jou ligging kry nie.
 nuut
 leer tans
 bemeester
+Studeer
+Wys alle name
 @fim
 Rooi:
 Oranje:

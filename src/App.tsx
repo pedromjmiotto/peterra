@@ -32,6 +32,8 @@ const trazerExtras = async () => {
 }
 const Extras = telaAdiada(() => trazerExtras().then((m) => m.Extras))
 const BandeirasEstados = telaAdiada(() => trazerExtras().then((m) => m.BandeirasEstados))
+import { EstudarMapa } from './game/EstudarMapa'
+import type { Tela as TelaEstudo } from './estudo/Estudo'
 const Estudo = telaAdiada(() => import('./estudo/Estudo').then((m) => m.Estudo))
 const Diario = telaAdiada(() => import('./diario/Diario').then((m) => m.Diario))
 const Sobre = telaAdiada(() => import('./components/Sobre').then((m) => m.Sobre))
@@ -49,7 +51,7 @@ import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
 import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
 import { Historico, TelaUsuarios } from './usuarios/Usuarios'
 import { BoasVindas } from './usuarios/BoasVindas'
-import { registrarResposta } from './game/leitner'
+import { lerRegistros, registrarResposta, vencidos } from './game/leitner'
 import { chaveDia, diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
@@ -127,7 +129,7 @@ type Tela =
   | { tipo: 'usuarios' }
   | { tipo: 'bandeiras' | 'capitais'; grupo?: number; pai?: Tela }
   | { tipo: 'bandeirasEstados'; pais?: string; pai?: Tela }
-  | { tipo: 'estudo' }
+  | { tipo: 'estudo'; inicial: TelaEstudo; pai?: Tela }
   | { tipo: 'diario' }
   | { tipo: 'estatisticas'; doInicio?: boolean }
   | { tipo: 'sobre' }
@@ -135,7 +137,7 @@ type Tela =
   | { tipo: 'extras'; direto?: TipoExtra; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
   | { tipo: 'continente'; nome: string; pai: Tela }
   | { tipo: 'modo'; quizId: string; pai: Tela; ultimo?: Modo | 'relogio' }
-  | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
+  | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio' | 'estudar'; pai: Tela }
 
 const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
 
@@ -366,6 +368,7 @@ function Jogo() {
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
   // Com motivo, o botão fica bloqueado: toque mostra o aviso em vez de abrir.
   const nivelAtual = tela.tipo === 'inicio' ? degrauDe(pontosDeNivel(lerEstatisticas())) : -1
+  const revisoes = tela.tipo === 'inicio' ? vencidos(lerRegistros(), Date.now()).length : 0
   const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string, aoBloquear?: () => void, classe?: string, marca?: ReactNode) => (
     <button
       key={rotulo}
@@ -516,8 +519,9 @@ function Jogo() {
           </header>
           <div className="lista-botoes">
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino, undefined, undefined, 'botao-comecar')}
-            {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), <IconeInicio nome="estudo" />, TEXTOS.descEstudo)}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), <IconeInicio nome="diario" />, TEXTOS.descDiario)}
+            {/* O estudo fica dentro de cada quiz; aqui, só a revisão, e quando há o que revisar. */}
+            {revisoes > 0 && botao(TEXTOS.revisaoDoDia, () => setTela({ tipo: 'estudo', inicial: { t: 'revisao' } }), <IconeInicio nome="revisao" />, TEXTOS.itensVencidos(revisoes))}
             {botao(TEXTOS.favoritos, () => setTela({ tipo: 'favoritos' }), <IconeInicio nome="coracao" />)}
             <div className="selos">
               {nivelAtual >= 0 && (
@@ -757,7 +761,7 @@ function Jogo() {
 
       {tela.tipo === 'extras' && <Extras key={tela.direto ?? 'lista'} paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela(tela.pai ?? { tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
 
-      {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
+      {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} inicial={tela.inicial} onVoltar={() => setTela(tela.pai ?? { tipo: 'inicio' })} />}
 
       {tela.tipo === 'continente' && (() => {
         const c = CONTINENTES.find((x) => x.nome === tela.nome)!
@@ -777,7 +781,7 @@ function Jogo() {
       {tela.tipo === 'modo' && (() => {
         // Recorde de tempo do quiz: é o limite da contagem regressiva.
         const recordeTempo = lerRecorde(tela.quizId, 'clicar', dificuldade)
-        const jogar = (modo: Modo | 'relogio') => setTela({ tipo: 'jogo', quizId: tela.quizId, modo, pai: tela.pai })
+        const jogar = (modo: Modo | 'relogio' | 'estudar') => setTela({ tipo: 'jogo', quizId: tela.quizId, modo, pai: tela.pai })
         return (
         <>
           <CabecalhoTela favorito={tela.quizId} titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId)} onVoltar={() => setTela(tela.pai)} />
@@ -800,6 +804,9 @@ function Jogo() {
                 {TEXTOS.contrarrelogio}
               </button>
             )}
+            <button type="button" onClick={() => jogar('estudar')}>
+              {TEXTOS.estudar}
+            </button>
           </div>
           {dados.paises && <ListaItens key={tela.quizId} nomes={mapaDoQuiz(tela.quizId, dados).features.map((f) => f.properties.name)} />}
           <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} inicial={tela.ultimo} />
@@ -813,30 +820,52 @@ function Jogo() {
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length
         // Países alimentam a revisão do dia. No digitar, só os acertos (desistir marcaria o mapa inteiro como erro).
+        if (tela.modo === 'estudar') {
+          // Cartões do Modo estudo (países): as regiões do continente do quiz; no mundo, a lista dos continentes.
+          const doContinente = tela.quizId.startsWith('grupo:') ? 'Américas' : CONTINENTES.find((c) => c.quiz.id === tela.quizId || c.subregioes.some((s) => s.id === tela.quizId))?.nome
+          const inicial: TelaEstudo = doContinente ? { t: 'continente', nome: doContinente === 'Américas' ? 'América' : doContinente } : { t: 'lista' }
+          const eu: Tela = tela
+          return (
+            <div className="jogo-tela">
+              <EstudarMapa
+                key={`e-${tela.quizId}`}
+                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}
+                features={features}
+                enquadramento={enquadramento}
+                centro={info.centro}
+                faixaLat={info.faixaLat}
+                contexto={contexto}
+                paises={!info.estados}
+                onCartoes={info.estados ? undefined : () => setTela({ tipo: 'estudo', inicial, pai: eu })}
+              />
+            </div>
+          )
+        }
+        const modo = tela.modo
         const aoItem = info.estados ? undefined : (id: string, acertou: boolean) => {
-          if (acertou || tela.modo !== 'digitar') registrarResposta(`pais:${id}`, acertou)
+          if (acertou || modo !== 'digitar') registrarResposta(`pais:${id}`, acertou)
         }
         const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true, depois = 0) => {
           // A porcentagem vem antes do tempo, então o ranking aceita partida com revelados, com desistência no digitar ou com o tempo esgotado.
           const feito = fracao({ acertos, depois, total })
-          if (completo || feito > 0) registrarHistorico(tela.quizId, tela.modo, dificuldade, ms, feito)
-          if (tela.modo === 'relogio') {
+          if (completo || feito > 0) registrarHistorico(tela.quizId, modo, dificuldade, ms, feito)
+          if (modo === 'relogio') {
             // Terminar dentro do recorde também melhora o recorde de tempo.
             if (completo && valeTempo) registrarRecorde(tela.quizId, 'clicar', ms, dificuldade)
             setVersaoRecordes((v) => v + 1)
             return
           }
-          if (completo && valeTempo) registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
-          registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo, valeTempo })
+          if (completo && valeTempo) registrarRecorde(tela.quizId, modo, ms, dificuldade)
+          registrarPartida(tela.quizId, modo, { tempoMs: ms, acertos, total, completo, valeTempo })
           setVersaoRecordes((v) => v + 1)
         }
         return (
           <div className="jogo-tela">
-            {tela.modo !== 'digitar' ? (
+            {modo !== 'digitar' ? (
               <ClickGame
-                key={`c-${tela.quizId}-${tela.modo}`}
-                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: tela.modo })}
-                limiteMs={tela.modo === 'relogio' ? lerRecorde(tela.quizId, 'clicar', dificuldade) ?? undefined : undefined}
+                key={`c-${tela.quizId}-${modo}`}
+                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: modo })}
+                limiteMs={modo === 'relogio' ? lerRecorde(tela.quizId, 'clicar', dificuldade) ?? undefined : undefined}
                 aoItem={aoItem}
                 features={features}
                 enquadramento={enquadramento}
@@ -850,7 +879,7 @@ function Jogo() {
             ) : (
               <TypeGame
                 key={`d-${tela.quizId}`}
-                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: tela.modo })}
+                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: modo })}
                 aoItem={aoItem}
                 aliases={info.estados ? APELIDOS_EUA : aliasesDe(idioma)}
                 features={features}

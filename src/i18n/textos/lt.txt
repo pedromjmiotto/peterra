@@ -636,6 +636,8 @@ Jūsų vietos nustatyti nepavyko.
 nauja
 mokomasi
 įvaldyta
+Mokytis
+Rodyti visus pavadinimus
 @fim
 Raudona:
 Oranžinė:

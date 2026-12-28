@@ -459,4 +459,6 @@ export const nl = {
   novo: 'nieuw',
   aprendendo: 'aan het leren',
   dominado: 'beheerst',
+  estudar: 'Studeren',
+  todosOsNomes: 'Alle namen tonen',
 }

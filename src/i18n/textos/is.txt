@@ -636,6 +636,8 @@ Ekki tókst að finna staðsetningu þína.
 nýtt
 í námi
 kann vel
+Læra
+Sýna öll nöfn
 @fim
 Rautt:
 Appelsínugult:

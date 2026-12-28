@@ -636,6 +636,8 @@ Non se puido obter a túa localización.
 novo
 aprendendo
 dominado
+Estudar
+Amosar todos os nomes
 @fim
 Vermello:
 Laranxa:

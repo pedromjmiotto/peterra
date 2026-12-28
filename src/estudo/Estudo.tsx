@@ -47,7 +47,7 @@ const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
 const rotuloEtapa = (e: Etapa): string => ({ identidades: TEXTOS.etapaIdentidades, pistas: TEXTOS.etapaPistas, curiosidades: TEXTOS.etapaCuriosidades, desafio: TEXTOS.etapaDesafio })[e]
 const COR_STATUS: Record<Status, string> = { novo: 'var(--dominio-nenhum)', aprendendo: 'var(--dominio-parcial)', dominado: 'var(--dominio-completo)' }
 
-type Tela = { t: 'lista' } | { t: 'continente'; nome: string } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
+export type Tela = { t: 'lista' } | { t: 'continente'; nome: string } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
 
 // Cartão do modo estudo: ícone à esquerda, nome, contagens e a barra do que já foi visto (verde: dominado; amarelo: aprendendo).
 function CartaoEstudo({ icone, nome, c, onClick }: { icone: ReactNode; nome: string; c: ReturnType<typeof somar>; onClick: () => void }) {
@@ -101,6 +101,8 @@ function somar(grupos: SubEstudo[], regs: ReturnType<typeof lerRegistros>) {
 interface EstudoProps {
   paises: Item[]
   onVoltar: () => void
+  // Onde abrir, quando vem de um quiz; sem isto, a lista de continentes.
+  inicial?: Tela
 }
 
 // Status de cada país no mapa de domínio: país e capital contam juntos (pior dos dois).
@@ -444,8 +446,10 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
   )
 }
 
-export function Estudo({ paises, onVoltar }: EstudoProps) {
-  const [tela, setTela] = useState<Tela>({ t: 'lista' })
+export function Estudo({ paises, onVoltar, inicial = { t: 'lista' } }: EstudoProps) {
+  const [tela, setTela] = useState<Tela>(inicial)
+  // Aberto de um quiz no meio do caminho: voltar desse nível sai, em vez de subir.
+  const subir = (para: Tela) => () => (tela.t === inicial.t ? onVoltar() : setTela(para))
   useVoltaAndroid(tela, setTela)
   const [rodadaRevisao, setRodadaRevisao] = useState<Pergunta[] | null>(null)
   const [revisandoCidades, setRevisandoCidades] = useState(false)
@@ -475,7 +479,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const revisar = (ids: string[]) => () => setRodadaRevisao(rodadaDe(ids.slice(0, POR_VEZ)))
     return (
       <section className="estudo">
-        <CabecalhoTela titulo={TEXTOS.revisaoDoDia} icone={<IconeInicio nome="revisao" />} onVoltar={() => setTela({ t: 'lista' })} />
+        <CabecalhoTela titulo={TEXTOS.revisaoDoDia} icone={<IconeInicio nome="revisao" />} onVoltar={subir({ t: 'lista' })} />
         {total === 0 && <p className="estudo-vazio"><strong>{TEXTOS.nenhumVencido}</strong></p>}
         <div className="lista-botoes grade-inicio">
           {bandeiras.length > 0 && <CartaoRevisao icone="bandeira" nome={TEXTOS.treinoBandeiras} n={bandeiras.length} onClick={revisar(bandeiras)} />}
@@ -491,7 +495,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const cont = CONTINENTES_ESTUDO.find((c) => c.nome === tela.nome)!
     return (
       <section className="estudo">
-        <CabecalhoTela titulo={nomeRegiao(cont.nome)} icone={<IconeContinente nome={cont.nome} />} onVoltar={() => setTela({ t: 'lista' })} />
+        <CabecalhoTela titulo={nomeRegiao(cont.nome)} icone={<IconeContinente nome={cont.nome} />} onVoltar={subir({ t: 'lista' })} />
         <div className="lista-botoes grade-inicio">
           {cont.subregioes.map((s) => (
             <CartaoEstudo
@@ -511,7 +515,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const sub = SUBREGIOES_ESTUDO.find((s) => s.subregiao === tela.nome)!
     return (
       <section className="estudo">
-        <CabecalhoTela titulo={nomeRegiao(sub.subregiao)} icone={<IconeContinente nome={sub.continente} sub={sub.subregiao} />} onVoltar={() => setTela({ t: 'continente', nome: sub.continente })} />
+        <CabecalhoTela titulo={nomeRegiao(sub.subregiao)} icone={<IconeContinente nome={sub.continente} sub={sub.subregiao} />} onVoltar={subir({ t: 'continente', nome: sub.continente })} />
         <div className="lista-botoes estudo-etapas">
           {ETAPAS.filter((e) => temConteudo(sub, e)).map((e) => (
             <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>

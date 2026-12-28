@@ -45,6 +45,17 @@ afterEach(async () => {
   tela.remove()
 })
 
+// Modo estudo: no quiz do mundo, Estudar e o botão dos cartões.
+async function abrirEstudo() {
+  for (const t of ['Modo treino', 'Mapas', 'Mundo', 'Estudar', 'Modo estudo']) await tocar(t)
+}
+
+async function reabrir() {
+  await act(async () => raiz.unmount())
+  raiz = createRoot(tela)
+  await act(async () => raiz.render(<App />))
+}
+
 // O app lê as Configurações ao abrir: ativa o modo complexo e abre o app de novo.
 async function ativarComplexo() {
   await act(async () => raiz.unmount())
@@ -120,15 +131,26 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('Você já fez hoje')
   })
 
+  it('estudar um quiz mostra o nome tocado, sem contar partida, e voltar leva à escolha do modo', async () => {
+    for (const t of ['Modo treino', 'Mapas', 'Américas', 'América do Sul', 'Estudar']) await tocar(t)
+    await tocar('Brasil')
+    expect(tela.querySelector('.estudar-cartao')?.textContent).toContain('Brasília')
+    expect(localStorage.getItem('seterra:estatisticas')).toBeNull()
+    await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())
+    await ver('Escolha o modo')
+  })
+
   it('abre o estudo até a lista de países', async () => {
-    for (const t of ['Modo estudo', 'América', 'América do Sul']) await tocar(t)
+    await abrirEstudo()
+    for (const t of ['América', 'América do Sul']) await tocar(t)
     await ver('Brasil')
     expect(botao('Pistas')).toBeUndefined()
     expect(botao('Curiosidades')).toBeTruthy()
   })
 
   it('na ficha do país, o voltar do Android e o Esc fecham só a ficha, e o foco volta ao cartão', async () => {
-    for (const t of ['Modo estudo', 'Oceania', 'Micronésia']) await tocar(t)
+    await abrirEstudo()
+    for (const t of ['Oceania', 'Micronésia']) await tocar(t)
     const cartao = await vi.waitFor(async () => {
       await act(async () => {})
       const c = [...tela.querySelectorAll<HTMLButtonElement>('.estudo-cartao-pais')].find((b) => b.textContent!.includes('Kiribati'))
@@ -360,7 +382,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await tocar('Brasil')
     await ver('Certo!')
     await tocar('Continuar')
-    await ver('Modo estudo')
+    await ver('Estudar')
     await tocar('Continuar')
     await ver('Qual é o seu nome?')
     const nome = tela.querySelector('input')!
@@ -532,7 +554,9 @@ describe('telas', { timeout: 30_000 }, () => {
     const cidades = ['cidade:06:Los Angeles', 'cidade:48:Houston', 'cidade:53:Seattle']
     localStorage.setItem('seterra:leitner', JSON.stringify(Object.fromEntries(cidades.map((c) => [c, vencida]))))
     const registro = (id: string) => JSON.parse(localStorage.getItem('seterra:leitner')!)[id]
-    for (const t of ['Modo estudo', 'Revisão do dia', 'Cidades']) await tocar(t)
+    // A revisão aparece no início só quando há o que revisar: o app é reaberto com os vencidos já guardados.
+    await reabrir()
+    for (const t of ['Revisão do dia', 'Cidades']) await tocar(t)
     await ver('Los Angeles')
     await act(async () => botao('Desistir')!.click())
     expect(tela.querySelector('.perg-msg.errado')?.textContent).toContain('Califórnia')

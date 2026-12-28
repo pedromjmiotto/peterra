@@ -636,6 +636,8 @@ No s’ha pogut obtenir la teva ubicació.
 nou
 aprenent
 dominat
+Estudia
+Mostra tots els noms
 @fim
 Vermell:
 Taronja:

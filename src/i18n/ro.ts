@@ -447,4 +447,6 @@ export const ro = {
   novo: 'nou',
   aprendendo: 'în învățare',
   dominado: 'stăpânit',
+  estudar: 'Studiază',
+  todosOsNomes: 'Arată toate numele',
 }

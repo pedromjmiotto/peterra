@@ -636,6 +636,8 @@ Sinu asukohta ei õnnestunud määrata.
 uus
 õppimisel
 selge
+Õpi
+Näita kõiki nimesid
 @fim
 Punane:
 Oranž:

@@ -447,4 +447,6 @@ export const it = {
   novo: 'nuovo',
   aprendendo: 'in apprendimento',
   dominado: 'padroneggiato',
+  estudar: 'Studia',
+  todosOsNomes: 'Mostra tutti i nomi',
 }

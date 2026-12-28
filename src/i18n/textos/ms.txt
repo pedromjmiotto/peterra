@@ -636,6 +636,8 @@ Lokasi anda tidak dapat ditentukan.
 baharu
 sedang belajar
 dikuasai
+Belajar
+Tunjukkan semua nama
 @fim
 Merah:
 Jingga:

@@ -636,6 +636,8 @@ Tvoju polohu sa nepodarilo zistiť.
 nové
 učím sa
 zvládnuté
+Študovať
+Zobraziť všetky názvy
 @fim
 Červená:
 Oranžová:

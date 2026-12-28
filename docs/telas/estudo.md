@@ -1,5 +1,7 @@
 # Modo estudo
 
+**Estudar em cada quiz (rodada 641):** `src/game/EstudarMapa.tsx`, o mapa do quiz sem pergunta nem relógio; não conta como partida. O botão está nos quizzes de países, estados, cidades e ilhas. Nos de países, "Modo estudo" leva aos cartões do continente (`Estudo`, prop `inicial`). O início não tem mais "Modo estudo": só "Revisão do dia", quando há o que revisar. O rodapé (`.estudar-rodape`) conta no enquadramento, como a caixa do Digitar.
+
 `src/estudo/Estudo.tsx`: 5 continentes, 22 regiões. Cada uma tem mapa, cartões dos países, ficha e desafio rápido.
 
 - Revisão espaçada: `src/game/leitner.ts` (intervalos em `INTERVALOS_DIAS`). Cor do país: o pior entre país e capital.

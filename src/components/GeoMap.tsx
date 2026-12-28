@@ -1031,7 +1031,7 @@ const travarVertical = useRef(false)
       const mapa = svgRef.current!.closest('.geomap')!.getBoundingClientRect()
       const jogo = svgRef.current!.closest('.jogo-tela')
       const topo = jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? mapa.top
-      const embaixo = jogo?.querySelector('.digitar-painel, .clicar-resumo')?.getBoundingClientRect()
+      const embaixo = jogo?.querySelector('.digitar-painel, .clicar-resumo, .estudar-rodape')?.getBoundingClientRect()
       const base = embaixo && embaixo.left < svg.right ? embaixo.top : mapa.bottom
       return svg.width > 0 && base > topo ? { svg, topo: topo - svg.top, base: base - svg.top } : undefined
     }
@@ -1071,10 +1071,10 @@ const travarVertical = useRef(false)
       // Algum país embaixo dos botões: cabe acima deles.
       const escala = Math.min(width / vbW, height / vbH)
       const tela = (x: number, y: number) => [width / 2 + (x * v.k + v.x - vbW / 2) * escala, height / 2 + (y * v.k + v.y - vbH / 2) * escala]
+      // Pelo meio de cada parte, como em subirDosBotoes: a borda da Rússia, que passa da tela, encolhia a Europa.
       if (q && q.top - top > height / 2 && caixasQuiz.some(([p, r]) => {
-        const [x0, y0] = tela(p[0], p[1])
-        const [x1, y1] = tela(r[0], r[1])
-        return x1 > q.left - left && x0 < q.right - left && y1 > q.top - top && y0 < q.bottom - top
+        const [x, y] = tela((p[0] + r[0]) / 2, (p[1] + r[1]) / 2)
+        return x > q.left - left && x < q.right - left && y > q.top - top && y < q.bottom - top
       })) v = caber(Math.min(l.base, q.top - top))
       const z = zoomRef.current!
       return z.constrain()(zoomIdentity.translate(v.x, v.y).scale(v.k), z.extent().call(svgRef.current!, undefined), z.translateExtent())

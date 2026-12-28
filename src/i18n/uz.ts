@@ -447,4 +447,6 @@ export const uz = {
   novo: 'yangi',
   aprendendo: 'o‘rganilmoqda',
   dominado: 'o‘zlashtirilgan',
+  estudar: 'Oʻrganish',
+  todosOsNomes: 'Barcha nomlarni koʻrsatish',
 }

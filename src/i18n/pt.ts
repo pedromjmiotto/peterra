@@ -451,6 +451,8 @@ export const pt = {
   novo: 'novo',
   aprendendo: 'aprendendo',
   dominado: 'dominado',
+  estudar: 'Estudar',
+  todosOsNomes: 'Mostrar todos os nomes',
 }
 
 export type Textos = typeof pt

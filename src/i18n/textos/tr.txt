@@ -636,6 +636,8 @@ Konumun alınamadı.
 yeni
 öğreniliyor
 öğrenildi
+Çalış
+Tüm adları göster
 @fim
 Kırmızı:
 Turuncu:

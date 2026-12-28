@@ -636,6 +636,8 @@ Could not get your location.
 new
 learning
 mastered
+Study
+Show all names
 @fim
 Red:
 Orange:

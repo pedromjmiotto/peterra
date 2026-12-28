@@ -636,6 +636,8 @@ Din placering kunne ikke findes.
 ny
 lærer
 mestret
+Lær
+Vis alle navne
 @fim
 Rød:
 Orange:

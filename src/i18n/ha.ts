@@ -447,4 +447,6 @@ export const ha = {
   novo: 'sabo',
   aprendendo: 'ana koya',
   dominado: 'an ƙware',
+  estudar: 'Yi nazari',
+  todosOsNomes: 'Nuna dukkan sunaye',
 }

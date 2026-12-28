@@ -447,4 +447,6 @@ export const cs = {
   novo: 'nové',
   aprendendo: 'v učení',
   dominado: 'zvládnuto',
+  estudar: 'Studovat',
+  todosOsNomes: 'Zobrazit všechny názvy',
 }

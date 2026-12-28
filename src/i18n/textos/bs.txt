@@ -636,6 +636,8 @@ Lokacija se nije mogla odrediti.
 novo
 učim
 svladano
+Uči
+Prikaži sva imena
 @fim
 Crvena:
 Narandžasta:

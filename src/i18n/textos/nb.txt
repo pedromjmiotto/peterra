@@ -636,6 +636,8 @@ Kunne ikke finne posisjonen din.
 ny
 lærer
 mestret
+Studer
+Vis alle navn
 @fim
 Rød:
 Oransje:

@@ -447,6 +447,8 @@ export const fr = {
   novo: 'nouveau',
   aprendendo: 'en apprentissage',
   dominado: 'maîtrisé',
+  estudar: 'Étudier',
+  todosOsNomes: 'Afficher tous les noms',
 }
 
 export type TextosFr = typeof fr

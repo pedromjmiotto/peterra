@@ -447,4 +447,6 @@ export const fil = {
   novo: 'bago',
   aprendendo: 'pinag-aaralan',
   dominado: 'alam na',
+  estudar: 'Mag-aral',
+  todosOsNomes: 'Ipakita ang lahat ng pangalan',
 }

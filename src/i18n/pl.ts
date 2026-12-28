@@ -447,4 +447,6 @@ export const pl = {
   novo: 'nowe',
   aprendendo: 'w nauce',
   dominado: 'opanowane',
+  estudar: 'Ucz się',
+  todosOsNomes: 'Pokaż wszystkie nazwy',
 }

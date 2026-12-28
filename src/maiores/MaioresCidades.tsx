@@ -10,6 +10,7 @@ import { classeDaParte } from '../components/Marca'
 import { progressoTexto } from '../dominio/progressoTexto'
 import { aliasesCidades, fracao, lerProgresso, medalha, registrarProgresso } from '../game/dominio'
 import { ClickGame } from '../game/ClickGame'
+import { EstudarMapa } from '../game/EstudarMapa'
 import { registrarPartida } from '../game/estatisticas'
 import type { Modo } from '../game/recordes'
 import { TypeGame } from '../game/TypeGame'
@@ -29,7 +30,7 @@ export const aliasesDe = (n: number) => aliasesCidades(PONTOS.slice(0, n).map((p
 // O traço da fronteira riscava a emenda do mapa no meio da Antártida: ela vai só com o preenchimento.
 const semEmenda = (paises: Item[]) => paises.map((f) => (f.id === 'AQ' ? { ...f, vao: true } : f))
 
-type Tela = { t: 'niveis' } | { t: 'modo'; quantas: number } | { t: 'jogo'; quantas: number; modo: Modo }
+type Tela = { t: 'niveis' } | { t: 'modo'; quantas: number } | { t: 'jogo'; quantas: number; modo: Modo | 'estudar' }
 
 // As 25, 50, 75 ou 100 maiores cidades do mundo, no mapa inteiro.
 export function MaioresCidades({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
@@ -68,11 +69,15 @@ export function MaioresCidades({ paises, onVoltar }: { paises: Item[]; onVoltar:
           <button type="button" onClick={() => setTela({ t: 'jogo', quantas, modo: 'digitar' })}>
             {TEXTOS.modoDigitar}
           </button>
+          <button type="button" onClick={() => setTela({ t: 'jogo', quantas, modo: 'estudar' })}>
+            {TEXTOS.estudar}
+          </button>
         </div>
       </section>
     )
 
   const { modo } = tela
+  if (modo === 'estudar') return <div className="jogo-tela"><EstudarMapa onSair={() => setTela({ t: 'modo', quantas })} {...mapa} /></div>
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true, depois = 0) => {
     registrarProgresso(ID_MAIORES, quantas, { acertos, depois, total: quantas, tempoMs, completo: completo && valeTempo })
     registrarPartida(ID_MAIORES, modo, { tempoMs, acertos, total: quantas, completo, valeTempo })

@@ -53,3 +53,5 @@ Versão nova também ganha uma linha no fim de `docs/historico/versoes.md`.
 - [rodadas 561 a 580](diario/rodadas-561-580.md)
 - [rodadas 581 a 600](diario/rodadas-581-600.md)
 - [rodadas 601 a 620](diario/rodadas-601-620.md)
+- [rodadas 621 a 640](diario/rodadas-621-640.md)
+- [rodadas 641 a 660](diario/rodadas-641-660.md)

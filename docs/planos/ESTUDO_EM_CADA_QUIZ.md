@@ -16,10 +16,11 @@ Ideia do usuário em 2026-12-28: tirar "Modo estudo" da tela principal e pôr um
 6. **Tirar "Modo estudo" do início só depois** de o botão existir em todos os quizzes de mapa, para nada ficar sem caminho.
 
 ## Ordem
-- [ ] Mapa de estudo nos quizzes de países, continentes e regiões.
-- [ ] Estados, cidades e ilhas.
-- [ ] Partes de baixo (cartões, dicas, curiosidades, desafio).
-- [ ] Revisão do dia no lugar novo e saída do botão do início.
+Construído na rodada 641. Onde ficou diferente da proposta: cartões, dicas, curiosidades e desafio abrem por um botão "Modo estudo" (lista das regiões do continente), e não mais abaixo do mapa.
+- [x] Mapa de estudo nos quizzes de países, continentes e regiões.
+- [x] Estados, cidades e ilhas.
+- [x] Partes de baixo (cartões, dicas, curiosidades, desafio).
+- [x] Revisão do dia no lugar novo e saída do botão do início.
 
 ## Cuidados
 - Reaproveitar o mapa do quiz de clicar, sem um segundo mapa: enquadramento, lupa e 60 FPS já estão resolvidos nele.

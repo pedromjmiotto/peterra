@@ -447,4 +447,6 @@ export const yo = {
   novo: 'tuntun',
   aprendendo: 'ń kọ́',
   dominado: 'ti mọ̀',
+  estudar: 'Kẹ́kọ̀ọ́',
+  todosOsNomes: 'Fi gbogbo orúkọ hàn',
 }

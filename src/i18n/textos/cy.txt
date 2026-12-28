@@ -636,6 +636,8 @@ Doedd dim modd canfod eich lleoliad.
 newydd
 yn dysgu
 wedi’i feistroli
+Astudio
+Dangos pob enw
 @fim
 Coch:
 Oren:
