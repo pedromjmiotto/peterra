@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { lerRecorde, registrarRecorde } from './recordes'
+import { limiteDoRelogio, lerRecorde, registrarRecorde } from './recordes'
 
 let memoria: Map<string, string>
 
@@ -42,5 +42,20 @@ describe('recordes', () => {
     } as unknown as Storage
     expect(lerRecorde('europa', 'clicar')).toBeNull()
     expect(() => registrarRecorde('europa', 'clicar', 1000)).not.toThrow()
+  })
+})
+
+describe('limite da contagem regressiva', () => {
+  it('sem fronteiras sem recorde próprio usa o recorde com fronteiras', () => {
+    registrarRecorde('europa', 'clicar', 5000, 'fronteiras')
+    expect(limiteDoRelogio('europa', 'sem-fronteiras')).toBe(5000)
+  })
+  it('com recorde próprio sem fronteiras, usa o dele', () => {
+    registrarRecorde('europa', 'clicar', 5000, 'fronteiras')
+    registrarRecorde('europa', 'clicar', 9000, 'sem-fronteiras')
+    expect(limiteDoRelogio('europa', 'sem-fronteiras')).toBe(9000)
+  })
+  it('sem nenhum recorde, não há limite', () => {
+    expect(limiteDoRelogio('europa', 'sem-fronteiras')).toBeNull()
   })
 })

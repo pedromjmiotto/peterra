@@ -20,9 +20,12 @@ it.each(Object.entries(PARTES))('%s: cada parte tem no máximo 25 ilhas, todas c
     const passos = montar(dado, i, pais, [], undefined)
     let passo = passos.next()
     while (!passo.done) passo = passos.next()
-    const { features, contexto, aliases } = passo.value
+    const { features, pontos, contexto, aliases } = passo.value
     // Nenhum nome digitado vale para duas ilhas: todas têm como ser respondidas.
-    expect(new Set(Object.values(aliases)).size).toBe(features.length)
+    // Formas e pontos (ilhas pequenas no XT) juntos são todas as ilhas da parte.
+    expect(features.length + pontos.length).toBe(parte.length)
+    expect(new Set(Object.values(aliases)).size).toBe(parte.length)
+    for (const p of pontos) expect(vistas.has(p.id)).toBe(false), vistas.add(p.id)
     for (const f of features) {
       expect(f.geometry.type).toMatch(/Polygon/)
       expect(vistas.has(f.id)).toBe(false)

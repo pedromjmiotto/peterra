@@ -73,3 +73,11 @@
 - **Modo complexo sempre ligado;** seta para voltar no fim do quiz (no lugar de Compartilhar, que continua no diário); modo sem fronteiras só vale no quiz que o liberou.
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
+
+### Versão 0.139.1 — correções do Caribe países e territórios e do filtro (2026-12-30)
+- **Parte 4 em branco (Caribe: países e territórios):** as 10 ilhas extras tinham a geometria guardada sem o nível de polígono, e saíam colapsadas num ponto na Costa Rica. Corrigido em scripts/dados/build-ilhas-caribe-paises.mjs; XT.json regenerado. Este bug estava na 0.139.0.
+- **Ilhas pequenas do XT:** as menores que ~30 km viram pontos tocáveis, como no Seterra original (só no XT; o Caribe original não muda).
+- **Contagem regressiva sem fronteiras:** sem recorde próprio, o limite é o recorde com fronteiras; o botão aparece assim que o quiz é liberado.
+- **Filtro dos 10 melhores:** dourado e azul-escuro do app, bolinhas empilhadas e painel que desliza ao abrir.
+- **Rótulo "Com fronteiras":** saiu o dois-pontos sobrando.
+- **Verificação:** build passa; testes passam com `--maxWorkers=2`. Conferido no navegador: quiz da parte 4 com ilhas e toque num ponto. Não conferido no celular.

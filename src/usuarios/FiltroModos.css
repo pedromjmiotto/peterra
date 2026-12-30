@@ -23,12 +23,16 @@
   font-weight: 600;
 }
 
-/* Ícone de filtro dos 10 melhores: base roxa, traços lilás, como o ícone de seleção. */
+/* Filtro dos 10 melhores: ícone dourado num círculo azul-escuro do app; ao tocar, abre um painel com duas bolinhas empilhadas. */
 .cabecalho-historico {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--espaco-2);
+}
+.filtro-wrap {
+  position: relative;
 }
 .botao-filtro {
   display: inline-grid;
@@ -37,10 +41,10 @@
   height: 40px;
   margin: 0;
   padding: 0;
-  border: 2px solid #8f73e8;
+  border: 2px solid var(--cor-destaque);
   border-radius: 50%;
-  background: #2a1156;
-  color: #c9b8ff;
+  background: var(--cor-marca);
+  color: var(--cor-destaque);
 }
 .botao-filtro svg {
   fill: none;
@@ -49,21 +53,73 @@
   stroke-linecap: round;
 }
 .botao-filtro circle {
-  fill: #2a1156;
+  fill: var(--cor-marca);
 }
 .painel-filtro {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 5;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--espaco-2);
-  margin: var(--espaco-2) auto;
-  border: 0;
-  padding: 0;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  border: 2px solid var(--cor-destaque);
+  border-radius: 12px;
+  background: var(--cor-marca);
+  padding: 12px 14px;
+  transform-origin: top right;
+  animation: abrir-filtro 0.22s ease-out both;
 }
-.painel-filtro label {
+.opcao-filtro {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--cor-texto-suave);
+  gap: 10px;
+  color: #e6eef3;
   font-size: var(--texto-s);
+  white-space: nowrap;
+  cursor: pointer;
+  animation: deslizar-opcao 0.26s ease-out both;
+}
+.opcao-filtro:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.opcao-filtro input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--cor-destaque);
+  border-radius: 50%;
+  background: transparent;
+}
+.opcao-filtro input::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cor-destaque);
+  transform: scale(0);
+  transition: transform 0.15s ease-out;
+}
+.opcao-filtro input:checked::after {
+  transform: scale(1);
+}
+/* Desce de dentro do ícone, sem aparecer do nada. */
+@keyframes abrir-filtro {
+  from { opacity: 0; transform: translateY(-12px) scaleY(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes deslizar-opcao {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .painel-filtro,
+  .opcao-filtro {
+    animation: none;
+  }
 }

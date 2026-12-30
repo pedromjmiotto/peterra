@@ -11,6 +11,7 @@ import { NotasDisputa } from '../components/NotasDisputa'
 import { aoAlcance, fitaDaFronteira, poligonos } from '../components/mapaGeometria'
 import { LegendaMarcas, marcas } from '../components/Marca'
 import { AosPoucos } from '../components/AosPoucos'
+import type { Ponto } from '../components/GeoMap'
 import { emGraus, formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
 import { lerPerto } from '../components/vizinhosPerto'
 import { BotaoBandeira, ListaPaises } from '../components/ListaPaises'
@@ -79,9 +80,25 @@ const bandeiraDoLugar = (pais: string, estados: string[]) => (estados.length ===
 
 interface Mapa {
   features: Item[]
+  pontos: Ponto[]
   contexto: Item[]
   enquadramento: 'pais'
   aliases: Record<string, string>
+}
+// Só no quiz Caribe países e territórios (XT): ilha menor que isso (em graus, uns 30 km) vira um ponto tocável, como no Seterra original.
+const PONTO_ATE_GRAUS = 0.3
+const pontosDe = (c: unknown): number[][] => (typeof (c as number[])[0] === 'number' ? [c as number[]] : (c as unknown[]).flatMap(pontosDe))
+const pequenaDemais = (g: Item['geometry']) => {
+  const pts = pontosDe((g as { coordinates?: unknown }).coordinates)
+  const xs = pts.map((p) => p[0])
+  const ys = pts.map((p) => p[1])
+  return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) < PONTO_ATE_GRAUS
+}
+const pontoDe = (f: Item): Ponto => {
+  const pts = pontosDe((f.geometry as { coordinates?: unknown }).coordinates)
+  const xs = pts.map((p) => p[0])
+  const ys = pts.map((p) => p[1])
+  return { id: f.id as string, nome: f.properties.name, lon: (Math.max(...xs) + Math.min(...xs)) / 2, lat: (Math.max(...ys) + Math.min(...ys)) / 2 }
 }
 // Em passos, para a tela não parar enquanto o mapa é preparado (emFatias).
 export function* montar({ ilhas, partes, topo: texto, quadros, gigantes }: Arquivo, i: number, pais: string, paises: Item[], perto: Awaited<ReturnType<typeof lerPerto>>): Generator<void, Mapa> {
@@ -100,12 +117,15 @@ export function* montar({ ilhas, partes, topo: texto, quadros, gigantes }: Arqui
     const [base, nomes] = JSON.parse(ilhas[k]) as [string, Record<string, string>]
     return { type: 'Feature', id: `${pais}-${k}`, properties: { name: nomeDaIlha(pais, base, nomes) }, geometry: todas[k], leve: (leves[k].geometry ?? undefined) as Item['leve'], ilha: true, quadro: noQuadro.get(k), gigante: gigantes?.[i]?.includes(k) }
   }
-  const features = partes[i].map(item)
+  const itens = partes[i].map(item)
   // Ao digitar, vale também o nome da fonte, inteiro ou sem "Island".
-  const aliases = aliasesCidades(features.map((f, n) => {
+  const aliases = aliasesCidades(itens.map((f, n) => {
     const [base] = JSON.parse(ilhas[partes[i][n]]) as [string]
     return { id: f.id, nome: f.properties.name, outros: [base, base.replace(/ (Island|Isle)$|^(Île|Isle|Pulau|Isola (di|del|della)|Ilha (de|do|da|das)|Ilha|Isla|Illa de) /, '')] }
   }))
+  const pequenas = pais === 'XT' ? itens.filter((f) => !f.quadro && pequenaDemais(f.geometry)) : []
+  const features = itens.filter((f) => !pequenas.includes(f))
+  const pontos = pequenas.map(pontoDe)
   yield
   const minhas = new Set(partes[i])
   const dono = paises.find((f) => f.id === pais)
@@ -114,10 +134,10 @@ export function* montar({ ilhas, partes, topo: texto, quadros, gigantes }: Arqui
   const fita = dono ? fitaDaFronteira([perto?.[pais] ? { ...dono, geometry: perto[pais] } : dono], vizinhos, perto ? 0.02 : 0.1) : []
   yield
   // O que está longe demais para aparecer, mesmo arrastando, nem entra no mapa.
-  const regiao: Item = { ...features[0], geometry: { type: 'MultiPolygon', coordinates: features.filter((f) => !f.quadro).flatMap(poligonos) } }
+  const regiao: Item = { ...itens[0], geometry: { type: 'MultiPolygon', coordinates: itens.filter((f) => !f.quadro).flatMap(poligonos) } }
   const volta = aoAlcance(regiao, [...fita, ...vizinhos, ...partes.flat().filter((k) => !minhas.has(k)).map(item)])
   const terra: Item = { type: 'Feature', id: pais, properties: { name: '' }, geometry: resto[0], leve: (restoLeve[0].geometry ?? undefined) as Item['leve'] }
-  return { enquadramento: 'pais', aliases, features, contexto: [...volta.filter((f) => f.vao), terra, ...volta.filter((f) => !f.vao)] }
+  return { enquadramento: 'pais', aliases, features, pontos, contexto: [...volta.filter((f) => f.vao), terra, ...volta.filter((f) => !f.vao)] }
 }
 
 // País com mais de um lugar (estados, em ordem alfabética): escolhe o lugar antes das partes.
@@ -212,7 +232,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     return (
       <section className="dominio">
         <CabecalhoTela favorito={id} titulo={titulo} icone={iconeDo(pais)} onVoltar={direto ? onVoltar : () => setTela(partesDe(pais, lugarDe(parte)).length > 1 ? { t: 'partes', pais, lugar: lugarDe(parte) } : antesDoLugar(pais))} />
-        {erro ? <p role="alert">{TEXTOS.erroDados}</p> : <ListaItens nomes={(pronto?.features ?? NENHUM).map((f) => f.properties.name)} />}
+        {erro ? <p role="alert">{TEXTOS.erroDados}</p> : <ListaItens nomes={[...(pronto?.features ?? NENHUM).map((f) => f.properties.name), ...(pronto?.pontos ?? []).map((p) => p.nome)]} />}
         <NotasDisputa paises={[pais]} />
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes ilhas-modo">

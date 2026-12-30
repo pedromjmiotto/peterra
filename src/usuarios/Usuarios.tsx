@@ -85,17 +85,22 @@ export function Historico({ quizId, usuarios }: { quizId: string; usuarios: Usua
     <section className="historico">
       <div className="cabecalho-historico">
         <h2>{TEXTOS.melhoresResultados}</h2>
-        <button type="button" className="botao-filtro" aria-label={TEXTOS.melhoresResultados} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="16" cy="17" r="2" /></svg>
-        </button>
+        <div className="filtro-wrap">
+          <button type="button" className="botao-filtro" aria-label={TEXTOS.melhoresResultados} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="16" cy="17" r="2" /></svg>
+          </button>
+          {aberto && (
+            <div className="painel-filtro" role="group" aria-label={TEXTOS.melhoresResultados}>
+              {(Object.keys(GRUPOS_HISTORICO) as Grupo[]).map((g) => (
+                <label key={g} className="opcao-filtro">
+                  <input type="checkbox" checked={marcados.has(g)} onChange={() => alternar(g)} />
+                  <span>{TEXTOS.modoHistorico[g]}</span>
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-      {aberto && (
-        <fieldset className="painel-filtro">
-          {(Object.keys(GRUPOS_HISTORICO) as Grupo[]).map((g) => (
-            <label key={g}><input type="checkbox" checked={marcados.has(g)} onChange={() => alternar(g)} /> {TEXTOS.modoHistorico[g]}</label>
-          ))}
-        </fieldset>
-      )}
       {usuarios.lista.length > 1 && (
         <div className="lista-botoes">
           <button type="button" aria-pressed={!quem} className={!quem ? 'ativo' : ''} onClick={() => setQuem('')}>{TEXTOS.todos}</button>

@@ -5,6 +5,10 @@ export type Modo = 'clicar' | 'digitar'
 // Cada dificuldade tem o seu recorde; "fronteiras" mantém a chave antiga.
 const chave = (quizId: string, modo: Modo, dificuldade: string) => `seterra:recorde:${quizId}:${modo}${dificuldade === 'fronteiras' ? '' : `:${dificuldade}`}`
 
+// Limite da contagem regressiva: o recorde de clicar da dificuldade; sem fronteiras ainda sem recorde, o do quiz com fronteiras (o 100% que liberou o modo).
+export function limiteDoRelogio(quizId: string, dificuldade: string): number | null {
+  return lerRecorde(quizId, 'clicar', dificuldade) ?? lerRecorde(quizId, 'clicar', 'fronteiras')
+}
 export function lerRecorde(quizId: string, modo: Modo, dificuldade = 'fronteiras'): number | null {
   try {
     const bruto = localStorage.getItem(chave(quizId, modo, dificuldade))

@@ -70,7 +70,7 @@ const ilhasExtras = extras.map(({ k }) => {
   const nomes = {}
   for (const [l, n] of Object.entries(r)) { const limpo = limpar(n); if (l !== 'en' && limpo && limpo !== base) nomes[l] = limpo }
   const comDono = dono !== null
-  return { base: comDono ? `${base} (${nomeDoDono(dono, 'en')})` : base, nomes: comDono ? Object.fromEntries(Object.entries(nomes).map(([l, n]) => [l, `${n} (${nomeDoDono(dono, l)})`])) : nomes, formas: k.forma, dono }
+  return { base: comDono ? `${base} (${nomeDoDono(dono, 'en')})` : base, nomes: comDono ? Object.fromEntries(Object.entries(nomes).map(([l, n]) => [l, `${n} (${nomeDoDono(dono, l)})`])) : nomes, formas: [k.forma], dono }
 })
 console.log('extras:', ilhasExtras.map((x) => x.base).join(' | '))
 

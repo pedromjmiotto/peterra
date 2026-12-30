@@ -52,7 +52,7 @@ import { PAISES } from './data/paises'
 import MUNDO from './data/world.json'
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
-import { liberarSemFronteira, lerRecorde, registrarRecorde, semFronteiraLiberado, type Modo } from './game/recordes'
+import { liberarSemFronteira, limiteDoRelogio, registrarRecorde, semFronteiraLiberado, type Modo } from './game/recordes'
 import { SeletorFronteira } from './components/SeletorFronteira'
 import { RotuloJogar } from './components/Jogar'
 import { BotaoEstudar } from './components/BotaoEstudar'
@@ -815,7 +815,7 @@ function Jogo() {
 
       {tela.tipo === 'modo' && (() => {
         // Recorde de tempo do quiz: é o limite da contagem regressiva.
-        const recordeTempo = lerRecorde(tela.quizId, 'clicar', dificuldade)
+        const recordeTempo = limiteDoRelogio(tela.quizId, dificuldade)
         const jogar = (modo: Modo | 'relogio' | 'estudar') => setTela({ tipo: 'jogo', quizId: tela.quizId, modo, pai: tela.pai })
         return (
         <>
@@ -900,7 +900,7 @@ function Jogo() {
               <ClickGame
                 key={`c-${tela.quizId}-${modo}`}
                 onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: modo })}
-                limiteMs={modo === 'relogio' ? lerRecorde(tela.quizId, 'clicar', dificuldade) ?? undefined : undefined}
+                limiteMs={modo === 'relogio' ? limiteDoRelogio(tela.quizId, dificuldade) ?? undefined : undefined}
                 aoItem={aoItem}
                 features={features}
                 enquadramento={enquadramento}
