@@ -40,3 +40,15 @@ button.lista-itens.aberta {
   max-height: calc(4px + round(down, 34vh, 1lh) + 0.5lh);
   overflow-y: auto;
 }
+
+/* A lista entra aos poucos, em vez de aparecer de uma vez. */
+@keyframes lista-entrar {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+button.lista-itens {
+  animation: lista-entrar 240ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  button.lista-itens { animation: none; }
+}

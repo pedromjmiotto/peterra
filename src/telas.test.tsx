@@ -376,8 +376,9 @@ describe('telas', { timeout: 30_000 }, () => {
     localStorage.clear()
     raiz = createRoot(tela)
     await act(async () => raiz.render(<App />))
-    const idioma = tela.querySelector<HTMLSelectElement>('select')!
-    await act(async () => { idioma.value = 'pt'; idioma.dispatchEvent(new Event('change', { bubbles: true })) })
+    // Idioma: abre a lista de línguas e toca em Português.
+    await act(async () => tela.querySelector<HTMLButtonElement>('.seletor-idioma-linha')!.click())
+    await act(async () => [...tela.querySelectorAll<HTMLButtonElement>('[role=option]')].find((b) => b.textContent === 'Português')!.click())
     await tocar('Continuar')
     await ver('Toque no Brasil')
     await tocar('Argentina')

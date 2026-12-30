@@ -5,6 +5,8 @@ import type { GeometryCollection, Topology } from 'topojson-specification'
 import { emGraus, formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
 import { useEffect, useState } from 'react'
 import { IconeContinente } from '../components/IconeContinente'
+import { RotuloJogar } from '../components/Jogar'
+import { BotaoEstudar } from '../components/BotaoEstudar'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, type Ponto } from '../components/GeoMap'
 import { ListaItens } from '../components/ListaItens'
@@ -21,13 +23,14 @@ import { BotaoBandeira } from '../components/ListaPaises'
 import { useDuasColunas } from '../components/useDuasColunas'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import { carregarEstadosLonLat, nomeEstado, type Item } from '../data/geo'
+import { carregarMunicipios, ufDoEstado } from '../data/municipios'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
 import { EstudarMapa } from '../game/EstudarMapa'
 import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, podemSeTocar, poligonos, pontosDe } from '../components/mapaGeometria'
-import { aliasesCidades, aliasesSemTipo, semRepetidos, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, semRepetidos, dominioEstado, salvarNiveis, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -82,6 +85,7 @@ const POR_ID = new Map<string, Carregado>()
 // Países com o quiz das regiões pequenas: ids das unidades juntadas.
 const PEQUENAS = new Map<string, string[]>()
 const idPequenas = (alpha2: string) => `${alpha2}-pequenas`
+const SEM_MUNICIPIOS: Item[] = []
 
 async function estadosEua(): Promise<EstadoAm[]> {
   const [itens, { CIDADES_POR_FIPS }] = await Promise.all([carregarEstadosLonLat(IDIOMA), import('../data/cidadesEua')])
@@ -240,7 +244,7 @@ function vizinhosDe(doMundo: Item[], pais: string): Item[] {
 const contextoDe = (paises: Item[], pais: string, itens: Item[]) => [...vizinhosDe(paises, pais), ...POR_PAIS.get(pais)!.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]
 
 // Quiz de cidades: as N mais populosas do estado; o contorno dele enquadra o mapa e os outros estados do país aparecem em volta.
-function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number) {
+function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number, municipios: Item[] = []) {
   const { estado, item } = POR_ID.get(id)!
   const cidades = estado.cidades.slice(0, pedido)
   // Cidades de outro alfabeto têm o nome no idioma escolhido, quando a fonte traz; o id continua o do dado.
@@ -251,7 +255,7 @@ function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number
   const centro = pais === 'US' ? undefined : geoCentroid({ type: 'FeatureCollection', features: contorno })
   // O Havaí aparece sozinho no quadro dele.
   const contexto = id === '15' ? [] : [...vizinhosDe(paises, pais), ...POR_PAIS.get(pais)!.filter((e) => e.estado.id !== id && e.estado.id !== '15' && !juntas.includes(e.estado.id)).map((e) => e.item)]
-  return { cidades, mapa: { features: [], ...mapaDe(pais), centro, pontos, contorno, contexto } }
+  return { cidades, mapa: { features: [], ...mapaDe(pais), centro, pontos, contorno, contexto: [...contexto, ...municipios] } }
 }
 
 export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: DominioAmericaProps) {
@@ -299,12 +303,24 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return adiantarMapa({ features, contexto: contextoDe(paises, naTelaDe, features), ...mapaDe(naTelaDe) })
   }, [naTelaDe, grupoAberto, paises])
 
+  // Fronteiras dos municípios do estado aberto (só Brasil): carregadas uma vez por estado, e o quiz de cidades as mostra em volta.
+  const ufAberta = (tela.t === 'modo' || tela.t === 'jogo') && tela.pais === 'BR' ? ufDoEstado(tela.id) : undefined
+  const [municipiosCarregados, setMunicipiosCarregados] = useState<{ uf: string; itens: Item[] } | null>(null)
+  useEffect(() => {
+    if (!ufAberta) return
+    let vivo = true
+    void carregarMunicipios(ufAberta).then((itens) => vivo && setMunicipiosCarregados({ uf: ufAberta, itens }))
+    return () => {
+      vivo = false
+    }
+  }, [ufAberta])
+  const municipiosDaUf = ufAberta && municipiosCarregados?.uf === ufAberta ? municipiosCarregados.itens : SEM_MUNICIPIOS
   // Na escolha do modo, o das cidades também.
   const cidadesDe = tela.t === 'modo' && POR_PAIS.has(tela.pais) ? tela.id : undefined
   const pedidoAberto = tela.t === 'modo' ? tela.pedido : 0
   useEffect(() => {
-    if (cidadesDe) return adiantarMapa(mapaDasCidades(paises, paisAberto, cidadesDe, pedidoAberto).mapa)
-  }, [cidadesDe, paisAberto, pedidoAberto, paises])
+    if (cidadesDe) return adiantarMapa(mapaDasCidades(paises, paisAberto, cidadesDe, pedidoAberto, municipiosDaUf).mapa)
+  }, [cidadesDe, paisAberto, pedidoAberto, paises, municipiosDaUf])
 
   if (!POR_PAIS.has(tela.pais))
     return (
@@ -425,8 +441,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const juntas = PEQUENAS.get(pais) ?? []
     const abertas = liberadas(pais)
     const aberta = (id: string) => (id === idPequenas(pais) ? juntas.some((j) => abertas.has(j)) : abertas.has(id))
-    // Desbloqueadas primeiro; dentro de cada grupo, a ordem do alfabeto.
-    const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])].sort((a, b) => Number(aberta(b)) - Number(aberta(a)))
+    // Com progresso primeiro, do maior para o menor; depois as desbloqueadas; no resto, a ordem do alfabeto.
+    const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])].sort((a, b) => Math.round(dominioEstado(b) * 1000) - Math.round(dominioEstado(a) * 1000) || Number(aberta(b)) - Number(aberta(a)))
     const semCidades = doPais.filter((e) => e.estado.cidades.length === 0).map((e) => nomeDe(e.estado.id))
     return (
       <section className="dominio">
@@ -475,7 +491,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(virgula())}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
-            <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>
+            <button key={o.pedido} type="button" onClick={() => { salvarNiveis(id, opcoes.length); setTela({ t: 'modo', pais, id, pedido: o.pedido }) }}>
               {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small className={`nivel-progresso ${classeDaParte(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}`}>{progressoTexto(id, o.pedido)} {medalha(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}</small>
             </button>
           ))}
@@ -498,14 +514,12 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">
           <button type="button" onClick={() => setTela({ ...tela, t: 'jogo', modo: 'clicar' })}>
-            {TEXTOS.modoClicar}
+            <RotuloJogar rotulo={TEXTOS.modoClicar} />
           </button>
           <button type="button" onClick={() => setTela({ ...tela, t: 'jogo', modo: 'digitar' })}>
-            {TEXTOS.modoDigitar}
+            <RotuloJogar rotulo={TEXTOS.modoDigitar} />
           </button>
-          <button type="button" onClick={() => setTela({ ...tela, t: 'jogo', modo: 'estudar' })}>
-            {TEXTOS.estudar}
-          </button>
+          <BotaoEstudar onClick={() => setTela({ ...tela, t: 'jogo', modo: 'estudar' })} />
         </div>
       </section>
     )
@@ -513,7 +527,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
 
   const { pais, id, pedido, modo } = tela
   const { estado } = POR_ID.get(id)!
-  const { cidades, mapa: doJogo } = mapaDasCidades(paises, pais, id, pedido)
+  const { cidades, mapa: doJogo } = mapaDasCidades(paises, pais, id, pedido, municipiosDaUf)
   const titulo = `${nomeDe(id)} · ${rotuloNivel(estado.cidades, cidades.length)}`
   // Nas regiões juntadas, a revisão pergunta pelo estado de origem, e o nome repetido perde o "(estado)", que daria a resposta.
   const aoCidade = (nome: string, acertou: boolean) => {

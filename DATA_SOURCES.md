@@ -582,3 +582,14 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - 2026-12-28: `data/fontes/iana-zone.tab` também diz o país do aparelho pelo fuso, nas boas-vindas. O artigo de cada país em português, inglês e espanhol (`src/usuarios/fraseToque.ts`) foi escrito pelo modelo: para revisão.
 
 - 2026-12-28: `src/data/lugaresContinente.json` sai dos contornos de continente da Natural Earth (`ne_10m_geography_regions_polys`, domínio público). Grupos: União Europeia pelos membros de `quizPaises.json`; Caribe pela sub-região "Caribbean" da ONU (M49); Benelux e Escandinávia são as definições usuais, e os nomes deles nos 79 idiomas foram escritos pelo modelo: para revisão.
+
+## Municípios do Brasil nos quizzes de cidades (baixado em 2026-12-29)
+
+- **Fonte:** IBGE, Malhas municipais 2024, arquivo `BR_Municipios_2024.zip` (208 MB), em `geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/Brasil/`. Última modificação no servidor: 29/04/2025.
+- **Licença:** dados abertos do IBGE (uso livre com citação da fonte).
+- **Uso:** `scripts/dados/build-municipios-br.mjs` lê o `.shp` e gera `src/data/municipiosBR/<UF>.json` (5.573 municípios, contornos simplificados com tolerância de ~440 m) e `src/data/municipiosBR/indice.json` (estado do quiz -> UF).
+- **Ligação com as cidades:** cada cidade de `src/data/estadosAmerica/BR.json` (1.338) cai dentro de um município; 1.191 municípios são usados. Os demais ficam em cinza (`q: 0`), só como contexto.
+- **Para revisão:** nada inventado; a ligação é por ponto dentro do polígono.
+- **Bairros (2026-12-29):** IBGE, Malhas de setores censitários (divisões intramunicipais), Censo 2022, `BR_bairros_CD2022.zip` (27 MB, baixado em 2026-12-29), em `geoftp.ibge.gov.br/.../malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/bairros/shp/BR/`. Licença: dados abertos do IBGE. Usado só nos municípios com 2+ cidades do quiz e bairros no IBGE (hoje Rio de Janeiro, 162 bairros). O contorno do município some nesses casos.
+- **Distrito Federal:** as 44 cidades do quiz são regiões administrativas. O IBGE não traz os limites delas (bairros e distritos do DF não existem na malha). Depois foi achada a fonte oficial abaixo (regiões administrativas), que substitui o contorno de Brasília.
+- **Regiões administrativas do DF (2026-12-29):** Geoportal SEDUH, Governo do Distrito Federal (2021), 33 RAs, arquivos em `data/fontes/df-regioes-administrativas/` (ver `LEIA-ME.md` ali). Baixado de https://library.metabolismofcities.org/items/994601 (a ficha indica CC BY 4.0). Conferido: área total 5.767 km² contra 5.761 km² do município de Brasília (IBGE); as 44 cidades do quiz do DF caem em alguma RA. Usado no lugar do contorno de Brasília (município inteiro) no quiz do DF.

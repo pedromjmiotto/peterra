@@ -1,0 +1,18 @@
+/* Estudar: contorno tracejado, sem fundo, e um espaço antes; os de jogar são cheios. */
+.lista-botoes button.botao-estudar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-2);
+  background: transparent;
+  border: 2px dashed var(--cor-acento);
+  color: var(--cor-acento);
+  font-weight: 600;
+}
+.botao-estudar svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}

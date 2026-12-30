@@ -7,7 +7,8 @@ import type { Item } from '../data/geo'
 import { QUIZZES_MUNDO } from '../data/quizzesMundo'
 import { textoComCores } from '../daltonico'
 import { tocar } from '../game/som'
-import { IDIOMAS, NOMES_IDIOMAS, type Idioma } from '../i18n/idiomas'
+import { type Idioma } from '../i18n/idiomas'
+import { SeletorIdioma } from '../components/SeletorIdioma'
 import { TEXTOS } from '../textos'
 import { fraseToque } from './fraseToque'
 import { paisDoAparelho } from './paisDoAparelho'
@@ -62,12 +63,7 @@ export function BoasVindas({ idioma, onIdioma, paises, onFeito }: { idioma: Idio
           <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" width="112" height="112" />
           <h1>{t.titulo}</h1>
           <p>{t.sobre}</p>
-          <label className="ajuste">
-            <span className="ajuste-rotulo">{TEXTOS.idioma}</span>
-            <select className="ajuste-valor" value={idioma} onChange={(e) => onIdioma(e.target.value as Idioma)}>
-              {IDIOMAS.map((i) => <option key={i} value={i}>{NOMES_IDIOMAS[i]}</option>)}
-            </select>
-          </label>
+          <SeletorIdioma rotulo={TEXTOS.idioma} valor={idioma} onMudar={onIdioma} />
         </>
       )}
       {passo === 1 && (

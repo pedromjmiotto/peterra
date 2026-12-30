@@ -51,6 +51,8 @@ import { TypeGame } from './game/TypeGame'
 import { liberarSemFronteira, lerRecorde, registrarRecorde, semFronteiraLiberado, type Modo } from './game/recordes'
 import { SeletorFronteira } from './components/SeletorFronteira'
 import { RotuloJogar } from './components/Jogar'
+import { BotaoEstudar } from './components/BotaoEstudar'
+import { SeletorIdioma } from './components/SeletorIdioma'
 import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
 import { Historico, TelaUsuarios } from './usuarios/Usuarios'
 import { BoasVindas } from './usuarios/BoasVindas'
@@ -89,7 +91,7 @@ import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
 import { letrasDoIdioma, prepararLetras } from './fontes/letras'
-import { carregarIdioma, IDIOMAS, NOMES_IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
+import { carregarIdioma, TEXTOS as T, type Idioma } from './i18n/idiomas'
 import pacote from '../package.json'
 import type { TipoPergunta, TipoSessao } from './game/perguntas'
 import type { Tipo as TipoExtra } from './extras/Extras'
@@ -581,16 +583,7 @@ function Jogo() {
             {abaAjustes === 'jogo' && (
               <section className="ajustes-grupo">
                 <Ajuste rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
-                <label className="ajuste">
-                  <span className="ajuste-rotulo">{T.idioma}</span>
-                  <select className="ajuste-valor" value={config.idioma} onChange={(e) => mudarConfig({ ...config, idioma: e.target.value as Idioma })}>
-                    {IDIOMAS.map((i) => (
-                      <option key={i} value={i}>
-                        {NOMES_IDIOMAS[i]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <SeletorIdioma rotulo={T.idioma} valor={config.idioma} onMudar={(idioma) => mudarConfig({ ...config, idioma })} />
                 {chaveComplexo}
                 <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
                 <Chave rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
@@ -815,9 +808,7 @@ function Jogo() {
                 <RotuloJogar rotulo={TEXTOS.contrarrelogio} />
               </button>
             )}
-            <button type="button" onClick={() => jogar('estudar')}>
-              {TEXTOS.estudar}
-            </button>
+            <BotaoEstudar onClick={() => jogar('estudar')} />
           </div>
           {dados.paises && <ListaItens key={tela.quizId} nomes={mapaDoQuiz(tela.quizId, dados).features.map((f) => f.properties.name)} />}
           <Historico quizId={tela.quizId} usuarios={usuarios} />

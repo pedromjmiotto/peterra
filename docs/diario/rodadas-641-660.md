@@ -41,3 +41,16 @@
 - **Arquivos:** `src/game/recordes.ts` (liberação), `src/game/zerar.ts` (zerar apaga a liberação), `src/App.tsx` (desbloqueio no fim do quiz, seletor, configurações), `src/components/SeletorFronteira.tsx` e `.css` (novo), `src/usuarios/Usuarios.tsx` e `FiltroModos.css` (novo), `src/components/Marca.css`, `src/pesquisa/Pesquisa.tsx`, `src/game/semFronteira.test.ts` (novo).
 - **Verificação:** testes (1046 mais o novo), build e tipos passaram. Não conferi visualmente no celular nem no navegador.
 - **Commit:** "Versão 0.136.0: recordes com filtro de modo e sem fronteiras liberado por quiz".
+
+### Pedido de 2026-12-29 (fora de ciclo) — municípios do Brasil nos quizzes de cidades
+- Contornos dos municípios (IBGE 2024) em `src/data/municipiosBR/`, gerados por `scripts/dados/build-municipios-br.mjs`.
+- Município com 2+ cidades do quiz e bairros do IBGE (Rio): sai o contorno do município e entram os bairros (Censo 2022).
+- DF: as 33 regiões administrativas (Geoportal SEDUH, 2021) substituem o contorno de Brasília, conferidas pela área (5.767 km² contra 5.761 km² do IBGE).
+- Lista de cidades não mudou: bairros e distritos seguem na lista (ex.: Barra da Tijuca, Botafogo).
+- Testes: a suíte inteira passa com `--maxWorkers=2`; com o padrão de workers, a memória deste computador estoura em algumas rodadas.
+- Ainda não verificado visualmente no navegador.
+
+### Versão 0.137.0 — municípios do Brasil e ajustes de tela (2026-12-29)
+- **O que mudou:** quizzes de cidades do Brasil com contornos dos municípios (IBGE 2024), bairros do Rio (Censo 2022) e regiões administrativas do DF (Geoportal SEDUH). Botões de modo com "Jogar: Clicar", "Jogar: Digitar" e "Jogar: Contagem regressiva". Estudar com contorno tracejado e livro. Lista de idiomas no estilo do app, no lugar do seletor do sistema. Lista dos três pontos com entrada suave.
+- **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2` (o padrão de workers estoura a memória deste computador). Não conferi visualmente no navegador: o preview local servia o build antigo do service worker.
+- **Pendente:** exe e APK não foram gerados (dependem de senha de assinatura e de sim do usuário).

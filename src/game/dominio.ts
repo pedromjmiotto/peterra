@@ -64,8 +64,30 @@ export function lerProgresso(fips: string, nivel: number): Progresso | null {
   }
 }
 
+// Quantos níveis o estado tem (o que aparece na lista de níveis); guardado quando a pessoa abre a lista.
+const chaveNiveis = (fips: string) => `seterra:dominio:niveis:${fips}`
+
+export function salvarNiveis(fips: string, quantos: number): void {
+  try {
+    salvar(chaveNiveis(fips), String(quantos))
+  } catch {
+    // armazenamento indisponível: volta ao padrão de quatro níveis
+  }
+}
+
+function quantosNiveis(fips: string): number {
+  try {
+    const n = Number(localStorage.getItem(chaveNiveis(fips)))
+    return Number.isInteger(n) && n > 0 ? n : NIVEIS.length
+  } catch {
+    return NIVEIS.length
+  }
+}
+
+// Cada nível vale o mesmo pedaço do estado: 100% no de 5 cidades, com 4 níveis, vale 25%.
 export function dominioEstado(fips: string): number {
-  return fracaoDominio(NIVEIS.flatMap((n) => lerProgresso(fips, n) ?? []))
+  const soma = NIVEIS.reduce((s, n) => s + fracao(lerProgresso(fips, n) ?? { acertos: 0, total: 0 }), 0)
+  return Math.min(1, soma / quantosNiveis(fips))
 }
 
 // Guarda o melhor número de acertos e, se concluído, o menor tempo. Falha de armazenamento não quebra o jogo.

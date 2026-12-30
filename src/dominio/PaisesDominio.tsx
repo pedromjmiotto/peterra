@@ -25,8 +25,8 @@ export function PaisesDominio({ alcance, onEscolher, onLiberar, continente, busc
   const bloqueio = useBloqueio()
   const paises = useMemo(() => paisesDo(alcance).filter((a) => !continente || CONTINENTES.find((c) => c.nome === continente)!.quiz.itens.includes(a)), [alcance, continente])
   const [presos] = useState(() => new Set(alcance === 'cidades' ? paises.filter((a) => !paisLiberado(a)) : []))
-  // Modo domínio: os já liberados e os que têm parte dos estados feita ficam no topo, do maior para o menor. Contado uma vez, ao abrir.
-  const [avancos] = useState(() => new Map(alcance === 'cidades' ? paises.map((a) => [a, presos.has(a) ? fracaoEstados(a) : (progressoEstados(a) ? 1 : 0) + fracaoCidades(a)] as const) : []))
+  // Os que já têm algo feito ficam no topo, do maior para o menor: no modo domínio (cidades) conta liberados e estados; na aba Estados, a porcentagem de estados. Contado uma vez, ao abrir.
+  const [avancos] = useState(() => new Map(paises.map((a) => [a, alcance === 'cidades' ? (presos.has(a) ? fracaoEstados(a) : (progressoEstados(a) ? 1 : 0) + fracaoCidades(a)) : alcance === 'estados' ? fracaoPais(a, false) : 0] as const)))
   const [avanco] = useState(() => (a: string) => Math.floor((avancos.get(a) ?? 0) * 1000 + 1e-6))
   const visiveis = useMemo(() => paises.filter((a) => (!soFalta || FEITO[alcance](a) < 1) && normalizar(nome(a)).includes(normalizar(busca))), [soFalta, paises, alcance, busca])
   const ultimo = localStorage.getItem(`seterra:ultimoPais:${alcance}`)
