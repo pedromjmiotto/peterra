@@ -62,6 +62,11 @@ export function lerConfig(): Config {
   }
 }
 
+// Tema escuro efetivo: o escolhido, ou o do aparelho quando está no automático.
+export function temaEscuro(c: Pick<Config, 'tema'>): boolean {
+  return c.tema === 'escuro' || (c.tema === 'automatico' && matchMedia('(prefers-color-scheme: dark)').matches)
+}
+
 export function aplicarConfig(c: Config): void {
   const el = document.documentElement
   definirIdioma(c.idioma)

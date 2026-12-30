@@ -88,7 +88,7 @@ import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
 import { adiantarMapa, adiantarMapas, adiantarPaises, type Dificuldade, type Enquadramento } from './components/GeoMap'
 import { TEXTOS } from './textos'
-import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
+import { aplicarConfig, lerConfig, salvarConfig, temaEscuro, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
 import { letrasDoIdioma, prepararLetras } from './fontes/letras'
 import { carregarIdioma, TEXTOS as T, type Idioma } from './i18n/idiomas'
@@ -604,7 +604,8 @@ function Jogo() {
             {abaAjustes === 'mapa' && (
               <section className="ajustes-grupo">
                 <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
-                <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
+                {/* No tema escuro o fundo do mapa já é escuro: a opção some. */}
+                {!temaEscuro(config) && <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />}
                 <Ajuste rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
                 <Chave rotulo={TEXTOS.mapaLimpo} marcado={config.mapaLimpo} onChange={(v) => mudarConfig({ ...config, mapaLimpo: v })} />
                 <Chave rotulo={TEXTOS.tonsNoMapa} marcado={config.tons} onChange={(v) => mudarConfig({ ...config, tons: v })} />

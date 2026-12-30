@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { TEXTOS } from '../textos'
+import { temaEscuro } from '../config'
 import { Chave } from './Chave'
 import { Ajustes, type usePausa } from './usePausa'
 import './MenuPausa.css'
@@ -35,7 +36,7 @@ export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar },
             <Chave rotulo={TEXTOS.vibracao} marcado={ajustes.config.vibracao} onChange={(vibracao) => mudar({ vibracao })} />
             <Chave rotulo={TEXTOS.reduzirMovimento} marcado={ajustes.config.reduzirMovimento} onChange={(reduzirMovimento) => mudar({ reduzirMovimento })} />
             <Chave rotulo={TEXTOS.mapaRealista} marcado={ajustes.config.realista} onChange={(realista) => mudar({ realista })} />
-            <Chave rotulo={TEXTOS.mapaEscuro} marcado={ajustes.config.mapaEscuro} onChange={(mapaEscuro) => mudar({ mapaEscuro })} />
+            {!temaEscuro(ajustes.config) && <Chave rotulo={TEXTOS.mapaEscuro} marcado={ajustes.config.mapaEscuro} onChange={(mapaEscuro) => mudar({ mapaEscuro })} />}
             {ajustes.config.fpsLiberado && <Chave rotulo={TEXTOS.mostrarFps} marcado={ajustes.config.mostrarFps} onChange={(mostrarFps) => mudar({ mostrarFps })} />}
             <button type="button" onClick={() => setVendoAjustes(false)}>{TEXTOS.voltar}</button>
           </>

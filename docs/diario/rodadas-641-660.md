@@ -54,3 +54,8 @@
 - **O que mudou:** quizzes de cidades do Brasil com contornos dos municípios (IBGE 2024), bairros do Rio (Censo 2022) e regiões administrativas do DF (Geoportal SEDUH). Botões de modo com "Jogar: Clicar", "Jogar: Digitar" e "Jogar: Contagem regressiva". Estudar com contorno tracejado e livro. Lista de idiomas no estilo do app, no lugar do seletor do sistema. Lista dos três pontos com entrada suave.
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2` (o padrão de workers estoura a memória deste computador). Não conferi visualmente no navegador: o preview local servia o build antigo do service worker.
 - **Pendente:** exe e APK não foram gerados (dependem de senha de assinatura e de sim do usuário).
+
+### Versão 0.137.1 — faixa branca do mapa e fundo escuro (2026-12-29)
+- **Faixa branca embaixo da Antártida:** o arraste do mapa do mundo parava no cartão de baixo, não na borda da tela; o mar além do polo Sul aparecia por trás do cartão, na cor do fundo claro. O limite agora vai até a borda de baixo da tela.
+- **Fundo escuro do mapa:** a opção some quando o tema efetivo é escuro (escolhido ou do aparelho no automático), nas configurações e no menu de pausa.
+- **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não consegui conferir no navegador: o preview local não carregou o app, então a faixa precisa ser conferida no aparelho.

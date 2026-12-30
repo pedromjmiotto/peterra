@@ -1039,7 +1039,8 @@ const travarVertical = useRef(false)
     // O enquadramento que cobre essa parte de um polo ao outro.
     const cobrir = () => {
       const l = livre()
-      return l && cobrirPolos([vbW, vbH], [l.svg.width, l.svg.height], [l.topo, l.base], polos)
+      // Até a borda de baixo da tela: se parasse no cartão de baixo, o mar além do polo Sul aparecia por trás dele.
+      return l && cobrirPolos([vbW, vbH], [l.svg.width, l.svg.height], [l.topo, l.svg.height], polos)
     }
     zoomRef.current.translateExtent(
       enquadramento === 'mundo'
