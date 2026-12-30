@@ -1,0 +1,38 @@
+/* Duas casas coladas, sem texto, no mesmo tom das abas. */
+.seletor-fronteira {
+  display: inline-flex;
+  margin: var(--espaco-2) auto var(--espaco-3);
+  padding: 3px;
+  border-radius: 14px;
+  background: #13305c;
+}
+.seletor-fronteira button {
+  width: 48px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: #dbe7f5;
+}
+.seletor-fronteira button[aria-pressed='true'] {
+  background: #fbbf3c;
+  color: #13305c;
+}
+.seletor-fronteira svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.seletor-fronteira .liso {
+  fill: currentColor;
+  fill-opacity: 0.3;
+  stroke: none;
+}

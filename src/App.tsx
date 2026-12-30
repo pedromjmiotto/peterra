@@ -48,7 +48,8 @@ import { PAISES } from './data/paises'
 import MUNDO from './data/world.json'
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
-import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
+import { liberarSemFronteira, lerRecorde, registrarRecorde, semFronteiraLiberado, type Modo } from './game/recordes'
+import { SeletorFronteira } from './components/SeletorFronteira'
 import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
 import { Historico, TelaUsuarios } from './usuarios/Usuarios'
 import { BoasVindas } from './usuarios/BoasVindas'
@@ -140,7 +141,8 @@ type Tela =
   | { tipo: 'modo'; quizId: string; pai: Tela; ultimo?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio' | 'estudar'; pai: Tela }
 
-const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
+// Nas configurações, sem fronteiras não aparece: ele é escolhido em cada quiz, depois de liberado (SeletorFronteira).
+const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-pistas']
 
 
 const modos = (): { modo: Modo; rotulo: string }[] => [
@@ -797,7 +799,8 @@ function Jogo() {
               {TEXTOS.jogandoComo}: {usuarios.lista[usuarios.atual]}
             </button>
           )}
-          {/* Dificuldade fica nas configurações; tocar no modo já abre o jogo. */}
+          {/* Com fronteiras fica nas configurações; sem fronteiras aparece aqui depois do primeiro 100% no quiz. Tocar no modo já abre o jogo. */}
+          {semFronteiraLiberado(tela.quizId) && <SeletorFronteira valor={dificuldade} onMudar={(d) => mudarConfig({ ...config, dificuldade: d })} />}
           <p>{TEXTOS.escolhaModo}</p>
           <div className="lista-botoes modos-linha">
             {modos().map(({ modo, rotulo }) => (
@@ -816,7 +819,7 @@ function Jogo() {
             </button>
           </div>
           {dados.paises && <ListaItens key={tela.quizId} nomes={mapaDoQuiz(tela.quizId, dados).features.map((f) => f.properties.name)} />}
-          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} />
+          <Historico quizId={tela.quizId} usuarios={usuarios} />
         </>
         )
       })()}
@@ -856,6 +859,7 @@ function Jogo() {
           // A porcentagem vem antes do tempo, então o ranking aceita partida com revelados, com desistência no digitar ou com o tempo esgotado.
           const feito = fracao({ acertos, depois, total })
           if (completo || feito > 0) registrarHistorico(tela.quizId, modo, dificuldade, ms, feito)
+          if (feito >= 1 && dificuldade === 'fronteiras') liberarSemFronteira(tela.quizId)
           if (modo === 'relogio') {
             // Terminar dentro do recorde também melhora o recorde de tempo.
             if (completo && valeTempo) registrarRecorde(tela.quizId, 'clicar', ms, dificuldade)

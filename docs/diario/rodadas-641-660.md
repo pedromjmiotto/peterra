@@ -33,3 +33,11 @@
 - **Por quê:** pedido de 2026-12-28, com prints de outro jogo como referência.
 - **Arquivos:** `src/continente/` (novo), `quizzesMundo.ts`, `Extras.tsx`, `PaisesDominio.tsx`, `lugaresContinente.json` (gerado por `scripts/dados/build-lugares-continente.mjs`).
 - **Verificação:** `npm run check`; fotos em 390x800. Sem medida de fluidez nem celular de verdade.
+
+### Pedido de 2026-12-29 (fora de ciclo) — recordes, modo sem fronteira e cores
+
+- **O que mudou:** a lista dos 10 melhores junta os três modos e as duas dificuldades; um filtro de botões colados (Todos, Clicar, Digitar, Contagem regressiva) mostra um modo por vez, e Todos vem marcado. O modo sem fronteira sai das configurações e de Pesquisa: fica liberado por quiz na primeira vez que a pessoa fecha o quiz com 100% no modo com fronteiras. Liberado, aparece no topo da tela de modos um seletor só com ícones (com fronteiras / sem fronteiras). Concluído: 100% fica dourado com brilho e texto escuro; jogado (verde) ficou mais discreto.
+- **Por quê:** quem só tinha jogado com fronteiras via os recordes sumirem ao trocar o modo; o dourado ficava apagado e parecia pior que o verde.
+- **Arquivos:** `src/game/recordes.ts` (liberação), `src/game/zerar.ts` (zerar apaga a liberação), `src/App.tsx` (desbloqueio no fim do quiz, seletor, configurações), `src/components/SeletorFronteira.tsx` e `.css` (novo), `src/usuarios/Usuarios.tsx` e `FiltroModos.css` (novo), `src/components/Marca.css`, `src/pesquisa/Pesquisa.tsx`, `src/game/semFronteira.test.ts` (novo).
+- **Verificação:** testes (1046 mais o novo), build e tipos passaram. Não conferi visualmente no celular nem no navegador.
+- **Commit:** "Versão 0.136.0: recordes com filtro de modo e sem fronteiras liberado por quiz".

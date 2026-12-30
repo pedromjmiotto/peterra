@@ -15,6 +15,25 @@ export function lerRecorde(quizId: string, modo: Modo, dificuldade = 'fronteiras
   }
 }
 
+// Modo sem fronteira de cada quiz: liberado na primeira vez que a pessoa fecha o quiz com 100% no modo com fronteira.
+export const chaveSemFronteira = (quizId: string) => `seterra:sem-fronteira:${quizId}`
+
+export function semFronteiraLiberado(quizId: string): boolean {
+  try {
+    return localStorage.getItem(chaveSemFronteira(quizId)) !== null
+  } catch {
+    return false
+  }
+}
+
+export function liberarSemFronteira(quizId: string): void {
+  try {
+    salvar(chaveSemFronteira(quizId), '1')
+  } catch {
+    // armazenamento indisponível: fica para a próxima vez
+  }
+}
+
 export function registrarRecorde(quizId: string, modo: Modo, tempoMs: number, dificuldade = 'fronteiras'): void {
   try {
     const atual = lerRecorde(quizId, modo, dificuldade)

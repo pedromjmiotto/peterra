@@ -5,6 +5,7 @@ import { formatarTempo } from '../game/tempo'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IDIOMA, TEXTOS } from '../textos'
 import './Usuarios.css'
+import './FiltroModos.css'
 
 // Primeira abertura: pede o nome de quem vai jogar. Sem nome, não entra no app.
 export function PrimeiroNome({ onFeito }: { onFeito: () => void }) {
@@ -65,17 +66,26 @@ export function TelaUsuarios({ usuarios, onMudar, onVoltar }: { usuarios: Usuari
 }
 
 const MODOS_HISTORICO = ['clicar', 'digitar', 'relogio'] as const
+const DIFICULDADES_HISTORICO = ['fronteiras', 'sem-fronteiras', 'sem-pistas'] as const
 
-// Os 10 melhores resultados do quiz aberto, nos três modos juntos (mais acerto; depois, menos tempo), com o nome de quem jogou. O filtro mostra só uma pessoa.
-export function Historico({ quizId, dificuldade, usuarios }: { quizId: string; dificuldade: string; usuarios: Usuarios }) {
+// Os 10 melhores resultados do quiz aberto, com e sem fronteiras e nos três modos (mais acerto; depois, menos tempo), com o nome de quem jogou. Os filtros mostram um modo ou uma pessoa; por padrão, todos.
+export function Historico({ quizId, usuarios }: { quizId: string; usuarios: Usuarios }) {
   const [quem, setQuem] = useState('')
-  const lista = MODOS_HISTORICO.flatMap((modo) => lerHistorico(quizId, modo, dificuldade).map((r) => ({ ...r, modo })))
+  const [modo, setModo] = useState<'todos' | (typeof MODOS_HISTORICO)[number]>('todos')
+  const lista = MODOS_HISTORICO.flatMap((m) => DIFICULDADES_HISTORICO.flatMap((d) => lerHistorico(quizId, m, d).map((r) => ({ ...r, modo: m }))))
     .sort(melhorPrimeiro)
-    .filter((r) => !quem || r.usuario === quem)
+    .filter((r) => (modo === 'todos' || r.modo === modo) && (!quem || r.usuario === quem))
     .slice(0, MAX_HISTORICO)
   return (
     <section className="historico">
       <h2>{TEXTOS.melhoresResultados}</h2>
+      <div className="filtro-modos" role="group" aria-label={TEXTOS.melhoresResultados}>
+        {(['todos', ...MODOS_HISTORICO] as const).map((m) => (
+          <button key={m} type="button" aria-pressed={modo === m} className={modo === m ? 'ativo' : ''} onClick={() => setModo(m)}>
+            {m === 'todos' ? TEXTOS.todos : TEXTOS.modoHistorico[m]}
+          </button>
+        ))}
+      </div>
       {usuarios.lista.length > 1 && (
         <div className="lista-botoes">
           <button type="button" aria-pressed={!quem} className={!quem ? 'ativo' : ''} onClick={() => setQuem('')}>{TEXTOS.todos}</button>
@@ -88,8 +98,8 @@ export function Historico({ quizId, dificuldade, usuarios }: { quizId: string; d
         <p>{TEXTOS.semHistorico}</p>
       ) : (
         <ol>
-          {lista.map((r) => (
-            <li key={`${r.modo}-${r.data}`}>
+          {lista.map((r, i) => (
+            <li key={`${r.modo}-${r.data}-${i}`}>
               <strong>{r.fracao !== undefined ? porcento(r.fracao) : r.modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong>{r.fracao !== undefined && ` ${formatarTempo(r.valor)}`} {r.usuario || TEXTOS.semNome} <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small> {TEXTOS.modoHistorico[r.modo]}
             </li>
           ))}

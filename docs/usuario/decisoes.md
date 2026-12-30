@@ -100,3 +100,8 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - **Depois de 3 erros:** nada de levar o mapa até o lugar; seta piscando em vermelho e branco, na borda, que acompanha o arraste. Feito na rodada 642.
 - **"Próximos de mim":** pediu a análise de dificuldade antes; não construir sem um sim.
 - **Referência de outro jogo (2026-12-28):** fazer tudo do continente numa tela, busca, porcentagem em cada quiz e os grupos (UE, Benelux, Escandinávia, Caribe). Feito na rodada 643.
+
+## Pedidos de 2026-12-29
+- **Recordes:** a lista dos 10 melhores mostra os três modos e as duas dificuldades, com filtro de modo (Todos marcado por padrão) embaixo do título.
+- **Sem fronteiras:** sai das configurações. Libera em cada quiz na primeira vez que ele é concluído a 100% no modo com fronteiras; depois aparece um seletor só com ícones no topo da tela de modos.
+- **Cores:** 100% dourado com brilho; verde fica discreto, para o dourado ser o nível de cima.
