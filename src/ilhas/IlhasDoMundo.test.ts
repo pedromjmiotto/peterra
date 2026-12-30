@@ -92,7 +92,7 @@ it('nenhuma ilha fica cortada na linha de data, com um risco reto no meio (Taveu
 
 it('todo país ou território com quiz de ilhas aparece no menu, com bandeira', () => {
   const noMenu = new Set([...PAISES, ...TERRITORIOS_COM_ILHAS].map((p) => p.alpha2))
-  expect(Object.keys(PARTES).filter((a) => !noMenu.has(a) || !(BANDEIRAS[a] || a === 'XC'))).toEqual([])
+  expect(Object.keys(PARTES).filter((a) => !noMenu.has(a) || !(BANDEIRAS[a] || a === 'XC' || a === 'XT'))).toEqual([])
   expect(TERRITORIOS_COM_ILHAS.filter((t) => PAISES.some((p) => p.alpha2 === t.alpha2))).toEqual([])
 })
 
@@ -122,7 +122,8 @@ it('trocar "Island" por "Ilha" não deixa dois nomes iguais no mesmo quiz', () =
 it('nome de ilha vem sem o lugar atrás da vírgula e sem tradução ao pé da letra', () => {
   // Em Mianmar, dois nomes birmaneses só diferem no que vem depois do parêntese.
   for (const [arquivo, d] of Object.entries(ARQUIVOS)) if (!arquivo.endsWith('MM.json')) for (const x of d.ilhas)
-    for (const nome of Object.values(JSON.parse(x)[1] as Record<string, string>)) expect(nome, arquivo).not.toMatch(/[,،(（]/)
+    // O dono de território entra no fim, entre parênteses: "Porto Rico (EUA)".
+    for (const nome of Object.values(JSON.parse(x)[1] as Record<string, string>)) expect(nome.replace(/ \([^()]*\)$/, ''), arquivo).not.toMatch(/[,،(（]/)
   const suecas = Object.entries(ARQUIVOS).find(([f]) => f.endsWith('SE.json'))![1].ilhas.map((x) => JSON.parse(x) as [string, object])
   for (const nome of ['Öja', 'Fjärdlång']) expect(suecas.find(([base]) => base === nome)?.[1], nome).toEqual({})
 })

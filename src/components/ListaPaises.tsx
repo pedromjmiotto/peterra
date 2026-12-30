@@ -51,7 +51,7 @@ export function ListaPaises({ paises, onEscolher, detalhe, avanco, travado = () 
   const { grade, umaColuna, escala } = useDuasColunas(lista.map((p) => sigla(p.a) ?? p.nome))
   const botao = (p: (typeof lista)[number]) => {
     const nome = (!umaColuna && sigla(p.a)) || p.nome
-    return <BotaoBandeira key={p.a} nome={nome} escala={escala(nome)} bandeira={BANDEIRAS[p.a] ?? null} icone={p.a === 'XC' ? <IconeContinente nome="América" sub="Caribe" /> : undefined} travado={travado(p.a)} piscar={piscando === p.a} detalhe={detalhe?.(p.a)} onClick={() => onEscolher(p.a)} />
+    return <BotaoBandeira key={p.a} nome={nome} escala={escala(nome)} bandeira={BANDEIRAS[p.a] ?? null} icone={p.a === 'XC' || p.a === 'XT' ? <IconeContinente nome="América" sub="Caribe" /> : undefined} travado={travado(p.a)} piscar={piscando === p.a} detalhe={detalhe?.(p.a)} onClick={() => onEscolher(p.a)} />
   }
   const resto = lista.filter((p) => !p.feito).sort((x, y) => Number(travado(x.a)) - Number(travado(y.a)))
   return (

@@ -44,6 +44,7 @@ export const TERRITORIOS_COM_ILHAS = [
   { alpha2: 'AQ', nome: 'Antártida', continente: 'Antártida' },
   // Vários países juntos, com código de uso livre (não é de país nenhum).
   { alpha2: 'XC', nome: 'Caribe', continente: 'Américas' },
+  { alpha2: 'XT', nome: 'Caribe: países e territórios', continente: 'Américas' },
 ]
 
 // Chave: alpha-2 em maiúsculas (como em world.json), a partir do nome do arquivo em minúsculas.

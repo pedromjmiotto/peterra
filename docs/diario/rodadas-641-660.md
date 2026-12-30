@@ -60,6 +60,12 @@
 - **Fundo escuro do mapa:** a opção some quando o tema efetivo é escuro (escolhido ou do aparelho no automático), nas configurações e no menu de pausa.
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não consegui conferir no navegador: o preview local não carregou o app, então a faixa precisa ser conferida no aparelho.
 
+### Versão 0.139.0 — Caribe com países e territórios, filtro dos recordes (2026-12-30)
+- **Caribe: países e territórios (novo quiz, ao lado do Caribe original, que não mudou):** as ilhas do quiz Caribe mais 10 ilhas de tamanho caribenho que antes ficavam em verde escuro (Margarita, Klein Curaçao, Saona, La Tortuga, Île à Vache, Coche, La Désirade, Blanquilla, La Orchila, Cayemites). Territórios vêm com o dono entre parênteses, por exemplo "Porto Rico (EUA)". Fontes e regras em DATA_SOURCES.md.
+- **Filtro dos 10 melhores:** ícone roxo de seleção ao lado de "10 melhores resultados". Caixas Clicar e Digitar, as duas marcadas por padrão. Contagem regressiva entra junto com Clicar, porque é o mesmo recorde contra o relógio.
+- **Pendente:** nomes em português de algumas ilhas extras (aparecem em inglês); marcadores de ilhas pequenas no estilo do Seterra original (bolinhas clicáveis), que ainda não foram feitos.
+- **Verificação:** build passa; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador nem no aparelho.
+
 ### Versão 0.138.0 — estrelas, ajuda e capitais/bandeiras (2026-12-29)
 - **Três estrelas por continente (Mapas):** 1ª, todos os quizzes de país do continente jogados, grupos incluídos; 2ª, estados completos de todos os países do continente que têm quiz de estados; 3ª, capitais e bandeiras a 100% nos quatro modos. Brancas enquanto faltam, douradas quando conquistadas.
 - **Capitais e bandeiras:** cada acerto fica salvo por país e modo; a rodada passa por todos os países do continente naquele modo; nova tela com contorno ou bandeira de cada país (verde = já acertado); porcentagem por modo na tela do continente.

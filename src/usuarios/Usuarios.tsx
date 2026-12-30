@@ -65,27 +65,37 @@ export function TelaUsuarios({ usuarios, onMudar, onVoltar }: { usuarios: Usuari
   )
 }
 
-const MODOS_HISTORICO = ['clicar', 'digitar', 'relogio'] as const
+// Clicar e contagem regressiva têm os mesmos recordes (é clicar contra o tempo), então ficam juntos num grupo só.
+const GRUPOS_HISTORICO = { clicar: ['clicar', 'relogio'], digitar: ['digitar'] } as const
+type Grupo = keyof typeof GRUPOS_HISTORICO
 const DIFICULDADES_HISTORICO = ['fronteiras', 'sem-fronteiras', 'sem-pistas'] as const
 
-// Os 10 melhores resultados do quiz aberto, com e sem fronteiras e nos três modos (mais acerto; depois, menos tempo), com o nome de quem jogou. Os filtros mostram um modo ou uma pessoa; por padrão, todos.
+// Os 10 melhores resultados do quiz aberto, com e sem fronteiras (mais acerto; depois, menos tempo), com o nome de quem jogou. O ícone abre a escolha de modos; por padrão, todos.
 export function Historico({ quizId, usuarios }: { quizId: string; usuarios: Usuarios }) {
   const [quem, setQuem] = useState('')
-  const [modo, setModo] = useState<'todos' | (typeof MODOS_HISTORICO)[number]>('todos')
-  const lista = MODOS_HISTORICO.flatMap((m) => DIFICULDADES_HISTORICO.flatMap((d) => lerHistorico(quizId, m, d).map((r) => ({ ...r, modo: m }))))
+  const [aberto, setAberto] = useState(false)
+  const [marcados, setMarcados] = useState<Set<Grupo>>(() => new Set<Grupo>(['clicar', 'digitar']))
+  const alternar = (g: Grupo) => setMarcados((atual) => { const novo = new Set(atual); if (novo.has(g) && novo.size > 1) novo.delete(g); else novo.add(g); return novo })
+  const lista = (Object.keys(GRUPOS_HISTORICO) as Grupo[]).filter((g) => marcados.has(g))
+    .flatMap((g) => GRUPOS_HISTORICO[g].flatMap((m) => DIFICULDADES_HISTORICO.flatMap((d) => lerHistorico(quizId, m, d).map((r) => ({ ...r, modo: m, grupo: g })))))
     .sort(melhorPrimeiro)
-    .filter((r) => (modo === 'todos' || r.modo === modo) && (!quem || r.usuario === quem))
+    .filter((r) => !quem || r.usuario === quem)
     .slice(0, MAX_HISTORICO)
   return (
     <section className="historico">
-      <h2>{TEXTOS.melhoresResultados}</h2>
-      <div className="filtro-modos" role="group" aria-label={TEXTOS.melhoresResultados}>
-        {(['todos', ...MODOS_HISTORICO] as const).map((m) => (
-          <button key={m} type="button" aria-pressed={modo === m} className={modo === m ? 'ativo' : ''} onClick={() => setModo(m)}>
-            {m === 'todos' ? TEXTOS.todos : TEXTOS.modoHistorico[m]}
-          </button>
-        ))}
+      <div className="cabecalho-historico">
+        <h2>{TEXTOS.melhoresResultados}</h2>
+        <button type="button" className="botao-filtro" aria-label={TEXTOS.melhoresResultados} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="16" cy="17" r="2" /></svg>
+        </button>
       </div>
+      {aberto && (
+        <fieldset className="painel-filtro">
+          {(Object.keys(GRUPOS_HISTORICO) as Grupo[]).map((g) => (
+            <label key={g}><input type="checkbox" checked={marcados.has(g)} onChange={() => alternar(g)} /> {TEXTOS.modoHistorico[g]}</label>
+          ))}
+        </fieldset>
+      )}
       {usuarios.lista.length > 1 && (
         <div className="lista-botoes">
           <button type="button" aria-pressed={!quem} className={!quem ? 'ativo' : ''} onClick={() => setQuem('')}>{TEXTOS.todos}</button>
@@ -99,8 +109,8 @@ export function Historico({ quizId, usuarios }: { quizId: string; usuarios: Usua
       ) : (
         <ol>
           {lista.map((r, i) => (
-            <li key={`${r.modo}-${r.data}-${i}`}>
-              <strong>{r.fracao !== undefined ? porcento(r.fracao) : r.modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong>{r.fracao !== undefined && ` ${formatarTempo(r.valor)}`} {r.usuario || TEXTOS.semNome} <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small> {TEXTOS.modoHistorico[r.modo]}
+            <li key={`${r.grupo}-${r.data}-${i}`}>
+              <strong>{r.fracao !== undefined ? porcento(r.fracao) : r.modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong>{r.fracao !== undefined && ` ${formatarTempo(r.valor)}`} {r.usuario || TEXTOS.semNome} <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small> {TEXTOS.modoHistorico[r.grupo]}
             </li>
           ))}
         </ol>

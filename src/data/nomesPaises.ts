@@ -20,6 +20,7 @@ for (const [locale, nomes] of Object.entries(CLDR)) countries.registerLocale({ l
 export function nomeDoPais(alpha2: string, nomePt: string, idioma: Idioma = IDIOMA): string {
   if (idioma === 'pt') return nomePt
   if (alpha2 === 'XC') return nomeRegiao('Caribe')
+  if (alpha2 === 'XT') return `${nomeRegiao('Caribe')}: países e territórios`
   return nomesDe(idioma)?.paises[alpha2] ?? countries.getName(alpha2, idioma) ?? countries.getName(alpha2, 'en') ?? nomePt
 }
 

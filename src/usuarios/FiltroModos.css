@@ -22,3 +22,48 @@
   color: var(--cor-fundo);
   font-weight: 600;
 }
+
+/* Ícone de filtro dos 10 melhores: base roxa, traços lilás, como o ícone de seleção. */
+.cabecalho-historico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+}
+.botao-filtro {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #8f73e8;
+  border-radius: 50%;
+  background: #2a1156;
+  color: #c9b8ff;
+}
+.botao-filtro svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.botao-filtro circle {
+  fill: #2a1156;
+}
+.painel-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-2);
+  margin: var(--espaco-2) auto;
+  border: 0;
+  padding: 0;
+}
+.painel-filtro label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-s);
+}
