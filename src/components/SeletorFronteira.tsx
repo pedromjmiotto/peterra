@@ -20,13 +20,17 @@ export function SeletorFronteira({ valor, onMudar }: { valor: string; onMudar: (
     { d: 'fronteiras' as const, Icone: Com },
     { d: 'sem-fronteiras' as const, Icone: Sem },
   ]
+  // Ao lado dos ícones, o nome do modo marcado, depois de dois pontos.
   return (
-    <div className="seletor-fronteira" role="group" aria-label={TEXTOS.dificuldade}>
-      {opcoes.map(({ d, Icone }) => (
-        <button key={d} type="button" title={TEXTOS.dificuldades[d]} aria-label={TEXTOS.dificuldades[d]} aria-pressed={valor === d} className={valor === d ? 'ativo' : ''} onClick={() => onMudar(d)}>
-          <Icone />
-        </button>
-      ))}
+    <div className="seletor-fronteira-linha">
+      <div className="seletor-fronteira" role="group" aria-label={TEXTOS.dificuldade}>
+        {opcoes.map(({ d, Icone }) => (
+          <button key={d} type="button" title={TEXTOS.dificuldades[d]} aria-label={TEXTOS.dificuldades[d]} aria-pressed={valor === d} className={valor === d ? 'ativo' : ''} onClick={() => onMudar(d)}>
+            <Icone />
+          </button>
+        ))}
+      </div>
+      <span className="seletor-fronteira-rotulo">{`: ${TEXTOS.dificuldades[valor as 'fronteiras' | 'sem-fronteiras']}`}</span>
     </div>
   )
 }

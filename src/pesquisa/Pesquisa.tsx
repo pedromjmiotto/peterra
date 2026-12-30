@@ -1,5 +1,5 @@
 import { AosPoucos } from '../components/AosPoucos'
-import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { startTransition, useEffect, useMemo, useState } from 'react'
 import { divisao } from '../dominio/divisoes'
 import { marcas } from '../components/Marca'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -28,7 +28,6 @@ interface Props {
   // Quizzes possíveis com os filtros atuais.
   resultados: ResultadoBusca[]
   // Aparece quando só quizzes do Modo complexo têm o texto.
-  chaveComplexo: ReactNode
   // Prepara os mapas dos resultados mais prováveis enquanto a pessoa lê a lista. Devolve como cancelar.
   adiantar?: (ids: string[]) => () => void
   onVoltar: () => void
@@ -47,7 +46,7 @@ function Escolha<T extends string>({ titulo, opcoes, valor, onEscolher }: { titu
   )
 }
 
-export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificuldade, resultados, chaveComplexo, adiantar, onVoltar }: Props) {
+export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificuldade, resultados, adiantar, onVoltar }: Props) {
   const { modo, lugar, resposta, texto } = aplicados
   // A letra aparece na hora; a procura, que pode demorar em celular lento, vem logo depois.
   const [digitado, setDigitado] = useState(texto)
@@ -88,7 +87,6 @@ export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificul
         {/* Com texto, de uma vez: em pedaços, a lista piscava vazia na primeira letra. */}
         {texto.trim() ? botoes : <AosPoucos>{botoes}</AosPoucos>}
       </div>
-      {achados.length === 0 && todos.length > 0 && chaveComplexo}
     </>
   )
   return (

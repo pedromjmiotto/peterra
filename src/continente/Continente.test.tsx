@@ -22,7 +22,7 @@ describe('tela do continente', () => {
   it('mostra o melhor resultado de cada quiz e a busca filtra', () => {
     registrarHistorico('cont:Europa', 'clicar', 'fronteiras', 1000, 0.5)
     const no = document.body.appendChild(document.createElement('div'))
-    act(() => createRoot(no).render(<Continente nome="Europa" icone={null} tituloDe={(id) => id} onQuiz={nada} onPerguntas={nada} onNatureza={nada} onPais={nada} onLiberar={nada} complexo chaveComplexo={null} onVoltar={nada} />))
+    act(() => createRoot(no).render(<Continente nome="Europa" icone={null} tituloDe={(id) => id} onQuiz={nada} onPerguntas={nada} onNatureza={nada} onPais={nada} onLiberar={nada} onVoltar={nada} />))
     const botoes = () => [...no.querySelectorAll('.lista-quizzes button')].map((b) => b.textContent)
     expect(botoes()).toContain('cont:Europa 50%')
     const campo = no.querySelector<HTMLInputElement>('input[type=search]')!

@@ -59,3 +59,11 @@
 - **Faixa branca embaixo da Antártida:** o arraste do mapa do mundo parava no cartão de baixo, não na borda da tela; o mar além do polo Sul aparecia por trás do cartão, na cor do fundo claro. O limite agora vai até a borda de baixo da tela.
 - **Fundo escuro do mapa:** a opção some quando o tema efetivo é escuro (escolhido ou do aparelho no automático), nas configurações e no menu de pausa.
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não consegui conferir no navegador: o preview local não carregou o app, então a faixa precisa ser conferida no aparelho.
+
+### Versão 0.138.0 — estrelas, ajuda e capitais/bandeiras (2026-12-29)
+- **Três estrelas por continente (Mapas):** 1ª, todos os quizzes de país do continente jogados, grupos incluídos; 2ª, estados completos de todos os países do continente que têm quiz de estados; 3ª, capitais e bandeiras a 100% nos quatro modos. Brancas enquanto faltam, douradas quando conquistadas.
+- **Capitais e bandeiras:** cada acerto fica salvo por país e modo; a rodada passa por todos os países do continente naquele modo; nova tela com contorno ou bandeira de cada país (verde = já acertado); porcentagem por modo na tela do continente.
+- **Ajuda:** guia "Como jogar" em português, em seções ilustradas com os componentes do próprio jogo; botão ? no topo de Mapas. Outros idiomas mantêm o texto antigo (as traduções são montadas linha a linha a partir de en.ts).
+- **Modo complexo sempre ligado;** seta para voltar no fim do quiz (no lugar de Compartilhar, que continua no diário); modo sem fronteiras só vale no quiz que o liberou.
+- **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
+

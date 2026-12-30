@@ -10,7 +10,7 @@ import { formatarTempo } from './tempo'
 import { textoPontos } from './pontos'
 import { tocar } from './som'
 import { ALIASES } from '../data/aliases'
-import { BotaoCompartilhar } from '../components/Compartilhar'
+import { BotaoVoltarFim } from '../components/BotaoVoltarFim'
 import { MenuPausa } from '../components/MenuPausa'
 import { usePausa } from '../components/usePausa'
 import { retomar } from './guardada'
@@ -48,7 +48,7 @@ const mensagens = (): Record<string, string> => ({
 const SEM_PONTOS: Ponto[] = []
 
 export function TypeGame(props: TypeGameProps) {
-  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, onSair, tituloQuiz = '', dica = TEXTOS.dicaCampo, pais } = props
+  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, onSair, dica = TEXTOS.dicaCampo, pais } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
   const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
@@ -197,7 +197,7 @@ export function TypeGame(props: TypeGameProps) {
             <button type="button" className={estado.desistiu && estado.encontrados.length > 0 ? undefined : 'botao-principal'} onClick={() => jogarDeNovo()}>
               {TEXTOS.jogarDeNovo}
             </button>
-            {!treino && <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoDigitar, estado.encontrados.length, estado.ids.length, formatarTempo(tempo))} />}
+            <BotaoVoltarFim onVoltar={onSair} />
           </div>
         )}
 

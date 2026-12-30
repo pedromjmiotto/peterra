@@ -13,7 +13,7 @@ import { usePausa } from '../components/usePausa'
 import { retomar } from './guardada'
 import { lerConfig } from '../config'
 import { formatarTempo } from './tempo'
-import { BotaoCompartilhar } from '../components/Compartilhar'
+import { BotaoVoltarFim } from '../components/BotaoVoltarFim'
 import './ClickGame.css'
 
 interface ClickGameProps {
@@ -52,7 +52,7 @@ function contar(e: EstadoClicar) {
 }
 
 export function ClickGame(props: ClickGameProps) {
-  const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, onSair, tituloQuiz = '', pais } = props
+  const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, onSair, pais } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
   const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const ids = useMemo(() => [...features.map((f) => f.id), ...pontos.map((p) => p.id)], [features, pontos])
@@ -230,7 +230,7 @@ export function ClickGame(props: ClickGameProps) {
           <button type="button" className={errados.length ? undefined : 'botao-principal'} onClick={() => jogarDeNovo()}>
             {TEXTOS.jogarDeNovo}
           </button>
-          <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, contar(estado).primeira, ids.length, formatarTempo(tempo))} />
+          <BotaoVoltarFim onVoltar={onSair} />
           {/* Depois dos botões: com muitos erros, a lista empurrava "Jogar de novo" para fora da tela. */}
           {errados.length > 0 && (
             <>

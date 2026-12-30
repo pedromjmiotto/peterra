@@ -1,7 +1,17 @@
-/* Duas casas coladas, sem texto, no mesmo tom das abas. */
+/* Duas casas coladas, no mesmo tom das abas, com o nome do modo ao lado. */
+.seletor-fronteira-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  margin: var(--espaco-2) auto var(--espaco-3);
+}
+.seletor-fronteira-rotulo {
+  color: var(--cor-texto);
+  font-weight: 700;
+}
 .seletor-fronteira {
   display: inline-flex;
-  margin: var(--espaco-2) auto var(--espaco-3);
   padding: 3px;
   border-radius: 14px;
   background: #13305c;

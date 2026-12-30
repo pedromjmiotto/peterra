@@ -32,14 +32,14 @@ export interface Config {
   som: boolean
   dificuldade: Dificuldade
   // Desligado (padrão): só países, continentes e bandeiras. Ligado: estados, ilhas, territórios e outros quizzes.
-  modoComplexo: boolean
+  modoComplexo: boolean // Sempre ligado: o modo complexo deixou de ser opção.
   // A opção de FPS só aparece depois de digitar "FPS" em Códigos.
   fpsLiberado: boolean
   mostrarFps: boolean
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, mostrarDisputas: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false, fpsLiberado: false, mostrarFps: false }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, mostrarDisputas: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: true, fpsLiberado: false, mostrarFps: false }
 
 // Primeira abertura: o idioma do aparelho, se o app tiver; se não, inglês.
 function idiomaDoAparelho(): Idioma {
@@ -56,7 +56,7 @@ export function lerConfig(): Config {
     // Valor de tipo errado ou idioma que não existe volta ao padrão, sem perder o resto.
     const salvos = Object.entries((JSON.parse(localStorage.getItem(CHAVE) ?? '{}') ?? {}) as Partial<Config>)
     const bons = salvos.filter(([k, v]) => typeof v === typeof PADRAO[k as keyof Config] && (k !== 'idioma' || IDIOMAS.includes(v as Idioma)))
-    return { ...PADRAO, ...Object.fromEntries(bons) }
+    return { ...PADRAO, ...Object.fromEntries(bons), modoComplexo: true }
   } catch {
     return PADRAO
   }

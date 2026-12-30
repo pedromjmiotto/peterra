@@ -170,11 +170,13 @@ interface PerguntasProps {
   // Só estes países (um grupo de região); as opções de resposta também saem deles.
   alvos?: Pais[]
   // Vindo da pesquisa: começa direto, com o tipo, os países e o jeito de responder escolhidos.
-  direto?: { tipo: TipoPergunta; alvos: Pais[]; resposta: 'clicar' | 'digitar'; formas?: Map<string, Item> }
+  direto?: { tipo: TipoPergunta; alvos: Pais[]; resposta: 'clicar' | 'digitar'; formas?: Map<string, Item>; n?: number }
+  // Cada resposta, com o país: o continente guarda quem já foi acertado.
+  aoItem?: (alpha2: string, acertou: boolean) => void
 }
 
-export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta, inicio, favorito, tipos, titulo, alvos, direto }: PerguntasProps) {
-  const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0, erros: [] })
+export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta, aoItem, inicio, favorito, tipos, titulo, alvos, direto }: PerguntasProps) {
+  const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, direto!.n ?? RODADA), i: 0, acertos: 0, erros: [] })
   const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0, erros: [] } : { t: 'menu' }))
 
   // Dentro do estudo, sem seta própria, a tela de fora já tem a dela.
@@ -231,6 +233,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
   // Grava no momento da resposta; "Próxima" só avança.
   const responder = (acertou: boolean) => {
     registrarResposta(idRevisao(p), acertou)
+    aoItem?.(p.alvo.alpha2, acertou)
     const acertos = fase.acertos + (acertou ? 1 : 0)
     setFase({ ...fase, acertos, erros: acertou ? fase.erros : [...fase.erros, p] })
     aoResposta?.(acertos, fase.i + 1, fase.rodada.length)

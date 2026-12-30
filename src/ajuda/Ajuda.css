@@ -1,0 +1,108 @@
+.ajuda-intro {
+  margin: 8px 0 14px;
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+.ajuda-secao {
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+.ajuda-secao h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.1em;
+}
+.ajuda-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cor-acento);
+  color: #0b1a2e;
+  font-weight: 800;
+  flex: none;
+}
+.ajuda-secao ol {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  line-height: 1.45;
+}
+.ajuda-secao li + li {
+  margin-top: 6px;
+}
+.ajuda-desenho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 10px;
+  border-radius: var(--raio);
+  background: color-mix(in srgb, var(--cor-borda) 35%, transparent);
+}
+.ajuda-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+}
+.ajuda-lista button {
+  width: 100%;
+}
+.ajuda-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.ajuda-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--cor-borda);
+  font-weight: 700;
+  font-size: 0.95em;
+}
+.ajuda-chip-tempo {
+  font-variant-numeric: tabular-nums;
+}
+.ajuda-foto {
+  height: 48px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.ajuda-estrelas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 700;
+}
+.botao-ajuda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  font-size: 1.3em;
+  font-weight: 800;
+}
+.linha-ajuda {
+  display: flex;
+  justify-content: flex-end;
+  margin: 4px 0 10px;
+}

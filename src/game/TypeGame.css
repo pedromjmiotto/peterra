@@ -50,6 +50,7 @@
 
 /* O mesmo quadro do modo Clicar. */
 .digitar-fim {
+  position: relative;
   text-align: center;
 }
 

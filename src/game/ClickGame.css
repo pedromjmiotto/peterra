@@ -27,6 +27,7 @@
 }
 
 .clicar-resumo {
+  position: relative;
   padding: 16px;
   text-align: center;
   border: 1px solid var(--cor-borda);

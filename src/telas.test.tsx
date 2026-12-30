@@ -178,7 +178,7 @@ describe('telas', { timeout: 30_000 }, () => {
   it('mostra os quizzes de mapa na ordem pedida', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)
-    const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => [...b.childNodes].filter((n) => !(n as Element).classList?.contains('marca-quiz')).at(-1)!.textContent)
+    const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => [...b.childNodes].filter((n) => !(n as Element).classList?.contains('marca-quiz') && !(n as Element).classList?.contains('estrelas-continente')).at(-1)!.textContent)
     expect(nomes).toEqual(['Mundo inteiro', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Maiores cidades do mundo', 'Ilhas do mundo'])
     // As Américas em dois quizzes ficam dentro de Américas, e voltar leva a Mapas.
     await tocar('Américas')
@@ -201,18 +201,15 @@ describe('telas', { timeout: 30_000 }, () => {
     await vi.waitFor(() => expect(tela.querySelector('.ilhas-partes')).toBeTruthy())
   })
 
-  it('no modo simples, estados, domínio e extras aparecem bloqueados, e o aviso liga o modo complexo', async () => {
+  it('estados, domínio e extras já aparecem sem bloqueio (o modo complexo fica sempre ligado)', async () => {
     const porTexto = (t: string) => [...tela.querySelectorAll('button')].find((b) => b.textContent!.includes(t))!
     await tocar('Modo treino')
-    expect(porTexto('Mais quizzes').className).toBe('bloqueado')
+    expect(porTexto('Mais quizzes').className).not.toBe('bloqueado')
     await tocar('Mapas')
-    expect(porTexto('Modo domínio').className).toBe('bloqueado')
+    expect(porTexto('Modo domínio').className).not.toBe('bloqueado')
     await act(async () => porTexto('Estados').click())
-    expect(tela.querySelector('[role=dialog]')!.textContent).toContain('Ative o modo complexo nas configurações')
-    expect(botao('Alemanha')).toBeUndefined()
-    await tocar('Ativar agora')
     await ver('Alemanha')
-    expect(tela.querySelector('.seletor-modo .bloqueado')).toBeNull()
+    expect(tela.querySelector('[role=dialog]')).toBeNull()
   })
 
   it('pesquisa por capital que também é estado acha o país da capital', async () => {
@@ -231,24 +228,6 @@ describe('telas', { timeout: 30_000 }, () => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Guarulhos')
     await act(async () => campo.dispatchEvent(new Event('input', { bubbles: true })))
     expect([...tela.querySelectorAll('.grade-opcoes button')].map((b) => b.textContent)).toEqual(['Brasil · Quiz das cidadesGuarulhos'])
-  })
-
-  it('pesquisa sem resultado oferece o modo complexo quando o quiz existe', async () => {
-    await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[1].click())
-    const escrever = async (texto: string) => {
-      const campo = tela.querySelector<HTMLInputElement>('input[type=search]')!
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, texto)
-      await act(async () => campo.dispatchEvent(new Event('input', { bubbles: true })))
-    }
-    const chave = () => tela.querySelector<HTMLInputElement>('.busca .chave')
-    await vi.waitFor(() => expect(tela.querySelector('input[type=search]')).toBeTruthy())
-    await escrever('xyzw')
-    expect(chave()).toBeNull()
-    await escrever('opep')
-    expect(tela.querySelectorAll('.grade-opcoes button')).toHaveLength(0)
-    await act(async () => chave()!.click())
-    expect(chave()).toBeNull()
-    expect(tela.querySelector('.grade-opcoes')!.textContent).toMatch(/opep/i)
   })
 
   it('depois da rodada, treina só os erros', async () => {

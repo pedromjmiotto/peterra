@@ -1,0 +1,17 @@
+.estrelas-continente {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.estrela {
+  width: 17px;
+  height: 17px;
+  fill: #fff;
+  opacity: 0.45;
+}
+.estrela.ganha {
+  fill: #f5b82e;
+  opacity: 1;
+  filter: drop-shadow(0 0 2px rgba(245, 184, 46, 0.7));
+}
