@@ -1,29 +1,24 @@
-/* Filtro dos 10 melhores: botões colados como as abas; só as pontas são arredondadas. */
+/* Filtro dos 10 melhores: pílulas pequenas, sem o estilo de botão de jogar. */
 .filtro-modos {
   display: flex;
-  max-width: 560px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-1);
   margin: var(--espaco-2) auto var(--espaco-3);
-  padding: 4px;
-  border-radius: 18px;
-  background: #13305c;
 }
 .filtro-modos button {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 44px;
+  min-height: 32px;
   margin: 0;
-  padding: 6px 4px;
-  border: 0;
-  border-radius: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
   background: none;
-  color: #dbe7f5;
-  font-size: calc(13px * var(--escala-texto));
-  line-height: 1.15;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-s);
 }
-.filtro-modos button:first-child { border-radius: 14px 0 0 14px; }
-.filtro-modos button:last-child { border-radius: 0 14px 14px 0; }
 .filtro-modos button[aria-pressed='true'] {
-  background: #fbbf3c;
-  color: #13305c;
-  font-weight: 700;
+  border-color: var(--cor-texto);
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+  font-weight: 600;
 }

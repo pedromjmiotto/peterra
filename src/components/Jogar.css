@@ -1,0 +1,13 @@
+/* Botões de modo que começam o jogo: ▶ e nome na mesma linha. */
+.modos-linha button:has(> .icone-jogar) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.icone-jogar {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}

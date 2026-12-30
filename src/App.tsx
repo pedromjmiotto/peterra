@@ -50,6 +50,7 @@ import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { liberarSemFronteira, lerRecorde, registrarRecorde, semFronteiraLiberado, type Modo } from './game/recordes'
 import { SeletorFronteira } from './components/SeletorFronteira'
+import { RotuloJogar } from './components/Jogar'
 import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
 import { Historico, TelaUsuarios } from './usuarios/Usuarios'
 import { BoasVindas } from './usuarios/BoasVindas'
@@ -805,13 +806,13 @@ function Jogo() {
           <div className="lista-botoes modos-linha">
             {modos().map(({ modo, rotulo }) => (
               <button key={modo} type="button" onClick={() => jogar(modo)}>
-                {rotulo}
+                <RotuloJogar rotulo={rotulo} />
               </button>
             ))}
             {/* Só aparece depois de concluir o quiz uma vez: o recorde de tempo vira o limite. */}
             {recordeTempo !== null && (
               <button type="button" onClick={() => jogar('relogio')}>
-                {TEXTOS.contrarrelogio}
+                <RotuloJogar rotulo={TEXTOS.contrarrelogio} />
               </button>
             )}
             <button type="button" onClick={() => jogar('estudar')}>

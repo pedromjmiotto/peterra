@@ -2,7 +2,7 @@
 
 **Pronto (pedido de 2026-12-26):** mais 60 idiomas; ver `docs/planos/IDIOMAS_60.md`.
 
-- **Versão:** 0.136.0 no site desde 2026-12-29 (recordes com filtro de modo; sem fronteiras liberado por quiz). O exe e o APK ainda estão na 0.134.0; o app atualiza pelo botão. O APK novo foi gerado com chave nova (`seterra-novo.jks`, fora do projeto), por isso é preciso desinstalar o antigo. **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/.
+- **Versão:** 0.136.1 no site desde 2026-12-30 (recordes com filtro de modo; sem fronteiras liberado por quiz). O exe e o APK ainda estão na 0.134.0; o app atualiza pelo botão. O APK novo foi gerado com chave nova (`seterra-novo.jks`, fora do projeto), por isso é preciso desinstalar o antigo. **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
 - **Ciclos: pausados pelo usuário em 2026-12-28.** Última rodada: 643 (pedidos feitos a pedido, fora de ciclo). Só recomeçam quando ele pedir. A próxima seria a 644; conteúdo novo na 644, 650...; APK, exe e site na 650. Nenhuma tarefa ficou pela metade.
 - **Direção:** cinco rodadas de melhora e uma de conteúdo novo (512, 518, 524...). Sempre: enquadramento dos mapas, fluidez no celular e visual humano.
