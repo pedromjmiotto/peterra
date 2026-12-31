@@ -635,3 +635,11 @@ html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista)
 .geomap.linhas .geomap-svg .regiao.estado-piscar:not(.ponto) {
   stroke: var(--mapa-piscar);
 }
+
+/* A cor do rio passava por cima do destaque do teclado: o rio escolhido não mudava nada. */
+@media (hover: hover) {
+  .geomap.linhas .geomap-svg .regiao:focus-visible:not([class*='estado-']) {
+    stroke: var(--cor-destaque);
+    stroke-width: 8px;
+  }
+}

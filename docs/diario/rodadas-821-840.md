@@ -8,3 +8,7 @@
 ## Rodada 822 — foco no mapa realista e no escuro (2026-12-31)
 
 - **Conferido** com a própria regra do app: o amarelo do país escolhido aparece bem no mapa realista e no tema escuro. O relevo demora alguns segundos para surgir no realista e depois aparece normal. Sem mudança no código.
+
+## Rodada 823 — rio escolhido pelo teclado (2026-12-31)
+
+- **Defeito corrigido:** no quiz de rios, o rio escolhido com Tab ou setas não mudava nada na tela. Agora fica amarelo e mais grosso. Conferido no robô, no mapa do mundo.
