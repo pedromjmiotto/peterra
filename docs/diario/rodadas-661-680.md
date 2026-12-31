@@ -10,3 +10,7 @@
 ### Rodada 665 — Clicar e Digitar no resto da geografia física (2026-12-31)
 - Os dois modos entram também em montanhas principais, desertos, golfos e ilhas (Caribe, Pacífico, Indonésia, gregas). Mares (um mar pintado pareceria terra) e rios (são linhas) ficaram de fora.
 - Teste automático abre cada um no mundo e por continente. No mapa, conferidos só os desertos das Américas.
+
+### Rodada 666 — quizzes de ilhas abrem na região (2026-12-31)
+- No Clicar e no Digitar, as ilhas do Caribe, da Indonésia e gregas abriam no mapa do mundo, minúsculas. Agora o mapa abre já na região. As do Pacífico continuam no mundo.
+- Conferido a 375 px nas ilhas do Caribe. Golfos e ilhas só aparecem em Mundo → Mais quizzes.

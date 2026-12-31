@@ -1485,7 +1485,8 @@ export function Extras({ paises, direto, continente, onVoltar }: { paises: Item[
     const { lugares, curtos } = paraDigitar(porTamanho(lugaresDo(tipo, continente)).map((x) => ({ x, nome: textoDeItem(x) })))
     const jogo = {
       features: lugares.map(({ x, nome }) => ({ type: 'Feature' as const, id: x.id, properties: { name: nome }, geometry: x.geometry })) as unknown as Item[],
-      enquadramento: continente ? ('continente' as const) : ('mundo' as const),
+      // Ilhas de uma região abrem já nela; as do Pacífico dão a volta no mapa e ficam no mundo.
+      enquadramento: continente || (tipo.startsWith('ilhas') && tipo !== 'ilhasPacifico') ? ('continente' as const) : ('mundo' as const),
       contexto: paises,
       tituloQuiz: TEXTOS.extras.tipos[tipo],
       onSair: () => setNoMapa(null),
