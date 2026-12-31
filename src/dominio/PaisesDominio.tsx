@@ -6,7 +6,8 @@ import { nomeDoPais } from '../data/nomesPaises'
 import { CONTINENTES } from '../data/quizzesMundo'
 import { normalizar } from '../game/normalizar'
 import { faltamParaLiberar, fracaoCapitais, fracaoCidades, fracaoEstados, fracaoPais, paisLiberado, porcento, progressoEstados, totalEstados } from '../game/dominio'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
+import { divisao } from './divisoes'
 import { PAISES, paisesDo, type Alcance } from './paises'
 
 const FEITO = { estados: (a: string) => fracaoPais(a, false), capitais: fracaoCapitais, cidades: fracaoCidades }
@@ -36,6 +37,8 @@ export function PaisesDominio({ alcance, onEscolher, onLiberar, continente, busc
       : onEscolher(a)
   return (
     <section className="paises-dominio">
+      {/* Sem isto, o cadeado não dizia como abrir até o primeiro toque. */}
+      {presos.size > 0 && <p className="dominio-aviso">{TEXTOS.desbloqueioCidades(divisao('US', IDIOMA))}</p>}
       {ultimo && paises.includes(ultimo) && !presos.has(ultimo) && (
         <button type="button" onClick={() => onEscolher(ultimo)}>{TEXTOS.continuarPais(nome(ultimo))}</button>
       )}

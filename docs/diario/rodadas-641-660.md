@@ -74,6 +74,9 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 652 — Modo domínio explica o cadeado (2026-12-31)
+- Todos os países apareciam trancados sem dizer como abrir até o primeiro toque. A frase que já existia (80% no quiz dos estados) agora fica acima da lista, enquanto houver país trancado.
+
 ### Rodada 651 — tela de estados do país (2026-12-31)
 - Os seis botões compridos viraram dois blocos (Quiz dos estados e Capitais dos estados), cada um com Clicar, Digitar e Estudar lado a lado e o percentual embaixo. O nome completo continua em cada botão para o leitor de tela (`.so-leitor`).
 - Conferido a 375 px com o Brasil: três botões de 56 px por linha.
