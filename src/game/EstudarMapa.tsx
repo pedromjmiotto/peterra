@@ -87,7 +87,7 @@ export function EstudarMapa(props: Props) {
             ))}
           </div>
         </details>
-        {props.onCartoes && <button type="button" onClick={props.onCartoes}>{TEXTOS.modoEstudo}</button>}
+        {props.onCartoes && <button type="button" onClick={props.onCartoes}>{TEXTOS.descEstudo}</button>}
       </div>
       {ficha && tocado && <Suspense fallback={null}><FichaDoPais alpha2={tocado} onFechar={() => setFicha(false)} /></Suspense>}
     </section>

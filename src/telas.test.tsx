@@ -51,7 +51,7 @@ afterEach(async () => {
 
 // Modo estudo: no quiz do mundo, Estudar e o botão dos cartões.
 async function abrirEstudo() {
-  for (const t of ['Modo treino', 'Mundo', 'Mundo inteiro', 'Estudar', 'Modo estudo']) await tocar(t)
+  for (const t of ['Modo treino', 'Mundo', 'Mundo inteiro', 'Estudar', 'Aprenda com fichas e mapas']) await tocar(t)
 }
 
 async function reabrir() {

@@ -74,6 +74,9 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 655 — botão dos cartões no modo Estudar (2026-12-31)
+- O botão no rodapé do modo Estudar dizia "Modo estudo", como se o jogador não estivesse nele. Agora diz "Aprenda com fichas e mapas" (texto que já existia em todos os idiomas).
+
 ### Rodada 652 — Modo domínio explica o cadeado (2026-12-31)
 - Todos os países apareciam trancados sem dizer como abrir até o primeiro toque. A frase que já existia (80% no quiz dos estados) agora fica acima da lista, enquanto houver país trancado.
 
