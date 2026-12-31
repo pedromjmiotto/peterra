@@ -39,3 +39,10 @@ Os quatro pedidos de 2026-12-28 foram feitos na rodada 641 e **ainda não foram 
 - [ ] **Regiões com nome em inglês:** no Reino Unido faltam em português "Highlands and Islands" e "East Wales" (a Wikidata não traz) e "Eastern", "North Eastern", "South Western" e "West Wales and the Valleys" (sem item encontrado). Noroeste e nordeste da Inglaterra saíram na rodada 605.
 
 - [ ] **Regiões ainda em inglês no português (rodada 622):** Irlanda, oeste da Tailândia, sudoeste da Macedônia do Norte e Gâmbia; a Wikidata não traz o nome.
+
+## Lagos, cordilheiras e penínsulas com Clicar e Digitar (pedido do usuário, 2026-12-31)
+- O pedido: como nos outros quizzes. No Clicar aparece o nome e o jogador toca no mapa; no Digitar, escreve o nome de cada um. Vale para o resto da geografia física no mesmo formato.
+- Hoje: só escolha entre 4 (`montar` em `src/extras/Extras.tsx`, sobre `LUGARES`). As formas e os nomes traduzidos já existem; não precisa de dado novo.
+- Caminho a avaliar primeiro: entregar essas formas (`lugar`, `id`, `rotulo`) ao mesmo jogo de mapa dos países/estados, em vez de escrever um jogo novo.
+- Cuidados: formas pequenas no celular (lagos), formas que se sobrepõem (cordilheiras; hoje `perto` evita isso nas opções) e itens `raro`, que ficam de fora.
+- Começar por lagos (não se sobrepõem), com um continente, e conferir no celular antes dos outros.
