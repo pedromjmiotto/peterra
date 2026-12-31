@@ -31,3 +31,8 @@
 
 - **Medido** com letra grande em 320 px: perguntas de capitais, bandeiras e outros quizzes, desafio diário, fim de quiz e estudar. Nada estoura.
 - **Ajuste:** no "País → bandeira", a bandeira encostava na moldura do botão; ganhou um respiro.
+
+## Rodada 808 — idiomas de palavras compridas (2026-12-31)
+
+- **Defeito corrigido:** em alemão e malaiala, com letra grande em 320 px, a fileira "Países / Estados / Domínio / Outros" não cabia e a tela andava para o lado. Agora a última aba desce de linha, e com letra grande os botões ficam separados e arredondados.
+- **Medido** em alemão, húngaro, filipino, malaiala e tâmil: início, treino, mundo, continente, ajustes e ajuda.

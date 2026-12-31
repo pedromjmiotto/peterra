@@ -811,6 +811,8 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 /* Seletor treino / domínio, centralizado acima dos quizzes. */
 .seletor-modo {
   display: flex;
+  /* Palavras compridas com letra grande (alemão, malaiala): a última aba desce, em vez de a tela andar para o lado. */
+  flex-wrap: wrap;
   justify-content: center;
   margin: var(--espaco-3) auto var(--espaco-4);
 }
@@ -827,6 +829,15 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 .seletor-modo button:last-child {
   border-start-end-radius: var(--raio);
   border-end-end-radius: var(--raio);
+}
+
+/* Com letra grande a fileira pode descer de linha: botões separados, para a aba de baixo não ficar torta. */
+html[data-texto='grande'] .seletor-modo {
+  gap: 4px;
+}
+
+html[data-texto='grande'] .seletor-modo button {
+  border-radius: var(--raio);
 }
 
 .seletor-modo button.ativo {
@@ -864,10 +875,6 @@ body:has(.jogo-tela) .aviso-versao:disabled {
   html[data-fonte='dislexia'] .seletor-modo button {
     padding-inline: 1vw;
     font-size: calc(0.72rem * var(--escala-texto));
-  }
-
-  html[data-texto='grande'][data-fonte='dislexia'] .seletor-modo {
-    flex-wrap: wrap;
   }
 
   /* "देश" tem duas letras: esta linha sem altura não deixa a aba mais estreita que o dedo. */
