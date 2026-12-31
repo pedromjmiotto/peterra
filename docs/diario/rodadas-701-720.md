@@ -20,3 +20,7 @@
 ## Rodada 710 — versão 0.145.0 (2026-12-31)
 
 - Junta as rodadas 704 a 706 (avisos para leitor de tela). As 707 a 709 mediram contraste, tela estreita, enquadramento e erros no console, sem achar o que corrigir.
+
+## Rodada 719 — certo ou errado falado no Estudar (2026-12-31)
+
+- A tela Estudar, na pergunta de digitar, agora descreve o botão "Próxima" com o resultado, como nos outros quizzes. Conferido só pelos testes e pelo build.

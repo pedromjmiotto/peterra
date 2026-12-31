@@ -435,8 +435,8 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
       {!acabou && mensagem && <p className="perg-msg" role="alert">{mensagem}</p>}
       {acabou && (
         <>
-          <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `× ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
-          <button ref={focar} type="button" className="botao-principal proxima" onClick={proxima}>
+          <p id="resultado-estudo" className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `× ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          <button ref={focar} type="button" aria-describedby="resultado-estudo" className="botao-principal proxima" onClick={proxima}>
             {TEXTOS.proxima}
           </button>
           {pais && <NotasDisputa paises={[pais]} />}
