@@ -207,3 +207,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.141.0 | 2026-12-31 | ver `git log --grep="Versão 0.141.0"` | Versão 0.141.0: Mundo inteiro em grupos, botão ? redondo, sem retângulo azul no toque, listas no lugar da grade, foco no título ao trocar de tela e acertos de aparência |
 | 0.142.0 | 2026-12-31 | ver `git log --grep="Versão 0.142.0"` | Versão 0.142.0: lagos, cordilheiras e penínsulas com Clicar e Digitar, tela de estados em dois blocos, Modo domínio explica o cadeado |
 | 0.143.0 | 2026-12-31 | ver `git log --grep="Versão 0.143.0"` | Versão 0.143.0: Clicar e Digitar no resto da geografia física, contando nas estatísticas, sempre com contorno; ilhas abrem na região |
+| 0.144.0 | 2026-12-31 | ver `git log --grep="Versão 0.144.0"` | Versão 0.144.0: rios com Clicar e Digitar |

@@ -32,3 +32,6 @@
 
 ### Rodada 675 — destaque do rio certo (2026-12-31)
 - Depois de três erros no Clicar, o rio pedido pisca em vermelho, com o nome, no celular simulado. Sem mudança no código.
+
+### Versão 0.144.0 — rodada 680 (2026-12-31)
+- Junta as rodadas 671 a 679; a mudança no jogo são os rios com Clicar e Digitar (673). A fluidez desse mapa ainda não foi medida.
