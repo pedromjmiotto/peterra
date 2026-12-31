@@ -36,3 +36,7 @@
 
 - **Defeito corrigido:** em alemão e malaiala, com letra grande em 320 px, a fileira "Países / Estados / Domínio / Outros" não cabia e a tela andava para o lado. Agora a última aba desce de linha, e com letra grande os botões ficam separados e arredondados.
 - **Medido** em alemão, húngaro, filipino, malaiala e tâmil: início, treino, mundo, continente, ajustes e ajuda.
+
+## Rodada 809 — todos os idiomas em tela estreita (2026-12-31)
+
+- **Medido** com letra grande em 320 px, em todos os idiomas: início, treino, mundo, escolha do quiz, jogo e ajustes. Nenhuma tela anda para o lado nem tem botão estourando. Sem mudança no código.
