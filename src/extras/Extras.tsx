@@ -1487,8 +1487,12 @@ export function Extras({ paises, direto, continente, onVoltar }: { paises: Item[
       contexto: paises,
       tituloQuiz: TEXTOS.extras.tipos[tipo],
       onSair: () => setNoMapa(null),
+      // Como nas quatro opções: o histórico é por continente.
+      onFim: (ms: number, acertos: number, completo: boolean) => {
+        const feito = acertos / lugares.length
+        if (continente && (completo || feito > 0)) registrarHistorico(`extra:${tipo}:${continente}`, noMapa, 'fronteiras', ms, feito)
+      },
     }
-    // shortcut: clicar e digitar ainda não gravam recorde nem histórico; gravar quando os outros lugares entrarem.
     return <div className="jogo-tela">{noMapa === 'clicar' ? <ClickGame {...jogo} /> : <TypeGame {...jogo} aliases={curtos} />}</div>
   }
   if (tipo)

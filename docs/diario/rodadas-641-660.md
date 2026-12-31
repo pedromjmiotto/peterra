@@ -74,6 +74,10 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Versão 0.142.0 — rodada 660 (2026-12-31)
+- Clicar e Digitar de lagos, cordilheiras e penínsulas agora entram no histórico por continente, como as quatro opções. Conferido no Digitar dos lagos.
+- Juntando as rodadas 651 a 660.
+
 ### Rodada 659 — cordilheiras e penínsulas com Clicar e Digitar (2026-12-31)
 - Os dois modos da rodada 658 valem também para cordilheiras e penínsulas. Os maiores são desenhados primeiro, para o pequeno de dentro receber o toque.
 - "Branca" vale por "Cordilheira Branca" e "Iucatã" por "Península de Iucatã", quando não há dúvida.
