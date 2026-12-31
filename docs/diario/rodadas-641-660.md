@@ -74,6 +74,10 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 649 — título com coração e interrogação (2026-12-31)
+- Em "Maiores cidades do mundo" o título quebrava em três linhas a 375 px. Com os dois botões, o desenho do cabeçalho sai e a letra diminui um pouco: duas linhas.
+- Olhadas Ilhas do mundo e Favoritos: nada a corrigir.
+
 ### Rodada 648 — linha Idioma nas configurações (2026-12-31)
 - Era a única linha sem caixa em Configurações > Jogo; ficou igual às outras. Na primeira tela o seletor continua como era.
 - Olhada a busca: nada a corrigir.

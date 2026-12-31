@@ -245,6 +245,15 @@ h1 {
   padding-inline-end: 60px;
 }
 
+.hero-compacto.com-ajuda:has(.botao-favorito) h1 {
+  font-size: calc(1.3rem * var(--escala-texto));
+}
+
+/* Com coração e interrogação, o desenho sai: sobrava título em três linhas. */
+.hero-compacto.com-ajuda:has(.botao-favorito) .icone-cabecalho {
+  display: none;
+}
+
 .botao-ajuda-canto {
   position: absolute;
   /* Centrado na altura da faixa, alinhado com a seta de voltar. */
