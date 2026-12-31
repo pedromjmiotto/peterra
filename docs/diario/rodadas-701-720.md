@@ -11,3 +11,8 @@
 
 - Depois de responder, o foco ia para "Próxima" e o leitor de tela não dizia se acertou. Agora "Próxima" tem a descrição "Certo!" ou "Errado. Resposta: …" (capitais, bandeiras, rios e demais alternativas).
 - Conferido no navegador em País → capital e Rios da Europa. Não testado com leitor de tela de verdade.
+
+## Rodada 706 — aviso falado na Rota e no quiz de ordenar (2026-12-31)
+
+- "Esse não é o próximo" agora é falado na hora; o resultado da ordem e o "Você chegou" são lidos junto com o botão que recebe o foco.
+- Conferido no navegador em Ordem por população e Rota. Não testado com leitor de tela de verdade.

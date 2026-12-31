@@ -1253,8 +1253,8 @@ function Rota() {
       <p key={caminho.length} ref={caminho.length ? focar : undefined} tabIndex={-1}>{[rota.origem, ...caminho].map(nome).join(document.documentElement.dir === 'rtl' ? ' ← ' : ' → ')}</p>
       {chegou ? (
         <>
-          <p className="perg-msg certo">{TEXTOS.extras.chegou(caminho.length)}</p>
-          <button ref={focar} type="button" className="botao-principal" onClick={() => { tempo.zerar(); setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
+          <p id="resultado-pergunta" className="perg-msg certo">{TEXTOS.extras.chegou(caminho.length)}</p>
+          <button ref={focar} type="button" aria-describedby="resultado-pergunta" className="botao-principal" onClick={() => { tempo.zerar(); setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
             {TEXTOS.jogarDeNovoPerguntas}
           </button>
           {/* Depois do botão: uma rota longa junta muitas notas. */}
@@ -1351,12 +1351,12 @@ function Ordem({ tipo, valores, instrucao, unidade, minimo }: { tipo: Tipo; valo
           </button>
         ))}
       </div>
-      {erro && <p className="perg-msg">{TEXTOS.extras.ordemErrada}</p>}
+      {erro && <p className="perg-msg" role="alert">{TEXTOS.extras.ordemErrada}</p>}
       {pronta && (
         <>
-          <p className="perg-msg certo">{errou ? TEXTOS.certoSemPonto : TEXTOS.extras.ordemCerta}</p>
-          <p>{gabarito(grupo)}</p>
-          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => {
+          <p id="resultado-pergunta" className="perg-msg certo">{errou ? TEXTOS.certoSemPonto : TEXTOS.extras.ordemCerta}</p>
+          <p id="resultado-ordem">{gabarito(grupo)}</p>
+          <button ref={focar} type="button" aria-describedby="resultado-pergunta resultado-ordem" className="botao-principal proxima" onClick={() => {
             abrir({ ...rodadas, rodada: rodadas.rodada + 1 })
             if (rodadas.rodada === grupos.length && !treino) registrarRodada(`extra:${tipo}`, rodadas.acertos, grupos.length, tempo.ler())
           }}>{TEXTOS.proxima}</button>
