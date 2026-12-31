@@ -74,6 +74,11 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 647 — teclado, leitor de tela e título repetido (2026-12-31)
+- Ao trocar de tela o foco caía no começo da página. Agora vai para o título (`h1`), sem contorno.
+- Na aba Estados e no Modo domínio de um continente, o nome do continente aparecia de novo acima da lista; saiu (`semTitulos`). No Mundo os títulos continuam.
+- Conferido no navegador: foco no título em Modo treino e Europa. Não conferido com leitor de tela de verdade.
+
 ### Rodada 646 — texto dos pontos no fim do jogo (2026-12-31)
 - "Pontos: 15 (Com fronteiras: 50%)" aparecia ao lado da nota de 100% e parecia contradizer. Agora é "(Com fronteiras × 0,5)", sem tradução nova.
 - Conferido a 360 x 700: quiz de mapa do Benelux até o fim e um quiz de capitais; nada a corrigir no resto.

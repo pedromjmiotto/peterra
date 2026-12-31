@@ -1,5 +1,6 @@
 import { useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { AbrirAjudaContext } from './AbrirAjuda'
+import { focar } from './focar'
 import { alternarFavorito, lerFavoritos } from '../game/favoritos'
 import { TEXTOS } from '../textos'
 import { encolher, maiorPalavra, medidor } from './useDuasColunas'
@@ -91,7 +92,8 @@ export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao, ajuda 
           {icone}
         </span>
       )}
-      <h1>{titulo}</h1>
+      {/* O foco vai para o título ao trocar de tela: quem usa teclado ou leitor de tela não volta para o começo. */}
+      <h1 ref={focar} tabIndex={-1}>{titulo}</h1>
       {favorito && <Coracao key={favorito} id={favorito} />}
     </header>
   )

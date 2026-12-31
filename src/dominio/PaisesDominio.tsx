@@ -45,6 +45,8 @@ export function PaisesDominio({ alcance, onEscolher, onLiberar, continente, busc
       <ListaPaises
         paises={visiveis}
         avanco={avanco}
+        // Dentro de um continente, o título dele já está no cabeçalho.
+        semTitulos={!!continente}
         onEscolher={escolher}
         travado={(a) => presos.has(a)}
         piscando={bloqueio.piscando}

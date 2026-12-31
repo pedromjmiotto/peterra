@@ -40,7 +40,7 @@ const sigla = (a: string): string | undefined => (SIGLAS as Record<string, Recor
 
 // Países com a bandeira, separados por continente. Os travados vão para o fim do continente deles.
 // avanco: os que já têm algum vêm antes de todos, do maior para o menor, sem separar por continente.
-export function ListaPaises({ paises, onEscolher, detalhe, avanco, travado = () => false, piscando }: { paises: string[]; avanco?: (pais: string) => number; onEscolher: (pais: string) => void; detalhe?: (pais: string) => ReactNode; travado?: (pais: string) => boolean; piscando?: string | null }) {
+export function ListaPaises({ paises, onEscolher, detalhe, avanco, travado = () => false, piscando, semTitulos }: { paises: string[]; avanco?: (pais: string) => number; onEscolher: (pais: string) => void; detalhe?: (pais: string) => ReactNode; travado?: (pais: string) => boolean; piscando?: string | null; semTitulos?: boolean }) {
   const lista = useMemo(() => {
     const aqui = new Set(paises)
     const { compare } = new Intl.Collator(IDIOMA)
@@ -60,7 +60,7 @@ export function ListaPaises({ paises, onEscolher, detalhe, avanco, travado = () 
         {[
           ...lista.filter((p) => p.feito).map(botao),
           ...ORDEM.filter((c) => resto.some((p) => p.continente === c)).flatMap((c) => [
-            <h2 key={c}><IconeContinente nome={c} />{nomeRegiao(c)}</h2>,
+            ...(semTitulos ? [] : [<h2 key={c}><IconeContinente nome={c} />{nomeRegiao(c)}</h2>]),
             ...resto.filter((p) => p.continente === c).map(botao),
           ]),
         ]}

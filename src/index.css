@@ -333,6 +333,11 @@ button {
   outline-offset: 2px;
 }
 
+/* O título recebe o foco só para leitor de tela e teclado: sem contorno. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 /* Ação principal da tela (verde, como na referência): uma por tela. */
 .botao-principal {
   background: var(--cor-sucesso);
