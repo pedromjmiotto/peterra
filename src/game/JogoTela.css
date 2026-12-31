@@ -219,6 +219,11 @@
   }
 }
 
+/* No Estudar, o botão "Mostrar todos os nomes" deixa a barra mais alta: sem isto ela cortava a escala. */
+.jogo-tela:has(> .estudar) {
+  --topo-mapa: 72px;
+}
+
 /* Nome comprido no celular: duas linhas menores ocupam a mesma altura de uma. */
 @media (max-width: 600px) {
   .jogo-tela .clicar-alvo {

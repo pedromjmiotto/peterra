@@ -72,3 +72,7 @@
 ## Rodada 838 — Importar progresso pelo teclado (2026-12-31)
 
 - **Defeito corrigido:** em Ajustes, Dados, o item "Importar progresso" não mostrava destaque nenhum quando escolhido pelo teclado. Agora a linha fica contornada. Os demais campos já tinham nome para o leitor de tela.
+
+## Rodada 839 — escala cortada no Estudar (2026-12-31)
+
+- **Defeito corrigido:** no modo Estudar, a barra de cima (mais alta por causa do botão) cortava a escala do mapa. Visto depois no computador e no celular simulado. As demais telas passadas pelo teclado mostraram o foco.
