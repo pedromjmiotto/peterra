@@ -44,3 +44,7 @@
 ## Rodada 810 — versão 0.146.2 (2026-12-31)
 
 - Programa do computador gerado e copiado para a pasta do Desktop (não foi aberto para teste). Sem APK: falta a senha de assinatura. Nada publicado.
+
+## Rodada 811 — telas deitada e de computador (2026-12-31)
+
+- **Medido** em 14 telas, deitada (740×360) e de computador (1366×700): nada estoura nem fica cortado. Sem mudança no código.
