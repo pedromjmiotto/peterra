@@ -24,3 +24,7 @@
 ## Rodada 719 — certo ou errado falado no Estudar (2026-12-31)
 
 - A tela Estudar, na pergunta de digitar, agora descreve o botão "Próxima" com o resultado, como nos outros quizzes. Conferido só pelos testes e pelo build.
+
+## Rodada 720 — versão 0.146.0 (2026-12-31)
+
+- Junta a correção da rodada 719; as demais de 711 a 718 não mudaram nada.

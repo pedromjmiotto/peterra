@@ -12,8 +12,8 @@ android {
         applicationId 'com.seterra.app'
         minSdk 21
         targetSdk 34
-        versionCode 199
-        versionName '0.145.0'
+        versionCode 200
+        versionName '0.146.0'
     }
 
     signingConfigs {

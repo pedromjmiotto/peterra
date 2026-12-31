@@ -209,3 +209,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.143.0 | 2026-12-31 | ver `git log --grep="Versão 0.143.0"` | Versão 0.143.0: Clicar e Digitar no resto da geografia física, contando nas estatísticas, sempre com contorno; ilhas abrem na região |
 | 0.144.0 | 2026-12-31 | ver `git log --grep="Versão 0.144.0"` | Versão 0.144.0: rios com Clicar e Digitar |
 | 0.145.0 | 2026-12-31 | ver `git log --grep="Versão 0.145.0"` | Versão 0.145.0: avisos falados nos jogos para leitor de tela |
+| 0.146.0 | 2026-12-31 | ver `git log --grep="Versão 0.146.0"` | Versão 0.146.0: resultado falado no Estudar |
