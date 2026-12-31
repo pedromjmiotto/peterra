@@ -23,6 +23,8 @@ export function SeletorIdioma({ rotulo, valor, onMudar }: { rotulo: string; valo
               <button
                 type="button"
                 role="option"
+                // Cada nome está na própria língua: assim o leitor de tela usa a voz certa.
+                lang={i}
                 aria-selected={i === valor}
                 className={i === valor ? 'marcado' : ''}
                 onClick={() => {

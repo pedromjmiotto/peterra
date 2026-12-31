@@ -64,3 +64,7 @@
 ## Rodada 836 — memória no mapa das cidades (2026-12-31)
 
 - **Medido:** mexer no mapa das cidades aloca só 7 MB no total; nesta medida, nenhum quadro perdido. O engasgo raro (MajorGC) vem da limpeza de uma memória grande, não de gasto durante o gesto. Sem mudança no código. A 0.146.4 foi publicada neste dia, a pedido.
+
+## Rodada 837 — idioma dos nomes na lista de idiomas (2026-12-31)
+
+- **Melhorado:** cada nome da lista de idiomas agora diz em que língua está, para o leitor de tela usar a voz certa (79 opções conferidas no robô). O idioma e a direção da página já estavam certos.
