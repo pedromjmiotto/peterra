@@ -54,10 +54,9 @@ html[data-fonte='dislexia'] .cal-mes {
   white-space: normal;
 }
 
-/* E os dias da semana se encostavam ("dom.seg."): sem o espaço extra entre as letras. */
+/* E os dias da semana se encostavam ("dom.seg."): nesta letra, larga, eles ficam menores. */
 html[data-fonte='dislexia'] .cal-dia-semana {
-  letter-spacing: 0;
-  word-spacing: 0;
+  font-size: calc(0.6rem * var(--escala-texto));
 }
 
 .cal-dia-semana {
