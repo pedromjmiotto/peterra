@@ -74,3 +74,7 @@
 ## Rodada 817 — barras no alto contraste (2026-12-31)
 
 - **Conferido** nas estatísticas: as barras vazias da rodada 815 aparecem como contorno, sem parecer cheias. Sem mudança no código.
+
+## Rodada 818 — reduzir animações (2026-12-31)
+
+- **Conferido no código:** a opção do app e a do celular têm cada uma uma regra que desliga todas as animações e transições. A medida na tela não serviu de prova: o teste sem a opção também não pegou animação rodando. Sem mudança.
