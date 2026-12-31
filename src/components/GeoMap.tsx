@@ -1470,7 +1470,10 @@ const travarVertical = useRef(false)
     // O anel do meio pega o país estreito que cabia entre o dedo e a volta.
     const pontos = [[0, 0], ...volta.map(([x, y]) => [x / 2, y / 2]), ...volta]
     // Com o WebGL, a conta é na malha dele: perguntar ao navegador recalculava o estilo das 800 formas.
-    const [gl, canto] = [glRef.current, canvasRef.current?.getBoundingClientRect()]
+    // Rios não têm área na malha da placa: quem responde é o traço do svg, posto no lugar antes da pergunta.
+    const linha = features[0]?.linha
+    if (linha) acertarRef.current?.()
+    const [gl, canto] = [linha ? undefined : glRef.current, canvasRef.current?.getBoundingClientRect()]
     return pontos.flatMap(([a, b]) => {
       const [x, y] = [clientX + PONTA_DO_DEDO * a, clientY + PONTA_DO_DEDO * b]
       if (gl && canto) return gl.regiaoEm(x - canto.left, y - canto.top) ?? []

@@ -560,7 +560,7 @@ html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista)
 }
 
 @media (hover: none) {
-  .com-gl:not(.medindo) .copia {
+  .com-gl:not(.medindo):not(.linhas) .copia {
     pointer-events: none;
   }
 }

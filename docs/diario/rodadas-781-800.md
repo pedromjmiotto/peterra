@@ -11,3 +11,9 @@
 
 - **Medido** (processador 4x mais lento, sem mudança no código): rios e lagos do mundo, lagos e desertos das Américas sem quadro perdido (maior de 19 a 23 ms). Cordilheiras das Américas tiveram 1 quadro de 33 ms numa medida e nenhum em duas repetições; as do mundo, 1 de 27 ms.
 - Penínsulas, montanhas, golfos e ilhas não foram medidos. Sem celular de verdade.
+
+## Rodada 795 — toque nos rios (2026-12-31)
+
+- **Defeito da rodada 793, corrigido:** com o mapa na placa de vídeo, o toque nos rios piorou (rio não tem área na malha dela). Nos quizzes de rios o toque voltou a ser medido no traço do svg.
+- **Medido** (celular simulado, toque em cada rio das Américas; pegou = contou acerto ou erro), a 0, 8 e 16 px do traço: antes da 793: 24/31, 19/32, 11/32; com a 793: 7/31, 13/32, 4/32; agora: 27/31, 19/32 e de 8 a 17/32 (duas medidas, varia).
+- Fluidez mantida: nenhum quadro perdido (maior 22 ms).
