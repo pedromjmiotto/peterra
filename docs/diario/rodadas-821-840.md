@@ -20,3 +20,7 @@
 ## Rodada 825 — contorno do mapa pelo teclado (2026-12-31)
 
 - **Defeito corrigido:** na tela de jogo, o mapa escolhido com o teclado (para arrastar com as setas) não mostrava contorno nenhum. Agora mostra; ao tocar ou clicar continua sem anel. Medido no robô no modo Digitar da Europa.
+
+## Rodada 826 — menu de pausa pelo teclado (2026-12-31)
+
+- **Conferido** no robô: o menu abre com o foco em "Voltar ao quiz", o Tab fica nele, Esc fecha e devolve o foco ao botão. Sem mudança no código.
