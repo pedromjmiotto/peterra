@@ -56,3 +56,8 @@
 ## Rodada 813 — letra para dislexia em tela estreita (2026-12-31)
 
 - **Defeitos corrigidos** (letra para dislexia e letra grande, 320 px): nos ajustes do jogo, "Dificuldade · Com fronteiras" saía da tela; no desafio diário, o mês empurrava a seta para fora e os dias da semana se encostavam. Agora o valor e o ano descem de linha.
+
+## Rodada 814 — letra para dislexia nas telas restantes (2026-12-31)
+
+- **Defeito corrigido:** na tela Sobre, um endereço comprido das fontes alargava a tela em 2 px. Agora ele quebra de linha.
+- **Medido** nas demais abas dos ajustes, usuários, códigos, apagar, favoritos, domínio, estados, rios e jogo: nada mais estoura.

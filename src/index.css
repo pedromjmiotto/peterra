@@ -806,6 +806,8 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 .sobre {
   max-width: 560px;
   margin: 0 auto;
+  /* Endereços compridos das fontes ("mledoze/countries") alargavam a tela com a letra para dislexia. */
+  overflow-wrap: anywhere;
 }
 
 /* Seletor treino / domínio, centralizado acima dos quizzes. */
