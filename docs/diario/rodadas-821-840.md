@@ -32,3 +32,7 @@
 ## Rodada 828 — avisos dos outros quizzes (2026-12-31)
 
 - **Conferido** no código: perguntas, estudo, extras e Digitar já anunciam o resultado (foco em "Próxima" com a descrição, ou aviso próprio). Sem mudança.
+
+## Rodada 829 — Digitar com o teclado do celular aberto (2026-12-31)
+
+- **Conferido** com a tela encurtada para 440 e 360 pontos (360 de largura), na Europa: mapa inteiro, contagem, campo e botões visíveis. Sem mudança. Teclado de celular de verdade não testado.
