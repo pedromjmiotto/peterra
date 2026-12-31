@@ -74,6 +74,9 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Versão 0.141.0 — rodada 650 (2026-12-31)
+- Reúne as rodadas 644 a 649 e os pedidos do dia. Exe na pasta do Desktop. Sem APK (faltam as senhas de assinatura) e sem publicar (espera o sim).
+
 ### Rodada 649 — título com coração e interrogação (2026-12-31)
 - Em "Maiores cidades do mundo" o título quebrava em três linhas a 375 px. Com os dois botões, o desenho do cabeçalho sai e a letra diminui um pouco: duas linhas.
 - Olhadas Ilhas do mundo e Favoritos: nada a corrigir.
