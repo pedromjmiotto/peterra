@@ -13,3 +13,7 @@
 
 - O guia em português falava de "Treino", "Mapas", abas Capitais/Bandeiras e botões que a tela inicial não tem. Texto e desenho agora batem com as telas de hoje.
 - Os outros idiomas usam um texto geral, que não foi mudado.
+
+## Rodada 804 — contraste das telas que faltavam (2026-12-31)
+
+- **Medido nos dois temas, sem mudança no código:** estatísticas, códigos, sobre, ajustes por seção, escolha de quiz, estudar, fim de quiz, favoritos, buscar, estados e domínio. Todas passam. O alerta no placar do quiz de rios era falso (a foto mostra letra escura em fundo branco).
