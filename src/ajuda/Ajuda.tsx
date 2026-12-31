@@ -31,7 +31,7 @@ const DESENHOS: Record<string, () => ReactNode> = {
     <div className="ajuda-chips">
       <span className="ajuda-chip" style={{ background: '#fff', color: '#0b1a2e' }}>Brasil</span>
       <span className="ajuda-chip" style={{ background: '#f5b82e', color: '#0b1a2e' }}>Peru</span>
-      <span className="ajuda-chip" style={{ background: '#e5484d', color: '#fff' }}>Chile</span>
+      <span className="ajuda-chip" style={{ background: '#c9333a', color: '#fff' }}>Chile</span>
     </div>
   ),
   relogio: () => <span className="ajuda-chip ajuda-chip-tempo">02:35 · meu recorde</span>,

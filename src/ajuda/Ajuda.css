@@ -24,7 +24,7 @@
   height: 26px;
   border-radius: 50%;
   background: var(--cor-acento);
-  color: #0b1a2e;
+  color: var(--cor-fundo);
   font-weight: 800;
   flex: none;
 }
