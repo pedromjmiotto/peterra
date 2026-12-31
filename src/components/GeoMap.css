@@ -443,12 +443,17 @@ html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .reali
 }
 
 /* País de ilhas minúsculas: traço de largura fixa na cor do país, para virar um ponto visível de longe e mostrar a forma de perto. */
-.geomap .geomap-svg .regiao.ilhota {
+.geomap .geomap-svg .regiao:is(.ilhota, .miuda) {
   stroke: var(--mapa-neutro);
   stroke-width: 3px;
   stroke-dasharray: none;
   stroke-linejoin: round;
   stroke-opacity: 1;
+}
+
+/* Sobre o relevo, o lago pequeno precisa da cor clara dos grandes para aparecer. */
+.realista.geomap .geomap-svg .regiao.miuda:not([class*='estado-']) {
+  stroke: #e8efa8;
 }
 
 /* No realista, o ponto visível de longe fica por baixo do relevo (.ilhota-chao), com a cor do terreno. */
@@ -465,19 +470,19 @@ html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .reali
   pointer-events: none;
 }
 
-.geomap .geomap-svg .regiao.ilhota.estado-correto {
+.geomap .geomap-svg .regiao:is(.ilhota, .miuda).estado-correto {
   stroke: var(--mapa-primeira);
 }
 
-.geomap .geomap-svg .regiao.ilhota.estado-parcial {
+.geomap .geomap-svg .regiao:is(.ilhota, .miuda).estado-parcial {
   stroke: var(--mapa-segunda);
 }
 
-.geomap .geomap-svg .regiao.ilhota:is(.estado-errado, .estado-revelado) {
+.geomap .geomap-svg .regiao:is(.ilhota, .miuda):is(.estado-errado, .estado-revelado) {
   stroke: var(--mapa-vermelho);
 }
 
-.geomap .geomap-svg .regiao.ilhota.estado-piscar {
+.geomap .geomap-svg .regiao:is(.ilhota, .miuda).estado-piscar {
   stroke: var(--mapa-piscar);
 }
 

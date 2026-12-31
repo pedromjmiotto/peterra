@@ -285,6 +285,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
       const semFronteira = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && fazFronteira(f, g))
       // Rio não é ilha: os curtos ganhavam o traço de ilhota e sumiam no mapa realista.
       const ilhota = (fator: number) => !f.linha && enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && (f.ilha || !miudo && enquadramento !== 'pais' ? semFronteira() : semVizinho())
+      const marca = f.lugar && miudo
       if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
         const cheio = (TAMANHO_AMPLIADO * escala) / tamanho
         const fator = Math.min(LUPA_MAXIMA, cheio)
@@ -293,10 +294,10 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
         // O aumento diminui conforme a pessoa aproxima (--lupa): fixo, a Jamaica cobria o Haiti. O Vaticano, que nem com o máximo fica visível, continua no máximo.
         const tf = { transform: `translate(${cx}px, ${cy}px) scale(max(1, min(${fator.toFixed(3)}, ${cheio.toFixed(3)} * var(--lupa, 1)))) translate(${-cx}px, ${-cy}px)` }
         // Sem o contorno leve: ampliado, ele mostraria os cantos.
-        return Object.assign(caminhosDe({ geometry: f.geometry }, caminhoDe, () => ilhota(fator)), { id: f.id, tf, lupa: { cx, cy, fator, cheio }, ampliado: true, meio: [cx, cy] as [number, number] })
+        return Object.assign(caminhosDe({ geometry: f.geometry }, caminhoDe, () => ilhota(fator)), { id: f.id, marca, tf, lupa: { cx, cy, fator, cheio }, ampliado: true, meio: [cx, cy] as [number, number] })
       }
       // assign, e não espalhar: espalhar calcularia os dois contornos já.
-      return Object.assign(caminhosDe(f, caminhoDe, () => ilhota(1)), { id: f.id, tf: undefined, lupa: undefined, ampliado: false, meio: meioDaMaior(f) })
+      return Object.assign(caminhosDe(f, caminhoDe, () => ilhota(1)), { id: f.id, marca, tf: undefined, lupa: undefined, ampliado: false, meio: meioDaMaior(f) })
     }).sort((a, b) => Number(a.ampliado) - Number(b.ampliado)),
     get alvos() {
       return alvos()
@@ -1657,7 +1658,7 @@ const travarVertical = useRef(false)
                 <rect key={q.ids[0]} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={soDele(q) ? () => clicar(soDele(q)!) : undefined} />
               ))}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : ''} ${!comGl && quadros.some((q) => q.ids.includes(r.id)) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.marca ? 'miuda' : ''} ${!comGl && quadros.some((q) => q.ids.includes(r.id)) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {!comGl && contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

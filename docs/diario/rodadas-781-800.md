@@ -23,3 +23,9 @@
 - **Defeito antigo, corrigido:** rios curtos (o Ottawa e outros) eram tratados como ilha minúscula e ficavam invisíveis no mapa realista. Uma linha em `GeoMap.tsx`.
 - **Conferido em celular simulado:** Rios das Américas no realista (Ottawa visível), no tema escuro, no alto contraste com cores para daltônicos e no modo Digitar. Nada mais errado nessas telas.
 - Não testado em celular de verdade.
+
+## Rodada 797 — lagos pequenos visíveis (2026-12-31)
+
+- **Defeito corrigido:** no quiz de lagos, os pequenos eram um ponto escuro quase invisível (só o contorno), no mapa comum e no realista. Nos quizzes de lugares (lagos, desertos, penínsulas, cordilheiras etc.), a forma pequena ganha traço na própria cor; no realista, amarelo claro como os lagos grandes.
+- **Conferido em celular simulado:** Lagos das Américas nos dois mapas; nenhum quadro perdido (maior 19 ms). Acerto e erro num lago pequeno não foram fotografados.
+- Não testado em celular de verdade.
