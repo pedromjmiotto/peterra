@@ -26,3 +26,8 @@
 
 - **Defeito corrigido:** em celular estreito (320 px) com letra grande, "Jogar: Digitar" quebrava a palavra ("Digita / r") e "Estudar" estourava a moldura. Agora o "Estudar" desce para a linha de baixo quando não cabe. O "Estudar" também deixou de ficar desalinhado para baixo.
 - **Medido** em 14 telas, a 320 px com letra grande e a 360 px com letra normal: só essa tela estourava.
+
+## Rodada 807 — respiro nas bandeiras das respostas (2026-12-31)
+
+- **Medido** com letra grande em 320 px: perguntas de capitais, bandeiras e outros quizzes, desafio diário, fim de quiz e estudar. Nada estoura.
+- **Ajuste:** no "País → bandeira", a bandeira encostava na moldura do botão; ganhou um respiro.

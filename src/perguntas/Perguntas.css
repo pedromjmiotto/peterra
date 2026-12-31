@@ -256,6 +256,8 @@ html[data-fonte='dislexia'] .perg-opcoes button {
 .perg-bandeira-opcao {
   width: 120px;
   max-width: 100%;
+  /* A bandeira encostava na moldura do botão, em cima e embaixo. */
+  margin-block: 6px;
   border: 1px solid var(--cor-borda);
 }
 
