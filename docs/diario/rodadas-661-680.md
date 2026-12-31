@@ -25,3 +25,7 @@
 - Cada rio vira um anel sem área (mesmos pontos da fonte, ida e volta), e o mapa pinta só o traço, na cor do acerto ou erro.
 - Os quizzes de rios usam o desenho sem placa de vídeo. Conferido em celular simulado: toque ao lado do traço conta, e Digitar aceita "amazonas" e "nilo".
 - Não medido: fluidez do mapa dos rios.
+
+### Rodada 674 — rios por continente (2026-12-31)
+- Nas Américas (33 rios), o Clicar abre com todos na tela do celular simulado. Sem mudança no código.
+- A fluidez do mapa dos rios segue sem medida: o navegador de teste estava escondido e desenhava um quadro por segundo.
