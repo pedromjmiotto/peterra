@@ -78,3 +78,7 @@
 ## Rodada 818 — reduzir animações (2026-12-31)
 
 - **Conferido no código:** a opção do app e a do celular têm cada uma uma regra que desliga todas as animações e transições. A medida na tela não serviu de prova: o teste sem a opção também não pegou animação rodando. Sem mudança.
+
+## Rodada 820 — versão 0.146.3 (2026-12-31)
+
+- Programa do computador gerado e copiado para a pasta do Desktop (não foi aberto para teste). Sem APK: falta a senha de assinatura. Nada publicado.
