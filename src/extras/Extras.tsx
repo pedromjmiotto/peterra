@@ -1216,7 +1216,9 @@ function Escolhas({ tipo, formas, so, continente }: { tipo: TipoEscolha; formas:
       {escolhido !== null && (
         <>
           {p.detalhe && <p style={{ textAlign: 'center' }}>{p.detalhe}</p>}
-          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => {
+          {/* O foco vai para "Próxima": sem isto o leitor de tela não fala se acertou. */}
+          <p id="resultado-pergunta" className="so-leitor">{escolhido === p.certo ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(p.opcoes.find((o) => o.id === p.certo)!.rotulo)}`}</p>
+          <button ref={focar} type="button" aria-describedby="resultado-pergunta" className="botao-principal proxima" onClick={() => {
             setEscolhido(null)
             setI(i + 1)
             if (i + 1 === rodada.length && !treino) {

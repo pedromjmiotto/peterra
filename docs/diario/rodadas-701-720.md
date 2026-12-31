@@ -6,3 +6,8 @@
 - No Digitar o acerto limpava o campo sem aviso: a contagem agora é anunciada (`aria-live`).
 - Conferido no celular simulado (Benelux): título presente, contagem de 0/3 para 1/3, layout igual. Menus medidos: nenhum botão pequeno ou sem nome.
 - Não testado com leitor de tela de verdade.
+
+## Rodada 705 — certo ou errado falado nas alternativas (2026-12-31)
+
+- Depois de responder, o foco ia para "Próxima" e o leitor de tela não dizia se acertou. Agora "Próxima" tem a descrição "Certo!" ou "Errado. Resposta: …" (capitais, bandeiras, rios e demais alternativas).
+- Conferido no navegador em País → capital e Rios da Europa. Não testado com leitor de tela de verdade.

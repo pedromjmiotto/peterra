@@ -82,8 +82,8 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
       </div>
       {respondeu && (
         <>
-          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `× ${TEXTOS.errado} ${p.tipo === 'pais-bandeira' ? '' : TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(virgula()) : nomeP(p.alvo))}`}</p>
-          <button ref={focar} type="button" className="botao-principal proxima" onClick={onProxima}>
+          <p id="resultado-pergunta" className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `× ${TEXTOS.errado} ${p.tipo === 'pais-bandeira' ? '' : TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(virgula()) : nomeP(p.alvo))}`}</p>
+          <button ref={focar} type="button" aria-describedby="resultado-pergunta" className="botao-principal proxima" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
           <NotasDisputa paises={[certo]} />
@@ -140,8 +140,8 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
       {!acabou && mensagem && <p className="perg-msg" role="alert">{mensagem}</p>}
       {acabou && (
         <>
-          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}${bandeira?.igual ? ` ${TEXTOS.resposta(resposta)}` : ''}` : `× ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
-          <button ref={focar} type="button" className="botao-principal proxima" onClick={onProxima}>
+          <p id="resultado-pergunta" className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}${bandeira?.igual ? ` ${TEXTOS.resposta(resposta)}` : ''}` : `× ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          <button ref={focar} type="button" aria-describedby="resultado-pergunta" className="botao-principal proxima" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
           <NotasDisputa paises={[alvo.alpha2]} />
