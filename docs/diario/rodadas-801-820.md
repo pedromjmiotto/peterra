@@ -17,3 +17,7 @@
 ## Rodada 804 — contraste das telas que faltavam (2026-12-31)
 
 - **Medido nos dois temas, sem mudança no código:** estatísticas, códigos, sobre, ajustes por seção, escolha de quiz, estudar, fim de quiz, favoritos, buscar, estados e domínio. Todas passam. O alerta no placar do quiz de rios era falso (a foto mostra letra escura em fundo branco).
+
+## Rodada 805 — fluidez dos mapas que faltavam (2026-12-31)
+
+- **Medido** (processador 4x mais lento, sem mudança no código): lagos, penínsulas, golfos e ilhas do Caribe, Pacífico e Indonésia, no mundo. Em regime, maior quadro de 18 a 25 ms. Penínsulas (63 ms) e Indonésia (55 ms) tiveram um quadro lento numa primeira medida que não se repetiu; o detalhe aponta limpeza de memória e carga de código, não o desenho do mapa.
