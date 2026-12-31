@@ -41,3 +41,7 @@
 - **Defeito corrigido:** na Europa, lagos médios e de contorno recortado pareciam manchas escuras. Agora todo lago do quiz vai na própria cor, de qualquer tamanho; nos outros quizzes de lugares, só as formas até 4 vezes o miúdo.
 - **Conferido em celular simulado:** lagos, penínsulas e cordilheiras da Europa e lagos da África. Os lagos vizinhos da Finlândia ficam quase juntos no mapa aberto; aproximando, separam (não fotografado).
 - Não testado em celular de verdade.
+
+## Rodada 800 — versão 0.146.1 (2026-12-31)
+
+- Fecha as correções das rodadas 793 a 799. `.exe` gerado e copiado para a pasta do Desktop; sem APK (falta a senha de assinatura). O `.exe` não foi aberto para teste. Nada publicado.
