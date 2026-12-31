@@ -76,6 +76,10 @@
 
 ### Depois da 0.140.0 — capitais e bandeiras com a lista padrão (2026-12-31, sem lançar)
 - **Capitais e bandeiras do continente:** a grade de cartões com contorno ou bandeira saiu; a tela agora mostra placar, Jogar e a mesma lista de nomes (`ListaItens`) dos outros quizzes. Os cartões verdes (já acertados) deixaram de aparecer; o placar continua.
+- **Mundo inteiro > Outros:** saíram os botões soltos Bandeiras e Capitais, que repetiam os grupos recolhidos logo acima. As telas por região continuam acessíveis pela pesquisa.
+- **Mundo inteiro, títulos:** os grupos viraram Capitais · Países e Bandeiras · Países. Bandeiras · Estados e Capitais · Estados viraram grupos recolhidos que abrem a lista de países; a lista só é montada ao abrir e some durante a busca.
+- **Toque nos botões:** saiu o retângulo azul que o navegador desenha ao tocar (`-webkit-tap-highlight-color`), e o hover só vale com mouse. O contorno do foco pelo teclado continua. Não conferido em celular.
+- **Ciclos retomados (rodada 644):** o botão ? deixou de ser um ovo (44 x 44, centrado na faixa) e o campo de busca ganhou espaço antes do primeiro botão.
 - **Quizzes de Extras:** não ganharam lista. Eles abrem direto na primeira pergunta, sem tela de Jogar, e rota, ordem e membros não têm uma lista de nomes para mostrar.
 
 ### Versão 0.140.0 — Modo treino direto nos continentes (2026-12-30)

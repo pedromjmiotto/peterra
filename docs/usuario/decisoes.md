@@ -110,3 +110,7 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - **Modo treino:** some a tela de quatro botões (Mapas, Bandeiras, Capitais, Mais quizzes). Modo treino abre direto a lista de continentes.
 - **Dentro de cada continente:** abas no topo Países · Estados · Domínio · Outros. Capitais, Bandeiras e Geografia física ficam em Outros, recolhidos (fechados de início).
 - **Mundo inteiro:** também tem as abas, com os continentes na aba Países. Em Outros ficam as capitais e bandeiras por região e de estados e os quizzes extras, que antes estavam no Modo treino.
+
+## 2026-12-31
+- Ciclos de melhoria voltam e só param quando ele mandar ou os tokens acabarem. Primeiro melhorar muito design, acessibilidade e quizzes; só depois criar coisa nova, melhorando cada uma antes da próxima (substitui o revezamento de cinco para uma).
+- O botão ? tem de ser uma bola.

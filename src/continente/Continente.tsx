@@ -39,14 +39,18 @@ interface Props {
   // Só no Mundo: abre um continente pela lista de Países.
   onContinente?: (nome: string) => void
   maisQuizzes?: Atalho[]
+  // Só no Mundo: a lista de países de bandeiras e capitais por estado, dentro de um grupo recolhido.
+  porEstado?: { bandeiras: ReactNode; capitais: ReactNode }
   // A aba fica na tela, para voltar de um quiz à mesma aba.
   aba: Aba
   onAba: (aba: Aba) => void
 }
 
 // Todos os quizzes de um continente numa tela só: abas Países, Estados, Domínio e Outros (capitais, bandeiras, geografia física).
-export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatureza, onPais, onLiberar, onVoltar, onContinente, maisQuizzes = [], aba, onAba }: Props) {
+export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatureza, onPais, onLiberar, onVoltar, onContinente, maisQuizzes = [], porEstado, aba, onAba }: Props) {
   const [busca, setBusca] = useState('')
+  // Os países por estado só são montados ao abrir o grupo: a lista carrega sob demanda.
+  const [estadosAbertos, setEstadosAbertos] = useState({ bandeiras: false, capitais: false })
   const t = normalizar(busca)
   const mundo = nome === 'Mundo'
   const c = mundo ? MUNDO : CONTINENTES.find((x) => x.nome === nome)!
@@ -104,8 +108,21 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
       {aba === 'dominio' && <PaisesDominio alcance="cidades" continente={mundo ? undefined : nome} busca={busca} onEscolher={(p) => onPais(p, 'cidades')} onLiberar={onLiberar} />}
       {aba === 'outros' && (
         <>
-          {recolhido(TEXTOS.treinoCapitais, PERGUNTAS_DO_CONTINENTE.filter((p) => p.includes('capital')).map(pergunta))}
-          {recolhido(TEXTOS.treinoBandeiras, PERGUNTAS_DO_CONTINENTE.filter((p) => !p.includes('capital')).map(pergunta))}
+          {/* No Mundo, o título diz também que a lista são países. */}
+          {recolhido(mundo ? `${TEXTOS.treinoCapitais} · ${TEXTOS.modoPaises}` : TEXTOS.treinoCapitais, PERGUNTAS_DO_CONTINENTE.filter((p) => p.includes('capital')).map(pergunta))}
+          {recolhido(mundo ? `${TEXTOS.treinoBandeiras} · ${TEXTOS.modoPaises}` : TEXTOS.treinoBandeiras, PERGUNTAS_DO_CONTINENTE.filter((p) => !p.includes('capital')).map(pergunta))}
+          {porEstado && !t && (
+            <>
+              <details className="continente-paises" onToggle={(e) => { const aberto = e.currentTarget.open; setEstadosAbertos((s) => ({ ...s, bandeiras: aberto })) }}>
+                <summary>{`${TEXTOS.treinoBandeiras} · ${TEXTOS.modoEstados}`}</summary>
+                {estadosAbertos.bandeiras && porEstado.bandeiras}
+              </details>
+              <details className="continente-paises" onToggle={(e) => { const aberto = e.currentTarget.open; setEstadosAbertos((s) => ({ ...s, capitais: aberto })) }}>
+                <summary>{`${TEXTOS.treinoCapitais} · ${TEXTOS.modoEstados}`}</summary>
+                {estadosAbertos.capitais && porEstado.capitais}
+              </details>
+            </>
+          )}
           {recolhido(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n))))}
           {maisQuizzes.some((a) => tem(a.rotulo)) && (
             <div className="lista-botoes lista-quizzes">
