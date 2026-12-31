@@ -40,3 +40,7 @@
 ## Rodada 809 — todos os idiomas em tela estreita (2026-12-31)
 
 - **Medido** com letra grande em 320 px, em todos os idiomas: início, treino, mundo, escolha do quiz, jogo e ajustes. Nenhuma tela anda para o lado nem tem botão estourando. Sem mudança no código.
+
+## Rodada 810 — versão 0.146.2 (2026-12-31)
+
+- Programa do computador gerado e copiado para a pasta do Desktop (não foi aberto para teste). Sem APK: falta a senha de assinatura. Nada publicado.
