@@ -74,6 +74,10 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 648 — linha Idioma nas configurações (2026-12-31)
+- Era a única linha sem caixa em Configurações > Jogo; ficou igual às outras. Na primeira tela o seletor continua como era.
+- Olhada a busca: nada a corrigir.
+
 ### Rodada 647 — teclado, leitor de tela e título repetido (2026-12-31)
 - Ao trocar de tela o foco caía no começo da página. Agora vai para o título (`h1`), sem contorno.
 - Na aba Estados e no Modo domínio de um continente, o nome do continente aparecia de novo acima da lista; saiu (`semTitulos`). No Mundo os títulos continuam.

@@ -69,3 +69,9 @@ button.seletor-idioma-linha {
 @media (prefers-reduced-motion: reduce) {
   .seletor-idioma-lista { animation: none; }
 }
+
+/* Nas configurações, a linha tem a mesma caixa das outras. */
+.ajustes button.seletor-idioma-linha {
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-botao);
+}
