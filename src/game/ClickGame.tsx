@@ -175,6 +175,7 @@ export function ClickGame(props: ClickGameProps) {
 
   return (
     <section className="clicar">
+      {props.tituloQuiz && <h1 className="so-leitor">{props.tituloQuiz}</h1>}
       <MenuPausa pausa={pausa} onSair={onSair} />
       <div className="clicar-barra">
         <span>

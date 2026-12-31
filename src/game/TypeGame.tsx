@@ -139,9 +139,11 @@ export function TypeGame(props: TypeGameProps) {
 
   return (
     <section className="digitar">
+      {props.tituloQuiz && <h1 className="so-leitor">{props.tituloQuiz}</h1>}
       <MenuPausa pausa={pausa} onSair={onSair} />
       <div className="digitar-barra">
-        <span>
+        {/* O acerto limpa o campo sem aviso: o leitor de tela fala a contagem quando ela muda. */}
+        <span aria-live="polite" aria-atomic="true">
           <span className="clicar-rotulo">{TEXTOS.encontrados}: </span>{estado.encontrados.length}/{estado.ids.length}
         </span>
         <span>

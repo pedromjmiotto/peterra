@@ -1,0 +1,8 @@
+# Rodadas 701 a 720
+
+## Rodada 704 — leitor de tela nos jogos (2026-12-31)
+
+- Clicar e Digitar não tinham título: agora têm um `h1` com o nome do quiz, invisível na tela.
+- No Digitar o acerto limpava o campo sem aviso: a contagem agora é anunciada (`aria-live`).
+- Conferido no celular simulado (Benelux): título presente, contagem de 0/3 para 1/3, layout igual. Menus medidos: nenhum botão pequeno ou sem nome.
+- Não testado com leitor de tela de verdade.
