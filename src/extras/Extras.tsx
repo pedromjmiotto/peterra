@@ -307,7 +307,7 @@ function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: s
 }
 
 // Os lugares do quiz: os do continente, sem os raros.
-function lugaresDo(tipo: string, continente?: string) {
+export function lugaresDo(tipo: string, continente?: string) {
   const daqui = continente ? new Set((LUGARES_CONTINENTE as Record<string, Record<string, string[]>>)[continente][tipo]) : undefined
   return LUGARES[tipo as keyof typeof LUGARES].filter((x) => !x.raro && (!daqui || daqui.has(x.id)))
 }
