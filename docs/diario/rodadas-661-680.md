@@ -17,3 +17,6 @@
 
 ### Rodada 668 — modos novos sempre com contorno (2026-12-31)
 - Clicar e Digitar dos lugares seguiam a dificuldade dos ajustes: em "sem fronteiras" os contornos podiam sumir, e o histórico era gravado como "com fronteiras". Agora esses dois modos sempre mostram os contornos.
+
+### Versão 0.143.0 — rodada 670 (2026-12-31)
+- Junta as rodadas 661 a 669 (modos novos da geografia física e seus acertos).
