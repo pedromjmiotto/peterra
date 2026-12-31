@@ -21,3 +21,8 @@
 ## Rodada 805 — fluidez dos mapas que faltavam (2026-12-31)
 
 - **Medido** (processador 4x mais lento, sem mudança no código): lagos, penínsulas, golfos e ilhas do Caribe, Pacífico e Indonésia, no mundo. Em regime, maior quadro de 18 a 25 ms. Penínsulas (63 ms) e Indonésia (55 ms) tiveram um quadro lento numa primeira medida que não se repetiu; o detalhe aponta limpeza de memória e carga de código, não o desenho do mapa.
+
+## Rodada 806 — botões de modo com letra grande (2026-12-31)
+
+- **Defeito corrigido:** em celular estreito (320 px) com letra grande, "Jogar: Digitar" quebrava a palavra ("Digita / r") e "Estudar" estourava a moldura. Agora o "Estudar" desce para a linha de baixo quando não cabe. O "Estudar" também deixou de ficar desalinhado para baixo.
+- **Medido** em 14 telas, a 320 px com letra grande e a 360 px com letra normal: só essa tela estourava.

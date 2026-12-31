@@ -524,7 +524,18 @@ h1[tabindex='-1']:focus {
 /* Modos lado a lado, do mesmo tamanho. */
 .modos-linha {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--espaco-2);
+}
+
+/* Letra grande em tela estreita: o botão desce de linha, em vez de quebrar a palavra ("Digita-r"). */
+.modos-linha button {
+  overflow-wrap: normal;
+  min-width: min-content;
+}
+
+.modos-linha button.botao-estudar.botao-estudar {
+  margin-top: 0;
 }
 
 .modos-linha button {
