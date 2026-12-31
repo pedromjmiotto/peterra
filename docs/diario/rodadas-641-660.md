@@ -74,6 +74,11 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 659 — cordilheiras e penínsulas com Clicar e Digitar (2026-12-31)
+- Os dois modos da rodada 658 valem também para cordilheiras e penínsulas. Os maiores são desenhados primeiro, para o pequeno de dentro receber o toque.
+- "Branca" vale por "Cordilheira Branca" e "Iucatã" por "Península de Iucatã", quando não há dúvida.
+- Conferido a 375 px nas Américas: 23 cordilheiras (toque nos Apalaches registrado) e 8 penínsulas.
+
 ### Rodada 658 — lagos com Clicar e Digitar (2026-12-31)
 - No quiz dos lagos, dois botões no alto: **Clicar** (aparece o nome, toca no mapa) e **Digitar** (escreve cada um). As quatro opções continuam como antes. Usa o mesmo jogo de mapa dos países.
 - "Erie" vale por "Lago Erie" quando só um lago se chama assim; nome repetido entra uma vez só.
