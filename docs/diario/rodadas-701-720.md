@@ -16,3 +16,7 @@
 
 - "Esse não é o próximo" agora é falado na hora; o resultado da ordem e o "Você chegou" são lidos junto com o botão que recebe o foco.
 - Conferido no navegador em Ordem por população e Rota. Não testado com leitor de tela de verdade.
+
+## Rodada 710 — versão 0.145.0 (2026-12-31)
+
+- Junta as rodadas 704 a 706 (avisos para leitor de tela). As 707 a 709 mediram contraste, tela estreita, enquadramento e erros no console, sem achar o que corrigir.
