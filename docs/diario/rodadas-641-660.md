@@ -74,6 +74,11 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 658 — lagos com Clicar e Digitar (2026-12-31)
+- No quiz dos lagos, dois botões no alto: **Clicar** (aparece o nome, toca no mapa) e **Digitar** (escreve cada um). As quatro opções continuam como antes. Usa o mesmo jogo de mapa dos países.
+- "Erie" vale por "Lago Erie" quando só um lago se chama assim; nome repetido entra uma vez só.
+- Conferido a 375 px nas Américas (31 lagos). Ainda não grava recorde nem histórico, e cordilheiras e penínsulas não entraram.
+
 ### Rodada 655 — botão dos cartões no modo Estudar (2026-12-31)
 - O botão no rodapé do modo Estudar dizia "Modo estudo", como se o jogador não estivesse nele. Agora diz "Aprenda com fichas e mapas" (texto que já existia em todos os idiomas).
 

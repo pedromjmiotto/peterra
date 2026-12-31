@@ -52,6 +52,8 @@ import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/paisesFonte.json'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
+import { ClickGame } from '../game/ClickGame'
+import { TypeGame } from '../game/TypeGame'
 import { nomeEstadoAmerica, paisDoEstado } from '../data/nomesEstadosAmerica'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { PAISES, type Pais } from '../data/paises'
@@ -303,14 +305,29 @@ function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: s
   })
 }
 
+// Os lugares do quiz: os do continente, sem os raros.
+function lugaresDo(tipo: string, continente?: string) {
+  const daqui = continente ? new Set((LUGARES_CONTINENTE as Record<string, Record<string, string[]>>)[continente][tipo]) : undefined
+  return LUGARES[tipo as keyof typeof LUGARES].filter((x) => !x.raro && (!daqui || daqui.has(x.id)))
+}
+
+// Dois lugares com o mesmo nome derrubariam o jogo de digitar: fica o primeiro. "Erie" também vale por "Lago Erie", se só um se chama assim.
+export function paraDigitar<T extends { x: { id: string }; nome: string }>(todos: T[]) {
+  const lugares = todos.filter((l, i) => todos.findIndex((o) => normalizar(o.nome) === normalizar(l.nome)) === i)
+  const curto = (nome: string) => normalizar(nome.replace(/^(lago|lake) | lake$/i, ''))
+  const vezes = new Map<string, number>()
+  for (const l of lugares) for (const n of new Set([normalizar(l.nome), curto(l.nome)])) vezes.set(n, (vezes.get(n) ?? 0) + 1)
+  const curtos = Object.fromEntries(lugares.filter((l) => curto(l.nome) !== normalizar(l.nome) && vezes.get(curto(l.nome)) === 1).map((l) => [curto(l.nome), l.x.id]))
+  return { lugares, curtos }
+}
+
 // `so`: código do país, nas bandeiras de estados.
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string, continente?: string): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
     // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem. No mapa aberto do Pacífico, ilhas coladas viram o mesmo ponto.
     const separadas = tipo === 'lagos' || (tipo.startsWith('ilhas') && tipo !== 'ilhasPacifico')
-    const daqui = continente ? new Set((LUGARES_CONTINENTE as Record<string, Record<string, string[]>>)[continente][tipo]) : undefined
-    const itens = LUGARES[tipo].filter((x) => !x.raro && (!daqui || daqui.has(x.id))).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: centroDoLugar(tipo, x.id) }))
+    const itens = lugaresDo(tipo, continente).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: centroDoLugar(tipo, x.id) }))
     // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     type Lugar = (typeof itens)[number]
     // A caixa de um rio longo é uma conta demorada: só a dos lugares próximos é feita, uma vez.
@@ -1446,6 +1463,9 @@ export function Extras({ paises, direto, continente, onVoltar }: { paises: Item[
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
   const sair = direto ? onVoltar : () => setTipo(null)
   useVoltaNivel(tipo !== null && !direto, sair)
+  // Lagos também no jogo de mapa: aparece o nome e toca, ou digita cada um.
+  const [noMapa, setNoMapa] = useState<'clicar' | 'digitar' | null>(null)
+  useVoltaNivel(noMapa !== null, () => setNoMapa(null))
   // Na lista, os mapas de membros e de fronteiras já vão sendo calculados: eram os que mais travavam ao abrir.
   useEffect(() => {
     if (!tipo) return adiantarMapas(TIPOS.flatMap((t) => { const certos = certosNoMapa(t); return certos ? [() => mapaDosMembros(certos, [...formas.values()], LINHA_DISCUTIVEL[t])] : [] }))
@@ -1454,9 +1474,27 @@ export function Extras({ paises, direto, continente, onVoltar }: { paises: Item[
   const { grade, umaColuna, escala } = useDuasColunas(TITULOS, 54)
   // Letras muito diferentes na mesma lista ficam feias: aí é um por linha, no tamanho normal.
   const emGrade = !umaColuna && TITULOS.every((t) => escala(t) >= 0.75)
+  if (tipo === 'lagos' && noMapa) {
+    const { lugares, curtos } = paraDigitar(lugaresDo(tipo, continente).map((x) => ({ x, nome: textoDeItem(x) })))
+    const jogo = {
+      features: lugares.map(({ x, nome }) => ({ type: 'Feature' as const, id: x.id, properties: { name: nome }, geometry: x.geometry })) as unknown as Item[],
+      enquadramento: continente ? ('continente' as const) : ('mundo' as const),
+      contexto: paises,
+      tituloQuiz: TEXTOS.extras.tipos[tipo],
+      onSair: () => setNoMapa(null),
+    }
+    // shortcut: clicar e digitar ainda não gravam recorde nem histórico; gravar quando os outros lugares entrarem.
+    return <div className="jogo-tela">{noMapa === 'clicar' ? <ClickGame {...jogo} /> : <TypeGame {...jogo} aliases={curtos} />}</div>
+  }
   if (tipo)
     return (
       <TelaComPausa favorito={continente ? undefined : `extra:${tipo}`} titulo={continente ? `${TEXTOS.extras.tipos[tipo]} · ${nomeRegiao(continente)}` : TEXTOS.extras.tipos[tipo]} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={sair}>
+        {tipo === 'lagos' && (
+          <div className="lista-botoes modos-linha">
+            <button type="button" onClick={() => setNoMapa('clicar')}>{TEXTOS.modoClicar}</button>
+            <button type="button" onClick={() => setNoMapa('digitar')}>{TEXTOS.modoDigitar}</button>
+          </div>
+        )}
         <Partida tipo={tipo} formas={formas} continente={continente} />
       </TelaComPausa>
     )

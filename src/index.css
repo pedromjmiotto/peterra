@@ -1448,7 +1448,7 @@ html:lang(ja) {
   margin: var(--espaco-3) 0 var(--espaco-2);
 }
 
-.bloco-quiz .lista-botoes.modos-linha {
+.lista-botoes.modos-linha {
   flex-direction: row;
   align-items: stretch;
 }
