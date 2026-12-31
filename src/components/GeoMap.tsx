@@ -286,7 +286,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
       // Rio não é ilha: os curtos ganhavam o traço de ilhota e sumiam no mapa realista.
       const ilhota = (fator: number) => !f.linha && enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && (f.ilha || !miudo && enquadramento !== 'pais' ? semFronteira() : semVizinho())
       const marca = f.lugar && miudo
-      if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
+      if (lupa && miudo && !f.lugar && (isolada() || ENCRAVADOS.has(f.id))) {
         const cheio = (TAMANHO_AMPLIADO * escala) / tamanho
         const fator = Math.min(LUPA_MAXIMA, cheio)
         const cx = (a0 + a1) / 2

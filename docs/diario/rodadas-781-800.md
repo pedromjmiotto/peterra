@@ -29,3 +29,9 @@
 - **Defeito corrigido:** no quiz de lagos, os pequenos eram um ponto escuro quase invisível (só o contorno), no mapa comum e no realista. Nos quizzes de lugares (lagos, desertos, penínsulas, cordilheiras etc.), a forma pequena ganha traço na própria cor; no realista, amarelo claro como os lagos grandes.
 - **Conferido em celular simulado:** Lagos das Américas nos dois mapas; nenhum quadro perdido (maior 19 ms). Acerto e erro num lago pequeno não foram fotografados.
 - Não testado em celular de verdade.
+
+## Rodada 798 — lagos gigantes por engano (2026-12-31)
+
+- **Defeito corrigido:** a lupa ampliava lagos minúsculos (Salton, Okeechobee) até ficarem maiores que o Michigan e cobrirem a Flórida. Nos quizzes de lugares (menos ilhas) a lupa saiu; o traço da rodada 797 já deixa o pequeno visível.
+- **Conferido em celular simulado:** Lagos e Penínsulas das Américas; acerto e erro num lago pequeno.
+- Não testado em celular de verdade.
