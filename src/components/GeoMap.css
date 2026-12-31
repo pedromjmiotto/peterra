@@ -286,6 +286,11 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
     stroke: var(--cor-foco);
     stroke-width: 3px;
   }
+
+  /* Só o contorno sumia no mapa verde: o país escolhido pelo teclado fica amarelo, menos o que já mostra acerto ou erro. */
+  .geomap .geomap-svg .regiao:focus-visible:not([class*='estado-']) {
+    fill: var(--cor-destaque);
+  }
 }
 
 /* Ponto respondido só muda de cor: o traço dos estados não o engorda. */
