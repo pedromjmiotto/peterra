@@ -36,3 +36,7 @@
 ## Rodada 829 — Digitar com o teclado do celular aberto (2026-12-31)
 
 - **Conferido** com a tela encurtada para 440 e 360 pontos (360 de largura), na Europa: mapa inteiro, contagem, campo e botões visíveis. Sem mudança. Teclado de celular de verdade não testado.
+
+## Rodada 830 — versão 0.146.4 (2026-12-31)
+
+- **Versão 0.146.4:** reúne as correções das rodadas 821 a 827 (foco pelo teclado no mapa; erros anunciados no modo Clicar). Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK (falta a senha de assinatura).
