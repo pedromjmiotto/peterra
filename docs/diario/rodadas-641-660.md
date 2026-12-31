@@ -74,6 +74,10 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Depois da 0.140.0 — capitais e bandeiras com a lista padrão (2026-12-31, sem lançar)
+- **Capitais e bandeiras do continente:** a grade de cartões com contorno ou bandeira saiu; a tela agora mostra placar, Jogar e a mesma lista de nomes (`ListaItens`) dos outros quizzes. Os cartões verdes (já acertados) deixaram de aparecer; o placar continua.
+- **Quizzes de Extras:** não ganharam lista. Eles abrem direto na primeira pergunta, sem tela de Jogar, e rota, ordem e membros não têm uma lista de nomes para mostrar.
+
 ### Versão 0.140.0 — Modo treino direto nos continentes (2026-12-30)
 - **Modo treino:** a tela de quatro botões saiu. O botão abre a lista de continentes (com Mundo inteiro, Maiores cidades e Ilhas do mundo, como antes).
 - **Continente:** abas Países · Estados · Domínio · Outros no topo, no estilo do seletor que já existia. Capitais, Bandeiras e Geografia física ficam em Outros, recolhidos. A aba fica guardada ao voltar de um quiz.

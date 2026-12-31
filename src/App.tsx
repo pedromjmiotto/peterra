@@ -750,7 +750,6 @@ function Jogo() {
             nome={c.nome}
             modo={tela.modo}
             paises={paises}
-            formas={new Map((dados.paises ?? []).map((f) => [f.id, f]))}
             usuarios={lerUsuarios()}
             onJogar={() => setTela({ tipo: 'perguntaDireta', modo: tela.modo, alvos: c.quiz.itens, resposta: 'clicar', continente: c.nome, pai: tela.pai })}
             onVoltar={() => setTela(tela.pai ?? { tipo: 'inicio' })}
