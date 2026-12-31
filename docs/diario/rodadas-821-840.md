@@ -16,3 +16,7 @@
 ## Rodada 824 — ponto de cidade pelo teclado (2026-12-31)
 
 - **Conferido** no quiz das maiores cidades: o ponto escolhido pelo teclado fica amarelo e se distingue dos outros. Sem mudança no código.
+
+## Rodada 825 — contorno do mapa pelo teclado (2026-12-31)
+
+- **Defeito corrigido:** na tela de jogo, o mapa escolhido com o teclado (para arrastar com as setas) não mostrava contorno nenhum. Agora mostra; ao tocar ou clicar continua sem anel. Medido no robô no modo Digitar da Europa.

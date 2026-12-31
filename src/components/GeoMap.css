@@ -555,7 +555,8 @@ html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista)
   fill: color-mix(in srgb, var(--mapa-neutro) 68%, #e8d98a);
 }
 
-.geomap.tela-cheia .geomap-svg {
+/* Sem anel ao tocar; pelo teclado o contorno do mapa continua aparecendo. */
+.geomap.tela-cheia .geomap-svg:not(:focus-visible) {
   outline: none;
 }
 
