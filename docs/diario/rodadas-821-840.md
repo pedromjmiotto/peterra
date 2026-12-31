@@ -52,3 +52,7 @@
 ## Rodada 833 — fluidez no mundo, Ásia e cidades (2026-12-31)
 
 - **Medido** no robô (CPU 4x): mundo (22 ms) e Ásia (23 ms) sem quadro perdido. Cidades: em parte das medidas, 1 ou 2 quadros perdidos (até 79 ms), vindos da limpeza de memória do navegador (MajorGC), como na rodada 805. Sem mudança no código.
+
+## Rodada 834 — enquadramento dos continentes no celular (2026-12-31)
+
+- **Conferido** por foto (360 × 740), modo Clicar: África, Ásia, Oceania e Américas abrem inteiros, sem país coberto. Europa já vista na 829. Sem mudança.
