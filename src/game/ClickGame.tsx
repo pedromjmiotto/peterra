@@ -178,10 +178,11 @@ export function ClickGame(props: ClickGameProps) {
       {props.tituloQuiz && <h1 className="so-leitor">{props.tituloQuiz}</h1>}
       <MenuPausa pausa={pausa} onSair={onSair} />
       <div className="clicar-barra">
-        <span>
+        {/* O leitor de tela ouve a contagem quando ela muda: sem isto, errar não avisava nada. */}
+        <span aria-live="polite" aria-atomic="true">
           <span className="clicar-rotulo">{TEXTOS.progresso}: </span>{feitos}/{total}
         </span>
-        <span>
+        <span aria-live="polite" aria-atomic="true">
           {TEXTOS.erros}: {estado.erros}
         </span>
         <span>

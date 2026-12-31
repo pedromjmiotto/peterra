@@ -24,3 +24,7 @@
 ## Rodada 826 — menu de pausa pelo teclado (2026-12-31)
 
 - **Conferido** no robô: o menu abre com o foco em "Voltar ao quiz", o Tab fica nele, Esc fecha e devolve o foco ao botão. Sem mudança no código.
+
+## Rodada 827 — erro avisado ao leitor de tela (2026-12-31)
+
+- **Defeito corrigido:** no modo Clicar, o leitor de tela ouvia o nome a procurar, mas nada quando havia erro. Agora a contagem de erros e a de progresso são anunciadas quando mudam. Conferido no robô; sem leitor de tela de verdade.
