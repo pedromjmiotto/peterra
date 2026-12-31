@@ -48,3 +48,7 @@
 ## Rodada 832 — fluidez depois das mudanças (2026-12-31)
 
 - **Medido** no robô (CPU 4x): Europa sem quadro perdido (maior 21 ms). Rios: 2 perdidos (53 ms) na primeira medida e nenhum em três repetições (19 a 21 ms). Sem mudança no código.
+
+## Rodada 833 — fluidez no mundo, Ásia e cidades (2026-12-31)
+
+- **Medido** no robô (CPU 4x): mundo (22 ms) e Ásia (23 ms) sem quadro perdido. Cidades: em parte das medidas, 1 ou 2 quadros perdidos (até 79 ms), vindos da limpeza de memória do navegador (MajorGC), como na rodada 805. Sem mudança no código.
