@@ -14,10 +14,11 @@ describe('lagos no Digitar', () => {
   })
 })
 
-describe('lagos, cordilheiras e penínsulas no Digitar', () => {
+describe('lugares no Digitar', () => {
   // Um nome ambíguo faz o jogo lançar erro ao abrir.
-  it.each(['lagos', 'cordilheiras', 'penisulas'])('%s abre e aceita cada nome, no mundo e em cada continente', (tipo) => {
-    for (const continente of [undefined, ...Object.keys(LUGARES_CONTINENTE)]) {
+  it.each(['lagos', 'cordilheiras', 'penisulas', 'montanhas', 'desertos', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas'])('%s abre e aceita cada nome, no mundo e em cada continente', (tipo) => {
+    const daqui = Object.entries(LUGARES_CONTINENTE).filter(([, t]) => tipo in t).map(([c]) => c)
+    for (const continente of [undefined, ...daqui]) {
       const { lugares, curtos } = paraDigitar(lugaresDo(tipo, continente).map((x) => ({ x, nome: textoDeItem(x) })))
       const estado = iniciarDigitar(lugares.map((l) => ({ id: l.x.id, nome: l.nome })), curtos)
       for (const l of lugares) expect(tentar(estado, l.nome).id).toBe(l.x.id)

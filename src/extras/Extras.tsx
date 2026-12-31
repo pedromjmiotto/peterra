@@ -312,7 +312,8 @@ export function lugaresDo(tipo: string, continente?: string) {
   return LUGARES[tipo as keyof typeof LUGARES].filter((x) => !x.raro && (!daqui || daqui.has(x.id)))
 }
 
-const NO_MAPA = new Set<string>(['lagos', 'cordilheiras', 'penisulas'])
+// Só áreas. Rios são linhas; um mar pintado sobre o mapa pareceria terra.
+const NO_MAPA = new Set<string>(['lagos', 'cordilheiras', 'penisulas', 'montanhas', 'desertos', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas'])
 // Os maiores primeiro: o pequeno de dentro (Cordilheira Branca nos Andes) fica por cima e recebe o toque.
 const porTamanho = <T extends { geometry: unknown }>(lista: T[]) =>
   lista.map((x) => ({ x, area: geoArea(x as never) })).sort((a, b) => b.area - a.area).map((i) => i.x)
@@ -320,7 +321,7 @@ const porTamanho = <T extends { geometry: unknown }>(lista: T[]) =>
 // Dois lugares com o mesmo nome derrubariam o jogo de digitar: fica o primeiro. "Erie" também vale por "Lago Erie", se só um se chama assim.
 export function paraDigitar<T extends { x: { id: string }; nome: string }>(todos: T[]) {
   const lugares = todos.filter((l, i) => todos.findIndex((o) => normalizar(o.nome) === normalizar(l.nome)) === i)
-  const curto = (nome: string) => normalizar(nome.replace(/^(lago|lake|cordilheira|península( d[eoa])?) | (lake|range|peninsula|mountains)$/i, ''))
+  const curto = (nome: string) => normalizar(nome.replace(/^(lago|lake|cordilheira|ilha|(península|deserto|golfo)( d[eoa])?) | (lake|range|peninsula|mountains)$/i, ''))
   const vezes = new Map<string, number>()
   for (const l of lugares) for (const n of new Set([normalizar(l.nome), curto(l.nome)])) vezes.set(n, (vezes.get(n) ?? 0) + 1)
   const curtos = Object.fromEntries(lugares.filter((l) => curto(l.nome) !== normalizar(l.nome) && vezes.get(curto(l.nome)) === 1).map((l) => [curto(l.nome), l.x.id]))
