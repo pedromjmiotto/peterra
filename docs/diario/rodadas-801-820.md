@@ -66,3 +66,7 @@
 
 - **Defeito corrigido:** com "alto contraste", os três pontinhos da lista de países ficavam invisíveis (escuros numa pílula preta). Agora a pílula é só um contorno, nos dois temas.
 - Pelo mesmo motivo, as barras de progresso vazias pareciam cheias; viraram contorno (não vistas na tela).
+
+## Rodada 816 — alto contraste durante o jogo (2026-12-31)
+
+- **Medido** com alto contraste e modo daltônico, nos temas claro e escuro: resposta certa e errada, fim de quiz e desafio diário. Tudo legível. Sem mudança no código.
