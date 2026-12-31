@@ -1433,3 +1433,33 @@ html:lang(ja) {
     transition: none;
   }
 }
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Quiz dos estados e das capitais: título e três botões lado a lado, com o percentual embaixo. */
+.bloco-quiz h3 {
+  margin: var(--espaco-3) 0 var(--espaco-2);
+}
+
+.bloco-quiz .lista-botoes.modos-linha {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.bloco-quiz .modos-linha button {
+  min-width: 0;
+  min-height: 56px;
+  padding-inline: var(--espaco-1);
+}
+
+.bloco-quiz small {
+  display: block;
+}
+

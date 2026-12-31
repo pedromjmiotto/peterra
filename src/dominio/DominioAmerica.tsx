@@ -356,18 +356,25 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         />
         {pais === 'FR' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
         <ListaItens key={grupo ?? 'todos'} nomes={soCapitais ? comCapitais.map((i) => i.properties.name) : doGrupo.map((e) => nomeDe(e.estado.id))} />
-        <div className="lista-botoes">
-          {(soCapitais || doGrupo.length < 2 ? [] : (['clicar', 'digitar', 'estudar'] as const)).map((modo) => (
-            <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...noGrupo })}>
-              {TEXTOS.quizEstados(termo)} · {modo === 'estudar' ? TEXTOS.estudar : <>{modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small className={classeDaParte(fracaoNoGrupo(chavePais(pais), modo, grupo))}>—&nbsp;{porcento(fracaoNoGrupo(chavePais(pais), modo, grupo))}</small></>}
-            </button>
-          ))}
-          {(comCapitais.length < 2 ? [] : (['clicar', 'digitar', 'estudar'] as const)).map((modo) => (
-            <button key={`c-${modo}`} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, capitais: true, ...noGrupo })}>
-              {TEXTOS.quizCapitais(termo)} · {modo === 'estudar' ? TEXTOS.estudar : <>{modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small className={classeDaParte(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}>—&nbsp;{porcento(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}</small></>}
-            </button>
-          ))}
-        </div>
+        {/* Um bloco por quiz, com os três jeitos lado a lado; o nome inteiro fica no botão para o leitor de tela. */}
+        {([false, true] as const).map((capitais) => {
+          if (capitais ? comCapitais.length < 2 : soCapitais || doGrupo.length < 2) return null
+          const rotulo = (capitais ? TEXTOS.quizCapitais : TEXTOS.quizEstados)(termo)
+          const chave = capitais ? `capitais:${pais}` : chavePais(pais)
+          return (
+            <div key={rotulo} className="bloco-quiz">
+              <h3 aria-hidden="true">{rotulo}</h3>
+              <div className="lista-botoes modos-linha">
+                {(['clicar', 'digitar', 'estudar'] as const).map((modo) => (
+                  <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...(capitais ? { capitais: true } : {}), ...noGrupo })}>
+                    <span className="so-leitor">{rotulo} · </span>
+                    {modo === 'estudar' ? TEXTOS.estudar : <>{modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small className={classeDaParte(fracaoNoGrupo(chave, modo, grupo))}>{porcento(fracaoNoGrupo(chave, modo, grupo))}</small></>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
+        })}
         {grupo !== undefined && <p className="dominio-rodape">{TEXTOS.treinoGrupo}</p>}
         {grupo === undefined && grupos.length > 0 && (
           <>

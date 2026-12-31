@@ -74,6 +74,10 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 651 — tela de estados do país (2026-12-31)
+- Os seis botões compridos viraram dois blocos (Quiz dos estados e Capitais dos estados), cada um com Clicar, Digitar e Estudar lado a lado e o percentual embaixo. O nome completo continua em cada botão para o leitor de tela (`.so-leitor`).
+- Conferido a 375 px com o Brasil: três botões de 56 px por linha.
+
 ### Versão 0.141.0 — rodada 650 (2026-12-31)
 - Reúne as rodadas 644 a 649 e os pedidos do dia. Exe na pasta do Desktop. Sem APK (faltam as senhas de assinatura) e sem publicar (espera o sim).
 
