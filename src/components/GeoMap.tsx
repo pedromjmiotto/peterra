@@ -1228,8 +1228,7 @@ const travarVertical = useRef(false)
   useEffect(() => {
     const ligar = () => {
       const [canvas, svg] = [canvasRef.current, svgRef.current]
-      // Rios: a placa de vídeo pinta o interior, e eles só têm traço.
-      if (!canvas || !svg || features[0]?.linha) return
+      if (!canvas || !svg) return
       const amostra = (nome: string) => () => svg.querySelector<SVGElement>(`.amostras .${nome}`)
       // O que está com o dedo, o mouse ou o foco tem visual próprio, e pode ser de qualquer cópia do mundo.
       const soltos = new Map<string, SVGElement>()
