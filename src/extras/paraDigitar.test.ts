@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { iniciarDigitar, tentar } from '../game/typeMode'
 import LUGARES_CONTINENTE from '../data/lugaresContinente.json'
 import { textoDeItem } from '../textos'
-import { lugaresDo, paraDigitar } from './Extras'
+import { lugaresDo, paraDigitar, emFita } from './Extras'
 
 describe('lagos no Digitar', () => {
   it('tira o repetido e aceita o nome sem "Lago" só quando não há dúvida', () => {
@@ -24,4 +24,8 @@ describe('lugares no Digitar', () => {
       for (const l of lugares) expect(tentar(estado, l.nome).id).toBe(l.x.id)
     }
   })
+})
+
+it('emFita vira cada linha num anel fechado com os mesmos pontos', () => {
+  expect(emFita({ type: 'LineString', coordinates: [[0, 0], [1, 1], [2, 0]] })).toEqual({ type: 'MultiPolygon', coordinates: [[[[0, 0], [1, 1], [2, 0], [1, 1], [0, 0]]]] })
 })

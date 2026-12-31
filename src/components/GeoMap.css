@@ -600,3 +600,28 @@ html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista)
     animation: none;
   }
 }
+
+/* Rios: só o traço, grosso o bastante para o dedo, na cor do estado. */
+.geomap.linhas .geomap-svg .regiao:not(.ponto) {
+  fill: none;
+  stroke: #5ea8e0;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  animation: none;
+}
+
+.geomap.linhas .geomap-svg .regiao.estado-correto:not(.ponto) {
+  stroke: var(--mapa-primeira);
+}
+
+.geomap.linhas .geomap-svg .regiao.estado-parcial:not(.ponto) {
+  stroke: var(--mapa-segunda);
+}
+
+.geomap.linhas .geomap-svg .regiao:is(.estado-errado, .estado-revelado):not(.ponto) {
+  stroke: var(--mapa-vermelho);
+}
+
+.geomap.linhas .geomap-svg .regiao.estado-piscar:not(.ponto) {
+  stroke: var(--mapa-piscar);
+}

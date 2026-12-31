@@ -20,3 +20,8 @@
 
 ### Versão 0.143.0 — rodada 670 (2026-12-31)
 - Junta as rodadas 661 a 669 (modos novos da geografia física e seus acertos).
+
+### Rodada 673 — rios com Clicar e Digitar (2026-12-31)
+- Cada rio vira um anel sem área (mesmos pontos da fonte, ida e volta), e o mapa pinta só o traço, na cor do acerto ou erro.
+- Os quizzes de rios usam o desenho sem placa de vídeo. Conferido em celular simulado: toque ao lado do traço conta, e Digitar aceita "amazonas" e "nilo".
+- Não medido: fluidez do mapa dos rios.

@@ -1228,7 +1228,8 @@ const travarVertical = useRef(false)
   useEffect(() => {
     const ligar = () => {
       const [canvas, svg] = [canvasRef.current, svgRef.current]
-      if (!canvas || !svg) return
+      // Rios: a placa de vídeo pinta o interior, e eles só têm traço.
+      if (!canvas || !svg || features[0]?.linha) return
       const amostra = (nome: string) => () => svg.querySelector<SVGElement>(`.amostras .${nome}`)
       // O que está com o dedo, o mouse ou o foco tem visual próprio, e pode ser de qualquer cópia do mundo.
       const soltos = new Map<string, SVGElement>()
@@ -1608,7 +1609,7 @@ const travarVertical = useRef(false)
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
     <div
-      className={`geomap ${comGl ? 'com-gl' : ''} ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''} ${enquadramento === 'mundo' ? 'mundo' : ''} ${enquadramento === 'mundo' && features.length === 0 ? 'so-cidades' : ''}`}
+      className={`geomap ${comGl ? 'com-gl' : ''} ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''} ${features[0]?.linha ? 'linhas' : ''} ${enquadramento === 'mundo' ? 'mundo' : ''} ${enquadramento === 'mundo' && features.length === 0 ? 'so-cidades' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${(proporcao * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">

@@ -24,6 +24,8 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
   vao?: boolean
   // Ilha sozinha, sem terra encostada: pequena, ganha o traço grosso mesmo dentro da caixa do continente.
   ilha?: boolean
+  // Rio: área sem espessura (ver `emFita`), e o mapa pinta só o traço.
+  linha?: boolean
   // Ilha longe das outras do quiz: o ponto de mar do quadro dela (longitude, latitude) e a escala.
   quadro?: { lugar: [number, number]; escala: number }
   // Ilha gigante no quiz de pequenas (Nova Guiné): o mapa abre nas outras, e ela aparece em parte.
