@@ -66,6 +66,7 @@ import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
 import { mapaDosMembros } from './mapaDosMembros'
 import { TIPOS, type Tipo } from './tipos'
+import { registrarPartida } from '../game/estatisticas'
 import { registrarRodada } from '../game/rodada'
 import { registrarHistorico } from '../game/usuarios'
 import { nomeRegiao } from '../data/nomesRegioes'
@@ -1487,9 +1488,10 @@ export function Extras({ paises, direto, continente, onVoltar }: { paises: Item[
       contexto: paises,
       tituloQuiz: TEXTOS.extras.tipos[tipo],
       onSair: () => setNoMapa(null),
-      // Como nas quatro opções: o histórico é por continente.
+      // Como nas quatro opções: toda partida entra nas estatísticas, e o histórico é por continente.
       onFim: (ms: number, acertos: number, completo: boolean) => {
         const feito = acertos / lugares.length
+        if (completo || feito > 0) registrarPartida(`extra:${tipo}`, noMapa, { tempoMs: ms, acertos, total: lugares.length, completo, valeTempo: false })
         if (continente && (completo || feito > 0)) registrarHistorico(`extra:${tipo}:${continente}`, noMapa, 'fronteiras', ms, feito)
       },
     }
