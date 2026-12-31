@@ -48,3 +48,7 @@
 ## Rodada 811 — telas deitada e de computador (2026-12-31)
 
 - **Medido** em 14 telas, deitada (740×360) e de computador (1366×700): nada estoura nem fica cortado. Sem mudança no código.
+
+## Rodada 812 — nomes e tamanhos dentro dos jogos (2026-12-31)
+
+- **Medido** em 12 telas de jogo a 360 px: todo botão e campo tem nome para o leitor de tela, toda imagem tem texto alternativo e nada tocável é menor que 40 px. Sem mudança no código.
