@@ -14,3 +14,6 @@
 ### Rodada 666 — quizzes de ilhas abrem na região (2026-12-31)
 - No Clicar e no Digitar, as ilhas do Caribe, da Indonésia e gregas abriam no mapa do mundo, minúsculas. Agora o mapa abre já na região. As do Pacífico continuam no mundo.
 - Conferido a 375 px nas ilhas do Caribe. Golfos e ilhas só aparecem em Mundo → Mais quizzes.
+
+### Rodada 668 — modos novos sempre com contorno (2026-12-31)
+- Clicar e Digitar dos lugares seguiam a dificuldade dos ajustes: em "sem fronteiras" os contornos podiam sumir, e o histórico era gravado como "com fronteiras". Agora esses dois modos sempre mostram os contornos.

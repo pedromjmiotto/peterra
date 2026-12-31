@@ -1489,6 +1489,8 @@ export function Extras({ paises, direto, continente, onVoltar }: { paises: Item[
       enquadramento: continente || (tipo.startsWith('ilhas') && tipo !== 'ilhasPacifico') ? ('continente' as const) : ('mundo' as const),
       contexto: paises,
       tituloQuiz: TEXTOS.extras.tipos[tipo],
+      // Sem contorno, um lago ou deserto some no mapa; e o histórico abaixo é o "com fronteiras", como nas quatro opções.
+      dificuldade: 'fronteiras' as const,
       onSair: () => setNoMapa(null),
       // Como nas quatro opções: toda partida entra nas estatísticas, e o histórico é por continente.
       onFim: (ms: number, acertos: number, completo: boolean) => {
