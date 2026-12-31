@@ -4,3 +4,7 @@
 
 - **Melhorado:** no computador, o país escolhido com Tab ou setas tinha só um contorno fino e escuro. Agora fica também amarelo; os que já mostram acerto ou erro não mudam.
 - **Conferido** com a regra forçada (o robô não simula mouse) no mapa padrão da Europa. No mapa realista não foi visto.
+
+## Rodada 822 — foco no mapa realista e no escuro (2026-12-31)
+
+- **Conferido** com a própria regra do app: o amarelo do país escolhido aparece bem no mapa realista e no tema escuro. O relevo demora alguns segundos para surgir no realista e depois aparece normal. Sem mudança no código.
