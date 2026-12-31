@@ -44,3 +44,7 @@
 ## Rodada 831 — botões de zoom com o teclado aberto (2026-12-31)
 
 - **Conferido:** a falta dos botões + e − na tela baixa do Digitar é intencional (cobriam países); a pinça continua. Sem mudança.
+
+## Rodada 832 — fluidez depois das mudanças (2026-12-31)
+
+- **Medido** no robô (CPU 4x): Europa sem quadro perdido (maior 21 ms). Rios: 2 perdidos (53 ms) na primeira medida e nenhum em três repetições (19 a 21 ms). Sem mudança no código.
