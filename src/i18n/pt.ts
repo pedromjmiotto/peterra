@@ -233,6 +233,7 @@ export const pt = {
   perguntasTitulo: 'Capitais e bandeiras',
   modoTreino: 'Modo treino',
   modoDominio: 'Modo domínio',
+  outros: 'Outros',
   modoPaises: 'Países',
   modoEstados: 'Estados',
   treinoMapas: 'Mapas',

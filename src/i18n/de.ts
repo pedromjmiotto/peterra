@@ -228,6 +228,7 @@ export const de = {
   perguntasTitulo: 'Hauptstädte und Flaggen',
   modoTreino: 'Übungsmodus',
   modoDominio: 'Fortschrittsmodus',
+  outros: 'Weitere',
   modoPaises: 'Länder',
   modoEstados: 'Bundesländer',
   treinoMapas: 'Karten',

@@ -228,6 +228,7 @@ export const yo = {
   perguntasTitulo: 'Àwọn olú-ìlú àti àsíá',
   modoTreino: 'Ipò ìdárayá',
   modoDominio: 'Ipò ìmọ̀',
+  outros: 'Omiiran',
   modoPaises: 'Orílẹ̀-èdè',
   modoEstados: 'Ìpínlẹ̀',
   treinoMapas: 'Maapu',

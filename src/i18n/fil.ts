@@ -228,6 +228,7 @@ export const fil = {
   perguntasTitulo: 'Mga kabisera at watawat',
   modoTreino: 'Mode ng pagsasanay',
   modoDominio: 'Mode ng kaalaman',
+  outros: 'Iba pa',
   modoPaises: 'Mga bansa',
   modoEstados: 'Mga estado',
   treinoMapas: 'Mga mapa',

@@ -228,6 +228,7 @@ export const az = {
   perguntasTitulo: 'Paytaxtlar və bayraqlar',
   modoTreino: 'Məşq rejimi',
   modoDominio: 'Bilik rejimi',
+  outros: 'Digər',
   modoPaises: 'Ölkələr',
   modoEstados: 'Ştatlar',
   treinoMapas: 'Xəritələr',

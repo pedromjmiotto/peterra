@@ -228,6 +228,7 @@ export const sv = {
   perguntasTitulo: 'Huvudstäder och flaggor',
   modoTreino: 'Träningsläge',
   modoDominio: 'Kunskapsläge',
+  outros: 'Övrigt',
   modoPaises: 'Länder',
   modoEstados: 'Delstater',
   treinoMapas: 'Kartor',

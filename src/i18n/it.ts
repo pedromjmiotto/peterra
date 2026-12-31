@@ -228,6 +228,7 @@ export const it = {
   perguntasTitulo: 'Capitali e bandiere',
   modoTreino: 'Modalità allenamento',
   modoDominio: 'Modalità dominio',
+  outros: 'Altri',
   modoPaises: 'Paesi',
   modoEstados: 'Stati',
   treinoMapas: 'Mappe',

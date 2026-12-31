@@ -228,6 +228,7 @@ export const pl = {
   perguntasTitulo: 'Stolice i flagi',
   modoTreino: 'Tryb treningowy',
   modoDominio: 'Tryb opanowania',
+  outros: 'Inne',
   modoPaises: 'Państwa',
   modoEstados: 'Regiony',
   treinoMapas: 'Mapy',

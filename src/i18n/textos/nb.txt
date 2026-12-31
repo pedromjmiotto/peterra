@@ -387,6 +387,7 @@ Hovedsteder og flagg
 @19
 Øving
 Mestring
+Annet
 Land
 Delstater
 Kart

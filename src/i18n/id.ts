@@ -228,6 +228,7 @@ export const id = {
   perguntasTitulo: 'Ibu kota dan bendera',
   modoTreino: 'Mode latihan',
   modoDominio: 'Mode penguasaan',
+  outros: 'Lainnya',
   modoPaises: 'Negara',
   modoEstados: 'Negara bagian',
   treinoMapas: 'Peta',

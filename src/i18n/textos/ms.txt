@@ -387,6 +387,7 @@ Ibu kota dan bendera
 @19
 Latihan
 Penguasaan
+Lain-lain
 Negara
 Wilayah
 Peta

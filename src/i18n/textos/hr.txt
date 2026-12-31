@@ -387,6 +387,7 @@ Glavni gradovi i zastave
 @19
 Vježba
 Svladavanje
+Ostalo
 Države
 Pokrajine
 Karte

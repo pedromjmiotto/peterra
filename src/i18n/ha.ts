@@ -228,6 +228,7 @@ export const ha = {
   perguntasTitulo: 'Manyan birane da tutoci',
   modoTreino: 'Yanayin horo',
   modoDominio: 'Yanayin ƙwarewa',
+  outros: 'Sauran',
   modoPaises: 'Ƙasashe',
   modoEstados: 'Jihohi',
   treinoMapas: 'Taswira',

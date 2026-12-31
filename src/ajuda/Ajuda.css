@@ -86,23 +86,3 @@
   gap: 8px;
   font-weight: 700;
 }
-.botao-ajuda {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin: 0 auto;
-  padding: 0;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  background: none;
-  box-shadow: none;
-  font-size: 1.3em;
-  font-weight: 800;
-}
-.linha-ajuda {
-  display: flex;
-  justify-content: flex-end;
-  margin: 4px 0 10px;
-}

@@ -387,6 +387,7 @@ Glavna mesta in zastave
 @19
 Vaja
 Obvladovanje
+Drugo
 Države
 Pokrajine
 Zemljevidi

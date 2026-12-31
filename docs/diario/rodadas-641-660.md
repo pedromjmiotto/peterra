@@ -74,6 +74,14 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Versão 0.140.0 — Modo treino direto nos continentes (2026-12-30)
+- **Modo treino:** a tela de quatro botões saiu. O botão abre a lista de continentes (com Mundo inteiro, Maiores cidades e Ilhas do mundo, como antes).
+- **Continente:** abas Países · Estados · Domínio · Outros no topo, no estilo do seletor que já existia. Capitais, Bandeiras e Geografia física ficam em Outros, recolhidos. A aba fica guardada ao voltar de um quiz.
+- **Mundo inteiro:** mesma tela dos continentes; os continentes aparecem na aba Países. Em Outros ficam capitais e bandeiras por região e de estados, e os quizzes extras (com o modo complexo).
+- **?:** no canto superior direito das telas de escolha (treino, favoritos, continente, ilhas, maiores, bandeiras e capitais).
+- **Textos:** nova palavra "Outros" em todos os idiomas.
+- **Testes:** suíte completa passa; os testes de fluxo de telas foram atualizados para o novo caminho.
+
 ### Versão 0.139.1 — correções do Caribe países e territórios e do filtro (2026-12-30)
 - **Parte 4 em branco (Caribe: países e territórios):** as 10 ilhas extras tinham a geometria guardada sem o nível de polígono, e saíam colapsadas num ponto na Costa Rica. Corrigido em scripts/dados/build-ilhas-caribe-paises.mjs; XT.json regenerado. Este bug estava na 0.139.0.
 - **Ilhas pequenas do XT:** as menores que ~30 km viram pontos tocáveis, como no Seterra original (só no XT; o Caribe original não muda).

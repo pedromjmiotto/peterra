@@ -228,6 +228,7 @@ export const hu = {
   perguntasTitulo: 'Fővárosok és zászlók',
   modoTreino: 'Gyakorló mód',
   modoDominio: 'Ismereti mód',
+  outros: 'Egyéb',
   modoPaises: 'Országok',
   modoEstados: 'Államok',
   treinoMapas: 'Térképek',

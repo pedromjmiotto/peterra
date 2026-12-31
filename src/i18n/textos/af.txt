@@ -387,6 +387,7 @@ Hoofstede en vlae
 @19
 Oefenmodus
 Bemeesteringsmodus
+Ander
 Lande
 State
 Kaarte

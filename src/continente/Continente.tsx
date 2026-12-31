@@ -3,7 +3,7 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { classeDaParte } from '../components/Marca'
 import LUGARES from '../data/lugaresContinente.json'
 import { nomeRegiao } from '../data/nomesRegioes'
-import { CONTINENTES, GRUPOS_CONHECIDOS, QUIZZES_AMERICAS, type QuizMundo } from '../data/quizzesMundo'
+import { CONTINENTES, GRUPOS_CONHECIDOS, QUIZZES_AMERICAS, QUIZ_MUNDO, type Continente as ContinenteDados, type QuizMundo } from '../data/quizzesMundo'
 import type { TipoPergunta } from '../game/perguntas'
 import { PaisesDominio } from '../dominio/PaisesDominio'
 import type { Alcance } from '../dominio/paises'
@@ -18,6 +18,14 @@ import { TEXTOS } from '../textos'
 export const PERGUNTAS_DO_CONTINENTE = ['pais-capital', 'capital-pais', 'bandeira-pais', 'pais-bandeira'] as const satisfies readonly TipoPergunta[]
 const NATUREZA = ['rios', 'lagos', 'montanhas', 'cordilheiras', 'desertos', 'penisulas'] as const satisfies readonly Tipo[]
 
+// Mundo inteiro: a mesma tela dos continentes, com os continentes como Países.
+const MUNDO: ContinenteDados = { nome: 'Mundo', quiz: QUIZ_MUNDO, subregioes: [] }
+
+export type Aba = 'paises' | 'estados' | 'dominio' | 'outros'
+
+// Atalhos extras da aba Outros (só o Mundo tem): capitais e bandeiras por região e de estados, e os quizzes extras.
+export interface Atalho { rotulo: string; aoClicar: () => void }
+
 interface Props {
   nome: string
   icone: ReactNode
@@ -27,15 +35,21 @@ interface Props {
   onNatureza: (tipo: (typeof NATUREZA)[number]) => void
   onPais: (pais: string, alcance: Alcance) => void
   onLiberar: (pais: string) => void
-  // Natureza, estados e cidades são do Modo complexo: desligado, fica só a chave para ligar.
   onVoltar: () => void
+  // Só no Mundo: abre um continente pela lista de Países.
+  onContinente?: (nome: string) => void
+  maisQuizzes?: Atalho[]
+  // A aba fica na tela, para voltar de um quiz à mesma aba.
+  aba: Aba
+  onAba: (aba: Aba) => void
 }
 
-// Todos os quizzes de um continente numa tela só, cada um com o melhor resultado de quem joga.
-export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatureza, onPais, onLiberar, onVoltar }: Props) {
+// Todos os quizzes de um continente numa tela só: abas Países, Estados, Domínio e Outros (capitais, bandeiras, geografia física).
+export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatureza, onPais, onLiberar, onVoltar, onContinente, maisQuizzes = [], aba, onAba }: Props) {
   const [busca, setBusca] = useState('')
   const t = normalizar(busca)
-  const c = CONTINENTES.find((x) => x.nome === nome)!
+  const mundo = nome === 'Mundo'
+  const c = mundo ? MUNDO : CONTINENTES.find((x) => x.nome === nome)!
   const tem = (rotulo: string) => normalizar(rotulo).includes(t)
   const botao = (chave: string, rotulo: string, aoClicar: () => void) => {
     if (!tem(rotulo)) return null
@@ -46,43 +60,60 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
       </button>
     )
   }
-  const bloco = (titulo: string, botoes: ReactNode[]) =>
+  // Grupo recolhido (fechado de início); com texto na busca, abre sozinho.
+  const recolhido = (titulo: string, botoes: ReactNode[]) =>
     botoes.some(Boolean) && (
-      <>
-        <h3 className="grupo-titulo">{titulo}</h3>
+      <details className="continente-paises" open={t ? true : undefined}>
+        <summary>{titulo}</summary>
         <div className="lista-botoes lista-quizzes">{botoes}</div>
-      </>
+      </details>
     )
+  const pergunta = (p: (typeof PERGUNTAS_DO_CONTINENTE)[number]) => {
+    if (!tem(TEXTOS.busca.modos[p])) return null
+    const elegiveis = PAISES.filter((x) => c.quiz.itens.includes(x.alpha2) && (!p.includes('capital') || x.capitais.length > 0)).map((x) => x.alpha2)
+    const feito = progressoModo(nome, p, elegiveis)
+    return (
+      <button key={p} type="button" onClick={() => onPerguntas(p)}>
+        {TEXTOS.busca.modos[p]} <small className={`nivel-progresso ${classeDaParte(feito)}`}>{porcento(feito)}</small>
+      </button>
+    )
+  }
   const mapas: QuizMundo[] = [c.quiz, ...(c.subregioes.length > 1 ? c.subregioes : []), ...(nome === 'Américas' ? QUIZZES_AMERICAS : []), ...GRUPOS_CONHECIDOS.filter((g) => g.continente === nome)]
   const natureza = (LUGARES as Record<string, Record<string, string[]>>)[nome] ?? {}
-  // Com texto na busca, as listas de países já abrem.
-  const porPais = (alcance: 'estados' | 'cidades', titulo: string) => (
-    <details className="continente-paises" open={t ? true : undefined}>
-      <summary>{titulo}</summary>
-      <PaisesDominio alcance={alcance} continente={nome} busca={busca} onEscolher={(p) => onPais(p, alcance)} onLiberar={onLiberar} />
-    </details>
-  )
+  const abas: [Aba, string][] = [['paises', TEXTOS.modoPaises], ['estados', TEXTOS.modoEstados], ['dominio', TEXTOS.modoDominio], ['outros', TEXTOS.outros]]
   return (
     <section className="continente">
-      <CabecalhoTela titulo={nomeRegiao(c.nome)} icone={icone} onVoltar={onVoltar} />
+      <CabecalhoTela titulo={mundo ? TEXTOS.mundoInteiro : nomeRegiao(c.nome)} icone={icone} onVoltar={onVoltar} ajuda />
+      <div className="seletor-modo">
+        {abas.map(([id, rotulo]) => (
+          <button key={id} type="button" aria-pressed={aba === id} className={aba === id ? 'ativo' : ''} onClick={() => onAba(id)}>
+            {rotulo}
+          </button>
+        ))}
+      </div>
       <div className="busca">
         <input type="search" maxLength={60} value={busca} placeholder={TEXTOS.rotuloBusca} aria-label={TEXTOS.rotuloBusca} onChange={(e) => setBusca(e.target.value)} />
       </div>
-      {bloco(TEXTOS.modoPaises, mapas.map((q) => botao(q.id, tituloDe(q.id), () => onQuiz(q.id))))}
-      {bloco(`${TEXTOS.treinoCapitais} · ${TEXTOS.treinoBandeiras}`, PERGUNTAS_DO_CONTINENTE.map((p) => {
-        if (!tem(TEXTOS.busca.modos[p])) return null
-        const elegiveis = PAISES.filter((x) => c.quiz.itens.includes(x.alpha2) && (!p.includes('capital') || x.capitais.length > 0)).map((x) => x.alpha2)
-        const feito = progressoModo(nome, p, elegiveis)
-        return (
-          <button key={p} type="button" onClick={() => onPerguntas(p)}>
-            {TEXTOS.busca.modos[p]} <small className={`nivel-progresso ${classeDaParte(feito)}`}>{porcento(feito)}</small>
-          </button>
-        )
-      }))}
-      {bloco(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n))))}
-      {porPais('estados', TEXTOS.modoEstados)}
-      {porPais('cidades', TEXTOS.quizCidades)}
-
+      {aba === 'paises' && (
+        <div className="lista-botoes lista-quizzes">
+          {mapas.map((q) => botao(q.id, tituloDe(q.id), () => onQuiz(q.id)))}
+          {mundo && CONTINENTES.map((x) => botao(x.quiz.id, nomeRegiao(x.nome), () => onContinente?.(x.nome)))}
+        </div>
+      )}
+      {aba === 'estados' && <PaisesDominio alcance="estados" continente={mundo ? undefined : nome} busca={busca} onEscolher={(p) => onPais(p, 'estados')} onLiberar={onLiberar} />}
+      {aba === 'dominio' && <PaisesDominio alcance="cidades" continente={mundo ? undefined : nome} busca={busca} onEscolher={(p) => onPais(p, 'cidades')} onLiberar={onLiberar} />}
+      {aba === 'outros' && (
+        <>
+          {recolhido(TEXTOS.treinoCapitais, PERGUNTAS_DO_CONTINENTE.filter((p) => p.includes('capital')).map(pergunta))}
+          {recolhido(TEXTOS.treinoBandeiras, PERGUNTAS_DO_CONTINENTE.filter((p) => !p.includes('capital')).map(pergunta))}
+          {recolhido(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n))))}
+          {maisQuizzes.some((a) => tem(a.rotulo)) && (
+            <div className="lista-botoes lista-quizzes">
+              {maisQuizzes.filter((a) => tem(a.rotulo)).map((a) => <button key={a.rotulo} type="button" onClick={a.aoClicar}>{a.rotulo}</button>)}
+            </div>
+          )}
+        </>
+      )}
     </section>
   )
 }

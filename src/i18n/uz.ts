@@ -228,6 +228,7 @@ export const uz = {
   perguntasTitulo: 'Poytaxtlar va bayroqlar',
   modoTreino: 'Mashq rejimi',
   modoDominio: 'Bilim rejimi',
+  outros: 'Boshqa',
   modoPaises: 'Davlatlar',
   modoEstados: 'Shtatlar',
   treinoMapas: 'Xaritalar',

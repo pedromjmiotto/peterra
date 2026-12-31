@@ -387,6 +387,7 @@ Pealinnad ja lipud
 @19
 Harjutamine
 Vallutamine
+Muud
 Riigid
 Piirkonnad
 Kaardid

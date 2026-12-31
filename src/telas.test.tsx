@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { TOTAL_QUIZZES } from './game/catalogo'
 import App from './App'
 import { relerGuardada } from './game/guardada'
+import { melhorFracao } from './game/usuarios'
 import { Protecao } from './components/Protecao'
 
 vi.mock('./components/GeoMap', () => ({
@@ -50,7 +51,7 @@ afterEach(async () => {
 
 // Modo estudo: no quiz do mundo, Estudar e o botão dos cartões.
 async function abrirEstudo() {
-  for (const t of ['Modo treino', 'Mapas', 'Mundo', 'Estudar', 'Modo estudo']) await tocar(t)
+  for (const t of ['Modo treino', 'Mundo', 'Mundo inteiro', 'Estudar', 'Modo estudo']) await tocar(t)
 }
 
 async function reabrir() {
@@ -67,7 +68,7 @@ async function ativarComplexo() {
   await act(async () => raiz.render(<App />))
 }
 
-const botao = (texto: string) => [...tela.querySelectorAll('button')].find((b) => b.textContent?.includes(texto))
+const botao = (texto: string) => [...tela.querySelectorAll<HTMLElement>('button, summary')].find((b) => b.textContent?.includes(texto))
 
 // Telas e dados carregam sob demanda: espera o botão aparecer.
 async function tocar(texto: string) {
@@ -98,7 +99,7 @@ async function naLista(texto: string) {
 describe('telas', { timeout: 30_000 }, () => {
   it('joga um quiz de mapa até o fim', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'EUA', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Américas', 'Estados', 'EUA', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/50')
     for (let i = 0; i < 50; i++) {
       const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
@@ -111,7 +112,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('o erro que era o começo de um toque duplo (zoom) é desfeito', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'EUA', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Américas', 'Estados', 'EUA', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('Erros: 0')
     const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
     const errado = [...tela.querySelectorAll<HTMLButtonElement>('.mapa-falso button')].find((x) => x.textContent !== alvo)!
@@ -135,7 +136,7 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('estudar um quiz mostra o nome tocado, sem contar partida, e voltar leva à escolha do modo', async () => {
-    for (const t of ['Modo treino', 'Mapas', 'Américas', 'América do Sul', 'Estudar']) await tocar(t)
+    for (const t of ['Modo treino', 'Américas', 'América do Sul', 'Estudar']) await tocar(t)
     await tocar('Brasil')
     expect(tela.querySelector('.estudar-cartao')?.textContent).toContain('Brasília')
     expect(localStorage.getItem('seterra:estatisticas')).toBeNull()
@@ -177,7 +178,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('mostra os quizzes de mapa na ordem pedida', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas']) await tocar(t)
+    await tocar('Modo treino')
     const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => [...b.childNodes].filter((n) => !(n as Element).classList?.contains('marca-quiz') && !(n as Element).classList?.contains('estrelas-continente')).at(-1)!.textContent)
     expect(nomes).toEqual(['Mundo inteiro', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Maiores cidades do mundo', 'Ilhas do mundo'])
     // As Américas em dois quizzes ficam dentro de Américas, e voltar leva a Mapas.
@@ -189,7 +190,7 @@ describe('telas', { timeout: 30_000 }, () => {
   it('nas ilhas, o lugar com um quiz só abre direto no modo, e voltar leva à lista de onde veio', async () => {
     await ativarComplexo()
     const voltar = () => act(async () => tela.querySelector<HTMLElement>('header button, .cabecalho-tela button')!.click())
-    for (const t of ['Modo treino', 'Mapas', 'Ilhas do mundo', 'Portugal']) await tocar(t)
+    for (const t of ['Modo treino', 'Ilhas do mundo', 'Portugal']) await tocar(t)
     await vi.waitFor(() => expect(tela.querySelector('.ilhas-modo')).toBeTruthy())
     await voltar()
     for (const t of ['Japão', 'Hokkaido']) await tocar(t)
@@ -204,9 +205,10 @@ describe('telas', { timeout: 30_000 }, () => {
   it('estados, domínio e extras já aparecem sem bloqueio (o modo complexo fica sempre ligado)', async () => {
     const porTexto = (t: string) => [...tela.querySelectorAll('button')].find((b) => b.textContent!.includes(t))!
     await tocar('Modo treino')
+    await tocar('Mundo')
+    await tocar('Outros')
     expect(porTexto('Mais quizzes').className).not.toBe('bloqueado')
-    await tocar('Mapas')
-    expect(porTexto('Modo domínio').className).not.toBe('bloqueado')
+    await tocar('Modo domínio')
     await act(async () => porTexto('Estados').click())
     await ver('Alemanha')
     expect(tela.querySelector('[role=dialog]')).toBeNull()
@@ -231,10 +233,10 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('depois da rodada, treina só os erros', async () => {
-    for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
+    for (const t of ['Modo treino', 'Europa', 'Outros', 'Bandeiras', 'Bandeira → país', 'Jogar']) await tocar(t)
     // Sempre a primeira opção: quase sempre sobra algum erro.
     let erros = 0
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 60 && tela.querySelector('.perg-opcoes button'); i++) {
       await act(async () => tela.querySelector<HTMLButtonElement>('.perg-opcoes button')!.click())
       if (tela.querySelector('.perg-opcoes .errada')) erros++
       await tocar('Próxima')
@@ -246,7 +248,7 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('no modo digitar, treina só os que faltaram sem gravar resultado', async () => {
-    for (const t of ['Modo treino', 'Mapas', 'América', 'América do Sul', 'Digitar']) await tocar(t)
+    for (const t of ['Modo treino', 'Américas', 'América do Sul', 'Digitar']) await tocar(t)
     await ver('0/12')
     const campo = tela.querySelector<HTMLInputElement>('.digitar-form input')!
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Brasil')
@@ -261,7 +263,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it.each(['Ordem por população', 'Ordem por área'])('%s: joga até o fim sem repetir país e treina só os erros', async (quiz) => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mais quizzes', quiz]) await tocar(t)
+    for (const t of ['Modo treino', 'Mundo', 'Outros', 'Mais quizzes', quiz]) await tocar(t)
     const vistos: string[] = []
     let errados = 0
     for (let r = 0; r < 10; r++) {
@@ -317,7 +319,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('digitar capitais diz que é para escrever a capital', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'EUA', 'Capitais dos estados · Digitar']) await tocar(t)
+    for (const t of ['Modo treino', 'Américas', 'Estados', 'EUA', 'Capitais dos estados · Digitar']) await tocar(t)
     await ver('0/50')
     expect(tela.querySelector<HTMLInputElement>('.digitar-form input')!.placeholder).toBe('Capitais dos estados')
   })
@@ -327,11 +329,11 @@ describe('telas', { timeout: 30_000 }, () => {
       await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
       await tocar('Sair do quiz')
     }
-    for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
-    await ver('1/10')
+    for (const t of ['Modo treino', 'Europa', 'Outros', 'Bandeiras', 'Bandeira → país', 'Jogar']) await tocar(t)
+    await ver('1/45')
     await voltar()
     await ver('País → bandeira')
-    for (let i = 0; i < 3; i++) await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    for (let i = 0; i < 5 && !botao('Desafio diário'); i++) await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
     for (const t of ['Desafio diário', 'Começar desafio']) await tocar(t)
     await act(async () => (tela.querySelector<HTMLButtonElement>('.perg-opcoes button') ?? botao('Desistir')!).click())
     await voltar()
@@ -380,7 +382,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('mais quizzes: pausa ao sair do app, continua na mesma pergunta e termina com a seta', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mais quizzes', 'Moedas']) await tocar(t)
+    for (const t of ['Modo treino', 'Mundo', 'Outros', 'Mais quizzes', 'Moedas']) await tocar(t)
     await ver('1/10')
     const pausa = () => tela.querySelector('.menu-pausa')
     const titulo = tela.querySelector('.perg h2')!.textContent
@@ -430,7 +432,7 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('abre só as capitais dos estados pelo seletor da aba Capitais', async () => {
-    for (const t of ['Modo treino', 'Capitais', 'Estados', 'Brasil']) await tocar(t)
+    for (const t of ['Modo treino', 'Mundo', 'Outros', 'Capitais · Estados', 'Brasil']) await tocar(t)
     await ver('Capitais dos estados')
     expect(botao('Quiz dos estados')).toBeUndefined()
     await tocar('Capitais dos estados · Clicar')
@@ -438,7 +440,7 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('abre as bandeiras de estados pelo seletor da aba Bandeiras', async () => {
-    for (const t of ['Modo treino', 'Bandeiras', 'Estados']) await tocar(t)
+    for (const t of ['Modo treino', 'Mundo', 'Outros', 'Bandeiras · Estados']) await tocar(t)
     // Primeiro escolhe o país; nada de quiz aleatório.
     await vi.waitFor(() => expect(tela.textContent).toContain('Canadá'), 10_000)
     expect(tela.querySelector('.perg-bandeira-grande')).toBeNull()
@@ -470,7 +472,7 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('abre os dois modos: estados e domínio (cidades)', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Américas', 'Estados', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/27')
     // Pausa: abre ao sair do app e pelo voltar do Android, que não sai do quiz; só o botão vermelho sai.
     const pausa = () => tela.querySelector('.menu-pausa')
@@ -495,7 +497,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await tocar('Sair do quiz')
     expect(tela.querySelector('.jogo-tela')).toBeNull()
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
+    for (const t of ['Modo treino', 'Mundo', 'Modo domínio']) await tocar(t)
     // Sem 80% nos estados, o Brasil está bloqueado; o toque explica o motivo e não abre.
     const preso = await naLista('Brasil')
     await act(async () => preso.click())
@@ -503,7 +505,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await act(async () => tela.querySelector<HTMLButtonElement>('.bloqueio-caixa button')!.click())
     localStorage.setItem('seterra:dominio:estados:US:0', JSON.stringify({ acertos: 40, total: 50 }))
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
+    for (const t of ['Modo treino', 'Mundo', 'Modo domínio']) await tocar(t)
     // Os EUA estão liberados e vão para o topo; o Brasil segue com cadeado.
     await vi.waitFor(async () => {
       await act(async () => {})
@@ -516,13 +518,13 @@ describe('telas', { timeout: 30_000 }, () => {
     // Com os EUA liberados, as cidades de todos os estados estão abertas.
     expect((await naLista('Califórnia')).disabled).toBe(false)
     await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
-    for (const t of ['Estados Unidos', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
+    for (const t of ['EUA', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
     await ver('0/5')
   })
 
   it('país de uma região só abre direto na quantidade de cidades, e o voltar não para no meio', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Kiribati', 'Top 5']) await tocar(t)
+    for (const t of ['Modo treino', 'Mundo', 'Modo domínio', 'Kiribati', 'Top 5']) await tocar(t)
     await ver('Kiribati · ')
     const voltar = () => act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
     await voltar()
@@ -574,8 +576,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('Los Angeles')
   })
 
-  it('rodada de bandeiras conta nas estatísticas; o treino dos erros, não', async () => {
-    const gravadas = () => (JSON.parse(localStorage.getItem('seterra:estatisticas') ?? '{}') as Record<string, { partidas: number; tempo: number }>)['perg:bandeiras:4:clicar']
+  it('rodada de bandeiras do continente conta no melhor resultado; o treino dos erros, não', async () => {
     const rodada = async () => {
       for (;;) {
         await vi.waitFor(() => expect(tela.querySelector('.perg-opcoes button')).toBeTruthy(), 10_000)
@@ -584,18 +585,19 @@ describe('telas', { timeout: 30_000 }, () => {
         if (tela.textContent!.includes('Fim de jogo')) return
       }
     }
-    for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
+    for (const t of ['Modo treino', 'Europa', 'Outros', 'Bandeiras', 'Bandeira → país', 'Jogar']) await tocar(t)
     await rodada()
-    expect(gravadas()).toMatchObject({ partidas: 1, completas: 1, total: 10, melhorTempo: null })
-    // Sempre a primeira opção: errar nenhuma das dez é quase impossível, mas pode acontecer.
+    const gravado = melhorFracao('cont:Europa:bandeira-pais')
+    expect(gravado).toBeGreaterThan(0)
+    // Sempre a primeira opção: errar nenhuma é quase impossível, mas pode acontecer.
     if (!botao('Treinar')) return
     await tocar('Treinar')
     await rodada()
-    expect(gravadas().partidas).toBe(1)
+    expect(melhorFracao('cont:Europa:bandeira-pais')).toBe(gravado)
   })
 
   it('começo do quiz mostra três nomes, e os três pontinhos abrem a lista', async () => {
-    for (const t of ['Modo treino', 'Mapas', 'Américas', 'América do Sul']) await tocar(t)
+    for (const t of ['Modo treino', 'Américas', 'América do Sul']) await tocar(t)
     await vi.waitFor(() => expect(tela.querySelector('.lista-itens')).toBeTruthy(), 10_000)
     expect(tela.textContent).not.toContain('Uruguai')
     await act(async () => tela.querySelector<HTMLButtonElement>('.lista-itens')!.click())

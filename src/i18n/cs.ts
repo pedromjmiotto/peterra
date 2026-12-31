@@ -228,6 +228,7 @@ export const cs = {
   perguntasTitulo: 'Hlavní města a vlajky',
   modoTreino: 'Režim procvičování',
   modoDominio: 'Režim zvládnutí',
+  outros: 'Ostatní',
   modoPaises: 'Země',
   modoEstados: 'Státy',
   treinoMapas: 'Mapy',

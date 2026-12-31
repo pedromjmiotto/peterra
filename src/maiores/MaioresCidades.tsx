@@ -44,7 +44,7 @@ export function MaioresCidades({ paises, onVoltar }: { paises: Item[]; onVoltar:
   if (tela.t === 'niveis')
     return (
       <section className="dominio">
-        <CabecalhoTela favorito={ID_MAIORES} titulo={TEXTOS.maioresCidades} icone={icone} onVoltar={onVoltar} />
+        <CabecalhoTela favorito={ID_MAIORES} titulo={TEXTOS.maioresCidades} icone={icone} onVoltar={onVoltar} ajuda />
         <div className="lista-botoes">
           {QUANTAS.map((n) => (
             <button key={n} type="button" onClick={() => setTela({ t: 'modo', quantas: n })}>
@@ -59,7 +59,7 @@ export function MaioresCidades({ paises, onVoltar }: { paises: Item[]; onVoltar:
   if (tela.t === 'modo')
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={titulo} icone={icone} onVoltar={() => setTela({ t: 'niveis' })} />
+        <CabecalhoTela titulo={titulo} icone={icone} onVoltar={() => setTela({ t: 'niveis' })} ajuda />
         <ListaItens nomes={mapa.pontos.map((p) => p.nome)} />
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">

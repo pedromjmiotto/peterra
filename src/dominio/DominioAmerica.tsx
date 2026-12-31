@@ -352,6 +352,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           titulo={nomePais(pais) + (grupo === undefined ? '' : ` · ${TEXTOS.grupo(grupo + 1)}`)}
           icone={<IconeContinente nome={regiao} />}
           onVoltar={() => (grupo !== undefined ? setTela({ t: 'pais', pais }) : onVoltar())}
+          ajuda
         />
         {pais === 'FR' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
         <ListaItens key={grupo ?? 'todos'} nomes={soCapitais ? comCapitais.map((i) => i.properties.name) : doGrupo.map((e) => nomeDe(e.estado.id))} />

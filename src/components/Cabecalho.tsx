@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { AbrirAjudaContext } from './AbrirAjuda'
 import { alternarFavorito, lerFavoritos } from '../game/favoritos'
 import { TEXTOS } from '../textos'
 import { encolher, maiorPalavra, medidor } from './useDuasColunas'
@@ -59,7 +60,9 @@ function ajustarTitulo(faixa: HTMLElement) {
 // favorito: id do quiz, nas telas que têm o coração.
 // Cabeçalho de tela: faixa azul-marinho com ícone, título e, se houver, o botão de voltar.
 // botao: o que vai no lugar da seta (menu de pausa).
-export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao }: { titulo: string; favorito?: string; icone?: ReactNode; onVoltar?: () => void; botao?: ReactNode }) {
+// ajuda: mostra o ? no canto superior direito (telas de escolha de quiz).
+export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao, ajuda }: { titulo: string; favorito?: string; icone?: ReactNode; onVoltar?: () => void; botao?: ReactNode; ajuda?: boolean }) {
+  const abrirAjuda = useContext(AbrirAjudaContext)
   // O coração e o ícone podem entrar depois, com o mesmo título.
   const comIcone = !!icone
   const faixa = useRef<HTMLElement>(null)
@@ -73,8 +76,11 @@ export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao }: { ti
     return () => window.removeEventListener('resize', aoMudar)
   }, [titulo, favorito, comIcone])
   return (
-    <header ref={faixa} className="hero hero-compacto">
+    <header ref={faixa} className={ajuda ? 'hero hero-compacto com-ajuda' : 'hero hero-compacto'}>
       {botao}
+      {ajuda && (
+        <button type="button" className="botao-ajuda-canto" aria-label={TEXTOS.ajuda.botao} title={TEXTOS.ajuda.botao} onClick={abrirAjuda}>?</button>
+      )}
       {onVoltar && (
         <button type="button" className="botao-voltar" onClick={onVoltar} aria-label={TEXTOS.voltar}>
           ←

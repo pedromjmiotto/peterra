@@ -387,6 +387,7 @@ Capitais e bandeiras
 @19
 Modo práctica
 Modo dominio
+Outros
 Países
 Estados
 Mapas

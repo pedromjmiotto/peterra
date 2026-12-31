@@ -228,6 +228,7 @@ export const ro = {
   perguntasTitulo: 'Capitale și steaguri',
   modoTreino: 'Mod de antrenament',
   modoDominio: 'Mod de stăpânire',
+  outros: 'Altele',
   modoPaises: 'Țări',
   modoEstados: 'State',
   treinoMapas: 'Hărți',

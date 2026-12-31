@@ -228,6 +228,7 @@ export const sw = {
   perguntasTitulo: 'Miji mikuu na bendera',
   modoTreino: 'Hali ya mazoezi',
   modoDominio: 'Hali ya umahiri',
+  outros: 'Nyingine',
   modoPaises: 'Nchi',
   modoEstados: 'Majimbo',
   treinoMapas: 'Ramani',

@@ -387,6 +387,7 @@ Başkentler ve bayraklar
 @19
 Alıştırma modu
 Ustalık modu
+Diğer
 Ülkeler
 Bölgeler
 Haritalar

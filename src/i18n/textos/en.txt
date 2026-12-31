@@ -387,6 +387,7 @@ Capitals and flags
 @19
 Practice mode
 Mastery mode
+Other
 Countries
 States
 Maps

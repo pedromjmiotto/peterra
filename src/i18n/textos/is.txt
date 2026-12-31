@@ -387,6 +387,7 @@ Höfuðborgir og fánar
 @19
 Æfing
 Færni
+Annað
 Lönd
 Svæði
 Kort

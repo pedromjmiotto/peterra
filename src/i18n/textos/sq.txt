@@ -387,6 +387,7 @@ Kryeqytete dhe flamuj
 @19
 Ushtrim
 Zotërim
+Të tjera
 Vendet
 Rajonet
 Hartat

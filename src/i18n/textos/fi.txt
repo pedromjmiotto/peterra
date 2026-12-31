@@ -387,6 +387,7 @@ Pääkaupungit ja liput
 @19
 Harjoittelu
 Hallinta
+Muut
 Maat
 Alueet
 Kartat

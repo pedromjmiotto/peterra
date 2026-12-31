@@ -240,6 +240,7 @@ export const nl = {
   perguntasTitulo: 'Hoofdsteden en vlaggen',
   modoTreino: 'Oefenmodus',
   modoDominio: 'Beheersingsmodus',
+  outros: 'Overig',
   modoPaises: 'Landen',
   modoEstados: 'Staten',
   treinoMapas: 'Kaarten',

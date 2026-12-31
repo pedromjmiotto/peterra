@@ -228,6 +228,7 @@ export const en: Textos = {
   perguntasTitulo: 'Capitals and flags',
   modoTreino: 'Practice mode',
   modoDominio: 'Mastery mode',
+  outros: 'Other',
   modoPaises: 'Countries',
   modoEstados: 'States',
   treinoMapas: 'Maps',

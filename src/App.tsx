@@ -13,7 +13,7 @@ import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
 import { carregarContornos, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
-import { CONTINENTES, GRUPOS_CONHECIDOS, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, QUIZZES_MUNDO } from './data/quizzesMundo'
+import { CONTINENTES, GRUPOS_CONHECIDOS, FAIXA_LAT_EUROPA, QUIZZES_AMERICAS, QUIZZES_MUNDO } from './data/quizzesMundo'
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
@@ -39,6 +39,7 @@ const BandeirasEstados = telaAdiada(() => trazerExtras().then((m) => m.Bandeiras
 import { EstudarMapa } from './game/EstudarMapa'
 import type { Tela as TelaEstudo } from './estudo/Estudo'
 const Continente = telaAdiada(() => import('./continente/Continente').then((m) => m.Continente))
+import type { Aba } from './continente/Continente'
 const Estudo = telaAdiada(() => import('./estudo/Estudo').then((m) => m.Estudo))
 const Diario = telaAdiada(() => import('./diario/Diario').then((m) => m.Diario))
 const Sobre = telaAdiada(() => import('./components/Sobre').then((m) => m.Sobre))
@@ -86,6 +87,7 @@ import { anotarTela, telaGuardada } from './game/guardada'
 import { lerEstatisticas, registrarPartida } from './game/estatisticas'
 import { degrauDe, pontosDeNivel } from './game/nivel'
 import { CabecalhoTela } from './components/Cabecalho'
+import { AbrirAjudaContext } from './components/AbrirAjuda'
 import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
@@ -116,7 +118,6 @@ const seletorEstados = (tipo: 'bandeiras' | 'capitais', ativo: 'paises' | 'estad
     </button>
   </div>
 )
-const MODOS_MAPAS = ['paises', 'estados', 'dominio'] as const
 
 const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro', escuro: 'automatico' }
 
@@ -145,7 +146,7 @@ type Tela =
   | { tipo: 'sobre' }
   | { tipo: 'codigos' }
   | { tipo: 'extras'; direto?: TipoExtra; continente?: string; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
-  | { tipo: 'continente'; nome: string; pai: Tela }
+  | { tipo: 'continente'; nome: string; pai: Tela; aba?: Aba }
   | { tipo: 'modo'; quizId: string; pai: Tela; ultimo?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio' | 'estudar'; pai: Tela }
 
@@ -281,7 +282,6 @@ function Jogo() {
   // Seletor da tela de mapas; guardado aqui para o "voltar" retornar ao mesmo modo.
   // Fica aqui, e não na tela, para voltar de Estatísticas ou Sobre na mesma aba.
   const [abaAjustes, setAbaAjustes] = useState<'jogo' | 'tela' | 'mapa' | 'audio' | 'dados'>('jogo')
-  const [modoMapas, setModoMapas] = useState<(typeof MODOS_MAPAS)[number]>('paises')
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_INICIAIS)
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
@@ -407,7 +407,7 @@ function Jogo() {
   }
   const listaContinentes = (pai: Tela) => (
     <div className="lista-botoes">
-      {botaoQuiz(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, pai), 'mundo')}
+      {botaoQuiz(TEXTOS.mundoInteiro, () => setTela({ tipo: 'continente', nome: 'Mundo', pai }), 'mundo')}
       {CONTINENTES.map((c) => botaoContinente(c, pai))}
       {botaoQuiz(TEXTOS.maioresCidades, () => setTela({ tipo: 'maiores', pai }), 'cidades:mundo')}
       {botaoQuiz(TEXTOS.ilhasDoMundo, () => setTela({ tipo: 'ilhas', pai }), 'ilhas', CATALOGO.mapas.filter((id) => id.startsWith('ilhas:')))}
@@ -504,6 +504,7 @@ function Jogo() {
 
   return (
     <Ajustes value={{ config, mudar: mudarConfig }}>
+    <AbrirAjudaContext.Provider value={() => setTela({ tipo: 'ajuda', pai: tela })}>
     <main className="app">
       {config.mostrarFps && <MedidorFps />}
       <SubiuNivel />
@@ -554,7 +555,7 @@ function Jogo() {
 
       {tela.tipo === 'favoritos' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.favoritos} icone={<IconeInicio nome="coracao" />} onVoltar={() => setTela({ tipo: 'inicio' })} />
+          <CabecalhoTela titulo={TEXTOS.favoritos} icone={<IconeInicio nome="coracao" />} onVoltar={() => setTela({ tipo: 'inicio' })} ajuda />
           {favoritos.length === 0 && <p className="sem-favoritos">{TEXTOS.semFavoritos}</p>}
           <div className="lista-botoes">
             {favoritos.length === 0 && botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino, undefined, undefined, 'botao-comecar')}
@@ -563,15 +564,10 @@ function Jogo() {
         </>
       )}
 
-      {tela.tipo === 'treino' && (
+      {(tela.tipo === 'treino' || tela.tipo === 'mapas') && (
         <>
-          <CabecalhoTela titulo={TEXTOS.modoTreino} onVoltar={() => setTela({ tipo: 'inicio' })} />
-          <div className="grade-inicio">
-            {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), <IconeInicio nome="globo" />)}
-            {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), iconeQuiz('perguntas'))}
-            {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), <IconeInicio nome="predio" />)}
-            {botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), <IconeInicio nome="quebraCabeca" />, undefined, config.modoComplexo ? undefined : TEXTOS.bloqueadoComplexo, () => pedirComplexo(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' })))}
-          </div>
+          <CabecalhoTela titulo={TEXTOS.modoTreino} onVoltar={() => setTela({ tipo: 'inicio' })} ajuda />
+          {listaContinentes(tela)}
           {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} acao={avisos.acao} onFechar={avisos.fechar} />}
         </>
       )}
@@ -654,38 +650,6 @@ function Jogo() {
 
       {tela.tipo === 'zerar' && <TelaZerar onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
-      {tela.tipo === 'mapas' && (
-        <>
-          <CabecalhoTela titulo={TEXTOS.treinoMapas} icone={<IconeInicio nome="globo" />} onVoltar={() => setTela({ tipo: 'treino' })} />
-          <div className="linha-ajuda">
-            <button type="button" className="botao-ajuda" aria-label={TEXTOS.ajuda.botao} title={TEXTOS.ajuda.botao} onClick={() => setTela({ tipo: 'ajuda', pai: tela })}>?</button>
-          </div>
-          <div className="seletor-modo">
-            {MODOS_MAPAS.map((m) => {
-              const bloqueado = m !== 'paises' && !config.modoComplexo
-              const ativo = m === (config.modoComplexo ? modoMapas : 'paises')
-              return (
-                <button key={m} type="button" aria-pressed={ativo} className={ativo ? 'ativo' : bloqueado ? (avisos.piscando === m ? 'bloqueado piscar' : 'bloqueado') : ''} onClick={() => (bloqueado ? pedirComplexo(m, () => setModoMapas(m)) : setModoMapas(m))}>
-                  {bloqueado && <><IconeInicio nome="cadeado" /> </>}
-                  {m === 'paises' ? TEXTOS.modoPaises : m === 'estados' ? TEXTOS.modoEstados : TEXTOS.modoDominio}
-                </button>
-              )
-            })}
-          </div>
-          {(config.modoComplexo ? modoMapas : 'paises') === 'paises' ? (
-            listaContinentes(tela)
-          ) : (
-            <PaisesDominio
-              key={modoMapas}
-              alcance={modoMapas === 'estados' ? 'estados' : 'cidades'}
-              onEscolher={(pais) => abrirDominio(pais, modoMapas === 'estados' ? 'estados' : 'cidades')}
-              onLiberar={(pais) => setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(pais), modo: 'estados', inicial: { t: 'quizEstados', pais, modo: 'clicar' } })}
-            />
-          )}
-          {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} acao={avisos.acao} onFechar={avisos.fechar} />}
-        </>
-      )}
-
       {tela.tipo === 'pesquisa' && (
         <Pesquisa filtros={filtros} onFiltros={setFiltros} dificuldade={dificuldade} onDificuldade={(d) => mudarConfig({ ...config, dificuldade: d })} resultados={resultadosBusca()} adiantar={adiantarBusca} onVoltar={() => setTela({ tipo: 'inicio' })} />
       )}
@@ -728,7 +692,7 @@ function Jogo() {
           </TelaComPausa>
         ) : (
           <>
-            <CabecalhoTela titulo={TEXTOS.treinoBandeiras} icone={<IconeInicio nome="bandeira" />} onVoltar={() => setTela(tela.pai ?? { tipo: 'treino' })} />
+            <CabecalhoTela titulo={TEXTOS.treinoBandeiras} icone={<IconeInicio nome="bandeira" />} onVoltar={() => setTela(tela.pai ?? { tipo: 'treino' })} ajuda />
             {seletorEstados('bandeiras', 'estados', setTela)}
             <BandeirasEstados onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais })} />
           </>
@@ -736,7 +700,7 @@ function Jogo() {
       )}
       {tela.tipo === 'capitaisEstados' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.treinoCapitais} icone={<IconeInicio nome="predio" />} onVoltar={() => setTela({ tipo: 'treino' })} />
+          <CabecalhoTela titulo={TEXTOS.treinoCapitais} icone={<IconeInicio nome="predio" />} onVoltar={() => setTela({ tipo: 'treino' })} ajuda />
           {seletorEstados('capitais', 'estados', setTela)}
           <PaisesDominio alcance="capitais" onEscolher={(pais) => abrirDominio(pais, 'capitais', tela)} />
         </>
@@ -795,20 +759,31 @@ function Jogo() {
       })()}
 
       {tela.tipo === 'continente' && (() => {
-        const c = CONTINENTES.find((x) => x.nome === tela.nome)!
         const eu: Tela = tela
+        const mundo = tela.nome === 'Mundo'
+        const c = CONTINENTES.find((x) => x.nome === tela.nome)
         return (
           <Continente
-            key={c.nome}
-            nome={c.nome}
-            icone={iconeQuiz(c.quiz.id)}
+            key={tela.nome}
+            nome={tela.nome}
+            aba={tela.aba ?? 'paises'}
+            onAba={(aba) => setTela({ ...tela, aba })}
+            icone={iconeQuiz(mundo ? 'mundo' : c!.quiz.id)}
             tituloDe={(id) => infoQuiz(id).titulo}
             onQuiz={(id) => abrir(id, eu)}
-            onPerguntas={(modo) => setTela({ tipo: 'contPaises', modo, continente: c.nome, pai: eu })}
-            onNatureza={(t) => setTela({ tipo: 'extras', direto: t, continente: c.nome, pai: eu })}
+            onPerguntas={(modo) => setTela({ tipo: 'contPaises', modo, continente: tela.nome, pai: eu })}
+            onNatureza={(t) => setTela({ tipo: 'extras', direto: t, continente: tela.nome, pai: eu })}
             onPais={(pais, alcance) => abrirDominio(pais, alcance, eu)}
             onLiberar={(pais) => setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(pais), modo: 'estados', pai: eu, inicial: { t: 'quizEstados', pais, modo: 'clicar' } })}
             onVoltar={() => setTela(tela.pai)}
+            onContinente={(nome) => setTela({ tipo: 'continente', nome, pai: eu })}
+            maisQuizzes={mundo ? [
+              { rotulo: `${TEXTOS.treinoBandeiras} · ${TEXTOS.modoEstados}`, aoClicar: () => setTela({ tipo: 'bandeirasEstados', pai: eu }) },
+              { rotulo: `${TEXTOS.treinoCapitais} · ${TEXTOS.modoEstados}`, aoClicar: () => setTela({ tipo: 'capitaisEstados' }) },
+              { rotulo: TEXTOS.treinoBandeiras, aoClicar: () => setTela({ tipo: 'bandeiras', pai: eu }) },
+              { rotulo: TEXTOS.treinoCapitais, aoClicar: () => setTela({ tipo: 'capitais', pai: eu }) },
+              { rotulo: TEXTOS.extras.titulo, aoClicar: () => (config.modoComplexo ? setTela({ tipo: 'extras', pai: eu }) : pedirComplexo(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras', pai: eu }))) },
+            ] : []}
           />
         )
       })()}
@@ -945,6 +920,7 @@ function Jogo() {
         </Suspense>
       )}
     </main>
+    </AbrirAjudaContext.Provider>
     </Ajustes>
   )
 }

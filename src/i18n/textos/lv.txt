@@ -387,6 +387,7 @@ Galvaspilsētas un karogi
 @19
 Treniņš
 Apgūšana
+Citi
 Valstis
 Reģioni
 Kartes

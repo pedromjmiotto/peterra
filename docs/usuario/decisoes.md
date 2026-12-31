@@ -105,3 +105,8 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - **Recordes:** a lista dos 10 melhores mostra os três modos e as duas dificuldades, com filtro de modo (Todos marcado por padrão) embaixo do título.
 - **Sem fronteiras:** sai das configurações. Libera em cada quiz na primeira vez que ele é concluído a 100% no modo com fronteiras; depois aparece um seletor só com ícones no topo da tela de modos.
 - **Cores:** 100% dourado com brilho; verde fica discreto, para o dourado ser o nível de cima.
+
+## Pedidos de 2026-12-30
+- **Modo treino:** some a tela de quatro botões (Mapas, Bandeiras, Capitais, Mais quizzes). Modo treino abre direto a lista de continentes.
+- **Dentro de cada continente:** abas no topo Países · Estados · Domínio · Outros. Capitais, Bandeiras e Geografia física ficam em Outros, recolhidos (fechados de início).
+- **Mundo inteiro:** também tem as abas, com os continentes na aba Países. Em Outros ficam as capitais e bandeiras por região e de estados e os quizzes extras, que antes estavam no Modo treino.

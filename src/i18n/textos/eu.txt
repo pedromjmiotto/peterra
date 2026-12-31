@@ -387,6 +387,7 @@ Hiriburuak eta banderak
 @19
 Entrenamendua
 Menderatzea
+Beste batzuk
 Herrialdeak
 Eskualdeak
 Mapak

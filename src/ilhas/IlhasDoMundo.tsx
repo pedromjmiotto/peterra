@@ -185,7 +185,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
   if (tela.t === 'paises')
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TEXTOS.ilhasDoMundo} icone={<IconeContinente nome="Oceania" />} onVoltar={onVoltar} />
+        <CabecalhoTela titulo={TEXTOS.ilhasDoMundo} icone={<IconeContinente nome="Oceania" />} onVoltar={onVoltar} ajuda />
         <ListaPaises paises={COM_ILHAS} detalhe={(a) => marcaDe(INDICE[a].map(idIlhas))} onEscolher={abrirPais} />
         <LegendaMarcas />
       </section>
@@ -195,7 +195,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     const porLugar = nomesLugares.map((lugar) => ({ lugar, partes: INDICE[pais].filter((p) => lugarDe(p) === lugar) }))
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${nomePais(pais)}`} icone={iconeDo(pais)} onVoltar={() => setTela({ t: 'paises' })} />
+        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${nomePais(pais)}`} icone={iconeDo(pais)} onVoltar={() => setTela({ t: 'paises' })} ajuda />
         <div ref={grade} className={`grade-opcoes grade-paises ilhas-lugares${umaColuna ? ' uma-coluna' : ''}`}>
           <AosPoucos porVez={6}>
             {porLugar.map(({ lugar, partes }) => (
@@ -210,7 +210,7 @@ export function IlhasDoMundo({ paises, direto, onVoltar }: { paises: Item[]; dir
     const { pais, lugar } = tela
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${lugar}`} icone={iconeDo(pais)} onVoltar={() => setTela(antesDoLugar(pais))} />
+        <CabecalhoTela titulo={`${TEXTOS.ilhasDoMundo} · ${lugar}`} icone={iconeDo(pais)} onVoltar={() => setTela(antesDoLugar(pais))} ajuda />
         <div className="lista-botoes lista-quizzes ilhas-partes">
           {INDICE[pais].map((p, i) => lugarDe(p) === lugar && (
             <button key={idIlhas(p)} type="button" onClick={() => setTela({ t: 'modo', pais, i })}>

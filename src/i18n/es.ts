@@ -228,6 +228,7 @@ export const es: Textos = {
   perguntasTitulo: 'Capitales y banderas',
   modoTreino: 'Modo práctica',
   modoDominio: 'Modo dominio',
+  outros: 'Otros',
   modoPaises: 'Países',
   modoEstados: 'Estados',
   treinoMapas: 'Mapas',

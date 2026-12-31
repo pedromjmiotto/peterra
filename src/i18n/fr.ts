@@ -228,6 +228,7 @@ export const fr = {
   perguntasTitulo: 'Capitales et drapeaux',
   modoTreino: 'Mode entraînement',
   modoDominio: 'Mode maîtrise',
+  outros: 'Autres',
   modoPaises: 'Pays',
   modoEstados: 'États',
   treinoMapas: 'Cartes',
