@@ -56,3 +56,7 @@
 ## Rodada 834 — enquadramento dos continentes no celular (2026-12-31)
 
 - **Conferido** por foto (360 × 740), modo Clicar: África, Ásia, Oceania e Américas abrem inteiros, sem país coberto. Europa já vista na 829. Sem mudança.
+
+## Rodada 835 — alternativas com o mesmo texto (2026-12-31)
+
+- **Testado:** 4 sorteios de cada quiz extra em todos os idiomas, sem duas alternativas com o mesmo texto. Os quizzes que precisam das formas do mapa ficaram de fora. Sem mudança.
