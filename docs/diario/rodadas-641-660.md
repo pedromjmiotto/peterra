@@ -74,6 +74,10 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 646 — texto dos pontos no fim do jogo (2026-12-31)
+- "Pontos: 15 (Com fronteiras: 50%)" aparecia ao lado da nota de 100% e parecia contradizer. Agora é "(Com fronteiras × 0,5)", sem tradução nova.
+- Conferido a 360 x 700: quiz de mapa do Benelux até o fim e um quiz de capitais; nada a corrigir no resto.
+
 ### Rodada 645 — grupos da aba Outros (2026-12-31)
 - Os grupos recolhidos (Capitais, Bandeiras, Geografia física e os de estados) viraram botões de 52 px com borda e uma seta que gira, no lugar do triângulo de texto.
 - **Medido:** contraste e cortes em 320 x 640, claro e escuro, nas telas de treino, continente, ilhas, maiores, ajustes, busca e favoritos: nada abaixo de 4,5:1 e nada cortado.

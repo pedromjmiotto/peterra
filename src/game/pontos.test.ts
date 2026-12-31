@@ -11,6 +11,6 @@ describe('pontuação por recursos usados', () => {
   })
 
   it('o texto diz de onde vem o fator', () => {
-    expect(textoPontos(24, 'fronteiras')).toBe('Pontos: 120 (Com fronteiras: 50%)')
+    expect(textoPontos(24, 'fronteiras')).toBe('Pontos: 120 (Com fronteiras × 0,5)')
   })
 })
