@@ -1067,6 +1067,15 @@ input.chave:checked {
   min-width: min-content;
 }
 
+/* Letra para dislexia é larga: quando nome e valor não cabem lado a lado, o valor desce. */
+html[data-fonte='dislexia'] .ajuste {
+  flex-wrap: wrap;
+}
+
+html[data-fonte='dislexia'] .ajuste-valor {
+  margin-inline-start: auto;
+}
+
 .ajuste-valor {
   display: flex;
   align-items: center;

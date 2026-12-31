@@ -52,3 +52,7 @@
 ## Rodada 812 — nomes e tamanhos dentro dos jogos (2026-12-31)
 
 - **Medido** em 12 telas de jogo a 360 px: todo botão e campo tem nome para o leitor de tela, toda imagem tem texto alternativo e nada tocável é menor que 40 px. Sem mudança no código.
+
+## Rodada 813 — letra para dislexia em tela estreita (2026-12-31)
+
+- **Defeitos corrigidos** (letra para dislexia e letra grande, 320 px): nos ajustes do jogo, "Dificuldade · Com fronteiras" saía da tela; no desafio diário, o mês empurrava a seta para fora e os dias da semana se encostavam. Agora o valor e o ano descem de linha.

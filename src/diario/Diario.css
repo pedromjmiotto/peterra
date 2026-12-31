@@ -49,6 +49,17 @@
   margin-top: 0.5rem;
 }
 
+/* Com a letra para dislexia, "Dezembro 2026" não cabe numa linha entre as setas. */
+html[data-fonte='dislexia'] .cal-mes {
+  white-space: normal;
+}
+
+/* E os dias da semana se encostavam ("dom.seg."): sem o espaço extra entre as letras. */
+html[data-fonte='dislexia'] .cal-dia-semana {
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
 .cal-dia-semana {
   white-space: nowrap;
   font-size: calc(0.75rem * var(--escala-texto));
