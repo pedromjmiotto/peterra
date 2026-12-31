@@ -12,3 +12,7 @@
 ## Rodada 823 — rio escolhido pelo teclado (2026-12-31)
 
 - **Defeito corrigido:** no quiz de rios, o rio escolhido com Tab ou setas não mudava nada na tela. Agora fica amarelo e mais grosso. Conferido no robô, no mapa do mundo.
+
+## Rodada 824 — ponto de cidade pelo teclado (2026-12-31)
+
+- **Conferido** no quiz das maiores cidades: o ponto escolhido pelo teclado fica amarelo e se distingue dos outros. Sem mudança no código.
