@@ -15,9 +15,9 @@ import './Ajuda.css'
 const DESENHOS: Record<string, () => ReactNode> = {
   inicio: () => (
     <div className="ajuda-lista">
-      <button type="button">Treino</button>
+      <button type="button">Modo treino</button>
       <button type="button">Desafio diário</button>
-      <button type="button">Estatísticas</button>
+      <button type="button">Favoritos</button>
     </div>
   ),
   escolher: () => (

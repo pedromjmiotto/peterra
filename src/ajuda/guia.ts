@@ -9,13 +9,13 @@ export const GUIA_INTRO = 'Tudo o que o PeTerra mostra, passo a passo. Em todas 
 
 export const GUIA: SecaoGuia[] = [
   { id: 'inicio', titulo: 'Tela inicial', passos: [
-    'Treino: quizzes de mapa, bandeiras e capitais.',
-    'Desafio diário e Revisão do dia: perguntas para lembrar com o tempo.',
-    'Favoritos, Estatísticas e Pesquisar: atalhos para o que você mais usa.',
+    'Modo treino: quizzes de mapa, bandeiras e capitais.',
+    'Desafio diário: um desafio novo por dia. A Revisão do dia aparece quando há o que rever.',
+    'Favoritos guarda os seus quizzes. No alto ficam Ajuda, Buscar e Ajustes.',
   ] },
   { id: 'escolher', titulo: 'Escolher e jogar um quiz', passos: [
-    'Em Treino, abra Mapas e escolha Países, Estados ou Modo domínio.',
-    'Toque no continente (ou em Mundo inteiro) e depois no quiz.',
+    'Em Modo treino, toque no continente (ou em Mundo inteiro).',
+    'No alto, escolha Países, Estados, Modo domínio ou Outros, e depois o quiz.',
     'Escolha como responder: Jogar: Clicar, Jogar: Digitar ou Jogar: Contagem regressiva.',
     'Estudar mostra o mapa com os nomes, para decorar antes de jogar.',
   ] },
@@ -45,7 +45,7 @@ export const GUIA: SecaoGuia[] = [
     'Estrela branca: ainda falta. Estrela dourada: conquistada.',
   ] },
   { id: 'capitais', titulo: 'Capitais e bandeiras', passos: [
-    'Em Treino, abra Capitais ou Bandeiras e escolha um continente.',
+    'Em Modo treino, abra um continente e toque em Outros: lá estão Capitais, Bandeiras e Geografia física.',
     'Modos: capital → país, país → capital, bandeira → país e país → bandeira.',
     'Cada rodada passa por todos os países do continente naquele modo.',
     'Os países que você já acertou ficam em verde na lista.',
@@ -53,7 +53,7 @@ export const GUIA: SecaoGuia[] = [
   { id: 'pontos', titulo: 'Pontos e recordes', passos: [
     'Cada acerto vale 10 pontos.',
     'Recordes e tempos ficam salvos neste aparelho, separados por pessoa.',
-    'Em Estatísticas você acompanha o seu progresso.',
+    'Em Ajustes, Estatísticas mostra o seu progresso.',
   ] },
   { id: 'mapa', titulo: 'Mexer no mapa', passos: [
     'Com dois dedos, amplie ou reduza. Com um dedo, arraste para mover.',

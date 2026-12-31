@@ -8,3 +8,8 @@
 
 - **Defeito corrigido:** no tema claro, os números das seções do "Como jogar" eram quase invisíveis (letra escura em azul escuro, contraste 1,3). Agora passam nos dois temas; a etiqueta vermelha de exemplo também ficou mais legível.
 - **Medido** em celular simulado: contraste das letras e tamanho dos botões das telas de escolha, Ajustes, Buscar, Favoritos, Desafio diário e ajuda. Nada mais reprovado.
+
+## Rodada 803 — guia "Como jogar" atualizado (2026-12-31)
+
+- O guia em português falava de "Treino", "Mapas", abas Capitais/Bandeiras e botões que a tela inicial não tem. Texto e desenho agora batem com as telas de hoje.
+- Os outros idiomas usam um texto geral, que não foi mudado.
