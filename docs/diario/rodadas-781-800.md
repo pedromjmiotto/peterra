@@ -17,3 +17,9 @@
 - **Defeito da rodada 793, corrigido:** com o mapa na placa de vídeo, o toque nos rios piorou (rio não tem área na malha dela). Nos quizzes de rios o toque voltou a ser medido no traço do svg.
 - **Medido** (celular simulado, toque em cada rio das Américas; pegou = contou acerto ou erro), a 0, 8 e 16 px do traço: antes da 793: 24/31, 19/32, 11/32; com a 793: 7/31, 13/32, 4/32; agora: 27/31, 19/32 e de 8 a 17/32 (duas medidas, varia).
 - Fluidez mantida: nenhum quadro perdido (maior 22 ms).
+
+## Rodada 796 — rios curtos sumiam no mapa realista (2026-12-31)
+
+- **Defeito antigo, corrigido:** rios curtos (o Ottawa e outros) eram tratados como ilha minúscula e ficavam invisíveis no mapa realista. Uma linha em `GeoMap.tsx`.
+- **Conferido em celular simulado:** Rios das Américas no realista (Ottawa visível), no tema escuro, no alto contraste com cores para daltônicos e no modo Digitar. Nada mais errado nessas telas.
+- Não testado em celular de verdade.

@@ -283,7 +283,8 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
       const semVizinho = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && partes(g).some((q) => partes(f).some((p) => cruzam(p, q))))
       // País maior: o retângulo dos Estados Unidos cobre as Bahamas, então vale a fronteira de verdade. Sem isso, Honduras e Panamá, cheios de ilhotas, ganhavam traço grosso.
       const semFronteira = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && fazFronteira(f, g))
-      const ilhota = (fator: number) => enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && (f.ilha || !miudo && enquadramento !== 'pais' ? semFronteira() : semVizinho())
+      // Rio não é ilha: os curtos ganhavam o traço de ilhota e sumiam no mapa realista.
+      const ilhota = (fator: number) => !f.linha && enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && (f.ilha || !miudo && enquadramento !== 'pais' ? semFronteira() : semVizinho())
       if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
         const cheio = (TAMANHO_AMPLIADO * escala) / tamanho
         const fator = Math.min(LUPA_MAXIMA, cheio)
