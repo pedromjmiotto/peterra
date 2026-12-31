@@ -70,3 +70,7 @@
 ## Rodada 816 — alto contraste durante o jogo (2026-12-31)
 
 - **Medido** com alto contraste e modo daltônico, nos temas claro e escuro: resposta certa e errada, fim de quiz e desafio diário. Tudo legível. Sem mudança no código.
+
+## Rodada 817 — barras no alto contraste (2026-12-31)
+
+- **Conferido** nas estatísticas: as barras vazias da rodada 815 aparecem como contorno, sem parecer cheias. Sem mudança no código.
