@@ -61,3 +61,8 @@
 
 - **Defeito corrigido:** na tela Sobre, um endereço comprido das fontes alargava a tela em 2 px. Agora ele quebra de linha.
 - **Medido** nas demais abas dos ajustes, usuários, códigos, apagar, favoritos, domínio, estados, rios e jogo: nada mais estoura.
+
+## Rodada 815 — alto contraste (2026-12-31)
+
+- **Defeito corrigido:** com "alto contraste", os três pontinhos da lista de países ficavam invisíveis (escuros numa pílula preta). Agora a pílula é só um contorno, nos dois temas.
+- Pelo mesmo motivo, as barras de progresso vazias pareciam cheias; viraram contorno (não vistas na tela).

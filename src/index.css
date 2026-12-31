@@ -1159,6 +1159,13 @@ html[data-contraste='sim'][data-tema='escuro'] body {
   }
 }
 
+/* Com alto contraste a borda vira preta (ou branca): quem a usava de fundo ficava ilegível (os "•••")
+   ou parecia uma barra cheia estando vazia. Vira só contorno. */
+html[data-contraste='sim'] :is(.lista-itens b, .barra, .painel-barra, .barra-desbloqueio) {
+  background: var(--cor-botao);
+  box-shadow: 0 0 0 2px var(--cor-borda);
+}
+
 /* Cor da terra no mapa. */
 html[data-cor-mapa='bege'] { --mapa-neutro: #c9b78f; }
 html[data-cor-mapa='cinza'] { --mapa-neutro: #8a8f98; }
