@@ -27,7 +27,8 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
   // Rio: área sem espessura (ver `emFita`), e o mapa pinta só o traço.
   linha?: boolean
   // Lago, deserto, península...: o pequeno ganha traço na própria cor, mesmo dentro de um país.
-  lugar?: boolean
+  // 'lago' vale em qualquer tamanho: lagos não encostam um no outro, e o recortado sumia atrás do contorno.
+  lugar?: boolean | 'lago'
   // Ilha longe das outras do quiz: o ponto de mar do quadro dela (longitude, latitude) e a escala.
   quadro?: { lugar: [number, number]; escala: number }
   // Ilha gigante no quiz de pequenas (Nova Guiné): o mapa abre nas outras, e ela aparece em parte.

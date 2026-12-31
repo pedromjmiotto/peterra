@@ -35,3 +35,9 @@
 - **Defeito corrigido:** a lupa ampliava lagos minúsculos (Salton, Okeechobee) até ficarem maiores que o Michigan e cobrirem a Flórida. Nos quizzes de lugares (menos ilhas) a lupa saiu; o traço da rodada 797 já deixa o pequeno visível.
 - **Conferido em celular simulado:** Lagos e Penínsulas das Américas; acerto e erro num lago pequeno.
 - Não testado em celular de verdade.
+
+## Rodada 799 — lagos médios e recortados (2026-12-31)
+
+- **Defeito corrigido:** na Europa, lagos médios e de contorno recortado pareciam manchas escuras. Agora todo lago do quiz vai na própria cor, de qualquer tamanho; nos outros quizzes de lugares, só as formas até 4 vezes o miúdo.
+- **Conferido em celular simulado:** lagos, penínsulas e cordilheiras da Europa e lagos da África. Os lagos vizinhos da Finlândia ficam quase juntos no mapa aberto; aproximando, separam (não fotografado).
+- Não testado em celular de verdade.

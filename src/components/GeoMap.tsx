@@ -285,7 +285,8 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
       const semFronteira = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && fazFronteira(f, g))
       // Rio não é ilha: os curtos ganhavam o traço de ilhota e sumiam no mapa realista.
       const ilhota = (fator: number) => !f.linha && enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && (f.ilha || !miudo && enquadramento !== 'pais' ? semFronteira() : semVizinho())
-      const marca = f.lugar && miudo
+      // Até 4 vezes o miúdo: num lago médio e recortado, o contorno escuro engolia o miolo.
+      const marca = f.lugar === 'lago' || f.lugar && tamanho < 4 * TAMANHO_PEQUENO * escala
       if (lupa && miudo && !f.lugar && (isolada() || ENCRAVADOS.has(f.id))) {
         const cheio = (TAMANHO_AMPLIADO * escala) / tamanho
         const fator = Math.min(LUPA_MAXIMA, cheio)
