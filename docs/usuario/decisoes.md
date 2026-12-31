@@ -114,3 +114,4 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 ## 2026-12-31
 - Ciclos de melhoria voltam e só param quando ele mandar ou os tokens acabarem. Primeiro melhorar muito design, acessibilidade e quizzes; só depois criar coisa nova, melhorando cada uma antes da próxima (substitui o revezamento de cinco para uma).
 - O botão ? tem de ser uma bola.
+- Durante os ciclos não se publica nem se pergunta se publica. Quando ele mandar parar, o relatório lista tudo o que mudou, melhorou e foi adicionado, e então publica (vale como o sim para essa publicação).
