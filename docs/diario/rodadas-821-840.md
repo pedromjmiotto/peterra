@@ -60,3 +60,7 @@
 ## Rodada 835 — alternativas com o mesmo texto (2026-12-31)
 
 - **Testado:** 4 sorteios de cada quiz extra em todos os idiomas, sem duas alternativas com o mesmo texto. Os quizzes que precisam das formas do mapa ficaram de fora. Sem mudança.
+
+## Rodada 836 — memória no mapa das cidades (2026-12-31)
+
+- **Medido:** mexer no mapa das cidades aloca só 7 MB no total; nesta medida, nenhum quadro perdido. O engasgo raro (MajorGC) vem da limpeza de uma memória grande, não de gasto durante o gesto. Sem mudança no código. A 0.146.4 foi publicada neste dia, a pedido.
