@@ -1118,6 +1118,12 @@ label.ajuste {
   cursor: pointer;
 }
 
+/* O campo de arquivo é invisível: pelo teclado, o destaque vai na linha inteira (Importar). */
+label.ajuste:has(:focus-visible) {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: -3px;
+}
+
 
 /* Tamanho do texto grande: as variáveis de tamanho sobem, e os tamanhos próprios de cada tela multiplicam por --escala-texto. */
 html[data-texto='grande'] {

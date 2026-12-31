@@ -68,3 +68,7 @@
 ## Rodada 837 — idioma dos nomes na lista de idiomas (2026-12-31)
 
 - **Melhorado:** cada nome da lista de idiomas agora diz em que língua está, para o leitor de tela usar a voz certa (79 opções conferidas no robô). O idioma e a direção da página já estavam certos.
+
+## Rodada 838 — Importar progresso pelo teclado (2026-12-31)
+
+- **Defeito corrigido:** em Ajustes, Dados, o item "Importar progresso" não mostrava destaque nenhum quando escolhido pelo teclado. Agora a linha fica contornada. Os demais campos já tinham nome para o leitor de tela.
