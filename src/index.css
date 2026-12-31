@@ -1369,8 +1369,53 @@ html:lang(ja) {
 }
 
 /* Estados e cidades por país, na tela do continente: recolhidos até o toque. */
+/* Grupo recolhido com cara de botão, para se ver que abre; a seta é desenhada e gira ao abrir. */
+.continente-paises {
+  margin-bottom: var(--espaco-2);
+}
+
 .continente-paises > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-botao);
   cursor: pointer;
-  padding: 0.9rem 0.25rem;
   font-weight: 700;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.continente-paises > summary::-webkit-details-marker {
+  display: none;
+}
+
+.continente-paises > summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: auto;
+  border: solid var(--cor-destaque);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 160ms ease-out;
+}
+
+.continente-paises[open] > summary {
+  margin-bottom: var(--espaco-2);
+}
+
+.continente-paises[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continente-paises > summary::after {
+    transition: none;
+  }
 }

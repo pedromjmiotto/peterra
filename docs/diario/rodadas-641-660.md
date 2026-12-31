@@ -74,6 +74,10 @@
 - **Verificação:** build e tipos passam; testes passam com `--maxWorkers=2`. Não conferi visualmente no navegador.
 
 
+### Rodada 645 — grupos da aba Outros (2026-12-31)
+- Os grupos recolhidos (Capitais, Bandeiras, Geografia física e os de estados) viraram botões de 52 px com borda e uma seta que gira, no lugar do triângulo de texto.
+- **Medido:** contraste e cortes em 320 x 640, claro e escuro, nas telas de treino, continente, ilhas, maiores, ajustes, busca e favoritos: nada abaixo de 4,5:1 e nada cortado.
+
 ### Depois da 0.140.0 — capitais e bandeiras com a lista padrão (2026-12-31, sem lançar)
 - **Capitais e bandeiras do continente:** a grade de cartões com contorno ou bandeira saiu; a tela agora mostra placar, Jogar e a mesma lista de nomes (`ListaItens`) dos outros quizzes. Os cartões verdes (já acertados) deixaram de aparecer; o placar continua.
 - **Mundo inteiro > Outros:** saíram os botões soltos Bandeiras e Capitais, que repetiam os grupos recolhidos logo acima. As telas por região continuam acessíveis pela pesquisa.
