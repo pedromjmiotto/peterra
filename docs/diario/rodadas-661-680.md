@@ -29,3 +29,6 @@
 ### Rodada 674 — rios por continente (2026-12-31)
 - Nas Américas (33 rios), o Clicar abre com todos na tela do celular simulado. Sem mudança no código.
 - A fluidez do mapa dos rios segue sem medida: o navegador de teste estava escondido e desenhava um quadro por segundo.
+
+### Rodada 675 — destaque do rio certo (2026-12-31)
+- Depois de três erros no Clicar, o rio pedido pisca em vermelho, com o nome, no celular simulado. Sem mudança no código.
