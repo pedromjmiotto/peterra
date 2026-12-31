@@ -40,3 +40,7 @@
 ## Rodada 830 — versão 0.146.4 (2026-12-31)
 
 - **Versão 0.146.4:** reúne as correções das rodadas 821 a 827 (foco pelo teclado no mapa; erros anunciados no modo Clicar). Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK (falta a senha de assinatura).
+
+## Rodada 831 — botões de zoom com o teclado aberto (2026-12-31)
+
+- **Conferido:** a falta dos botões + e − na tela baixa do Digitar é intencional (cobriam países); a pinça continua. Sem mudança.
