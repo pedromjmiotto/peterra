@@ -14,3 +14,7 @@
 - **Motivo:** o usuário não achou as capitais e bandeiras dos estados, que só existiam em Mundo.
 - **Mudou:** cada continente tem "Bandeiras · Estados" e "Capitais · Estados", fechadas, só com os países dele. Os outros dois grupos passam a dizer "· Países".
 - **Conferido** nos cinco continentes (as listas abrem com países). Não publicada; próxima versão é MINOR.
+
+## Rodada 864 — voltar das listas novas (2026-12-31)
+
+- **Conferido:** abrir um país pelas listas de estados em Europa, África e Américas e voltar leva ao mesmo continente, na aba Outros. Sem mudança no código.
