@@ -35,3 +35,7 @@
 ## Rodada 849 — botões encobertos nos mapas (2026-12-31)
 
 - **Conferido** em 320x640 (letra grande), 360x740 e 360x440: clicar, digitar, estudar, fim de quiz, rios, cidades e Brasil. Nenhum botão visível encoberto ou fora da tela. Sem mudança no código.
+
+## Rodada 850 — versão 0.146.6 (2026-12-31)
+
+- **Versão 0.146.6:** botões de zoom (rodadas 844 e 848). Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK. Não publicada.
