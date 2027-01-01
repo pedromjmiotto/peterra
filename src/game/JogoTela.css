@@ -472,3 +472,18 @@
     padding-inline: 8px;
   }
 }
+
+/* Estudar no celular: o rodapé cresce (e mais com letra grande) e escondia o botão de redefinir o zoom; os botões vão para o alto. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .jogo-tela > .clicar.estudar .geomap-zoom.geomap-zoom {
+    top: var(--topo-mapa);
+    bottom: auto;
+    inset-inline: auto 8px;
+    flex-direction: row;
+  }
+
+  /* Quizzes de um país: abaixo do mini-mapa. */
+  .jogo-tela.ajustada > .clicar.estudar .geomap-zoom.geomap-zoom {
+    top: calc(var(--topo-mapa) + 60px);
+  }
+}

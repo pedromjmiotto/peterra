@@ -27,3 +27,7 @@
 ## Rodada 847 — contraste das letras nos dois temas (2026-12-31)
 
 - **Medido** em 17 telas, claro e escuro: nenhum texto abaixo do contraste mínimo (4,5, ou 3 para letra grande). Texto desenhado no mapa e sobre fundo translúcido ou em degradê não entra nessa conta. Sem mudança no código.
+
+## Rodada 848 — zoom escondido no Estudar (2026-12-31)
+
+- **Defeito corrigido:** no celular, no Estudar, o botão de redefinir o zoom ficava atrás do rodapé. Os três botões foram para o alto do mapa, em fileira. Visto em 320 pontos, com e sem mini-mapa. Achado ao olhar as telas em árabe; nelas não houve outro problema.
