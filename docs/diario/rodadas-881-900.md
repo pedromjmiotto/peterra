@@ -57,3 +57,7 @@
 
 - Pedido do usuário: botão "Mais quizzes" direto na tela do Modo treino (o de Mundo inteiro › Outros continua).
 - Publicada com a tela do modo sem fronteiras e as correções desde a 0.148.0.
+
+### "Nomear no mapa" com vizinhos (2027-01-01)
+
+- Pedido do usuário: as três erradas são os países mais próximos por fronteira; ilhas usam a sub-região. Teste: src/extras/nomearVizinhos.test.ts. Não publicado.

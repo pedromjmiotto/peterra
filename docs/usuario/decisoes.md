@@ -119,3 +119,5 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - 2026-12-31: capitais e bandeiras de estados aparecem dentro de cada continente (só os países dele). Nas Américas, "pode fazer" as bandeiras que faltavam; para isso entraram licenças que pedem crédito (CC BY e CC BY-SA), com os autores na tela Sobre.
 - 2027-01-01: África dividida pelas 5 regiões da ONU (saem "do centro ao norte" e "ao sul"); Oceania dividida; ao lado da porcentagem dos quizzes aparece "· N países/estados..."; no filtro, quadradinho com tique no lugar da bolinha. "Depois de terminar todas essas melhorias, pode publicar."
 - 2027-01-01: "Mais quizzes" aparece direto na tela do Modo treino. "Pode ficar e publica." Pediu também para apagar os exe antigos.
+- 2027-01-01: "Nomear no mapa" usa países vizinhos como alternativas erradas, para ficar mais difícil.
+- 2027-01-01: o próximo APK é um app de verdade, com os arquivos dentro dele (não um que só abre o site). Autorizou ler as senhas da assinatura para gerar.

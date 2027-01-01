@@ -253,6 +253,16 @@ const paisesPerto = ({ alpha2, subregiao, continente }: Pais) => {
   return outros.sort((x, y) => Number(y.subregiao === subregiao) - Number(x.subregiao === subregiao)).slice(0, 3).map((p) => pais(p.alpha2))
 }
 
+// "Nomear no mapa": quem faz fronteira primeiro; ilha, sem vizinho, cai na sub-região e no continente.
+const paisesVizinhos = ({ alpha2, subregiao, continente }: Pais) => {
+  const passos = distancias(VIZINHOS, alpha2)
+  const peso = (p: Pais) => passos.get(p.alpha2) ?? 99
+  return embaralhar(PAISES.filter((p) => p.alpha2 !== alpha2))
+    .sort((x, y) => peso(x) - peso(y) || Number(y.subregiao === subregiao) - Number(x.subregiao === subregiao) || Number(y.continente === continente) - Number(x.continente === continente))
+    .slice(0, 3)
+    .map((p) => pais(p.alpha2))
+}
+
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
 
@@ -977,7 +987,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       const outro = rivalProximo(alvo, elegiveis, pop, usados)
       return { texto: T.quemTemMais, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(LOCALE_NUMEROS)}`).join(' · ') }
     }
-    return { texto: T.qualMarcado, opcoes: quatro(pais(a), doContinente(alvo.continente).map(pais)), certo: a, marcado: a }
+    return { texto: T.qualMarcado, opcoes: quatro(pais(a), paisesVizinhos(alvo)), certo: a, marcado: a }
   })
 }
 
