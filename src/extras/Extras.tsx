@@ -14,6 +14,7 @@ import { fatiaDaFolga } from '../components/folga'
 import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { bandeirasDe, COM_BANDEIRAS, ESTADOS, REGIOES, trazerBandeiras } from '../data/bandeirasEstados'
 import { ListaPaises } from '../components/ListaPaises'
+import { CONTINENTES } from '../data/quizzesMundo'
 import { DisputaNoMapa, NotasDisputa } from '../components/NotasDisputa'
 import { focar } from '../components/focar'
 import { IconeInicio } from '../components/IconesInicio'
@@ -1438,14 +1439,14 @@ export { trazerBandeiras }
 const SEM_FORMAS = new Map<string, Item>()
 
 // Bandeiras de estados e regiões: primeiro o país, separado por continente; depois o quiz só dele.
-export function BandeirasEstados({ pais: so, onEscolher }: { pais?: string; onEscolher: (pais: string) => void }) {
+export function BandeirasEstados({ pais: so, continente, onEscolher }: { pais?: string; continente?: string; onEscolher: (pais: string) => void }) {
   const [falhou, setFalhou] = useState(false)
   const [marcaDe] = useState(marcas)
   if (so) return <Escolhas tipo='bandeirasEstados' formas={SEM_FORMAS} so={so} />
   return (
     <>
       {falhou && <p role="alert">{TEXTOS.erroDados}</p>}
-      <ListaPaises paises={PAISES_COM_BANDEIRAS.map((p) => p.alpha2)} detalhe={(a) => marcaDe([`bandeiras:${a}`])} onEscolher={(a) => void trazerBandeiras(a).then(() => onEscolher(a), () => setFalhou(true))} />
+      <ListaPaises paises={PAISES_COM_BANDEIRAS.map((p) => p.alpha2).filter((a) => !continente || CONTINENTES.find((c) => c.nome === continente)!.quiz.itens.includes(a))} detalhe={(a) => marcaDe([`bandeiras:${a}`])} onEscolher={(a) => void trazerBandeiras(a).then(() => onEscolher(a), () => setFalhou(true))} />
     </>
   )
 }

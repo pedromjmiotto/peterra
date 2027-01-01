@@ -8,3 +8,9 @@
 
 - **Publicada a 0.146.7** a pedido do usuário; conferido que o site no ar mostra essa versão.
 - **Conferido** o destaque do teclado (Tab) em 18 telas, simulando computador: nenhum item sem destaque. Sem mudança no código.
+
+## Rodada 863 — estados na aba Outros de cada continente (2026-12-31)
+
+- **Motivo:** o usuário não achou as capitais e bandeiras dos estados, que só existiam em Mundo.
+- **Mudou:** cada continente tem "Bandeiras · Estados" e "Capitais · Estados", fechadas, só com os países dele. Os outros dois grupos passam a dizer "· Países".
+- **Conferido** nos cinco continentes (as listas abrem com países). Não publicada; próxima versão é MINOR.

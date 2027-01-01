@@ -776,10 +776,10 @@ function Jogo() {
             onLiberar={(pais) => setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(pais), modo: 'estados', pai: eu, inicial: { t: 'quizEstados', pais, modo: 'clicar' } })}
             onVoltar={() => setTela(tela.pai)}
             onContinente={(nome) => setTela({ tipo: 'continente', nome, pai: eu })}
-            porEstado={mundo ? {
-              bandeiras: <BandeirasEstados onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais, pai: eu })} />,
-              capitais: <PaisesDominio alcance="capitais" onEscolher={(pais) => abrirDominio(pais, 'capitais', eu)} />,
-            } : undefined}
+            porEstado={{
+              bandeiras: <BandeirasEstados continente={mundo ? undefined : tela.nome} onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais, pai: eu })} />,
+              capitais: <PaisesDominio alcance="capitais" continente={mundo ? undefined : tela.nome} onEscolher={(pais) => abrirDominio(pais, 'capitais', eu)} />,
+            }}
             maisQuizzes={mundo ? [
               { rotulo: TEXTOS.extras.titulo, aoClicar: () => (config.modoComplexo ? setTela({ tipo: 'extras', pai: eu }) : pedirComplexo(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras', pai: eu }))) },
             ] : []}
