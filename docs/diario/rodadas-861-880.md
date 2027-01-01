@@ -28,3 +28,7 @@
 ## Rodada 866 — quizzes de bandeiras das Américas (2026-12-31)
 
 - **Conferido:** os 19 países abrem o quiz, com imagem e 4 opções sem repetição. Sem mudança no código.
+
+## Rodada 867 — sem internet com as bandeiras novas (2026-12-31)
+
+- **Conferido:** todos os arquivos do jogo, menos as fontes `.woff` antigas (há `.woff2`), entram no pacote guardado no aparelho, inclusive as bandeiras novas. Sem mudança no código.
