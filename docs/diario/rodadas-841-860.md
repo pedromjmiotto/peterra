@@ -31,3 +31,7 @@
 ## Rodada 848 — zoom escondido no Estudar (2026-12-31)
 
 - **Defeito corrigido:** no celular, no Estudar, o botão de redefinir o zoom ficava atrás do rodapé. Os três botões foram para o alto do mapa, em fileira. Visto em 320 pontos, com e sem mini-mapa. Achado ao olhar as telas em árabe; nelas não houve outro problema.
+
+## Rodada 849 — botões encobertos nos mapas (2026-12-31)
+
+- **Conferido** em 320x640 (letra grande), 360x740 e 360x440: clicar, digitar, estudar, fim de quiz, rios, cidades e Brasil. Nenhum botão visível encoberto ou fora da tela. Sem mudança no código.
