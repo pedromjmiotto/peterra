@@ -27,3 +27,7 @@
 ## Rodada 887 — contagem no Modo domínio
 
 - Em 27 países o Modo domínio mostrava o total de estados, mas só parte tem quiz de cidades (Andorra: 7 em vez de 3; Bahamas: 30 em vez de 11). Agora conta só os que têm quiz.
+
+## Rodada 888 — contagem das capitais de estados
+
+- Em 93 países a lista de capitais mostrava o total de estados, e o quiz pergunta menos (Austrália: 12 em vez de 8; Bahamas: 30 em vez de 18). O número agora vem dos dados (`nCapitais` em partesPaises.json) e bate com a tela do país.

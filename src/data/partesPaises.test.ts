@@ -16,7 +16,7 @@ const ARQUIVOS = import.meta.glob<Arquivo>('./estadosAmerica/*.json', { eager: t
 
 // partesPaises.json é gerado daqui (npx vitest run partesPaises -u): quais quizzes cada país tem no modo domínio.
 test('partes de cada país estão em dia com os dados', async () => {
-  type Parte = { estados: boolean; total: number; capitais: boolean; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
+  type Parte = { estados: boolean; total: number; capitais: boolean; nCapitais?: number; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
   const partes: Record<string, Parte> = {}
   // Capitais de cada grupo, para o peso dele na porcentagem.
   const comGrupos = (parte: Parte, grupos: string[][], temCapital: (id: string) => boolean) => {
@@ -36,6 +36,9 @@ test('partes de cada país estão em dia com os dados', async () => {
       const n = (CAPITAIS as Record<string, { pt: string }>)[id]?.pt
       return !!n && nomes.indexOf(n) === nomes.lastIndexOf(n)
     }
+    // Quantos o quiz de capitais pergunta, quando não são todos.
+    const n = estados.filter((e) => unica(e.id)).length
+    if (partes[pais].capitais && n < estados.length) partes[pais].nCapitais = n
     comGrupos(partes[pais], agrupar(estados.map((e) => ponto(e.id, e.geo.geometry))), unica)
   }
   partes.US = { estados: true, total: 0, capitais: true, cidades: [...CIDADES_POR_FIPS.keys()].filter((f) => f in ESTADOS_EN).sort() }
