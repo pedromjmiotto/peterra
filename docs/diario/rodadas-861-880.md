@@ -78,3 +78,7 @@
 ## Rodada 877 — busca acha capitais e bandeiras dos estados
 
 - Em Buscar, "capitais brasil" e "bandeiras mexico" davam 0 quizzes. Agora há um resultado por país para capitais e bandeiras dos estados, e as palavras do nome valem em qualquer ordem.
+
+## Rodada 878 — regiões novas jogadas até o fim (só conferência)
+
+- Polinésia, Micronésia, África Meridional e Melanésia terminadas no modo Digitar: tela final com 100%, contagem certa e nenhum erro no console. Nada a corrigir.
