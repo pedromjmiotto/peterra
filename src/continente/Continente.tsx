@@ -24,7 +24,7 @@ const MUNDO: ContinenteDados = { nome: 'Mundo', quiz: QUIZ_MUNDO, subregioes: []
 export type Aba = 'paises' | 'estados' | 'dominio' | 'outros'
 
 // Atalhos extras da aba Outros (só o Mundo tem): capitais e bandeiras por região e de estados, e os quizzes extras.
-export interface Atalho { rotulo: string; aoClicar: () => void }
+export interface Atalho { rotulo: string; aoClicar: () => void; soNaBusca?: boolean }
 
 interface Props {
   nome: string
@@ -124,9 +124,9 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
             </>
           )}
           {recolhido(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n), natureza[n].length, TEXTOS.extras.tipos[n])))}
-          {maisQuizzes.some((a) => tem(a.rotulo)) && (
+          {maisQuizzes.some((a) => (t || !a.soNaBusca) && tem(a.rotulo)) && (
             <div className="lista-botoes lista-quizzes">
-              {maisQuizzes.filter((a) => tem(a.rotulo)).map((a) => <button key={a.rotulo} type="button" onClick={a.aoClicar}>{a.rotulo}</button>)}
+              {maisQuizzes.filter((a) => (t || !a.soNaBusca) && tem(a.rotulo)).map((a) => <button key={a.rotulo} type="button" onClick={a.aoClicar}>{a.rotulo}</button>)}
             </div>
           )}
         </>

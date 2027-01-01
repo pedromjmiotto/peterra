@@ -782,6 +782,11 @@ function Jogo() {
             }}
             maisQuizzes={mundo ? [
               { rotulo: TEXTOS.extras.titulo, aoClicar: () => (config.modoComplexo ? setTela({ tipo: 'extras', pai: eu }) : pedirComplexo(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras', pai: eu }))) },
+              // Com texto na busca, os quizzes de dentro de "Mais quizzes" aparecem pelo nome.
+              ...(Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, rotulo]) => {
+                const abrir = () => setTela({ tipo: 'extras', direto: t, pai: eu })
+                return { rotulo, soNaBusca: true, aoClicar: () => (config.modoComplexo ? abrir() : pedirComplexo(rotulo, abrir)) }
+              }),
             ] : []}
           />
         )

@@ -60,3 +60,8 @@
 ## Rodada 873 — varredura em tela pequena (só conferência)
 
 - 320px, letra grande e fonte para dislexia, em português e alemão: telas até três toques da inicial (103 medidas em menus de quiz), nenhum texto ou botão cortado. Nada a corrigir.
+
+## Rodada 874 — busca acha os "Mais quizzes"
+
+- Em Mundo › Outros, digitar na busca mostra pelo nome os quizzes de dentro de "Mais quizzes" (ex.: "moeda" traz 3). Antes a busca ficava vazia.
+- Contraste dos textos medido em 12 telas, nos temas claro, escuro e alto contraste: nada abaixo do mínimo.
