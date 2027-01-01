@@ -1045,6 +1045,8 @@ input.chave:checked {
 
 .ajuste {
   display: flex;
+  /* Nome e valor lado a lado; quando não cabem (dislexia, tâmil), o valor desce. */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-3);
@@ -1069,17 +1071,9 @@ input.chave:checked {
   min-width: min-content;
 }
 
-/* Letra para dislexia é larga: quando nome e valor não cabem lado a lado, o valor desce. */
-html[data-fonte='dislexia'] .ajuste {
-  flex-wrap: wrap;
-}
-
-html[data-fonte='dislexia'] .ajuste-valor {
-  margin-inline-start: auto;
-}
-
 .ajuste-valor {
   display: flex;
+  margin-inline-start: auto;
   align-items: center;
   gap: var(--espaco-1);
   color: var(--cor-texto-suave);

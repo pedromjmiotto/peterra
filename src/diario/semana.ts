@@ -10,8 +10,9 @@ export const nomesDeData = () => (nomesDatas as Record<string, { dias: string[];
 
 const doNavegador = (weekday: 'short' | 'narrow') => Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i).toLocaleDateString(localeData(), { weekday }))
 
-// Nomes curtos dos dias, de domingo a sábado. Em hebraico e vietnamita todos começam com a palavra "dia": vale o mais curto.
-export const diasDaSemana = (): string[] => nomesDeData()?.dias ?? doNavegador(['he', 'vi'].includes(IDIOMA) ? 'narrow' : 'short')
+// Nomes curtos dos dias, de domingo a sábado. Em hebraico e vietnamita todos começam com a palavra "dia", e em tâmil, télugo,
+// canarês e malaiala o curto não cabe na coluna do celular: vale o mais curto.
+export const diasDaSemana = (): string[] => nomesDeData()?.dias ?? doNavegador(['he', 'vi', 'ta', 'te', 'kn', 'ml'].includes(IDIOMA) ? 'narrow' : 'short')
 
 // Até três letras, para caber sete lado a lado. Quando cortar deixa dias iguais ("Jum" cinco vezes em suaíli) ou parte uma letra
 // (árabe, hindi), vale a inicial que o próprio idioma usa.

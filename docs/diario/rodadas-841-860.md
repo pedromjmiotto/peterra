@@ -39,3 +39,9 @@
 ## Rodada 850 — versão 0.146.6 (2026-12-31)
 
 - **Versão 0.146.6:** botões de zoom (rodadas 844 e 848). Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK. Não publicada.
+
+## Rodada 851 — texto cortado em outros idiomas (2026-12-31)
+
+- **Defeito corrigido:** no calendário do desafio diário, os nomes dos dias não cabiam em tâmil, télugo, canarês, malaiala, suaíli, quirguiz e birmanês (320 pontos, letra grande). Agora cabem nos 79 idiomas. Os quatro primeiros passaram a usar a inicial própria.
+- **Defeito corrigido:** em Configurações, um valor comprido saía do cartão (visto em tâmil); agora desce para a linha de baixo.
+- **Conferido** sem cortes: 14 telas de menu em alemão, filipino, grego, russo, vietnamita e tâmil.

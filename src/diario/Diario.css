@@ -117,3 +117,14 @@ html[data-fonte='dislexia'] .cal-dia-semana {
 .lista-botoes .cal-topo button:disabled {
   opacity: 0.35;
 }
+
+/* Suaíli, quirguiz e birmanês não têm inicial que distinga os dias: letra menor no celular estreito. */
+@media (max-width: 360px) {
+  html:is([lang='sw'], [lang='ky'], [lang='my']) .cal-dia-semana.cal-dia-semana {
+    font-size: calc(0.5rem * var(--escala-texto));
+  }
+
+  html[lang='sw'] .cal-dia-semana {
+    letter-spacing: -0.5px;
+  }
+}
