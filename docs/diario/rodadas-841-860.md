@@ -79,3 +79,7 @@
 ## Rodada 859 — erros internos nas telas (2026-12-31)
 
 - **Conferido** em 18 telas: nenhum erro, exceção ou aviso do navegador. Sem mudança no código.
+
+## Rodada 860 — versão 0.146.7 (2026-12-31)
+
+- **Versão 0.146.7:** correções das rodadas 851, 853 e 857. Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK. Não publicada.
