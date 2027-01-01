@@ -11,7 +11,7 @@ const grupos = [...new Set(Object.values(gruposRegiao as Record<string, number>)
 // Ilhas do mundo: ilhas:<primeira província>:<parte>.
 export const idIlhas = (p: { estados: string[]; n: number }) => `ilhas:${p.estados[0]}:${p.n}`
 export const CATALOGO = {
-  mapas: [...QUIZZES_MUNDO.map((q) => q.id).filter((id) => id !== 'sub:Oceania'), ...Object.values(ILHAS).flatMap((p) => p.map(idIlhas))],
+  mapas: [...QUIZZES_MUNDO.map((q) => q.id), ...Object.values(ILHAS).flatMap((p) => p.map(idIlhas))],
   estados: paises.filter(([, p]) => p.estados).map(([a]) => `dom:estados:${a}`),
   capitais: [...grupos.map((g) => `perg:capitais:${g}`), ...paises.filter(([, p]) => p.capitais).map(([a]) => `dom:capitais:${a}`)],
   cidades: ['cidades:mundo', ...paises.flatMap(([a, p]) => p.cidades.map((c) => `dom:${a === 'US' ? 'eua' : 'am'}:${c}`))],

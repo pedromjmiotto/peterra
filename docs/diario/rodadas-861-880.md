@@ -69,3 +69,8 @@
 ## Rodada 875 — fluidez dos mapas novos (só medição)
 
 - Arraste com processador 4x mais lento nos mapas da África e da Oceania: mediana 16,7 ms, 95% dos quadros em até 18,3 ms. Quadros soltos de até 59 ms aparecem ao acaso, também no mapa antigo da África inteira, e não se repetem entre duas passadas. Nada mudado no código.
+
+## Rodada 876 — restos das regiões antigas
+
+- Nenhum texto de tela cita as regiões antigas da África; o modo Estudar das regiões novas abre com os países certos (África Central: 9).
+- Dois filtros do quiz antigo "sub:Oceania", que não existe mais, removidos (a conversão das estatísticas guardadas fica).

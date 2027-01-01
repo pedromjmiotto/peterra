@@ -434,7 +434,7 @@ function Jogo() {
     }
     const apelidosDe = (ids: string[]) => ids.flatMap((id) => apelidos.get(id) ?? [])
     const quizzesMundo = (comCapitais = false) =>
-      QUIZZES_MUNDO.filter((q) => q.id !== 'sub:Oceania').map((q) => {
+      QUIZZES_MUNDO.map((q) => {
         const paises = comTexto ? PAISES.filter((p) => q.itens.includes(p.alpha2)) : []
         return {
           id: q.id,
