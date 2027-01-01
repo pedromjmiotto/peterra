@@ -36,3 +36,8 @@ it('acha nome com apóstrofo digitado com ou sem ele', () => {
   const chade = [{ id: 'chade', nome: 'África', paises: ["N'Djamena"], abrir }]
   for (const t of ["n'djamena", 'ndjamena']) expect(buscar(chade, t)).toHaveLength(1)
 })
+
+it('por palavras soltas, vem antes o lugar escrito por inteiro', () => {
+  const dois = ['Emirados Árabes Unidos', 'Estados Unidos'].map((lugar) => ({ id: lugar, nome: `${lugar} · Capitais · Estados`, abrir }))
+  expect(buscar(dois, 'capitais estados unidos')[0].id).toBe('Estados Unidos')
+})

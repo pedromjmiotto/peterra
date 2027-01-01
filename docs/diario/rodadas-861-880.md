@@ -90,3 +90,7 @@
 ## Rodada 880 — versão 0.149.0 (não publicada)
 
 - Programa de Windows gerado e copiado para a pasta do Desktop (não foi aberto). O APK depende da senha de assinatura.
+
+## Rodada 881 — ordem na busca
+
+- "capitais estados unidos" trazia os Emirados Árabes Unidos em primeiro; agora o lugar escrito por inteiro vem antes. Oito resultados novos abertos pela busca, voltando para ela, sem erros.

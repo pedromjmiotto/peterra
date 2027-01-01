@@ -27,7 +27,7 @@ function pronto(nome: string) {
 // Nome do quiz em qualquer trecho; país só pelo começo da palavra ("oma" acha Omã, não Romênia).
 export function buscar(resultados: ResultadoBusca[], texto: string): ResultadoBusca[] {
   const t = normalizar(texto)
-  return resultados.flatMap((r) => {
+  const achados = resultados.flatMap((r) => {
     // No nome, as palavras valem em qualquer ordem: "capitais brasil" acha "Brasil · Treino de capitais".
     if (t.split(' ').every((palavra) => pronto(r.nome).chave.includes(palavra))) return [r]
     const tem = (p: string) => pronto(p).formas.includes(` ${t}`)
@@ -37,4 +37,7 @@ export function buscar(resultados: ResultadoBusca[], texto: string): ResultadoBu
     const achou = nomes.filter((n) => vistos.size < vistos.add(pronto(n).chave).size && n !== r.nome)
     return nomes.length ? [{ ...r, achou }] : []
   })
+  // Por palavras soltas, "capitais estados unidos" também pegava os Emirados Árabes Unidos: vem antes quem tem o lugar escrito por inteiro.
+  const doLugar = (r: ResultadoBusca) => (r.nome.includes(' · ') && ` ${t} `.includes(` ${pronto(r.nome.split(' · ')[0]).chave} `) ? 0 : 1)
+  return achados.sort((a, b) => doLugar(a) - doLugar(b))
 }
