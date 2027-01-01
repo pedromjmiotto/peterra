@@ -82,3 +82,7 @@
 ## Rodada 878 — regiões novas jogadas até o fim (só conferência)
 
 - Polinésia, Micronésia, África Meridional e Melanésia terminadas no modo Digitar: tela final com 100%, contagem certa e nenhum erro no console. Nada a corrigir.
+
+## Rodada 879 — faixa clara abaixo da Antártida (só conferência)
+
+- Nos mapas da Oceania e de Austrália e Nova Zelândia a faixa embaixo é o fundo claro depois do polo Sul, não é mar. Nada mudado no código.
