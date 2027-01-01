@@ -19,6 +19,8 @@ it('acha o quiz pelo nome ou por um país dele, sem acento nem hífen', () => {
   expect(ids('oma')).toEqual(['asia', 'oriente'])
   expect(ids('guine bissau')).toEqual(['GW'])
   expect(ids('zzz')).toEqual([])
+  expect(ids('bissau guine')).toEqual(['GW'])
+  expect(ids('guine zzz')).toEqual([])
 })
 
 it('diz qual país fez o quiz aparecer, só quando o nome do quiz não basta', () => {

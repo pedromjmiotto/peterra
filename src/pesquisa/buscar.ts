@@ -28,7 +28,8 @@ function pronto(nome: string) {
 export function buscar(resultados: ResultadoBusca[], texto: string): ResultadoBusca[] {
   const t = normalizar(texto)
   return resultados.flatMap((r) => {
-    if (pronto(r.nome).chave.includes(t)) return [r]
+    // No nome, as palavras valem em qualquer ordem: "capitais brasil" acha "Brasil · Treino de capitais".
+    if (t.split(' ').every((palavra) => pronto(r.nome).chave.includes(palavra))) return [r]
     const tem = (p: string) => pronto(p).formas.includes(` ${t}`)
     const nomes = [...(r.paises ?? []).filter(tem), ...(r.apelidos ?? []).filter(([a]) => tem(a)).map(([, nome]) => nome)]
     // Sem repetir grafias ("Califórnia" e "California") nem o nome do próprio quiz, que já está no botão.

@@ -74,3 +74,7 @@
 
 - Nenhum texto de tela cita as regiões antigas da África; o modo Estudar das regiões novas abre com os países certos (África Central: 9).
 - Dois filtros do quiz antigo "sub:Oceania", que não existe mais, removidos (a conversão das estatísticas guardadas fica).
+
+## Rodada 877 — busca acha capitais e bandeiras dos estados
+
+- Em Buscar, "capitais brasil" e "bandeiras mexico" davam 0 quizzes. Agora há um resultado por país para capitais e bandeiras dos estados, e as palavras do nome valem em qualquer ordem.

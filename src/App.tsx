@@ -472,6 +472,12 @@ function Jogo() {
           { id: 'capitais', nome: TEXTOS.treinoCapitais, abrir: () => setTela({ tipo: 'capitais' }) },
           { id: 'maiores', nome: TEXTOS.maioresCidades, abrir: () => setTela({ tipo: 'maiores', pai: eu }) },
           { id: 'ilhas', nome: TEXTOS.ilhasDoMundo, abrir: () => setTela({ tipo: 'ilhas', pai: eu }) },
+          // Capitais e bandeiras dos estados, país por país.
+          ...[...CATALOGO.capitais.filter((id) => id.startsWith('dom:')), ...CATALOGO.bandeiras.filter((id) => id.startsWith('bandeiras:'))].map((id) => {
+            const a = id.slice(id.lastIndexOf(':') + 1)
+            const pais = nomeDoPais(a, PAISES.find((p) => p.alpha2 === a)?.nome ?? a, idioma)
+            return { id, quiz: id, nome: `${pais} · ${id.startsWith('dom:') ? TEXTOS.treinoCapitais : TEXTOS.treinoBandeiras} · ${TEXTOS.modoEstados}`, abrir: () => abrirQuiz(id, eu) }
+          }),
           ...(Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, nome]) => ({ id: `extra:${t}`, quiz: `extra:${t}`, nome, complexo: !config.modoComplexo, abrir: () => setTela({ tipo: 'extras', direto: t }) })),
         ]
       : []
