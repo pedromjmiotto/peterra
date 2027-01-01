@@ -58,3 +58,7 @@
 ## Rodada 854 — reduzir movimento (2026-12-31)
 
 - **Conferido** com a opção ligada: nenhuma animação em andamento em nove telas (início, menus, clicar, pausa, fim, estudar, desafio, ajustes, cidades). O aviso de país revelado depois de erros não foi conferido. Sem mudança no código.
+
+## Rodada 855 — país que pisca (2026-12-31)
+
+- **Conferido no código:** com reduzir movimento, o país revelado depois de erros não pisca e fica parado em vermelho. Fecha o que faltou na rodada 854. Sem mudança.
