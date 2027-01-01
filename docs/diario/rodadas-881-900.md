@@ -39,3 +39,7 @@
 ## Rodada 890 — versão 0.149.1 (não publicada)
 
 - Junta as rodadas 881 a 889. Programa de Windows gerado e copiado para a pasta do Desktop (não foi aberto).
+
+## Rodada 891 — contagens restantes (só leitura do código)
+
+- Listas de países, continentes, modo perguntas e grupos de estados contam o mesmo que o quiz. Nada a corrigir.
