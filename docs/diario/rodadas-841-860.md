@@ -54,3 +54,7 @@
 
 - **Defeito corrigido:** em Configurações, aba Mapas, em alemão, uma palavra comprida saía do cartão (320 pontos, letra grande e para dislexia). O nome do ajuste fica um pouco menor nessa combinação.
 - **Conferido** sem outros cortes nas telas de menu em português, alemão, russo, holandês e húngaro.
+
+## Rodada 854 — reduzir movimento (2026-12-31)
+
+- **Conferido** com a opção ligada: nenhuma animação em andamento em nove telas (início, menus, clicar, pausa, fim, estudar, desafio, ajustes, cidades). O aviso de país revelado depois de erros não foi conferido. Sem mudança no código.
