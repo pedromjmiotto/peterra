@@ -35,3 +35,7 @@
 ## Rodada 889 — contagem da geografia física
 
 - A lista por continente contava os lugares "raros", que o quiz não pergunta: 20 casos errados (cordilheiras das Américas: 56 em vez de 23; lagos: 60 em vez de 31). O número vem agora de `quantosLugares.json`, gerado por teste a partir do mesmo filtro do quiz.
+
+## Rodada 890 — versão 0.149.1 (não publicada)
+
+- Junta as rodadas 881 a 889. Programa de Windows gerado e copiado para a pasta do Desktop (não foi aberto).
