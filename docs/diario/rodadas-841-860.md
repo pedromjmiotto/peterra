@@ -71,3 +71,7 @@
 
 - **Acessibilidade:** o modo Estudar era a única tela sem título para o leitor de tela; ganhou o mesmo título escondido dos outros quizzes.
 - **Conferido** em 18 telas: sem imagem sem descrição nem botão sem nome.
+
+## Rodada 858 — botões em tablet e computador (2026-12-31)
+
+- **Conferido** em 601x800 (letra grande), 768x1024 e 1366x600: nenhum botão visível encoberto ou fora da tela nos mapas. Sem mudança no código.
