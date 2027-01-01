@@ -62,3 +62,7 @@
 ## Rodada 855 — país que pisca (2026-12-31)
 
 - **Conferido no código:** com reduzir movimento, o país revelado depois de erros não pisca e fica parado em vermelho. Fecha o que faltou na rodada 854. Sem mudança.
+
+## Rodada 856 — tela inicial e ajustes em todo idioma (2026-12-31)
+
+- **Conferido** nos 79 idiomas, 320 pontos com letra grande: tela inicial e primeira aba de Configurações sem texto cortado. Sem mudança no código.
