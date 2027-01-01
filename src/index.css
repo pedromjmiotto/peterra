@@ -1507,3 +1507,6 @@ html:lang(ja) {
   display: block;
 }
 
+
+.sobre-creditos summary { min-height: 44px; cursor: pointer; }
+.sobre-creditos a { color: inherit; }

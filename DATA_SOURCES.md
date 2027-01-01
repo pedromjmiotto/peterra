@@ -602,3 +602,11 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quiz Caribe (XC):** o original, de `scripts/dados/build-ilhas-do-caribe.mjs`, sem alteração.
 - **Quiz Caribe: países e territórios (XT):** o XC mais as 10 maiores ilhas do Caribe que ficam de fora dele e no verde escuro do mapa, do tamanho mínimo do XC (3,5 km de lado), por `scripts/dados/build-ilhas-caribe-paises.mjs`. Os territórios levam o dono no nome, como "Porto Rico (EUA)". Sem as ilhas menores.
 - **Contornos do XT:** as do XC são as do XC; as extras, as de `caribe-todas.json`. Nomes das extras sem tradução em alguns idiomas aparecem em inglês.
+
+## Bandeiras de estados das Américas com licença de crédito (2026-12-31)
+
+- **Fonte:** a mesma da rodada 448 (Wikidata P300/P41 e Wikimedia Commons), baixadas em 2026-12-31 a pedido do usuário.
+- **Licença:** nas Américas passam a entrar também CC BY e CC BY-SA. Autor, licença e arquivo de cada uma em `src/data/creditosBandeiras.json`, mostrados na tela Sobre. Imagens reduzidas para WebP de até 300 px; as adaptações CC BY-SA seguem a mesma licença.
+- **Países novos:** Argentina, Chile, Colômbia, Costa Rica, El Salvador, Guatemala, Honduras, México, Nicarágua, Paraguai, Peru, Uruguai e Venezuela; o Equador ganhou bandeiras.
+- **Ficaram fora:** as que trazem o próprio nome escrito (lista em `ferramentas/empacotar-bandeiras.mjs`), as quase iguais, e países sem bandeiras livres suficientes na fonte (menos de 5).
+- **A revisar:** vistas uma a uma, sem segunda fonte.

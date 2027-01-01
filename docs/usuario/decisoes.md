@@ -115,3 +115,4 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - Ciclos de melhoria voltam e só param quando ele mandar ou os tokens acabarem. Primeiro melhorar muito design, acessibilidade e quizzes; só depois criar coisa nova, melhorando cada uma antes da próxima (substitui o revezamento de cinco para uma).
 - O botão ? tem de ser uma bola.
 - Durante os ciclos não se publica nem se pergunta se publica. Quando ele mandar parar, o relatório lista tudo o que mudou, melhorou e foi adicionado, e então publica (vale como o sim para essa publicação).
+- 2026-12-31: capitais e bandeiras de estados aparecem dentro de cada continente (só os países dele). Nas Américas, "pode fazer" as bandeiras que faltavam; para isso entraram licenças que pedem crédito (CC BY e CC BY-SA), com os autores na tela Sobre.

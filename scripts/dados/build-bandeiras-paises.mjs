@@ -1,5 +1,5 @@
 // Bandeiras de estados por país: Wikidata (P300 código ISO 3166-2, P41 bandeira) e Wikimedia Commons (imagem e licença).
-// Só domínio público ou CC0. O nome vem do próprio mapa de estados do jogo. Ver DATA_SOURCES.md.
+// Domínio público ou CC0; nas Américas, também CC BY e CC BY-SA, com o autor nos créditos do app. O nome vem do próprio mapa de estados do jogo. Ver DATA_SOURCES.md.
 // Passo 1: node scripts/dados/build-bandeiras-paises.mjs baixar   → data/fontes/bandeiras-paises/<id>.png e lista.json
 // Passo 2: node ferramentas/empacotar-bandeiras.mjs               → src/data/bandeirasPaises/<PAÍS>.json
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -10,6 +10,9 @@ const JA_TEM = ['BR', 'US', 'CA', 'IT']
 const FORA = new Set(['RUS-283', 'RUS-5482', 'ATC+00?', 'AUS-1932', 'AUS-2659', 'AUS+00?'])
 // A Espanha do jogo usa comunidades autônomas, sem código no arquivo do mapa: o código ISO de cada uma.
 const ESPANHA = { 'Andalucía': 'AN', 'Aragón': 'AR', 'Asturias': 'AS', 'Canary Is.': 'CN', 'Cantabria': 'CB', 'Castilla y León': 'CL', 'Castilla-La Mancha': 'CM', 'Cataluña': 'CT', 'Ceuta': 'CE', 'Melilla': 'ML', 'Extremadura': 'EX', 'Galicia': 'GA', 'Islas Baleares': 'IB', 'La Rioja': 'RI', 'Madrid': 'MD', 'Murcia': 'MC', 'Navarra': 'NC', 'Foral de Navarra': 'NC', 'País Vasco': 'PV', 'Valenciana': 'VC' }
+// A pedido do usuário (2026-12-31): nas Américas entram também as licenças que pedem crédito, e o país entra com qualquer parte das bandeiras (5 ou mais).
+const AMERICAS = new Set('AG AR BS BB BZ BO BR CA CL CO CR CU DM DO EC SV GD GT GY HT HN JM MX NI PA PY PE KN LC VC SR TT US UY VE'.split(' '))
+const LIVRE = (l, a) => ['Public domain', 'CC0'].includes(l) || AMERICAS.has(a) && /^CC BY(-SA)? \d/.test(l ?? '')
 const UA = { 'User-Agent': 'GeoDataCheck/1.0' }
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -43,7 +46,7 @@ for (const arq of readdirSync('src/data/estadosAmerica')) {
 const nomes = [...new Set(Object.values(paises).filter((p) => p.com.length >= 5).flatMap((p) => p.com.map((x) => x.arquivo)))]
 const info = new Map()
 for (let i = 0; i < nomes.length; i += 50) {
-  const pedir = () => fetch('https://commons.wikimedia.org/w/api.php', { method: 'POST', headers: UA, body: new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '330', iiextmetadatafilter: 'LicenseShortName', titles: nomes.slice(i, i + 50).map((x) => 'File:' + x).join('|') }) })
+  const pedir = () => fetch('https://commons.wikimedia.org/w/api.php', { method: 'POST', headers: UA, body: new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '330', iiextmetadatafilter: 'LicenseShortName|Artist', titles: nomes.slice(i, i + 50).map((x) => 'File:' + x).join('|') }) })
   let r = await pedir()
   // 429: pedidos demais; espera o que o site pedir.
   for (let t = 0; r.status === 429 && t < 6; t++) { await espera(1000 * (Number(r.headers.get('retry-after')) || 20)); r = await pedir() }
@@ -51,13 +54,13 @@ for (let i = 0; i < nomes.length; i += 50) {
   await espera(1500)
   const { query } = await r.json()
   const volta = new Map((query.normalized ?? []).map((x) => [x.to, x.from]))
-  for (const p of query.pages) { const ii = p.imageinfo?.[0]; if (ii) info.set((volta.get(p.title) ?? p.title).slice(5), { licenca: ii.extmetadata?.LicenseShortName?.value, url: ii.thumburl }) }
+  for (const p of query.pages) { const ii = p.imageinfo?.[0]; if (ii) info.set((volta.get(p.title) ?? p.title).slice(5), { licenca: ii.extmetadata?.LicenseShortName?.value, autor: ii.extmetadata?.Artist?.value?.replace(/<style[\s\S]*?<\/style>|<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(), url: ii.thumburl }) }
 }
 const lista = {}
 for (const [a, p] of Object.entries(paises)) {
-  const livres = p.com.filter((x) => ['Public domain', 'CC0'].includes(info.get(x.arquivo)?.licenca)).map((x) => ({ ...x, ...info.get(x.arquivo) }))
+  const livres = p.com.filter((x) => LIVRE(info.get(x.arquivo)?.licenca, a)).map((x) => ({ ...x, ...info.get(x.arquivo) }))
   // País com menos de 80% das bandeiras livres ficaria um quiz pela metade.
-  const entra = livres.length >= 5 && livres.length / p.total >= 0.8
+  const entra = livres.length >= 5 && (AMERICAS.has(a) || livres.length / p.total >= 0.8)
   if (p.com.length >= 5) console.log(a, `livres ${livres.length} de ${p.total}`, entra ? '' : 'fora')
   if (entra) lista[a] = livres
 }

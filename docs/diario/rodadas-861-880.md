@@ -18,3 +18,9 @@
 ## Rodada 864 — voltar das listas novas (2026-12-31)
 
 - **Conferido:** abrir um país pelas listas de estados em Europa, África e Américas e voltar leva ao mesmo continente, na aba Outros. Sem mudança no código.
+
+## Rodada 865 — bandeiras de estados das Américas (2026-12-31)
+
+- **Pedido:** as Américas só tinham 6 países. Motivo: só entravam imagens de domínio público e país com 80% delas.
+- **Mudou:** agora 16 países das Américas, com os créditos dos autores na tela Sobre.
+- **Conferido:** imagens olhadas uma a uma, quiz da Argentina e tela Sobre abertos no robô. Não publicada.

@@ -1,5 +1,6 @@
 import { TEXTOS } from '../textos'
 import pacote from '../../package.json'
+import CREDITOS from '../data/creditosBandeiras.json'
 import { CabecalhoTela } from './Cabecalho'
 
 // O ano das estimativas do Census em uso (cidadesEua.ts, conferido em sobre.test.ts): abrir as cidades só para lê-lo pesaria.
@@ -36,6 +37,17 @@ export function Sobre({ onVoltar }: { onVoltar: () => void }) {
           </li>
         ))}
       </ul>
+      {/* CC BY e CC BY-SA pedem autor, licença e aviso de que a imagem mudou (aqui, reduzida). */}
+      <details className="sobre-creditos">
+        <summary>{`${t.bandeiras} · Wikimedia Commons (CC BY, CC BY-SA) · WebP ≤ 300 px`}</summary>
+        <ul>
+          {CREDITOS.map(([arquivo, autor, licenca]) => (
+            <li key={arquivo}>
+              <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(arquivo)}`} target="_blank" rel="noreferrer">{arquivo}</a>: {autor} ({licenca})
+            </li>
+          ))}
+        </ul>
+      </details>
       {[TEXTOS.fonteCidadesGeoNames, TEXTOS.fonteOsm, TEXTOS.fonteCidades(ANO_CIDADES_EUA), TEXTOS.fonteMaiores].map((f) => <p key={f}>{f}</p>)}
     </section>
   )
