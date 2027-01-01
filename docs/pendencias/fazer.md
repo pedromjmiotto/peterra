@@ -45,7 +45,7 @@ Os quatro pedidos de 2026-12-28 foram feitos na rodada 641 e **ainda não foram 
 - Hoje: só escolha entre 4 (`montar` em `src/extras/Extras.tsx`, sobre `LUGARES`). As formas e os nomes traduzidos já existem; não precisa de dado novo.
 - Caminho a avaliar primeiro: entregar essas formas (`lugar`, `id`, `rotulo`) ao mesmo jogo de mapa dos países/estados, em vez de escrever um jogo novo.
 - Cuidados: formas pequenas no celular (lagos), formas que se sobrepõem (cordilheiras; hoje `perto` evita isso nas opções) e itens `raro`, que ficam de fora.
-- Lagos: feito na rodada 658. Falta gravar recorde/histórico, conferir o toque em lago pequeno num celular de verdade e levar para o resto (cordilheiras, penínsulas, montanhas, desertos, golfos e ilhas: feito até a rodada 665; faltam mares e rios).
+- Lagos: feito na rodada 658. O recorde e o histórico já são gravados (conferido no código na rodada 885). Falta conferir o toque em lago pequeno num celular de verdade e levar para o resto (cordilheiras, penínsulas, montanhas, desertos, golfos e ilhas: feito até a rodada 665; faltam mares e rios).
 - Rios: feito na rodada 673. Falta testar o toque num celular de verdade e ver a fluidez (os rios não usam a placa de vídeo). Os mares ficam de fora: no mapa pareceriam terra.
 
 - **Nomear no mapa mais difícil? (2026-12-31, aguarda decisão):** as três alternativas erradas são sorteadas no continente inteiro (Islândia aparece para a Moldávia). Sortear entre os países mais próximos deixaria o quiz mais difícil.

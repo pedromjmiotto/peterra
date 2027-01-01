@@ -15,3 +15,7 @@
 ## Rodada 884 — digitar na busca (só medição)
 
 - Processador 4x mais lento, até 340 resultados: no máximo uma tarefa longa (78 ms) em "capitais estados"; nas outras buscas, nenhuma acima de 50 ms. Nada mudado no código.
+
+## Rodada 885 — pendências
+
+- A lista dizia que os quizzes de mapa de lagos, cordilheiras e afins não gravavam recorde; o código já grava (estatísticas, e histórico por continente). Nota corrigida. Nada mudado no app.
