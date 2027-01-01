@@ -22,5 +22,5 @@
 ## Rodada 865 — bandeiras de estados das Américas (2026-12-31)
 
 - **Pedido:** as Américas só tinham 6 países. Motivo: só entravam imagens de domínio público e país com 80% delas.
-- **Mudou:** agora 16 países das Américas, com os créditos dos autores na tela Sobre.
+- **Mudou:** agora 19 países das Américas, com os créditos dos autores na tela Sobre.
 - **Conferido:** imagens olhadas uma a uma, quiz da Argentina e tela Sobre abertos no robô. Não publicada.
