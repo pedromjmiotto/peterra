@@ -23,3 +23,7 @@
 ## Rodada 846 — botões das telas restantes (2026-12-31)
 
 - **Medido** em 360 pontos: ajuda, busca, desafio diário, favoritos, pausa, fim de quiz, perguntas das Américas e mais quizzes. Nenhum botão abaixo de 44 pontos. Sem mudança no código.
+
+## Rodada 847 — contraste das letras nos dois temas (2026-12-31)
+
+- **Medido** em 17 telas, claro e escuro: nenhum texto abaixo do contraste mínimo (4,5, ou 3 para letra grande). Texto desenhado no mapa e sobre fundo translúcido ou em degradê não entra nessa conta. Sem mudança no código.
