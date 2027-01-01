@@ -23,3 +23,7 @@
 ## Rodada 886 — passeio do robô (só medição)
 
 - 60 toques ao acaso, processador 6x mais lento: dois acima de 150 ms (154 no Desafio diário, 207 na Ajuda). Repetidos 3 vezes: 160, 92, 86 (Ajuda) e 88, 52, 87 (Desafio). Não se repetem; nada mudado.
+
+## Rodada 887 — contagem no Modo domínio
+
+- Em 27 países o Modo domínio mostrava o total de estados, mas só parte tem quiz de cidades (Andorra: 7 em vez de 3; Bahamas: 30 em vez de 11). Agora conta só os que têm quiz.

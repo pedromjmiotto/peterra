@@ -13,9 +13,12 @@ import { PAISES, paisesDo, type Alcance } from './paises'
 
 const FEITO = { estados: (a: string) => fracaoPais(a, false), capitais: fracaoCapitais, cidades: fracaoCidades }
 const nome = (a: string) => nomeDoPais(a, PAISES[a])
-// Quantas divisões o quiz do país pergunta. Há países com capital só em parte delas.
-const quantos = (a: string, alcance: Alcance) =>
-  (alcance === 'capitais' ? (PARTES as Record<string, { gruposCapitais?: number[] }>)[a]?.gruposCapitais?.reduce((s, n) => s + n, 0) : undefined) ?? totalEstados(a)
+// Quantas divisões o quiz do país pergunta. Há países com capital, ou com quiz de cidades, só em parte delas.
+const quantos = (a: string, alcance: Alcance) => {
+  const p = (PARTES as Record<string, { cidades: string[]; gruposCapitais?: number[] }>)[a]
+  if (alcance === 'cidades' && p?.cidades.length) return p.cidades.length
+  return (alcance === 'capitais' ? p?.gruposCapitais?.reduce((s, n) => s + n, 0) : undefined) ?? totalEstados(a)
+}
 
 // Componente à parte: a conta de cada país, que soma todos os quizzes dele, só roda quando o botão entra na tela.
 function Feito({ parte, pais, barra, alcance }: { parte: (pais: string) => number; pais: string; barra: boolean; alcance: Alcance }) {
