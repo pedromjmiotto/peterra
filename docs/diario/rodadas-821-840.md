@@ -76,3 +76,7 @@
 ## Rodada 839 — escala cortada no Estudar (2026-12-31)
 
 - **Defeito corrigido:** no modo Estudar, a barra de cima (mais alta por causa do botão) cortava a escala do mapa. Visto depois no computador e no celular simulado. As demais telas passadas pelo teclado mostraram o foco.
+
+## Rodada 840 — versão 0.146.5 (2026-12-31)
+
+- **Versão 0.146.5:** correções das rodadas 837 a 839. Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK. Não publicada.

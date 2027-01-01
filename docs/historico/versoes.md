@@ -214,3 +214,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.146.2 | 2026-12-31 | ver `git log --grep="Versão 0.146.2"` | Versão 0.146.2: telas cabem com letra grande |
 | 0.146.3 | 2026-12-31 | ver `git log --grep="Versão 0.146.3"` | Versão 0.146.3: letra para dislexia e alto contraste |
 | 0.146.4 | 2026-12-31 | ver `git log --grep="Versão 0.146.4"` | Versão 0.146.4: teclado e leitor de tela no mapa |
+| 0.146.5 | 2026-12-31 | ver `git log --grep="Versão 0.146.5"` | Versão 0.146.5: idiomas, Importar e escala do Estudar |
