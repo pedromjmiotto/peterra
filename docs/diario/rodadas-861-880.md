@@ -65,3 +65,7 @@
 
 - Em Mundo › Outros, digitar na busca mostra pelo nome os quizzes de dentro de "Mais quizzes" (ex.: "moeda" traz 3). Antes a busca ficava vazia.
 - Contraste dos textos medido em 12 telas, nos temas claro, escuro e alto contraste: nada abaixo do mínimo.
+
+## Rodada 875 — fluidez dos mapas novos (só medição)
+
+- Arraste com processador 4x mais lento nos mapas da África e da Oceania: mediana 16,7 ms, 95% dos quadros em até 18,3 ms. Quadros soltos de até 59 ms aparecem ao acaso, também no mapa antigo da África inteira, e não se repetem entre duas passadas. Nada mudado no código.
