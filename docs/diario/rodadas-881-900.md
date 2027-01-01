@@ -69,3 +69,7 @@
 ### Versão 0.151.0 (2027-01-01)
 
 - APK passa a ser um app de verdade (android/.../MainActivity.java, WebView sobre os arquivos do build). Salvar e importar progresso, voltar e teclado conferidos em emulador sem internet. Publicada.
+
+### Conta por e-mail no Supabase (2027-01-01)
+
+- src/conta/ (tela, sincronia, junção), supabase/progresso.sql (tabela com RLS), permissão de internet no APK. A conta fica escondida até src/conta/chaves.ts ter a URL e a chave publishable. Testado com respostas simuladas; falta o projeto real. Não publicado.

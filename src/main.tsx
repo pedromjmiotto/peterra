@@ -1,3 +1,4 @@
+import { ligarSincronia } from './conta/servico'
 import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 // Fontes empacotadas no projeto (funcionam offline e no Electron).
@@ -70,6 +71,8 @@ document.addEventListener('visibilitychange', () => {
   // Sem internet a procura falha: tenta de novo na próxima volta.
   void navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {})
 })
+
+ligarSincronia()
 
 // Outras escritas (nome local dos países): 337 KB de tabelas que atrasavam a primeira imagem. Entram uma por vez, com o app já aberto.
 void escritaDoIdioma(lerConfig().idioma)

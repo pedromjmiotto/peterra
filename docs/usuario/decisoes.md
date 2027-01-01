@@ -122,3 +122,4 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - 2027-01-01: "Nomear no mapa" usa países vizinhos como alternativas erradas, para ficar mais difícil.
 - 2027-01-01: o próximo APK é um app de verdade, com os arquivos dentro dele (não um que só abre o site). Autorizou ler as senhas da assinatura para gerar.
 - 2027-01-01: os recordes têm linhas finas separando linhas e colunas, em azul um pouco mais claro que o fundo (no claro, cor que combine).
+- 2027-01-01: progresso salvo com conta por e-mail e senha no **Supabase** (API direta, só Project URL e chave publishable). Substitui o login só com Google/Cloudflare de 2026-12-26. Não apagar o que está no aparelho. Nunca pedir a senha dele.

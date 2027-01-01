@@ -65,6 +65,8 @@ import { BoasVindas } from './usuarios/BoasVindas'
 import { lerRegistros, registrarResposta, vencidos } from './game/leitner'
 import { chaveDia, diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
+import { CONTA_LIGADA } from './conta/servico'
+import { Conta, textosConta } from './conta/Conta'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { APELIDOS_EUA } from './data/siglasEua'
 import { nomeDoPais, nomesCapitais, outrosNomesCapitais } from './data/nomesPaises'
@@ -145,6 +147,7 @@ type Tela =
   | { tipo: 'diario' }
   | { tipo: 'estatisticas'; doInicio?: boolean }
   | { tipo: 'sobre' }
+  | { tipo: 'conta' }
   | { tipo: 'codigos' }
   | { tipo: 'extras'; direto?: TipoExtra; continente?: string; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
   | { tipo: 'continente'; nome: string; pai: Tela; aba?: Aba }
@@ -644,6 +647,7 @@ function Jogo() {
             )}
             {abaAjustes === 'dados' && (
               <section className="ajustes-grupo">
+                {CONTA_LIGADA && <Ajuste rotulo={textosConta().titulo} onClick={() => setTela({ tipo: 'conta' })} />}
                 <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
                 <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
                 <Ajuste rotulo={TEXTOS.exportarEstatisticas} onClick={baixarEstatisticas} />
@@ -748,6 +752,7 @@ function Jogo() {
 
       {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'ajuda' && <Ajuda onVoltar={() => setTela(tela.pai ?? { tipo: 'inicio' })} />}
+      {tela.tipo === 'conta' && <Conta onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} onFps={() => mudarConfig({ ...config, fpsLiberado: true })} />}

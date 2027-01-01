@@ -20,7 +20,7 @@
 
 Atualize este arquivo quando a versão, os ciclos ou a direção mudarem.
 
-- **Login com o Google (pedido em 2026-12-26):** plano em `docs/planos/LOGIN_GOOGLE.md`; falta ligar a Cloudflare e o usuário criar o Client ID.
+- **Conta por e-mail (Supabase, 2027-01-01):** código pronto em `src/conta/`, SQL em `supabase/progresso.sql`; falta o usuário criar o projeto e mandar a URL e a chave publishable. Substitui o login com Google.
 
 - **Servidor (rodada 501):** programa do placar, das sugestões e do progresso em `servidor/`, testado e não publicado. Espera o usuário ligar este computador à Cloudflare.
 
