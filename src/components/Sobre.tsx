@@ -39,7 +39,7 @@ export function Sobre({ onVoltar }: { onVoltar: () => void }) {
       </ul>
       {/* CC BY e CC BY-SA pedem autor, licença e aviso de que a imagem mudou (aqui, reduzida). */}
       <details className="sobre-creditos">
-        <summary>{`${t.bandeiras} · Wikimedia Commons (CC BY, CC BY-SA) · WebP ≤ 300 px`}</summary>
+        <summary>{`${t.bandeiras[0].toLocaleUpperCase()}${t.bandeiras.slice(1)} · Wikimedia Commons (CC BY, CC BY-SA) · WebP ≤ 300 px`}</summary>
         <ul>
           {CREDITOS.map(([arquivo, autor, licenca]) => (
             <li key={arquivo}>

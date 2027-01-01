@@ -32,3 +32,8 @@
 ## Rodada 867 — sem internet com as bandeiras novas (2026-12-31)
 
 - **Conferido:** todos os arquivos do jogo, menos as fontes `.woff` antigas (há `.woff2`), entram no pacote guardado no aparelho, inclusive as bandeiras novas. Sem mudança no código.
+
+## Rodada 868 — créditos das bandeiras na tela Sobre (2026-12-31)
+
+- **Conferido** em 320 de largura, letra grande, fonte para dislexia e tema escuro: nada sai da tela e o link é legível.
+- **Corrigido:** o título da lista começa com maiúscula.
