@@ -416,6 +416,7 @@ function Jogo() {
       {CONTINENTES.map((c) => botaoContinente(c, pai))}
       {botaoQuiz(TEXTOS.maioresCidades, () => setTela({ tipo: 'maiores', pai }), 'cidades:mundo')}
       {botaoQuiz(TEXTOS.ilhasDoMundo, () => setTela({ tipo: 'ilhas', pai }), 'ilhas', CATALOGO.mapas.filter((id) => id.startsWith('ilhas:')))}
+      {botaoQuiz(TEXTOS.extras.titulo, () => (config.modoComplexo ? setTela({ tipo: 'extras', pai }) : pedirComplexo(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras', pai }))), 'extra:mais')}
       <LegendaMarcas />
     </div>
   )

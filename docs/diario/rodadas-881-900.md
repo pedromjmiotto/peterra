@@ -52,3 +52,8 @@
 
 - No primeiro 100% com fronteiras num quiz, abre uma caixa oferecendo jogar sem fronteiras na hora. Aparece uma vez por quiz. Frase nas 79 línguas, escrita pelo modelo (não revisada). Conferido no navegador: abre, "Jogar" recomeça sem fronteiras, não repete.
 - Ciclos pausados a pedido do usuário nesta data.
+
+### Versão 0.150.0 (2027-01-01)
+
+- Pedido do usuário: botão "Mais quizzes" direto na tela do Modo treino (o de Mundo inteiro › Outros continua).
+- Publicada com a tela do modo sem fronteiras e as correções desde a 0.148.0.
