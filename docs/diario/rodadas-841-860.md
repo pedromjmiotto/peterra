@@ -15,3 +15,7 @@
 ## Rodada 844 — botões de zoom maiores (2026-12-31)
 
 - **Melhoria:** os botões de zoom do mapa passaram de 40 para 44 pontos (eram os únicos alvos de toque pequenos nas telas medidas). Em 320 pontos, no Digitar de um país, a fileira foi apertada para não cobrir a escala. Conferido em imagem; mini-mapa junto da fileira e celular de verdade não conferidos.
+
+## Rodada 845 — botões de zoom em telas apertadas (2026-12-31)
+
+- **Conferido** em 360x440 (teclado aberto) e 740x360 (deitada), no Digitar e no Clicar do Brasil: os botões de 44 pontos não cobrem nada. Sem mudança no código.
