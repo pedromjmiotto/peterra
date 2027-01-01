@@ -31,3 +31,7 @@
 ## Rodada 888 — contagem das capitais de estados
 
 - Em 93 países a lista de capitais mostrava o total de estados, e o quiz pergunta menos (Austrália: 12 em vez de 8; Bahamas: 30 em vez de 18). O número agora vem dos dados (`nCapitais` em partesPaises.json) e bate com a tela do país.
+
+## Rodada 889 — contagem da geografia física
+
+- A lista por continente contava os lugares "raros", que o quiz não pergunta: 20 casos errados (cordilheiras das Américas: 56 em vez de 23; lagos: 60 em vez de 31). O número vem agora de `quantosLugares.json`, gerado por teste a partir do mesmo filtro do quiz.

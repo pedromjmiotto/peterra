@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { classeDaParte } from '../components/Marca'
 import LUGARES from '../data/lugaresContinente.json'
+import QUANTOS from '../data/quantosLugares.json'
 import { nomeRegiao } from '../data/nomesRegioes'
 import { CONTINENTES, GRUPOS_CONHECIDOS, QUIZZES_AMERICAS, QUIZ_MUNDO, type Continente as ContinenteDados, type QuizMundo } from '../data/quizzesMundo'
 import type { TipoPergunta } from '../game/perguntas'
@@ -123,7 +124,7 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
               </details>
             </>
           )}
-          {recolhido(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n), natureza[n].length, TEXTOS.extras.tipos[n])))}
+          {recolhido(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n), (QUANTOS as Record<string, Record<string, number>>)[nome][n], TEXTOS.extras.tipos[n])))}
           {maisQuizzes.some((a) => (t || !a.soNaBusca) && tem(a.rotulo)) && (
             <div className="lista-botoes lista-quizzes">
               {maisQuizzes.filter((a) => (t || !a.soNaBusca) && tem(a.rotulo)).map((a) => <button key={a.rotulo} type="button" onClick={a.aoClicar}>{a.rotulo}</button>)}
