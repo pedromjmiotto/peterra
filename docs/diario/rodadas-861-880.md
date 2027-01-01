@@ -37,3 +37,7 @@
 
 - **Conferido** em 320 de largura, letra grande, fonte para dislexia e tema escuro: nada sai da tela e o link é legível.
 - **Corrigido:** o título da lista começa com maiúscula.
+
+## Rodada 869 — estado sem bandeira (2026-12-31)
+
+- **Conferido no código:** no Modo domínio, o estado sem bandeira fica com o espaço em branco, como antes. A lista comum de estados não mostra bandeiras. Não visto na tela (o domínio fica travado num perfil novo). Sem mudança.
