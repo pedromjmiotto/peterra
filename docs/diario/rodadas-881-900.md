@@ -11,3 +11,7 @@
 ## Rodada 883 — filtro no tema claro (só conferência)
 
 - Quadradinho e tique bem visíveis no tema claro. Nada a corrigir.
+
+## Rodada 884 — digitar na busca (só medição)
+
+- Processador 4x mais lento, até 340 resultados: no máximo uma tarefa longa (78 ms) em "capitais estados"; nas outras buscas, nenhuma acima de 50 ms. Nada mudado no código.
