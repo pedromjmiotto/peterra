@@ -837,6 +837,7 @@ function Jogo() {
             <div className="jogo-tela">
               <EstudarMapa
                 key={`e-${tela.quizId}`}
+                tituloQuiz={info.titulo}
                 onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}
                 features={features}
                 enquadramento={enquadramento}

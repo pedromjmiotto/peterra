@@ -412,7 +412,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       return (
         <div className="jogo-tela ajustada">
           <MiniMapa paises={paises} pais={pais} />
-          <EstudarMapa key={`s-${pais}-${capitais}-${grupo}`} onSair={voltar} features={itens} contexto={contextoDe(paises, pais, itens)} {...mapa} />
+          <EstudarMapa key={`s-${pais}-${capitais}-${grupo}`} onSair={voltar} tituloQuiz={`${nomePais(pais)} · ${(capitais ? TEXTOS.quizCapitais : TEXTOS.quizEstados)(divisao(pais, IDIOMA))}`} features={itens} contexto={contextoDe(paises, pais, itens)} {...mapa} />
         </div>
       )
     const chaveQuiz = chaveModo(chaveGrupo(capitais ? `capitais:${pais}` : chavePais(pais), grupo), modo)
@@ -546,7 +546,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return (
       <div className="jogo-tela ajustada">
         <MiniMapa paises={paises} pais={pais} />
-        <EstudarMapa key={`s-${id}-${pedido}`} onSair={() => setTela({ t: 'modo', pais, id, pedido })} {...doJogo} />
+        <EstudarMapa key={`s-${id}-${pedido}`} onSair={() => setTela({ t: 'modo', pais, id, pedido })} tituloQuiz={titulo} {...doJogo} />
       </div>
     )
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {

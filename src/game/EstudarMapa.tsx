@@ -19,6 +19,8 @@ interface Props {
   contorno?: Item[]
   contexto?: Item[]
   onSair: () => void
+  // Título só para o leitor de tela, como nos outros quizzes.
+  tituloQuiz?: string
   // Os lugares do mapa são países: o cartão traz bandeira, capital e a ficha.
   paises?: boolean
   // Abre os cartões e o desafio do Modo estudo, quando o quiz tem.
@@ -50,6 +52,7 @@ export function EstudarMapa(props: Props) {
   return (
     <section className="clicar estudar">
       <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={props.onSair}>←</button>
+      {props.tituloQuiz && <h1 className="so-leitor">{props.tituloQuiz}</h1>}
       <div className="clicar-barra">
         <button type="button" aria-pressed={todos} className={todos ? 'ativo' : ''} onClick={() => setTodos(!todos)}>{TEXTOS.todosOsNomes}</button>
       </div>

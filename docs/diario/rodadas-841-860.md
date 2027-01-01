@@ -66,3 +66,8 @@
 ## Rodada 856 — tela inicial e ajustes em todo idioma (2026-12-31)
 
 - **Conferido** nos 79 idiomas, 320 pontos com letra grande: tela inicial e primeira aba de Configurações sem texto cortado. Sem mudança no código.
+
+## Rodada 857 — título do Estudar para o leitor de tela (2026-12-31)
+
+- **Acessibilidade:** o modo Estudar era a única tela sem título para o leitor de tela; ganhou o mesmo título escondido dos outros quizzes.
+- **Conferido** em 18 telas: sem imagem sem descrição nem botão sem nome.
