@@ -43,3 +43,7 @@
 ## Rodada 891 — contagens restantes (só leitura do código)
 
 - Listas de países, continentes, modo perguntas e grupos de estados contam o mesmo que o quiz. Nada a corrigir.
+
+## Rodada 892 — contagem em outras línguas
+
+- "55 państwa" e parecidos estavam errados. A palavra só vai depois do número nas línguas em que concorda; nas outras sai "Państwa: 55". Testado (`comItens.test.ts`).

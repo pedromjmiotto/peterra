@@ -1,6 +1,6 @@
 import { normalizar, variantes } from './normalizar'
 import { salvar } from './salvar'
-import { LOCALE_NUMEROS } from '../textos'
+import { IDIOMA, LOCALE_NUMEROS } from '../textos'
 import PARTES from '../data/partesPaises.json'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
@@ -40,12 +40,15 @@ export function fracao(p: { acertos: number; depois?: number; total: number }): 
   return p.total > 0 ? (p.acertos + (p.depois ?? 0) / 2) / p.total : 0
 }
 
-// "99,5%": uma casa, arredondada para baixo para 100% só aparecer quando foi tudo de primeira.
-// "72% · 18 países": a porcentagem e quantos itens o quiz tem. Em alemão o substantivo fica com maiúscula.
+// Só nestas línguas o plural do título serve depois de qualquer número maior que 1. Nas outras ("55 państwa",
+// "18 ülkeler" estariam errados) sai "Países: 18", que não precisa concordar.
+const PLURAL_SIMPLES = /^(pt|en|es|fr|it|de|nl|sv|da|nb|no|ca|gl|af)\b/
 export function comItens(f: number, n: number, palavra: string): string {
-  return `${porcento(f)} · ${n} ${LOCALE_NUMEROS.startsWith('de') ? palavra : palavra.toLocaleLowerCase(LOCALE_NUMEROS)}`
+  if (n === 1 || !PLURAL_SIMPLES.test(IDIOMA)) return `${porcento(f)} · ${palavra}: ${n}`
+  return `${porcento(f)} · ${n} ${IDIOMA === 'de' ? palavra : palavra.toLocaleLowerCase(LOCALE_NUMEROS)}`
 }
 
+// "99,5%": uma casa, arredondada para baixo para 100% só aparecer quando foi tudo de primeira.
 export function porcento(f: number): string {
   return `${(Math.floor(f * 1000 + 1e-6) / 10).toLocaleString(LOCALE_NUMEROS)}%`
 }
