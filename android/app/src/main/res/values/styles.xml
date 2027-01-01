@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Tema.Seterra" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Tema.Seterra" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/cor_marca</item>
+        <item name="android:navigationBarColor">@color/cor_marca</item>
+        <item name="android:windowBackground">@color/cor_marca</item>
+    </style>
 </resources>

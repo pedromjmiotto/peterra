@@ -222,3 +222,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.149.0 | 2027-01-01 | ver `git log --grep="Versão 0.149.0"` | Versão 0.149.0: a busca acha mais quizzes |
 | 0.149.1 | 2027-01-01 | ver `git log --grep="Versão 0.149.1"` | Versão 0.149.1: contagens certas e busca em ordem |
 | 0.150.0 | 2027-01-01 | ver `git log --grep="Versão 0.150.0"` | Versão 0.150.0: tela do modo sem fronteiras e Mais quizzes no Modo treino |
+| 0.151.0 | 2027-01-01 | ver `git log --grep="Versão 0.151.0"` | Versão 0.151.0: APK com os arquivos dentro |

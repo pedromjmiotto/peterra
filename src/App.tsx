@@ -221,19 +221,22 @@ const regiaoDe = (a: string) => MUNDO.find((c) => c.subregioes.some((s) => s.pai
 
 const CORES_MAPA: Config['corMapa'][] = ['padrao', 'bege', 'cinza']
 function baixarEstatisticas() {
+  salvarJson(`peterra-estatisticas-${chaveDia()}.json`, localStorage.getItem('seterra:estatisticas') ?? '{}')
+}
+
+// No APK o Android pergunta onde salvar; no navegador, baixa.
+function salvarJson(nome: string, texto: string) {
+  const app = (window as unknown as { PeTerraApp?: { salvar: (nome: string, texto: string) => void } }).PeTerraApp
+  if (app) return app.salvar(nome, texto)
   const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([localStorage.getItem('seterra:estatisticas') ?? '{}'], { type: 'application/json' }))
-  a.download = `peterra-estatisticas-${chaveDia()}.json`
+  a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json' }))
+  a.download = nome
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
 }
 
 function baixarProgresso() {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([exportarProgresso()], { type: 'application/json' }))
-  a.download = `peterra-progresso-${chaveDia()}.json`
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
+  salvarJson(`peterra-progresso-${chaveDia()}.json`, exportarProgresso())
 }
 
 async function restaurarProgresso(arquivo: File | undefined) {
