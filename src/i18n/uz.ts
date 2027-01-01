@@ -450,4 +450,5 @@ export const uz = {
   dominado: 'o‘zlashtirilgan',
   estudar: 'Oʻrganish',
   todosOsNomes: 'Barcha nomlarni koʻrsatish',
+  convidaSemFronteiras: 'Bu viktorinada chegarasiz rejim ochildi. Hozir o‘ynaysizmi?',
 }

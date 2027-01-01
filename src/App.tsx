@@ -55,6 +55,7 @@ import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { liberarSemFronteira, limiteDoRelogio, registrarRecorde, semFronteiraLiberado, type Modo } from './game/recordes'
 import { SeletorFronteira } from './components/SeletorFronteira'
+import { ConviteSemFronteiras } from './components/ConviteSemFronteiras'
 import { RotuloJogar } from './components/Jogar'
 import { BotaoEstudar } from './components/BotaoEstudar'
 import { SeletorIdioma } from './components/SeletorIdioma'
@@ -285,6 +286,10 @@ function Jogo() {
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_INICIAIS)
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
+  // Quiz que acabou de liberar o modo sem fronteiras, e quantas vezes o convite recomeçou a partida.
+  const [convite, setConvite] = useState<string | null>(null)
+  const [rodada, setRodada] = useState(0)
+  useEffect(() => setConvite(null), [tela])
 
   const semNome = usuarios.lista.length === 0
   useEffect(() => {
@@ -869,7 +874,10 @@ function Jogo() {
           // A porcentagem vem antes do tempo, então o ranking aceita partida com revelados, com desistência no digitar ou com o tempo esgotado.
           const feito = fracao({ acertos, depois, total })
           if (completo || feito > 0) registrarHistorico(tela.quizId, modo, dificuldade, ms, feito)
-          if (feito >= 1 && dificuldade === 'fronteiras') liberarSemFronteira(tela.quizId)
+          if (feito >= 1 && dificuldade === 'fronteiras') {
+            if (!semFronteiraLiberado(tela.quizId)) setConvite(tela.quizId)
+            liberarSemFronteira(tela.quizId)
+          }
           if (modo === 'relogio') {
             // Terminar dentro do recorde também melhora o recorde de tempo.
             if (completo && valeTempo) registrarRecorde(tela.quizId, 'clicar', ms, dificuldade)
@@ -882,9 +890,15 @@ function Jogo() {
         }
         return (
           <div className="jogo-tela">
+            {convite === tela.quizId && (
+              <ConviteSemFronteiras
+                onFechar={() => setConvite(null)}
+                onJogar={() => { setConvite(null); mudarConfig({ ...config, dificuldade: 'sem-fronteiras' }); setRodada((r) => r + 1) }}
+              />
+            )}
             {modo !== 'digitar' ? (
               <ClickGame
-                key={`c-${tela.quizId}-${modo}`}
+                key={`c-${tela.quizId}-${modo}-${rodada}`}
                 onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: modo })}
                 limiteMs={modo === 'relogio' ? limiteDoRelogio(tela.quizId, dificuldade) ?? undefined : undefined}
                 aoItem={aoItem}
@@ -899,7 +913,7 @@ function Jogo() {
               />
             ) : (
               <TypeGame
-                key={`d-${tela.quizId}`}
+                key={`d-${tela.quizId}-${rodada}`}
                 onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai, ultimo: modo })}
                 aoItem={aoItem}
                 aliases={info.estados ? APELIDOS_EUA : aliasesDe(idioma)}

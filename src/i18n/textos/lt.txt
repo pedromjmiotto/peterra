@@ -639,6 +639,7 @@ mokomasi
 įvaldyta
 Mokytis
 Rodyti visus pavadinimus
+Šioje viktorinoje atrakinote režimą be sienų. Žaisti dabar?
 @fim
 Raudona:
 Oranžinė:

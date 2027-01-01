@@ -639,6 +639,7 @@ yn dysgu
 wedi’i feistroli
 Astudio
 Dangos pob enw
+Rydych wedi datgloi’r modd heb ffiniau ar gyfer y cwis hwn. Chwarae nawr?
 @fim
 Coch:
 Oren:

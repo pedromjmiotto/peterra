@@ -639,6 +639,7 @@ mācos
 apgūts
 Mācīties
 Rādīt visus nosaukumus
+Šajā viktorīnā atbloķējāt režīmu bez robežām. Vai spēlēt tagad?
 @fim
 Sarkana:
 Oranža:

@@ -639,6 +639,7 @@ learning
 mastered
 Study
 Show all names
+You unlocked the no-borders mode for this quiz. Want to play it now?
 @fim
 Red:
 Orange:

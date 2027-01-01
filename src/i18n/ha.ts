@@ -450,4 +450,5 @@ export const ha = {
   dominado: 'an ƙware',
   estudar: 'Yi nazari',
   todosOsNomes: 'Nuna dukkan sunaye',
+  convidaSemFronteiras: 'Ka buɗe yanayin ba iyakoki a wannan tambayoyin. Kana son bugawa yanzu?',
 }

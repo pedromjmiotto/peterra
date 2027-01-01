@@ -462,4 +462,5 @@ export const nl = {
   dominado: 'beheerst',
   estudar: 'Studeren',
   todosOsNomes: 'Alle namen tonen',
+  convidaSemFronteiras: 'Je hebt de modus zonder grenzen voor deze quiz vrijgespeeld. Nu spelen?',
 }

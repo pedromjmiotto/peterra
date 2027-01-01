@@ -639,6 +639,7 @@ täze
 özleşdirildi
 Öwren
 Ähli atlary görkez
+Bu wiktorinada serhetsiz režimi açdyňyz. Häzir oýnaýarsyňyzmy?
 @fim
 Gyzyl:
 Mämişi:

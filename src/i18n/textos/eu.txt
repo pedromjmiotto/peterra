@@ -639,6 +639,7 @@ ikasten
 menderatuta
 Ikasi
 Erakutsi izen guztiak
+Mugarik gabeko modua desblokeatu duzu galdetegi honetan. Orain jolastu nahi duzu?
 @fim
 Gorria:
 Laranja:

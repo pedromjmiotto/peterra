@@ -448,4 +448,5 @@ export const en: Textos = {
   dominado: 'mastered',
   estudar: 'Study',
   todosOsNomes: 'Show all names',
+  convidaSemFronteiras: 'You unlocked the no-borders mode for this quiz. Want to play it now?',
 }

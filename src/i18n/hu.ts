@@ -450,4 +450,5 @@ export const hu = {
   dominado: 'elsajátítva',
   estudar: 'Tanulás',
   todosOsNomes: 'Minden név megjelenítése',
+  convidaSemFronteiras: 'Feloldottad a határok nélküli módot ennél a kvíznél. Játszod most?',
 }

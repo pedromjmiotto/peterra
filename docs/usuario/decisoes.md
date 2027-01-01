@@ -104,6 +104,7 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 ## Pedidos de 2026-12-29
 - **Recordes:** a lista dos 10 melhores mostra os três modos e as duas dificuldades, com filtro de modo (Todos marcado por padrão) embaixo do título.
 - **Sem fronteiras:** sai das configurações. Libera em cada quiz na primeira vez que ele é concluído a 100% no modo com fronteiras; depois aparece um seletor só com ícones no topo da tela de modos.
+- **Convite do sem fronteiras (2027-01-01):** quando a pessoa fecha um quiz a 100% pela primeira vez e libera o modo, aparece uma tela sugerindo jogá-lo.
 - **Cores:** 100% dourado com brilho; verde fica discreto, para o dourado ser o nível de cima.
 
 ## Pedidos de 2026-12-30

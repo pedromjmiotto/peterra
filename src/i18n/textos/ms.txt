@@ -639,6 +639,7 @@ sedang belajar
 dikuasai
 Belajar
 Tunjukkan semua nama
+Anda telah membuka mod tanpa sempadan untuk kuiz ini. Mahu main sekarang?
 @fim
 Merah:
 Jingga:

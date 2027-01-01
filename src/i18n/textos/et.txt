@@ -639,6 +639,7 @@ uus
 selge
 Õpi
 Näita kõiki nimesid
+Avasid selles viktoriinis piirideta režiimi. Kas mängid kohe?
 @fim
 Punane:
 Oranž:

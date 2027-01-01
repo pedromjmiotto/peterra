@@ -8,7 +8,7 @@
 - **Desde a 0.143.0:** Clicar e Digitar dos lugares contam nas estatísticas, sempre com contorno, e valem para lagos, cordilheiras, montanhas, penínsulas, desertos, golfos, ilhas e rios (673); mares ficam de fora.
 - **Rios (rodada 793):** desenhados pela placa de vídeo; sem quadro perdido na medida com o processador 4x mais lento. Falta celular de verdade.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
-- **Ciclos: retomados em 2026-12-31** (rodada 644 em diante), até o usuário mandar parar. Primeiro melhorar muito o que existe (design, acessibilidade, quizzes); só depois conteúdo novo, e melhorar cada novidade antes da próxima.
+- **Ciclos: pausados pelo usuário em 2027-01-01** (última rodada: 892). Só voltam quando o usuário pedir.
 - **Direção:** cinco rodadas de melhora e uma de conteúdo novo (512, 518, 524...). Sempre: enquadramento dos mapas, fluidez no celular e visual humano.
 - **Pronto:** todos os modos de jogo, 79 idiomas, site instalável, Android e Windows.
 - **Falta do lançamento 0.134.0:** o APK. Precisa das variáveis de assinatura (`scripts/release/gerar-apk.sh`), e a busca automática de como carregá-las foi bloqueada; pede o ok do usuário.

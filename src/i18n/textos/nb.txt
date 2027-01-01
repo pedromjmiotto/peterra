@@ -639,6 +639,7 @@ lærer
 mestret
 Studer
 Vis alle navn
+Du har låst opp modusen uten grenser i denne quizen. Vil du spille den nå?
 @fim
 Rød:
 Oransje:

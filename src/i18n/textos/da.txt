@@ -639,6 +639,7 @@ lærer
 mestret
 Lær
 Vis alle navne
+Du har låst op for tilstanden uden grænser i denne quiz. Vil du spille den nu?
 @fim
 Rød:
 Orange:

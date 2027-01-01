@@ -450,6 +450,7 @@ export const fr = {
   dominado: 'maîtrisé',
   estudar: 'Étudier',
   todosOsNomes: 'Afficher tous les noms',
+  convidaSemFronteiras: 'Vous avez débloqué le mode sans frontières pour ce quiz. Voulez-vous y jouer maintenant ?',
 }
 
 export type TextosFr = typeof fr

@@ -450,4 +450,5 @@ export const fil = {
   dominado: 'alam na',
   estudar: 'Mag-aral',
   todosOsNomes: 'Ipakita ang lahat ng pangalan',
+  convidaSemFronteiras: 'Nabuksan mo ang mode na walang hangganan sa quiz na ito. Gusto mo bang laruin ngayon?',
 }

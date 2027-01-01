@@ -448,4 +448,5 @@ export const es: Textos = {
   dominado: 'dominado',
   estudar: 'Estudiar',
   todosOsNomes: 'Mostrar todos los nombres',
+  convidaSemFronteiras: 'Desbloqueaste el modo sin fronteras en este quiz. ¿Quieres jugarlo ahora?',
 }

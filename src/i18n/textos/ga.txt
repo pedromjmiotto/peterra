@@ -639,6 +639,7 @@ nua
 máistrithe
 Staidéar
 Taispeáin gach ainm
+Dhíghlasáil tú an mód gan teorainneacha don tráth na gceist seo. Ar mhaith leat é a imirt anois?
 @fim
 Dearg:
 Oráiste:

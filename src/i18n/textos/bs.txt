@@ -639,6 +639,7 @@ učim
 svladano
 Uči
 Prikaži sva imena
+Otključan je način bez granica u ovom kvizu. Želite li sada zaigrati?
 @fim
 Crvena:
 Narandžasta:

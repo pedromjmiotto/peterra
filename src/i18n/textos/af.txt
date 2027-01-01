@@ -639,6 +639,7 @@ leer tans
 bemeester
 Studeer
 Wys alle name
+Jy het die modus sonder grense vir hierdie vasvra oopgesluit. Wil jy dit nou speel?
 @fim
 Rooi:
 Oranje:

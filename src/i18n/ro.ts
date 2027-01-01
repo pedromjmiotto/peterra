@@ -450,4 +450,5 @@ export const ro = {
   dominado: 'stăpânit',
   estudar: 'Studiază',
   todosOsNomes: 'Arată toate numele',
+  convidaSemFronteiras: 'Ai deblocat modul fără granițe la acest quiz. Vrei să îl joci acum?',
 }

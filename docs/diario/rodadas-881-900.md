@@ -47,3 +47,8 @@
 ## Rodada 892 — contagem em outras línguas
 
 - "55 państwa" e parecidos estavam errados. A palavra só vai depois do número nas línguas em que concorda; nas outras sai "Państwa: 55". Testado (`comItens.test.ts`).
+
+## Convite para o modo sem fronteiras (pedido do usuário, 2027-01-01)
+
+- No primeiro 100% com fronteiras num quiz, abre uma caixa oferecendo jogar sem fronteiras na hora. Aparece uma vez por quiz. Frase nas 79 línguas, escrita pelo modelo (não revisada). Conferido no navegador: abre, "Jogar" recomeça sem fronteiras, não repete.
+- Ciclos pausados a pedido do usuário nesta data.

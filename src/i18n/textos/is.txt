@@ -639,6 +639,7 @@ nýtt
 kann vel
 Læra
 Sýna öll nöfn
+Þú opnaðir haminn án landamæra í þessari spurningakeppni. Viltu spila hann núna?
 @fim
 Rautt:
 Appelsínugult:

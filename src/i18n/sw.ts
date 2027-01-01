@@ -450,4 +450,5 @@ export const sw = {
   dominado: 'imemudu',
   estudar: 'Jifunze',
   todosOsNomes: 'Onyesha majina yote',
+  convidaSemFronteiras: 'Umefungua hali ya bila mipaka katika jaribio hili. Unataka kucheza sasa?',
 }

@@ -450,4 +450,5 @@ export const yo = {
   dominado: 'ti mọ̀',
   estudar: 'Kẹ́kọ̀ọ́',
   todosOsNomes: 'Fi gbogbo orúkọ hàn',
+  convidaSemFronteiras: 'O ti ṣí ipò láìsí ààlà nínú ìdánwò yìí. Ṣé o fẹ́ ṣeré báyìí?',
 }

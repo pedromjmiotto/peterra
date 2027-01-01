@@ -450,4 +450,5 @@ export const it = {
   dominado: 'padroneggiato',
   estudar: 'Studia',
   todosOsNomes: 'Mostra tutti i nomi',
+  convidaSemFronteiras: 'Hai sbloccato la modalità senza confini in questo quiz. Vuoi giocarla ora?',
 }

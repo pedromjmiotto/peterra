@@ -450,4 +450,5 @@ export const pl = {
   dominado: 'opanowane',
   estudar: 'Ucz się',
   todosOsNomes: 'Pokaż wszystkie nazwy',
+  convidaSemFronteiras: 'Tryb bez granic w tym quizie został odblokowany. Chcesz teraz zagrać?',
 }

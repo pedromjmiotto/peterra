@@ -639,6 +639,7 @@ se učim
 obvladano
 Uči se
 Pokaži vsa imena
+V tem kvizu ste odklenili način brez meja. Želite zdaj igrati?
 @fim
 Rdeča:
 Oranžna:

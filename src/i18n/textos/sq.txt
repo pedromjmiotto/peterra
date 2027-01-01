@@ -639,6 +639,7 @@ po mësohet
 e zotëruar
 Mëso
 Shfaq të gjithë emrat
+Keni zhbllokuar mënyrën pa kufij për këtë kuiz. Doni ta luani tani?
 @fim
 E kuqe:
 Portokalli:

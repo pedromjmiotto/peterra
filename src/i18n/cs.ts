@@ -450,4 +450,5 @@ export const cs = {
   dominado: 'zvládnuto',
   estudar: 'Studovat',
   todosOsNomes: 'Zobrazit všechny názvy',
+  convidaSemFronteiras: 'Režim bez hranic je v tomto kvízu odemčený. Chcete si ho teď zahrát?',
 }

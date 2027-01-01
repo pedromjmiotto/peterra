@@ -450,4 +450,5 @@ export const de = {
   dominado: 'gemeistert',
   estudar: 'Lernen',
   todosOsNomes: 'Alle Namen anzeigen',
+  convidaSemFronteiras: 'Du hast den Modus ohne Grenzen für dieses Quiz freigeschaltet. Jetzt spielen?',
 }

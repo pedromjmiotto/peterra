@@ -450,4 +450,5 @@ export const az = {
   dominado: 'mənimsənilib',
   estudar: 'Öyrən',
   todosOsNomes: 'Bütün adları göstər',
+  convidaSemFronteiras: 'Bu viktorinada sərhədsiz rejimi açdınız. İndi oynamaq istəyirsiniz?',
 }

@@ -454,6 +454,7 @@ export const pt = {
   dominado: 'dominado',
   estudar: 'Estudar',
   todosOsNomes: 'Mostrar todos os nomes',
+  convidaSemFronteiras: 'Você liberou o modo sem fronteiras neste quiz. Quer jogar agora?',
 }
 
 export type Textos = typeof pt

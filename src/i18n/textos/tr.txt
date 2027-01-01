@@ -639,6 +639,7 @@ yeni
 öğrenildi
 Çalış
 Tüm adları göster
+Bu testte sınırsız modun kilidini açtınız. Şimdi oynamak ister misiniz?
 @fim
 Kırmızı:
 Turuncu:

@@ -450,4 +450,5 @@ export const id = {
   dominado: 'dikuasai',
   estudar: 'Pelajari',
   todosOsNomes: 'Tampilkan semua nama',
+  convidaSemFronteiras: 'Kamu membuka mode tanpa batas untuk kuis ini. Mau main sekarang?',
 }

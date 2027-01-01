@@ -639,6 +639,7 @@ mới
 đã thành thạo
 Học
 Hiện tất cả tên
+Bạn đã mở khóa chế độ không đường biên cho câu đố này. Chơi ngay chứ?
 @fim
 Đỏ:
 Cam:

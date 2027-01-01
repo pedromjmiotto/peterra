@@ -639,6 +639,7 @@ opettelussa
 hallussa
 Opiskele
 Näytä kaikki nimet
+Avasit tässä tietovisassa rajattoman tilan. Haluatko pelata sitä nyt?
 @fim
 Punainen:
 Oranssi:

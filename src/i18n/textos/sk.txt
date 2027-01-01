@@ -639,6 +639,7 @@ učím sa
 zvládnuté
 Študovať
 Zobraziť všetky názvy
+V tomto kvíze sa odomkol režim bez hraníc. Chcete si ho teraz zahrať?
 @fim
 Červená:
 Oranžová:

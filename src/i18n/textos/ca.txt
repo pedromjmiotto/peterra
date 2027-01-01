@@ -639,6 +639,7 @@ aprenent
 dominat
 Estudia
 Mostra tots els noms
+Has desbloquejat el mode sense fronteres en aquest qüestionari. Vols jugar-hi ara?
 @fim
 Vermell:
 Taronja:

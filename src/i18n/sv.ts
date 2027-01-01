@@ -450,4 +450,5 @@ export const sv = {
   dominado: 'behärskat',
   estudar: 'Studera',
   todosOsNomes: 'Visa alla namn',
+  convidaSemFronteiras: 'Du har låst upp läget utan gränser i det här quizet. Vill du spela det nu?',
 }
