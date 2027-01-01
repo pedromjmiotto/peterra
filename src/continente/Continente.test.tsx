@@ -24,12 +24,12 @@ describe('tela do continente', () => {
     const no = document.body.appendChild(document.createElement('div'))
     act(() => createRoot(no).render(<Continente nome="Europa" icone={null} tituloDe={(id) => id} onQuiz={nada} onPerguntas={nada} onNatureza={nada} onPais={nada} onLiberar={nada} onVoltar={nada} aba="paises" onAba={nada} />))
     const botoes = () => [...no.querySelectorAll('.lista-quizzes button')].map((b) => b.textContent)
-    expect(botoes()).toContain('cont:Europa 50%')
+    expect(botoes()).toContain('cont:Europa 50% · 45 países')
     const campo = no.querySelector<HTMLInputElement>('input[type=search]')!
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'benelux')
       campo.dispatchEvent(new Event('input', { bubbles: true }))
     })
-    expect(botoes()).toEqual(['grupo:benelux 0%'])
+    expect(botoes()).toEqual(['grupo:benelux 0% · 3 países'])
   })
 })

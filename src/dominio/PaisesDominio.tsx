@@ -5,19 +5,23 @@ import { classeDaParte } from '../components/Marca'
 import { nomeDoPais } from '../data/nomesPaises'
 import { CONTINENTES } from '../data/quizzesMundo'
 import { normalizar } from '../game/normalizar'
-import { faltamParaLiberar, fracaoCapitais, fracaoCidades, fracaoEstados, fracaoPais, paisLiberado, porcento, progressoEstados, totalEstados } from '../game/dominio'
+import { faltamParaLiberar, fracaoCapitais, fracaoCidades, fracaoEstados, fracaoPais, paisLiberado, comItens, progressoEstados, totalEstados } from '../game/dominio'
 import { IDIOMA, TEXTOS } from '../textos'
 import { divisao } from './divisoes'
+import PARTES from '../data/partesPaises.json'
 import { PAISES, paisesDo, type Alcance } from './paises'
 
 const FEITO = { estados: (a: string) => fracaoPais(a, false), capitais: fracaoCapitais, cidades: fracaoCidades }
 const nome = (a: string) => nomeDoPais(a, PAISES[a])
+// Quantas divisões o quiz do país pergunta. Há países com capital só em parte delas.
+const quantos = (a: string, alcance: Alcance) =>
+  (alcance === 'capitais' ? (PARTES as Record<string, { gruposCapitais?: number[] }>)[a]?.gruposCapitais?.reduce((s, n) => s + n, 0) : undefined) ?? totalEstados(a)
 
 // Componente à parte: a conta de cada país, que soma todos os quizzes dele, só roda quando o botão entra na tela.
-function Feito({ parte, pais, barra }: { parte: (pais: string) => number; pais: string; barra: boolean }) {
+function Feito({ parte, pais, barra, alcance }: { parte: (pais: string) => number; pais: string; barra: boolean; alcance: Alcance }) {
   const [feito] = useState(() => parte(pais))
   if (feito <= 0 && barra) return null
-  return barra ? <span className="barra-desbloqueio" aria-hidden="true"><span style={{ width: `${feito * 100}%` }} /></span> : <small className={classeDaParte(feito)}>{porcento(feito)}</small>
+  return barra ? <span className="barra-desbloqueio" aria-hidden="true"><span style={{ width: `${feito * 100}%` }} /></span> : <small className={classeDaParte(feito)}>{comItens(feito, quantos(pais, alcance), divisao(pais, IDIOMA).varios)}</small>
 }
 
 // Escolha do país nos quizzes de estados, de capitais dos estados e de cidades. No de cidades, o país abre com 80% dos estados.
@@ -53,7 +57,7 @@ export function PaisesDominio({ alcance, onEscolher, onLiberar, continente, busc
         onEscolher={escolher}
         travado={(a) => presos.has(a)}
         piscando={bloqueio.piscando}
-        detalhe={(a) => <Feito parte={presos.has(a) ? fracaoEstados : FEITO[alcance]} pais={a} barra={presos.has(a)} />}
+        detalhe={(a) => <Feito parte={presos.has(a) ? fracaoEstados : FEITO[alcance]} pais={a} barra={presos.has(a)} alcance={alcance} />}
       />
       {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
     </section>

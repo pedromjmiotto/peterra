@@ -2016,7 +2016,7 @@
     "continente": "África",
     "subregioes": [
       {
-        "nome": "África (do centro ao norte)",
+        "nome": "África Central",
         "paises": [
           {
             "numerico": "024",
@@ -2036,91 +2036,7 @@
             ],
             "bandeira": "ao",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "012",
-            "alpha2": "DZ",
-            "alpha3": "DZA",
-            "nome": "Argélia",
-            "apelidos": [
-              "República Argelina Democrática e Popular"
-            ],
-            "capitais": [
-              {
-                "nome": "Algiers",
-                "nomePt": "Argel",
-                "lat": 36.765011,
-                "lon": 3.048607
-              }
-            ],
-            "bandeira": "dz",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Northern Africa"
-          },
-          {
-            "numerico": "204",
-            "alpha2": "BJ",
-            "alpha3": "BEN",
-            "nome": "Benin",
-            "apelidos": [
-              "República do Benin"
-            ],
-            "capitais": [
-              {
-                "nome": "Porto-Novo",
-                "nomePt": "Porto-Novo",
-                "lat": 6.483311,
-                "lon": 2.616626
-              }
-            ],
-            "bandeira": "bj",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "854",
-            "alpha2": "BF",
-            "alpha3": "BFA",
-            "nome": "Burkina Faso",
-            "apelidos": [
-              "Burkina Faso"
-            ],
-            "capitais": [
-              {
-                "nome": "Ouagadougou",
-                "nomePt": "Uagadugu",
-                "lat": 12.372262,
-                "lon": -1.52667
-              }
-            ],
-            "bandeira": "bf",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "132",
-            "alpha2": "CV",
-            "alpha3": "CPV",
-            "nome": "Cabo Verde",
-            "apelidos": [
-              "República de Cabo Verde"
-            ],
-            "capitais": [
-              {
-                "nome": "Praia",
-                "nomePt": "Praia",
-                "lat": 14.916698,
-                "lon": -23.516689
-              }
-            ],
-            "bandeira": "cv",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2141,7 +2057,7 @@
             ],
             "bandeira": "cm",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2162,7 +2078,7 @@
             ],
             "bandeira": "td",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2183,50 +2099,8 @@
             ],
             "bandeira": "cg",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "384",
-            "alpha2": "CI",
-            "alpha3": "CIV",
-            "nome": "Costa do Marfim",
-            "apelidos": [
-              "República da Côte d'Ivoire"
-            ],
-            "capitais": [
-              {
-                "nome": "Yamoussoukro",
-                "nomePt": "Yamoussoukro",
-                "lat": 6.818381,
-                "lon": -5.275503
-              }
-            ],
-            "bandeira": "ci",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "818",
-            "alpha2": "EG",
-            "alpha3": "EGY",
-            "nome": "Egito",
-            "apelidos": [
-              "República Árabe do Egipto"
-            ],
-            "capitais": [
-              {
-                "nome": "Cairo",
-                "nomePt": "Cairo",
-                "lat": 30.051906,
-                "lon": 31.248022
-              }
-            ],
-            "bandeira": "eg",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Northern Africa"
           },
           {
             "numerico": "266",
@@ -2246,70 +2120,7 @@
             ],
             "bandeira": "ga",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "270",
-            "alpha2": "GM",
-            "alpha3": "GMB",
-            "nome": "Gâmbia",
-            "apelidos": [
-              "República da Gâmbia"
-            ],
-            "capitais": [
-              {
-                "nome": "Banjul",
-                "nomePt": "Banjul",
-                "lat": 13.453877,
-                "lon": -16.591702
-              }
-            ],
-            "bandeira": "gm",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "288",
-            "alpha2": "GH",
-            "alpha3": "GHA",
-            "nome": "Gana",
-            "apelidos": [
-              "República do Gana"
-            ],
-            "capitais": [
-              {
-                "nome": "Accra",
-                "nomePt": "Acra",
-                "lat": 5.551981,
-                "lon": -0.218662
-              }
-            ],
-            "bandeira": "gh",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "324",
-            "alpha2": "GN",
-            "alpha3": "GIN",
-            "nome": "Guiné",
-            "apelidos": [
-              "República da Guiné"
-            ],
-            "capitais": [
-              {
-                "nome": "Conakry",
-                "nomePt": "Conacri",
-                "lat": 9.533469,
-                "lon": -13.682181
-              }
-            ],
-            "bandeira": "gn",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2330,175 +2141,7 @@
             ],
             "bandeira": "gq",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "624",
-            "alpha2": "GW",
-            "alpha3": "GNB",
-            "nome": "Guiné-Bissau",
-            "apelidos": [
-              "República da Guiné-Bissau"
-            ],
-            "capitais": [
-              {
-                "nome": "Bissau",
-                "nomePt": "Bissau",
-                "lat": 11.865024,
-                "lon": -15.598361
-              }
-            ],
-            "bandeira": "gw",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "430",
-            "alpha2": "LR",
-            "alpha3": "LBR",
-            "nome": "Libéria",
-            "apelidos": [
-              "República da Libéria"
-            ],
-            "capitais": [
-              {
-                "nome": "Monrovia",
-                "nomePt": "Monróvia",
-                "lat": 6.314582,
-                "lon": -10.79966
-              }
-            ],
-            "bandeira": "lr",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "434",
-            "alpha2": "LY",
-            "alpha3": "LBY",
-            "nome": "Líbia",
-            "apelidos": [
-              "Estado da Líbia"
-            ],
-            "capitais": [
-              {
-                "nome": "Tripoli",
-                "nomePt": "Trípoli",
-                "lat": 32.8925,
-                "lon": 13.180012
-              }
-            ],
-            "bandeira": "ly",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Northern Africa"
-          },
-          {
-            "numerico": "466",
-            "alpha2": "ML",
-            "alpha3": "MLI",
-            "nome": "Mali",
-            "apelidos": [
-              "República do Mali"
-            ],
-            "capitais": [
-              {
-                "nome": "Bamako",
-                "nomePt": "Bamako",
-                "lat": 12.651961,
-                "lon": -8.001985
-              }
-            ],
-            "bandeira": "ml",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "504",
-            "alpha2": "MA",
-            "alpha3": "MAR",
-            "nome": "Marrocos",
-            "apelidos": [
-              "Reino de Marrocos"
-            ],
-            "capitais": [
-              {
-                "nome": "Rabat",
-                "nomePt": "Rabat",
-                "lat": 34.025307,
-                "lon": -6.836408
-              }
-            ],
-            "bandeira": "ma",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Northern Africa"
-          },
-          {
-            "numerico": "478",
-            "alpha2": "MR",
-            "alpha3": "MRT",
-            "nome": "Mauritânia",
-            "apelidos": [
-              "República Islâmica da Mauritânia"
-            ],
-            "capitais": [
-              {
-                "nome": "Nouakchott",
-                "nomePt": "Nouakchott",
-                "lat": 18.086427,
-                "lon": -15.97534
-              }
-            ],
-            "bandeira": "mr",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "562",
-            "alpha2": "NE",
-            "alpha3": "NER",
-            "nome": "Níger",
-            "apelidos": [
-              "República do Níger"
-            ],
-            "capitais": [
-              {
-                "nome": "Niamey",
-                "nomePt": "Niamei",
-                "lat": 13.518652,
-                "lon": 2.11471
-              }
-            ],
-            "bandeira": "ne",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "566",
-            "alpha2": "NG",
-            "alpha3": "NGA",
-            "nome": "Nigéria",
-            "apelidos": [
-              "República Federal da Nigéria"
-            ],
-            "capitais": [
-              {
-                "nome": "Abuja",
-                "nomePt": "Abuja",
-                "lat": 9.085279,
-                "lon": 7.531382
-              }
-            ],
-            "bandeira": "ng",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2519,7 +2162,7 @@
             ],
             "bandeira": "cf",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2540,29 +2183,8 @@
             ],
             "bandeira": "cd",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
             "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "732",
-            "alpha2": "EH",
-            "alpha3": "ESH",
-            "nome": "Saara Ocidental",
-            "apelidos": [
-              "República Árabe Saharaui Democrática"
-            ],
-            "capitais": [
-              {
-                "nome": "El Aaiún",
-                "nomePt": "El Aaiún",
-                "lat": 27.149982,
-                "lon": -13.200006
-              }
-            ],
-            "bandeira": "eh",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Northern Africa"
           },
           {
             "numerico": "678",
@@ -2582,7 +2204,668 @@
             ],
             "bandeira": "st",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Central",
+            "subregiaoM49": "Sub-Saharan Africa"
+          }
+        ]
+      },
+      {
+        "nome": "África Oriental",
+        "paises": [
+          {
+            "numerico": "108",
+            "alpha2": "BI",
+            "alpha3": "BDI",
+            "nome": "Burundi",
+            "apelidos": [
+              "República do Burundi"
+            ],
+            "capitais": [
+              {
+                "nome": "Gitega",
+                "nomePt": "Gitega",
+                "lat": -3.426007,
+                "lon": 29.843594
+              }
+            ],
+            "bandeira": "bi",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "174",
+            "alpha2": "KM",
+            "alpha3": "COM",
+            "nome": "Comores",
+            "apelidos": [
+              "União das Comores"
+            ],
+            "capitais": [
+              {
+                "nome": "Moroni",
+                "nomePt": "Moroni",
+                "lat": -11.704158,
+                "lon": 43.240244
+              }
+            ],
+            "bandeira": "km",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "262",
+            "alpha2": "DJ",
+            "alpha3": "DJI",
+            "nome": "Djibuti",
+            "apelidos": [
+              "República do Djibouti"
+            ],
+            "capitais": [
+              {
+                "nome": "Djibouti",
+                "nomePt": "Djibuti",
+                "lat": 11.595015,
+                "lon": 43.148002
+              }
+            ],
+            "bandeira": "dj",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "232",
+            "alpha2": "ER",
+            "alpha3": "ERI",
+            "nome": "Eritreia",
+            "apelidos": [
+              "Estado da Eritreia"
+            ],
+            "capitais": [
+              {
+                "nome": "Asmara",
+                "nomePt": "Asmara",
+                "lat": 15.333339,
+                "lon": 38.933324
+              }
+            ],
+            "bandeira": "er",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "231",
+            "alpha2": "ET",
+            "alpha3": "ETH",
+            "nome": "Etiópia",
+            "apelidos": [
+              "República Federal Democrática da Etiópia"
+            ],
+            "capitais": [
+              {
+                "nome": "Addis Ababa",
+                "nomePt": "Adis Abeba",
+                "lat": 9.035256,
+                "lon": 38.698059
+              }
+            ],
+            "bandeira": "et",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "450",
+            "alpha2": "MG",
+            "alpha3": "MDG",
+            "nome": "Madagascar",
+            "apelidos": [
+              "República de Madagáscar"
+            ],
+            "capitais": [
+              {
+                "nome": "Antananarivo",
+                "nomePt": "Antananarivo",
+                "lat": -18.914692,
+                "lon": 47.514678
+              }
+            ],
+            "bandeira": "mg",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "454",
+            "alpha2": "MW",
+            "alpha3": "MWI",
+            "nome": "Malaui",
+            "apelidos": [
+              "República do Malawi"
+            ],
+            "capitais": [
+              {
+                "nome": "Lilongwe",
+                "nomePt": "Lilongwe",
+                "lat": -13.983295,
+                "lon": 33.783302
+              }
+            ],
+            "bandeira": "mw",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "480",
+            "alpha2": "MU",
+            "alpha3": "MUS",
+            "nome": "Maurício",
+            "apelidos": [
+              "República das Maurícias"
+            ],
+            "capitais": [
+              {
+                "nome": "Port Louis",
+                "nomePt": "Port Louis",
+                "lat": -20.166639,
+                "lon": 57.499994
+              }
+            ],
+            "bandeira": "mu",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "508",
+            "alpha2": "MZ",
+            "alpha3": "MOZ",
+            "nome": "Moçambique",
+            "apelidos": [
+              "República de Moçambique"
+            ],
+            "capitais": [
+              {
+                "nome": "Maputo",
+                "nomePt": "Maputo",
+                "lat": -25.953332,
+                "lon": 32.587217
+              }
+            ],
+            "bandeira": "mz",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "404",
+            "alpha2": "KE",
+            "alpha3": "KEN",
+            "nome": "Quênia",
+            "apelidos": [
+              "República do Quénia"
+            ],
+            "capitais": [
+              {
+                "nome": "Nairobi",
+                "nomePt": "Nairóbi",
+                "lat": -1.281401,
+                "lon": 36.814711
+              }
+            ],
+            "bandeira": "ke",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "646",
+            "alpha2": "RW",
+            "alpha3": "RWA",
+            "nome": "Ruanda",
+            "apelidos": [
+              "República do Ruanda"
+            ],
+            "capitais": [
+              {
+                "nome": "Kigali",
+                "nomePt": "Kigali",
+                "lat": -1.951644,
+                "lon": 30.058586
+              }
+            ],
+            "bandeira": "rw",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "690",
+            "alpha2": "SC",
+            "alpha3": "SYC",
+            "nome": "Seicheles",
+            "apelidos": [
+              "República das Seychelles"
+            ],
+            "capitais": [
+              {
+                "nome": "Victoria",
+                "nomePt": "Vitória",
+                "lat": -4.616632,
+                "lon": 55.44999
+              }
+            ],
+            "bandeira": "sc",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "706",
+            "alpha2": "SO",
+            "alpha3": "SOM",
+            "nome": "Somália",
+            "apelidos": [
+              "República Federal da Somália"
+            ],
+            "capitais": [
+              {
+                "nome": "Mogadishu",
+                "nomePt": "Mogadíscio",
+                "lat": 2.068627,
+                "lon": 45.364732
+              }
+            ],
+            "bandeira": "so",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "728",
+            "alpha2": "SS",
+            "alpha3": "SSD",
+            "nome": "Sudão do Sul",
+            "apelidos": [
+              "República do Sudão do Sul"
+            ],
+            "capitais": [
+              {
+                "nome": "Juba",
+                "nomePt": "Juba",
+                "lat": 4.829975,
+                "lon": 31.580026
+              }
+            ],
+            "bandeira": "ss",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "834",
+            "alpha2": "TZ",
+            "alpha3": "TZA",
+            "nome": "Tanzânia",
+            "apelidos": [
+              "República Unida da Tanzânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Dodoma",
+                "nomePt": "Dodoma",
+                "lat": -6.183306,
+                "lon": 35.750004
+              }
+            ],
+            "bandeira": "tz",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "800",
+            "alpha2": "UG",
+            "alpha3": "UGA",
+            "nome": "Uganda",
+            "apelidos": [
+              "República do Uganda"
+            ],
+            "capitais": [
+              {
+                "nome": "Kampala",
+                "nomePt": "Campala",
+                "lat": 0.318605,
+                "lon": 32.581378
+              }
+            ],
+            "bandeira": "ug",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "894",
+            "alpha2": "ZM",
+            "alpha3": "ZMB",
+            "nome": "Zâmbia",
+            "apelidos": [
+              "República da Zâmbia"
+            ],
+            "capitais": [
+              {
+                "nome": "Lusaka",
+                "nomePt": "Lusaka",
+                "lat": -15.414698,
+                "lon": 28.281382
+              }
+            ],
+            "bandeira": "zm",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "716",
+            "alpha2": "ZW",
+            "alpha3": "ZWE",
+            "nome": "Zimbábue",
+            "apelidos": [
+              "República do Zimbabwe"
+            ],
+            "capitais": [
+              {
+                "nome": "Harare",
+                "nomePt": "Harare",
+                "lat": -17.815844,
+                "lon": 31.042764
+              }
+            ],
+            "bandeira": "zw",
+            "continente": "África",
+            "subregiao": "África Oriental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          }
+        ]
+      },
+      {
+        "nome": "África Ocidental",
+        "paises": [
+          {
+            "numerico": "204",
+            "alpha2": "BJ",
+            "alpha3": "BEN",
+            "nome": "Benin",
+            "apelidos": [
+              "República do Benin"
+            ],
+            "capitais": [
+              {
+                "nome": "Porto-Novo",
+                "nomePt": "Porto-Novo",
+                "lat": 6.483311,
+                "lon": 2.616626
+              }
+            ],
+            "bandeira": "bj",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "854",
+            "alpha2": "BF",
+            "alpha3": "BFA",
+            "nome": "Burkina Faso",
+            "apelidos": [
+              "Burkina Faso"
+            ],
+            "capitais": [
+              {
+                "nome": "Ouagadougou",
+                "nomePt": "Uagadugu",
+                "lat": 12.372262,
+                "lon": -1.52667
+              }
+            ],
+            "bandeira": "bf",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "132",
+            "alpha2": "CV",
+            "alpha3": "CPV",
+            "nome": "Cabo Verde",
+            "apelidos": [
+              "República de Cabo Verde"
+            ],
+            "capitais": [
+              {
+                "nome": "Praia",
+                "nomePt": "Praia",
+                "lat": 14.916698,
+                "lon": -23.516689
+              }
+            ],
+            "bandeira": "cv",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "384",
+            "alpha2": "CI",
+            "alpha3": "CIV",
+            "nome": "Costa do Marfim",
+            "apelidos": [
+              "República da Côte d'Ivoire"
+            ],
+            "capitais": [
+              {
+                "nome": "Yamoussoukro",
+                "nomePt": "Yamoussoukro",
+                "lat": 6.818381,
+                "lon": -5.275503
+              }
+            ],
+            "bandeira": "ci",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "270",
+            "alpha2": "GM",
+            "alpha3": "GMB",
+            "nome": "Gâmbia",
+            "apelidos": [
+              "República da Gâmbia"
+            ],
+            "capitais": [
+              {
+                "nome": "Banjul",
+                "nomePt": "Banjul",
+                "lat": 13.453877,
+                "lon": -16.591702
+              }
+            ],
+            "bandeira": "gm",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "288",
+            "alpha2": "GH",
+            "alpha3": "GHA",
+            "nome": "Gana",
+            "apelidos": [
+              "República do Gana"
+            ],
+            "capitais": [
+              {
+                "nome": "Accra",
+                "nomePt": "Acra",
+                "lat": 5.551981,
+                "lon": -0.218662
+              }
+            ],
+            "bandeira": "gh",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "324",
+            "alpha2": "GN",
+            "alpha3": "GIN",
+            "nome": "Guiné",
+            "apelidos": [
+              "República da Guiné"
+            ],
+            "capitais": [
+              {
+                "nome": "Conakry",
+                "nomePt": "Conacri",
+                "lat": 9.533469,
+                "lon": -13.682181
+              }
+            ],
+            "bandeira": "gn",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "624",
+            "alpha2": "GW",
+            "alpha3": "GNB",
+            "nome": "Guiné-Bissau",
+            "apelidos": [
+              "República da Guiné-Bissau"
+            ],
+            "capitais": [
+              {
+                "nome": "Bissau",
+                "nomePt": "Bissau",
+                "lat": 11.865024,
+                "lon": -15.598361
+              }
+            ],
+            "bandeira": "gw",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "430",
+            "alpha2": "LR",
+            "alpha3": "LBR",
+            "nome": "Libéria",
+            "apelidos": [
+              "República da Libéria"
+            ],
+            "capitais": [
+              {
+                "nome": "Monrovia",
+                "nomePt": "Monróvia",
+                "lat": 6.314582,
+                "lon": -10.79966
+              }
+            ],
+            "bandeira": "lr",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "466",
+            "alpha2": "ML",
+            "alpha3": "MLI",
+            "nome": "Mali",
+            "apelidos": [
+              "República do Mali"
+            ],
+            "capitais": [
+              {
+                "nome": "Bamako",
+                "nomePt": "Bamako",
+                "lat": 12.651961,
+                "lon": -8.001985
+              }
+            ],
+            "bandeira": "ml",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "478",
+            "alpha2": "MR",
+            "alpha3": "MRT",
+            "nome": "Mauritânia",
+            "apelidos": [
+              "República Islâmica da Mauritânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Nouakchott",
+                "nomePt": "Nouakchott",
+                "lat": 18.086427,
+                "lon": -15.97534
+              }
+            ],
+            "bandeira": "mr",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "562",
+            "alpha2": "NE",
+            "alpha3": "NER",
+            "nome": "Níger",
+            "apelidos": [
+              "República do Níger"
+            ],
+            "capitais": [
+              {
+                "nome": "Niamey",
+                "nomePt": "Niamei",
+                "lat": 13.518652,
+                "lon": 2.11471
+              }
+            ],
+            "bandeira": "ne",
+            "continente": "África",
+            "subregiao": "África Ocidental",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "566",
+            "alpha2": "NG",
+            "alpha3": "NGA",
+            "nome": "Nigéria",
+            "apelidos": [
+              "República Federal da Nigéria"
+            ],
+            "capitais": [
+              {
+                "nome": "Abuja",
+                "nomePt": "Abuja",
+                "lat": 9.085279,
+                "lon": 7.531382
+              }
+            ],
+            "bandeira": "ng",
+            "continente": "África",
+            "subregiao": "África Ocidental",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2603,7 +2886,7 @@
             ],
             "bandeira": "sn",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Ocidental",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2624,29 +2907,8 @@
             ],
             "bandeira": "sl",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Ocidental",
             "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "729",
-            "alpha2": "SD",
-            "alpha3": "SDN",
-            "nome": "Sudão",
-            "apelidos": [
-              "República do Sudão"
-            ],
-            "capitais": [
-              {
-                "nome": "Khartoum",
-                "nomePt": "Cartum",
-                "lat": 15.590024,
-                "lon": 32.532233
-              }
-            ],
-            "bandeira": "sd",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Northern Africa"
           },
           {
             "numerico": "768",
@@ -2666,34 +2928,13 @@
             ],
             "bandeira": "tg",
             "continente": "África",
-            "subregiao": "África (do centro ao norte)",
+            "subregiao": "África Ocidental",
             "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "788",
-            "alpha2": "TN",
-            "alpha3": "TUN",
-            "nome": "Tunísia",
-            "apelidos": [
-              "República da Tunísia"
-            ],
-            "capitais": [
-              {
-                "nome": "Tunis",
-                "nomePt": "Túnis",
-                "lat": 36.802778,
-                "lon": 10.179678
-              }
-            ],
-            "bandeira": "tn",
-            "continente": "África",
-            "subregiao": "África (do centro ao norte)",
-            "subregiaoM49": "Northern Africa"
           }
         ]
       },
       {
-        "nome": "África (do centro ao sul)",
+        "nome": "África Meridional",
         "paises": [
           {
             "numerico": "710",
@@ -2725,7 +2966,7 @@
             ],
             "bandeira": "za",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
+            "subregiao": "África Meridional",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2746,91 +2987,7 @@
             ],
             "bandeira": "bw",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "108",
-            "alpha2": "BI",
-            "alpha3": "BDI",
-            "nome": "Burundi",
-            "apelidos": [
-              "República do Burundi"
-            ],
-            "capitais": [
-              {
-                "nome": "Gitega",
-                "nomePt": "Gitega",
-                "lat": -3.426007,
-                "lon": 29.843594
-              }
-            ],
-            "bandeira": "bi",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "174",
-            "alpha2": "KM",
-            "alpha3": "COM",
-            "nome": "Comores",
-            "apelidos": [
-              "União das Comores"
-            ],
-            "capitais": [
-              {
-                "nome": "Moroni",
-                "nomePt": "Moroni",
-                "lat": -11.704158,
-                "lon": 43.240244
-              }
-            ],
-            "bandeira": "km",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "262",
-            "alpha2": "DJ",
-            "alpha3": "DJI",
-            "nome": "Djibuti",
-            "apelidos": [
-              "República do Djibouti"
-            ],
-            "capitais": [
-              {
-                "nome": "Djibouti",
-                "nomePt": "Djibuti",
-                "lat": 11.595015,
-                "lon": 43.148002
-              }
-            ],
-            "bandeira": "dj",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "232",
-            "alpha2": "ER",
-            "alpha3": "ERI",
-            "nome": "Eritreia",
-            "apelidos": [
-              "Estado da Eritreia"
-            ],
-            "capitais": [
-              {
-                "nome": "Asmara",
-                "nomePt": "Asmara",
-                "lat": 15.333339,
-                "lon": 38.933324
-              }
-            ],
-            "bandeira": "er",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
+            "subregiao": "África Meridional",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2851,28 +3008,7 @@
             ],
             "bandeira": "sz",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "231",
-            "alpha2": "ET",
-            "alpha3": "ETH",
-            "nome": "Etiópia",
-            "apelidos": [
-              "República Federal Democrática da Etiópia"
-            ],
-            "capitais": [
-              {
-                "nome": "Addis Ababa",
-                "nomePt": "Adis Abeba",
-                "lat": 9.035256,
-                "lon": 38.698059
-              }
-            ],
-            "bandeira": "et",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
+            "subregiao": "África Meridional",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2893,91 +3029,7 @@
             ],
             "bandeira": "ls",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "450",
-            "alpha2": "MG",
-            "alpha3": "MDG",
-            "nome": "Madagascar",
-            "apelidos": [
-              "República de Madagáscar"
-            ],
-            "capitais": [
-              {
-                "nome": "Antananarivo",
-                "nomePt": "Antananarivo",
-                "lat": -18.914692,
-                "lon": 47.514678
-              }
-            ],
-            "bandeira": "mg",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "454",
-            "alpha2": "MW",
-            "alpha3": "MWI",
-            "nome": "Malaui",
-            "apelidos": [
-              "República do Malawi"
-            ],
-            "capitais": [
-              {
-                "nome": "Lilongwe",
-                "nomePt": "Lilongwe",
-                "lat": -13.983295,
-                "lon": 33.783302
-              }
-            ],
-            "bandeira": "mw",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "480",
-            "alpha2": "MU",
-            "alpha3": "MUS",
-            "nome": "Maurício",
-            "apelidos": [
-              "República das Maurícias"
-            ],
-            "capitais": [
-              {
-                "nome": "Port Louis",
-                "nomePt": "Port Louis",
-                "lat": -20.166639,
-                "lon": 57.499994
-              }
-            ],
-            "bandeira": "mu",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "508",
-            "alpha2": "MZ",
-            "alpha3": "MOZ",
-            "nome": "Moçambique",
-            "apelidos": [
-              "República de Moçambique"
-            ],
-            "capitais": [
-              {
-                "nome": "Maputo",
-                "nomePt": "Maputo",
-                "lat": -25.953332,
-                "lon": 32.587217
-              }
-            ],
-            "bandeira": "mz",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
+            "subregiao": "África Meridional",
             "subregiaoM49": "Sub-Saharan Africa"
           },
           {
@@ -2998,197 +3050,160 @@
             ],
             "bandeira": "na",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
+            "subregiao": "África Meridional",
             "subregiaoM49": "Sub-Saharan Africa"
-          },
+          }
+        ]
+      },
+      {
+        "nome": "África Setentrional",
+        "paises": [
           {
-            "numerico": "404",
-            "alpha2": "KE",
-            "alpha3": "KEN",
-            "nome": "Quênia",
+            "numerico": "012",
+            "alpha2": "DZ",
+            "alpha3": "DZA",
+            "nome": "Argélia",
             "apelidos": [
-              "República do Quénia"
+              "República Argelina Democrática e Popular"
             ],
             "capitais": [
               {
-                "nome": "Nairobi",
-                "nomePt": "Nairóbi",
-                "lat": -1.281401,
-                "lon": 36.814711
+                "nome": "Algiers",
+                "nomePt": "Argel",
+                "lat": 36.765011,
+                "lon": 3.048607
               }
             ],
-            "bandeira": "ke",
+            "bandeira": "dz",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
+            "subregiao": "África Setentrional",
+            "subregiaoM49": "Northern Africa"
           },
           {
-            "numerico": "646",
-            "alpha2": "RW",
-            "alpha3": "RWA",
-            "nome": "Ruanda",
+            "numerico": "818",
+            "alpha2": "EG",
+            "alpha3": "EGY",
+            "nome": "Egito",
             "apelidos": [
-              "República do Ruanda"
+              "República Árabe do Egipto"
             ],
             "capitais": [
               {
-                "nome": "Kigali",
-                "nomePt": "Kigali",
-                "lat": -1.951644,
-                "lon": 30.058586
+                "nome": "Cairo",
+                "nomePt": "Cairo",
+                "lat": 30.051906,
+                "lon": 31.248022
               }
             ],
-            "bandeira": "rw",
+            "bandeira": "eg",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
+            "subregiao": "África Setentrional",
+            "subregiaoM49": "Northern Africa"
           },
           {
-            "numerico": "690",
-            "alpha2": "SC",
-            "alpha3": "SYC",
-            "nome": "Seicheles",
+            "numerico": "434",
+            "alpha2": "LY",
+            "alpha3": "LBY",
+            "nome": "Líbia",
             "apelidos": [
-              "República das Seychelles"
+              "Estado da Líbia"
             ],
             "capitais": [
               {
-                "nome": "Victoria",
-                "nomePt": "Vitória",
-                "lat": -4.616632,
-                "lon": 55.44999
+                "nome": "Tripoli",
+                "nomePt": "Trípoli",
+                "lat": 32.8925,
+                "lon": 13.180012
               }
             ],
-            "bandeira": "sc",
+            "bandeira": "ly",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
+            "subregiao": "África Setentrional",
+            "subregiaoM49": "Northern Africa"
           },
           {
-            "numerico": "706",
-            "alpha2": "SO",
-            "alpha3": "SOM",
-            "nome": "Somália",
+            "numerico": "504",
+            "alpha2": "MA",
+            "alpha3": "MAR",
+            "nome": "Marrocos",
             "apelidos": [
-              "República Federal da Somália"
+              "Reino de Marrocos"
             ],
             "capitais": [
               {
-                "nome": "Mogadishu",
-                "nomePt": "Mogadíscio",
-                "lat": 2.068627,
-                "lon": 45.364732
+                "nome": "Rabat",
+                "nomePt": "Rabat",
+                "lat": 34.025307,
+                "lon": -6.836408
               }
             ],
-            "bandeira": "so",
+            "bandeira": "ma",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
+            "subregiao": "África Setentrional",
+            "subregiaoM49": "Northern Africa"
           },
           {
-            "numerico": "728",
-            "alpha2": "SS",
-            "alpha3": "SSD",
-            "nome": "Sudão do Sul",
+            "numerico": "732",
+            "alpha2": "EH",
+            "alpha3": "ESH",
+            "nome": "Saara Ocidental",
             "apelidos": [
-              "República do Sudão do Sul"
+              "República Árabe Saharaui Democrática"
             ],
             "capitais": [
               {
-                "nome": "Juba",
-                "nomePt": "Juba",
-                "lat": 4.829975,
-                "lon": 31.580026
+                "nome": "El Aaiún",
+                "nomePt": "El Aaiún",
+                "lat": 27.149982,
+                "lon": -13.200006
               }
             ],
-            "bandeira": "ss",
+            "bandeira": "eh",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
+            "subregiao": "África Setentrional",
+            "subregiaoM49": "Northern Africa"
           },
           {
-            "numerico": "834",
-            "alpha2": "TZ",
-            "alpha3": "TZA",
-            "nome": "Tanzânia",
+            "numerico": "729",
+            "alpha2": "SD",
+            "alpha3": "SDN",
+            "nome": "Sudão",
             "apelidos": [
-              "República Unida da Tanzânia"
+              "República do Sudão"
             ],
             "capitais": [
               {
-                "nome": "Dodoma",
-                "nomePt": "Dodoma",
-                "lat": -6.183306,
-                "lon": 35.750004
+                "nome": "Khartoum",
+                "nomePt": "Cartum",
+                "lat": 15.590024,
+                "lon": 32.532233
               }
             ],
-            "bandeira": "tz",
+            "bandeira": "sd",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
+            "subregiao": "África Setentrional",
+            "subregiaoM49": "Northern Africa"
           },
           {
-            "numerico": "800",
-            "alpha2": "UG",
-            "alpha3": "UGA",
-            "nome": "Uganda",
+            "numerico": "788",
+            "alpha2": "TN",
+            "alpha3": "TUN",
+            "nome": "Tunísia",
             "apelidos": [
-              "República do Uganda"
+              "República da Tunísia"
             ],
             "capitais": [
               {
-                "nome": "Kampala",
-                "nomePt": "Campala",
-                "lat": 0.318605,
-                "lon": 32.581378
+                "nome": "Tunis",
+                "nomePt": "Túnis",
+                "lat": 36.802778,
+                "lon": 10.179678
               }
             ],
-            "bandeira": "ug",
+            "bandeira": "tn",
             "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "894",
-            "alpha2": "ZM",
-            "alpha3": "ZMB",
-            "nome": "Zâmbia",
-            "apelidos": [
-              "República da Zâmbia"
-            ],
-            "capitais": [
-              {
-                "nome": "Lusaka",
-                "nomePt": "Lusaka",
-                "lat": -15.414698,
-                "lon": 28.281382
-              }
-            ],
-            "bandeira": "zm",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
-          },
-          {
-            "numerico": "716",
-            "alpha2": "ZW",
-            "alpha3": "ZWE",
-            "nome": "Zimbábue",
-            "apelidos": [
-              "República do Zimbabwe"
-            ],
-            "capitais": [
-              {
-                "nome": "Harare",
-                "nomePt": "Harare",
-                "lat": -17.815844,
-                "lon": 31.042764
-              }
-            ],
-            "bandeira": "zw",
-            "continente": "África",
-            "subregiao": "África (do centro ao sul)",
-            "subregiaoM49": "Sub-Saharan Africa"
+            "subregiao": "África Setentrional",
+            "subregiaoM49": "Northern Africa"
           }
         ]
       }
@@ -3959,7 +3974,7 @@
     "continente": "Oceania",
     "subregioes": [
       {
-        "nome": "Oceania",
+        "nome": "Austrália e Nova Zelândia",
         "paises": [
           {
             "numerico": "036",
@@ -3979,9 +3994,35 @@
             ],
             "bandeira": "au",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Austrália e Nova Zelândia",
             "subregiaoM49": "Australia and New Zealand"
           },
+          {
+            "numerico": "554",
+            "alpha2": "NZ",
+            "alpha3": "NZL",
+            "nome": "Nova Zelândia",
+            "apelidos": [
+              "nova Zelândia"
+            ],
+            "capitais": [
+              {
+                "nome": "Wellington",
+                "nomePt": "Wellington",
+                "lat": -41.299988,
+                "lon": 174.783266
+              }
+            ],
+            "bandeira": "nz",
+            "continente": "Oceania",
+            "subregiao": "Austrália e Nova Zelândia",
+            "subregiaoM49": "Australia and New Zealand"
+          }
+        ]
+      },
+      {
+        "nome": "Melanésia",
+        "paises": [
           {
             "numerico": "242",
             "alpha2": "FJ",
@@ -4000,29 +4041,8 @@
             ],
             "bandeira": "fj",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Melanésia",
             "subregiaoM49": "Melanesia"
-          },
-          {
-            "numerico": "584",
-            "alpha2": "MH",
-            "alpha3": "MHL",
-            "nome": "Ilhas Marshall",
-            "apelidos": [
-              "República das Ilhas Marshall"
-            ],
-            "capitais": [
-              {
-                "nome": "Majuro",
-                "nomePt": "Majuro",
-                "lat": 7.103004,
-                "lon": 171.38
-              }
-            ],
-            "bandeira": "mh",
-            "continente": "Oceania",
-            "subregiao": "Oceania",
-            "subregiaoM49": "Micronesia"
           },
           {
             "numerico": "090",
@@ -4042,8 +4062,76 @@
             ],
             "bandeira": "sb",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Melanésia",
             "subregiaoM49": "Melanesia"
+          },
+          {
+            "numerico": "598",
+            "alpha2": "PG",
+            "alpha3": "PNG",
+            "nome": "Papua Nova Guiné",
+            "apelidos": [
+              "Estado Independente da Papua Nova Guiné"
+            ],
+            "capitais": [
+              {
+                "nome": "Port Moresby",
+                "nomePt": "Port Moresby",
+                "lat": -9.464708,
+                "lon": 147.192504
+              }
+            ],
+            "bandeira": "pg",
+            "continente": "Oceania",
+            "subregiao": "Melanésia",
+            "subregiaoM49": "Melanesia"
+          },
+          {
+            "numerico": "548",
+            "alpha2": "VU",
+            "alpha3": "VUT",
+            "nome": "Vanuatu",
+            "apelidos": [
+              "República de Vanuatu"
+            ],
+            "capitais": [
+              {
+                "nome": "Port Vila",
+                "nomePt": "Port Vila",
+                "lat": -17.73335,
+                "lon": 168.316641
+              }
+            ],
+            "bandeira": "vu",
+            "continente": "Oceania",
+            "subregiao": "Melanésia",
+            "subregiaoM49": "Melanesia"
+          }
+        ]
+      },
+      {
+        "nome": "Micronésia",
+        "paises": [
+          {
+            "numerico": "584",
+            "alpha2": "MH",
+            "alpha3": "MHL",
+            "nome": "Ilhas Marshall",
+            "apelidos": [
+              "República das Ilhas Marshall"
+            ],
+            "capitais": [
+              {
+                "nome": "Majuro",
+                "nomePt": "Majuro",
+                "lat": 7.103004,
+                "lon": 171.38
+              }
+            ],
+            "bandeira": "mh",
+            "continente": "Oceania",
+            "subregiao": "Micronésia",
+            "subregiaoM49": "Micronesia"
           },
           {
             "numerico": "296",
@@ -4063,7 +4151,7 @@
             ],
             "bandeira": "ki",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Micronésia",
             "subregiaoM49": "Micronesia"
           },
           {
@@ -4084,7 +4172,7 @@
             ],
             "bandeira": "fm",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Micronésia",
             "subregiaoM49": "Micronesia"
           },
           {
@@ -4099,29 +4187,8 @@
             "bandeira": "nr",
             "capitalInexistente": true,
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Micronésia",
             "subregiaoM49": "Micronesia"
-          },
-          {
-            "numerico": "554",
-            "alpha2": "NZ",
-            "alpha3": "NZL",
-            "nome": "Nova Zelândia",
-            "apelidos": [
-              "nova Zelândia"
-            ],
-            "capitais": [
-              {
-                "nome": "Wellington",
-                "nomePt": "Wellington",
-                "lat": -41.299988,
-                "lon": 174.783266
-              }
-            ],
-            "bandeira": "nz",
-            "continente": "Oceania",
-            "subregiao": "Oceania",
-            "subregiaoM49": "Australia and New Zealand"
           },
           {
             "numerico": "585",
@@ -4141,30 +4208,14 @@
             ],
             "bandeira": "pw",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Micronésia",
             "subregiaoM49": "Micronesia"
-          },
-          {
-            "numerico": "598",
-            "alpha2": "PG",
-            "alpha3": "PNG",
-            "nome": "Papua Nova Guiné",
-            "apelidos": [
-              "Estado Independente da Papua Nova Guiné"
-            ],
-            "capitais": [
-              {
-                "nome": "Port Moresby",
-                "nomePt": "Port Moresby",
-                "lat": -9.464708,
-                "lon": 147.192504
-              }
-            ],
-            "bandeira": "pg",
-            "continente": "Oceania",
-            "subregiao": "Oceania",
-            "subregiaoM49": "Melanesia"
-          },
+          }
+        ]
+      },
+      {
+        "nome": "Polinésia",
+        "paises": [
           {
             "numerico": "882",
             "alpha2": "WS",
@@ -4183,7 +4234,7 @@
             ],
             "bandeira": "ws",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Polinésia",
             "subregiaoM49": "Polynesia"
           },
           {
@@ -4204,7 +4255,7 @@
             ],
             "bandeira": "to",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Polinésia",
             "subregiaoM49": "Polynesia"
           },
           {
@@ -4225,29 +4276,8 @@
             ],
             "bandeira": "tv",
             "continente": "Oceania",
-            "subregiao": "Oceania",
+            "subregiao": "Polinésia",
             "subregiaoM49": "Polynesia"
-          },
-          {
-            "numerico": "548",
-            "alpha2": "VU",
-            "alpha3": "VUT",
-            "nome": "Vanuatu",
-            "apelidos": [
-              "República de Vanuatu"
-            ],
-            "capitais": [
-              {
-                "nome": "Port Vila",
-                "nomePt": "Port Vila",
-                "lat": -17.73335,
-                "lon": 168.316641
-              }
-            ],
-            "bandeira": "vu",
-            "continente": "Oceania",
-            "subregiao": "Oceania",
-            "subregiaoM49": "Melanesia"
           }
         ]
       }

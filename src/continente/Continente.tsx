@@ -8,7 +8,7 @@ import type { TipoPergunta } from '../game/perguntas'
 import { PaisesDominio } from '../dominio/PaisesDominio'
 import type { Alcance } from '../dominio/paises'
 import { normalizar } from '../game/normalizar'
-import { porcento } from '../game/dominio'
+import { comItens } from '../game/dominio'
 import { progressoModo } from '../game/itensContinente'
 import { PAISES } from '../data/paises'
 import { melhorFracao } from '../game/usuarios'
@@ -55,12 +55,12 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
   const mundo = nome === 'Mundo'
   const c = mundo ? MUNDO : CONTINENTES.find((x) => x.nome === nome)!
   const tem = (rotulo: string) => normalizar(rotulo).includes(t)
-  const botao = (chave: string, rotulo: string, aoClicar: () => void) => {
+  const botao = (chave: string, rotulo: string, aoClicar: () => void, n: number, palavra: string = TEXTOS.modoPaises) => {
     if (!tem(rotulo)) return null
     const feito = melhorFracao(chave)
     return (
       <button key={chave} type="button" onClick={aoClicar}>
-        {rotulo} <small className={`nivel-progresso ${classeDaParte(feito)}`}>{porcento(feito)}</small>
+        {rotulo} <small className={`nivel-progresso ${classeDaParte(feito)}`}>{comItens(feito, n, palavra)}</small>
       </button>
     )
   }
@@ -78,7 +78,7 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
     const feito = progressoModo(nome, p, elegiveis)
     return (
       <button key={p} type="button" onClick={() => onPerguntas(p)}>
-        {TEXTOS.busca.modos[p]} <small className={`nivel-progresso ${classeDaParte(feito)}`}>{porcento(feito)}</small>
+        {TEXTOS.busca.modos[p]} <small className={`nivel-progresso ${classeDaParte(feito)}`}>{comItens(feito, elegiveis.length, TEXTOS.modoPaises)}</small>
       </button>
     )
   }
@@ -100,8 +100,8 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
       </div>
       {aba === 'paises' && (
         <div className="lista-botoes lista-quizzes">
-          {mapas.map((q) => botao(q.id, tituloDe(q.id), () => onQuiz(q.id)))}
-          {mundo && CONTINENTES.map((x) => botao(x.quiz.id, nomeRegiao(x.nome), () => onContinente?.(x.nome)))}
+          {mapas.map((q) => botao(q.id, tituloDe(q.id), () => onQuiz(q.id), q.itens.length))}
+          {mundo && CONTINENTES.map((x) => botao(x.quiz.id, nomeRegiao(x.nome), () => onContinente?.(x.nome), x.quiz.itens.length))}
         </div>
       )}
       {aba === 'estados' && <PaisesDominio alcance="estados" continente={mundo ? undefined : nome} busca={busca} onEscolher={(p) => onPais(p, 'estados')} onLiberar={onLiberar} />}
@@ -123,7 +123,7 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
               </details>
             </>
           )}
-          {recolhido(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n))))}
+          {recolhido(TEXTOS.extras.grupos.fisica, NATUREZA.filter((n) => natureza[n]).map((n) => botao(`extra:${n}:${nome}`, TEXTOS.extras.tipos[n], () => onNatureza(n), natureza[n].length, TEXTOS.extras.tipos[n])))}
           {maisQuizzes.some((a) => tem(a.rotulo)) && (
             <div className="lista-botoes lista-quizzes">
               {maisQuizzes.filter((a) => tem(a.rotulo)).map((a) => <button key={a.rotulo} type="button" onClick={a.aoClicar}>{a.rotulo}</button>)}

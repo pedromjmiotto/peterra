@@ -51,7 +51,7 @@ const escopo = paises.filter((p) => (p.unMember && p.cca3 !== 'VAT') || p.cca3 =
 function grupoDe(linha) {
   const sub = linha['sub-region']
   const inter = linha['intermediate-region']
-  if (sub === 'Sub-Saharan Africa') return inter === 'Eastern Africa' || inter === 'Southern Africa' ? 'África (do centro ao sul)' : 'África (do centro ao norte)'
+  if (sub === 'Sub-Saharan Africa') return { 'Eastern Africa': 'África Oriental', 'Middle Africa': 'África Central', 'Southern Africa': 'África Meridional', 'Western Africa': 'África Ocidental' }[inter] ?? `NÃO MAPEADO: ${inter}`
   if (sub === 'Latin America and the Caribbean') return inter === 'Central America' || inter === 'Caribbean' ? 'América Central (incl. Caribe)' : 'América do Sul'
   const mapa = {
     'South America': 'América do Sul',
@@ -62,20 +62,20 @@ function grupoDe(linha) {
     'Northern Europe': 'Europa Ocidental',
     'Southern Europe': 'Europa Ocidental',
     'Eastern Europe': 'Europa Oriental',
-    'Northern Africa': 'África (do centro ao norte)',
-    'Western Africa': 'África (do centro ao norte)',
-    'Middle Africa': 'África (do centro ao norte)',
-    'Eastern Africa': 'África (do centro ao sul)',
-    'Southern Africa': 'África (do centro ao sul)',
+    'Northern Africa': 'África Setentrional',
+    'Western Africa': 'África Ocidental',
+    'Middle Africa': 'África Central',
+    'Eastern Africa': 'África Oriental',
+    'Southern Africa': 'África Meridional',
     'Central Asia': 'Ásia Central',
     'Eastern Asia': 'Ásia Oriental',
     'Southern Asia': 'Ásia do Sul',
     'South-eastern Asia': 'Sudeste Asiático',
     'Western Asia': 'Ásia Ocidental',
-    'Australia and New Zealand': 'Oceania',
-    Melanesia: 'Oceania',
-    Micronesia: 'Oceania',
-    Polynesia: 'Oceania',
+    'Australia and New Zealand': 'Austrália e Nova Zelândia',
+    Melanesia: 'Melanésia',
+    Micronesia: 'Micronésia',
+    Polynesia: 'Polinésia',
   }
   return mapa[sub] ?? `NÃO MAPEADO: ${sub}`
 }

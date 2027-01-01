@@ -48,19 +48,40 @@
     ],
     "paises": 5
   },
-  "África (do centro ao norte)": {
+  "África Central": {
     "centro": [
-      3.68,
-      12.16
+      15.21,
+      1.46
     ],
-    "paises": 31
+    "paises": 9
   },
-  "África (do centro ao sul)": {
+  "África Oriental": {
     "centro": [
-      35.7,
-      -9.29
+      38.41,
+      -4.56
     ],
-    "paises": 23
+    "paises": 18
+  },
+  "África Ocidental": {
+    "centro": [
+      -6.39,
+      12.12
+    ],
+    "paises": 16
+  },
+  "África Meridional": {
+    "centro": [
+      25.1,
+      -25.95
+    ],
+    "paises": 5
+  },
+  "África Setentrional": {
+    "centro": [
+      10.12,
+      27.43
+    ],
+    "paises": 7
   },
   "América do Sul": {
     "centro": [
@@ -83,12 +104,33 @@
     ],
     "paises": 2
   },
-  "Oceania": {
+  "Austrália e Nova Zelândia": {
     "centro": [
-      162.31,
-      -10.66
+      140.94,
+      -28.13
     ],
-    "paises": 14
+    "paises": 3
+  },
+  "Melanésia": {
+    "centro": [
+      162.57,
+      -12.53
+    ],
+    "paises": 4
+  },
+  "Micronésia": {
+    "centro": [
+      163.48,
+      4.7
+    ],
+    "paises": 5
+  },
+  "Polinésia": {
+    "centro": [
+      -173.46,
+      -17.09
+    ],
+    "paises": 2
   },
   "Europa": {
     "centro": [
@@ -117,6 +159,13 @@
       8.7
     ],
     "paises": 35
+  },
+  "Oceania": {
+    "centro": [
+      162.31,
+      -10.66
+    ],
+    "paises": 14
   },
   "Mundo inteiro": {
     "centro": [

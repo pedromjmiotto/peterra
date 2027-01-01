@@ -27,14 +27,20 @@ const ORDEM_SUBREGIOES = [
   'América do Norte',
   'Europa Ocidental',
   'Europa Oriental',
-  'África (do centro ao norte)',
-  'África (do centro ao sul)',
+  'África Setentrional',
+  'África Ocidental',
+  'África Central',
+  'África Oriental',
+  'África Meridional',
   'Ásia Central',
   'Ásia Oriental',
   'Ásia do Sul',
   'Sudeste Asiático',
   'Ásia Ocidental',
-  'Oceania',
+  'Austrália e Nova Zelândia',
+  'Melanésia',
+  'Micronésia',
+  'Polinésia',
 ]
 const ORDEM_CONTINENTES = ['Américas', 'Europa', 'África', 'Ásia', 'Oceania']
 
@@ -57,12 +63,18 @@ const FAIXA_LAT: Record<string, [number, number]> = {
   'sub:Sudeste Asiático': [-13, 90],
   'sub:Ásia Oriental': [16, 90],
   'sub:Ásia Central': [33, 90],
-  'sub:África (do centro ao norte)': [-20, 90],
-  'sub:África (do centro ao sul)': [-49, 90],
+  'sub:África Setentrional': [2, 45],
+  'sub:África Ocidental': [-2, 40],
+  'sub:África Central': [-18, 90],
+  'sub:África Oriental': [-27, 90],
+  'sub:África Meridional': [-35, 90],
+  'sub:Austrália e Nova Zelândia': [-47, 90],
+  'sub:Melanésia': [-40, 12],
+  'sub:Micronésia': [-20, 30],
+  'sub:Polinésia': [-36, 6],
   'sub:América do Sul': [-90, 90],
   'sub:América Central (incl. Caribe)': [5, 90],
   'sub:América do Norte': [22, 90],
-  'sub:Oceania': [-90, 90],
   'cont:Ásia': [-13, 90],
   'cont:África': [-49, 90],
   'cont:Américas': [-90, 90],
@@ -119,5 +131,4 @@ export const GRUPOS_CONHECIDOS: (QuizMundo & { continente: string })[] = ([
   ['grupo:caribe', 'Caribe', 'Américas', ['AG', 'BS', 'BB', 'CU', 'DM', 'DO', 'GD', 'HT', 'JM', 'KN', 'LC', 'TT', 'VC']],
 ] as [string, string, string, string[]][]).map(([id, titulo, continente, itens]) => ({ ...quiz(id, titulo, continente, itens), continente }))
 
-// 'sub:Oceania' é igual a 'cont:Oceania' e não aparece nas telas: fica aqui para as estatísticas já guardadas com ele.
 export const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS, ...GRUPOS_CONHECIDOS]

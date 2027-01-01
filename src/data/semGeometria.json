@@ -1,9 +1,21 @@
 [
   {
+    "alpha2": "XK",
+    "alpha3": "UNK",
+    "nome": "Kosovo",
+    "subregiao": "Europa Ocidental",
+    "capital": {
+      "nome": "Pristina",
+      "nomePt": "Pristina",
+      "lat": 42.66671,
+      "lon": 21.165984
+    }
+  },
+  {
     "alpha2": "TV",
     "alpha3": "TUV",
     "nome": "Tuvalu",
-    "subregiao": "Oceania",
+    "subregiao": "Polinésia",
     "capital": {
       "nome": "Funafuti",
       "nomePt": "Funafuti",

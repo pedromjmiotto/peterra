@@ -131,61 +131,33 @@ Total: 198 países.
 | Turquemenistão | TKM | Central Asia | Ashgabat |
 | Uzbequistão | UZB | Central Asia | Tashkent |
 
-## África — África (do centro ao norte) (32)
+## África — África Central (9)
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
 | Angola | AGO | Sub-Saharan Africa | Luanda |
-| Argélia | DZA | Northern Africa | Algiers |
-| Benin | BEN | Sub-Saharan Africa | Porto-Novo |
-| Burkina Faso | BFA | Sub-Saharan Africa | Ouagadougou |
-| Cabo Verde | CPV | Sub-Saharan Africa | Praia |
 | Camarões | CMR | Sub-Saharan Africa | Yaoundé |
 | Chade | TCD | Sub-Saharan Africa | N'Djamena |
 | Congo | COG | Sub-Saharan Africa | Brazzaville |
-| Costa do Marfim | CIV | Sub-Saharan Africa | Yamoussoukro |
-| Egito | EGY | Northern Africa | Cairo |
 | Gabão | GAB | Sub-Saharan Africa | Libreville |
-| Gâmbia | GMB | Sub-Saharan Africa | Banjul |
-| Gana | GHA | Sub-Saharan Africa | Accra |
-| Guiné | GIN | Sub-Saharan Africa | Conakry |
 | Guiné Equatorial | GNQ | Sub-Saharan Africa | Ciudad de la Paz |
-| Guiné-Bissau | GNB | Sub-Saharan Africa | Bissau |
-| Libéria | LBR | Sub-Saharan Africa | Monrovia |
-| Líbia | LBY | Northern Africa | Tripoli |
-| Mali | MLI | Sub-Saharan Africa | Bamako |
-| Marrocos | MAR | Northern Africa | Rabat |
-| Mauritânia | MRT | Sub-Saharan Africa | Nouakchott |
-| Níger | NER | Sub-Saharan Africa | Niamey |
-| Nigéria | NGA | Sub-Saharan Africa | Abuja |
 | República Centro-Africana | CAF | Sub-Saharan Africa | Bangui |
 | República Democrática do Congo | COD | Sub-Saharan Africa | Kinshasa |
-| Saara Ocidental | ESH | Northern Africa | El Aaiún |
 | São Tomé e Príncipe | STP | Sub-Saharan Africa | São Tomé |
-| Senegal | SEN | Sub-Saharan Africa | Dakar |
-| Serra Leoa | SLE | Sub-Saharan Africa | Freetown |
-| Sudão | SDN | Northern Africa | Khartoum |
-| Togo | TGO | Sub-Saharan Africa | Lomé |
-| Tunísia | TUN | Northern Africa | Tunis |
 
-## África — África (do centro ao sul) (23)
+## África — África Oriental (18)
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
-| África do Sul | ZAF | Sub-Saharan Africa | Bloemfontein, Pretoria, Cape Town |
-| Botsuana | BWA | Sub-Saharan Africa | Gaborone |
 | Burundi | BDI | Sub-Saharan Africa | Gitega |
 | Comores | COM | Sub-Saharan Africa | Moroni |
 | Djibuti | DJI | Sub-Saharan Africa | Djibouti |
 | Eritreia | ERI | Sub-Saharan Africa | Asmara |
-| Essuatíni | SWZ | Sub-Saharan Africa | Mbabane |
 | Etiópia | ETH | Sub-Saharan Africa | Addis Ababa |
-| Lesoto | LSO | Sub-Saharan Africa | Maseru |
 | Madagascar | MDG | Sub-Saharan Africa | Antananarivo |
 | Malaui | MWI | Sub-Saharan Africa | Lilongwe |
 | Maurício | MUS | Sub-Saharan Africa | Port Louis |
 | Moçambique | MOZ | Sub-Saharan Africa | Maputo |
-| Namíbia | NAM | Sub-Saharan Africa | Windhoek |
 | Quênia | KEN | Sub-Saharan Africa | Nairobi |
 | Ruanda | RWA | Sub-Saharan Africa | Kigali |
 | Seicheles | SYC | Sub-Saharan Africa | Victoria |
@@ -195,6 +167,49 @@ Total: 198 países.
 | Uganda | UGA | Sub-Saharan Africa | Kampala |
 | Zâmbia | ZMB | Sub-Saharan Africa | Lusaka |
 | Zimbábue | ZWE | Sub-Saharan Africa | Harare |
+
+## África — África Ocidental (16)
+
+| País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
+|---|---|---|---|
+| Benin | BEN | Sub-Saharan Africa | Porto-Novo |
+| Burkina Faso | BFA | Sub-Saharan Africa | Ouagadougou |
+| Cabo Verde | CPV | Sub-Saharan Africa | Praia |
+| Costa do Marfim | CIV | Sub-Saharan Africa | Yamoussoukro |
+| Gâmbia | GMB | Sub-Saharan Africa | Banjul |
+| Gana | GHA | Sub-Saharan Africa | Accra |
+| Guiné | GIN | Sub-Saharan Africa | Conakry |
+| Guiné-Bissau | GNB | Sub-Saharan Africa | Bissau |
+| Libéria | LBR | Sub-Saharan Africa | Monrovia |
+| Mali | MLI | Sub-Saharan Africa | Bamako |
+| Mauritânia | MRT | Sub-Saharan Africa | Nouakchott |
+| Níger | NER | Sub-Saharan Africa | Niamey |
+| Nigéria | NGA | Sub-Saharan Africa | Abuja |
+| Senegal | SEN | Sub-Saharan Africa | Dakar |
+| Serra Leoa | SLE | Sub-Saharan Africa | Freetown |
+| Togo | TGO | Sub-Saharan Africa | Lomé |
+
+## África — África Meridional (5)
+
+| País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
+|---|---|---|---|
+| África do Sul | ZAF | Sub-Saharan Africa | Bloemfontein, Pretoria, Cape Town |
+| Botsuana | BWA | Sub-Saharan Africa | Gaborone |
+| Essuatíni | SWZ | Sub-Saharan Africa | Mbabane |
+| Lesoto | LSO | Sub-Saharan Africa | Maseru |
+| Namíbia | NAM | Sub-Saharan Africa | Windhoek |
+
+## África — África Setentrional (7)
+
+| País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
+|---|---|---|---|
+| Argélia | DZA | Northern Africa | Algiers |
+| Egito | EGY | Northern Africa | Cairo |
+| Líbia | LBY | Northern Africa | Tripoli |
+| Marrocos | MAR | Northern Africa | Rabat |
+| Saara Ocidental | ESH | Northern Africa | El Aaiún |
+| Sudão | SDN | Northern Africa | Khartoum |
+| Tunísia | TUN | Northern Africa | Tunis |
 
 ## Américas — América do Sul (12)
 
@@ -246,22 +261,37 @@ Total: 198 países.
 | Canadá | CAN | Northern America | Ottawa |
 | Estados Unidos | USA | Northern America | Washington,  D.C. |
 
-## Oceania — Oceania (14)
+## Oceania — Austrália e Nova Zelândia (2)
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
 | Austrália | AUS | Australia and New Zealand | Canberra |
+| Nova Zelândia | NZL | Australia and New Zealand | Wellington |
+
+## Oceania — Melanésia (4)
+
+| País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
+|---|---|---|---|
 | Fiji | FJI | Melanesia | Suva |
-| Ilhas Marshall | MHL | Micronesia | Majuro |
 | Ilhas Salomão | SLB | Melanesia | Honiara |
+| Papua Nova Guiné | PNG | Melanesia | Port Moresby |
+| Vanuatu | VUT | Melanesia | Port Vila |
+
+## Oceania — Micronésia (5)
+
+| País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
+|---|---|---|---|
+| Ilhas Marshall | MHL | Micronesia | Majuro |
 | Kiribati | KIR | Micronesia | Tarawa |
 | Micronésia | FSM | Micronesia | Palikir |
 | Nauru | NRU | Micronesia | **PENDENTE** |
-| Nova Zelândia | NZL | Australia and New Zealand | Wellington |
 | Palau | PLW | Micronesia | Ngerulmud |
-| Papua Nova Guiné | PNG | Melanesia | Port Moresby |
+
+## Oceania — Polinésia (3)
+
+| País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
+|---|---|---|---|
 | Samoa | WSM | Polynesia | Apia |
 | Tonga | TON | Polynesia | Nuku'alofa |
 | Tuvalu | TUV | Polynesia | Funafuti |
-| Vanuatu | VUT | Melanesia | Port Vila |
 

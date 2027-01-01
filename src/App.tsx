@@ -270,8 +270,8 @@ function Jogo() {
   const atualizarUsuarios = () => setUsuarios(lerUsuarios())
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   useVoltaAndroid(tela, setTela)
-  // Depois da tela inicial, e não no lugar dela: assim o voltar do Android tem para onde ir.
-  useLayoutEffect(() => { const t = telaGuardada(); if (t) setTela(t as Tela) }, [])
+  // Um quiz que saiu do jogo não reabre. Depois da tela inicial, e não no lugar dela: assim o voltar do Android tem para onde ir.
+  useLayoutEffect(() => { const t = telaGuardada() as Tela | undefined; if (t && (!('quizId' in t) || [...QUIZZES, ...QUIZZES_MUNDO].some((q) => q.id === t.quizId))) setTela(t) }, [])
   useEffect(() => anotarTela(tela), [tela])
   useNumeros()
   const [config, setConfig] = useState<Config>(lerConfig)

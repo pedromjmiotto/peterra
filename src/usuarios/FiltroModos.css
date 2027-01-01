@@ -89,24 +89,28 @@
   -webkit-appearance: none;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   margin: 0;
   border: 2px solid var(--cor-destaque);
-  border-radius: 50%;
+  border-radius: 5px;
   background: transparent;
 }
+.opcao-filtro input:checked {
+  background: var(--cor-destaque);
+}
+/* O tique: dois lados de um retângulo, girados. */
 .opcao-filtro input::after {
   content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--cor-destaque);
-  transform: scale(0);
+  width: 5px;
+  height: 11px;
+  border: solid #0c1c2b;
+  border-width: 0 3px 3px 0;
+  transform: translateY(-1px) rotate(45deg) scale(0);
   transition: transform 0.15s ease-out;
 }
 .opcao-filtro input:checked::after {
-  transform: scale(1);
+  transform: translateY(-1px) rotate(45deg) scale(1);
 }
 /* Desce de dentro do ícone, sem aparecer do nada. */
 @keyframes abrir-filtro {

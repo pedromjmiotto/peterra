@@ -45,3 +45,10 @@
 ## Rodada 870 — versão 0.147.0 (2026-12-31)
 
 - **Versão 0.147.0:** rodadas 863 a 868. Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK. Não publicada.
+
+## Rodada 871 — regiões, contagem e filtro (2027-01-01)
+
+- **África** nas 5 regiões da ONU e **Oceania** em 4 (Austrália e Nova Zelândia, Melanésia, Micronésia, Polinésia). O progresso guardado das duas regiões antigas da África deixa de aparecer.
+- **Quantidade de itens** ao lado da porcentagem nos botões de quiz.
+- **Filtro de resultados** com quadradinho e tique.
+- **Versão 0.148.0** publicada a pedido do usuário.

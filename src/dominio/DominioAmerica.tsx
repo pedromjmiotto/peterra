@@ -30,7 +30,7 @@ import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
 import { EstudarMapa } from '../game/EstudarMapa'
 import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, podemSeTocar, poligonos, pontosDe } from '../components/mapaGeometria'
-import { aliasesCidades, aliasesSemTipo, semRepetidos, dominioEstado, salvarNiveis, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, semRepetidos, dominioEstado, salvarNiveis, lerProgresso, fracao, opcoesNivel, porcento, comItens, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -368,7 +368,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
                 {(['clicar', 'digitar', 'estudar'] as const).map((modo) => (
                   <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...(capitais ? { capitais: true } : {}), ...noGrupo })}>
                     <span className="so-leitor">{rotulo} · </span>
-                    {modo === 'estudar' ? TEXTOS.estudar : <>{modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small className={classeDaParte(fracaoNoGrupo(chave, modo, grupo))}>{porcento(fracaoNoGrupo(chave, modo, grupo))}</small></>}
+                    {modo === 'estudar' ? TEXTOS.estudar : <>{modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small className={classeDaParte(fracaoNoGrupo(chave, modo, grupo))}>{comItens(fracaoNoGrupo(chave, modo, grupo), (capitais ? comCapitais : doPais).filter((x) => { const id = 'estado' in x ? x.estado.id : x.id; return grupo === undefined || grupos[grupo].includes(id) }).length, divisao(pais, IDIOMA).varios)}</small></>}
                   </button>
                 ))}
               </div>
@@ -382,7 +382,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             <div className="lista-botoes">
               {grupos.map((ids, i) => (
                 <button key={i} type="button" onClick={() => setTela({ t: 'pais', pais, grupo: i })}>
-                  {TEXTOS.grupo(i + 1)} {!soCapitais && <small className={classeDaParte(fracaoGrupo(pais, i))}>—&nbsp;{porcento(fracaoGrupo(pais, i))}</small>}
+                  {TEXTOS.grupo(i + 1)} {!soCapitais && <small className={classeDaParte(fracaoGrupo(pais, i))}>—&nbsp;{comItens(fracaoGrupo(pais, i), ids.length, divisao(pais, IDIOMA).varios)}</small>}
                   <br />
                   <small>{(soCapitais ? comCapitais.filter((c) => ids.includes(c.id)).map((c) => c.properties.name) : ids.map((i) => nomeDe(i))).join(virgula())}</small>
                 </button>
@@ -472,7 +472,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               bandeira={COM_BANDEIRAS.has(pais) ? (bandeiraDoEstado(pais, id, nomeDe(id, 'en'), nomeDe(id, 'pt')) ?? null) : undefined}
               travado={!aberta(id)}
               piscar={bloqueio.piscando === id}
-              detalhe={dominioEstado(id) > 0 && <small className={classeDaParte(dominioEstado(id))}>{porcento(dominioEstado(id))}</small>}
+              detalhe={<small className={classeDaParte(dominioEstado(id))}>{porcento(dominioEstado(id))} · {TEXTOS.nCidades(comCidades.filter((e) => e.id === id || (id === idPequenas(pais) && juntas.includes(e.id))).reduce((s, e) => s + e.cidades.length, 0))}</small>}
               onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`, irQuizEstados(pais)))}
             />
           ))}
