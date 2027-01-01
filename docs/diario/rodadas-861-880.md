@@ -56,3 +56,7 @@
 ## Rodada 872 — botões dos estados em tela pequena
 
 - Em 320px com letra grande, "Digitar" e "Estudar" saíam cortados na tela do país (largura 330px). A linha agora quebra: medido 320px, nenhum botão cortado em México e Estados Unidos.
+
+## Rodada 873 — varredura em tela pequena (só conferência)
+
+- 320px, letra grande e fonte para dislexia, em português e alemão: telas até três toques da inicial (103 medidas em menus de quiz), nenhum texto ou botão cortado. Nada a corrigir.
