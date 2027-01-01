@@ -86,3 +86,7 @@
 ## Rodada 879 — faixa clara abaixo da Antártida (só conferência)
 
 - Nos mapas da Oceania e de Austrália e Nova Zelândia a faixa embaixo é o fundo claro depois do polo Sul, não é mar. Nada mudado no código.
+
+## Rodada 880 — versão 0.149.0 (não publicada)
+
+- Programa de Windows gerado e copiado para a pasta do Desktop (não foi aberto). O APK depende da senha de assinatura.
