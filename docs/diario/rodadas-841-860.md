@@ -11,3 +11,7 @@
 ## Rodada 843 — fluidez no Estudar e no Digitar (2026-12-31)
 
 - **Medido** com o processador quatro vezes mais lento: Estudar (Europa, mundo) e Digitar (Europa, mundo, Ásia) sem nenhum quadro perdido com o mapa andando; o pior quadro teve 23 ms. Sem mudança no código.
+
+## Rodada 844 — botões de zoom maiores (2026-12-31)
+
+- **Melhoria:** os botões de zoom do mapa passaram de 40 para 44 pontos (eram os únicos alvos de toque pequenos nas telas medidas). Em 320 pontos, no Digitar de um país, a fileira foi apertada para não cobrir a escala. Conferido em imagem; mini-mapa junto da fileira e celular de verdade não conferidos.

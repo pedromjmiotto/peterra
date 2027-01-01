@@ -355,6 +355,14 @@
   }
 }
 
+/* Em 320 px a fileira encostava na escala do mapa. */
+@media (max-width: 340px) and (min-height: 521px) and (orientation: portrait) {
+  .jogo-tela.ajustada > .digitar .geomap-zoom {
+    inset-inline-end: 100px;
+    gap: 2px;
+  }
+}
+
 /* Mapa baixo (teclado aberto, lista de faltantes ou resultado): o norte do país abre junto do topo, então o mini-mapa sai e os botões ficam no canto. */
 .jogo-tela.ajustada:has(.digitar-fim, .clicar-resumo) .mini-mapa {
   display: none;
