@@ -19,3 +19,7 @@
 ## Rodada 885 — pendências
 
 - A lista dizia que os quizzes de mapa de lagos, cordilheiras e afins não gravavam recorde; o código já grava (estatísticas, e histórico por continente). Nota corrigida. Nada mudado no app.
+
+## Rodada 886 — passeio do robô (só medição)
+
+- 60 toques ao acaso, processador 6x mais lento: dois acima de 150 ms (154 no Desafio diário, 207 na Ajuda). Repetidos 3 vezes: 160, 92, 86 (Ajuda) e 88, 52, 87 (Desafio). Não se repetem; nada mudado.
