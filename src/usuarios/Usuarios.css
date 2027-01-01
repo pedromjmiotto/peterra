@@ -53,14 +53,25 @@
   margin-bottom: 12px;
 }
 
-.historico ol {
-  /* Número dentro da linha: fora dela, o "10." saía da tela com letra grande. */
-  list-style-position: inside;
-  padding-inline-start: 0;
+/* Linhas finas entre os recordes e entre as colunas; a cor sai do fundo, então serve nos dois temas. */
+.historico table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-.historico li {
-  margin: 6px 0;
+.historico td {
+  border: 1px solid color-mix(in srgb, var(--cor-borda) 55%, var(--cor-fundo));
+  padding: 8px 4px;
+  text-align: center;
+}
+
+/* Número, porcentagem, tempo e data ficam inteiros; o modo quebra só entre palavras e o nome, onde precisar. */
+.historico td:is(:nth-child(-n+3), :nth-child(5)) {
+  white-space: nowrap;
+}
+
+.historico td:nth-child(4) {
+  overflow-wrap: anywhere;
 }
 
 /* Primeira abertura: cada passo cabe na tela, com os botões sempre embaixo. */

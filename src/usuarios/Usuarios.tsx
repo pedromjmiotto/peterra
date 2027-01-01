@@ -112,13 +112,21 @@ export function Historico({ quizId, usuarios }: { quizId: string; usuarios: Usua
       {lista.length === 0 ? (
         <p>{TEXTOS.semHistorico}</p>
       ) : (
-        <ol>
-          {lista.map((r, i) => (
-            <li key={`${r.grupo}-${r.data}-${i}`}>
-              <strong>{r.fracao !== undefined ? porcento(r.fracao) : r.modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong>{r.fracao !== undefined && ` ${formatarTempo(r.valor)}`} {r.usuario || TEXTOS.semNome} <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small> {TEXTOS.modoHistorico[r.grupo]}
-            </li>
-          ))}
-        </ol>
+        <table>
+          <tbody>
+            {lista.map((r, i) => (
+              <tr key={`${r.grupo}-${r.data}-${i}`}>
+                <td>{i + 1}.</td>
+                <td><strong>{r.fracao !== undefined ? porcento(r.fracao) : r.modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong></td>
+                {/* Sem fração o tempo já está na coluna anterior. */}
+                <td>{r.fracao !== undefined && formatarTempo(r.valor)}</td>
+                <td>{r.usuario || TEXTOS.semNome}</td>
+                <td><small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small></td>
+                <td>{TEXTOS.modoHistorico[r.grupo]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </section>
   )

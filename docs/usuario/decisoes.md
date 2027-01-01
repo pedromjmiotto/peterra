@@ -121,3 +121,4 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - 2027-01-01: "Mais quizzes" aparece direto na tela do Modo treino. "Pode ficar e publica." Pediu também para apagar os exe antigos.
 - 2027-01-01: "Nomear no mapa" usa países vizinhos como alternativas erradas, para ficar mais difícil.
 - 2027-01-01: o próximo APK é um app de verdade, com os arquivos dentro dele (não um que só abre o site). Autorizou ler as senhas da assinatura para gerar.
+- 2027-01-01: os recordes têm linhas finas separando linhas e colunas, em azul um pouco mais claro que o fundo (no claro, cor que combine).

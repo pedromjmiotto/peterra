@@ -61,3 +61,7 @@
 ### "Nomear no mapa" com vizinhos (2027-01-01)
 
 - Pedido do usuário: as três erradas são os países mais próximos por fronteira; ilhas usam a sub-região. Teste: src/extras/nomearVizinhos.test.ts. Não publicado.
+
+### Linhas nos recordes (2027-01-01)
+
+- Pedido do usuário (com desenho): os 10 melhores viraram tabela com linhas finas, nos dois temas (Usuarios.tsx e Usuarios.css). Não publicado.
