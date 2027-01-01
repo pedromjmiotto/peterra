@@ -1498,7 +1498,7 @@ html:lang(ja) {
 }
 
 .bloco-quiz .modos-linha button {
-  min-width: 0;
+  min-width: min-content;
   min-height: 56px;
   padding-inline: var(--espaco-1);
 }

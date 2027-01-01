@@ -52,3 +52,7 @@
 - **Quantidade de itens** ao lado da porcentagem nos botões de quiz.
 - **Filtro de resultados** com quadradinho e tique.
 - **Versão 0.148.0** publicada a pedido do usuário.
+
+## Rodada 872 — botões dos estados em tela pequena
+
+- Em 320px com letra grande, "Digitar" e "Estudar" saíam cortados na tela do país (largura 330px). A linha agora quebra: medido 320px, nenhum botão cortado em México e Estados Unidos.
