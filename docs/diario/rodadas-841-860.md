@@ -49,3 +49,8 @@
 ## Rodada 852 — cortes nas telas de quiz (2026-12-31)
 
 - **Conferido** em alemão, malaiala, birmanês, húngaro, tailandês e japonês, 320 pontos com letra grande: clicar, pausa, fim de quiz, estudar, ajuda e tela do continente. Nenhum corte fora do esperado. Sem mudança no código.
+
+## Rodada 853 — letra para dislexia em tela estreita (2026-12-31)
+
+- **Defeito corrigido:** em Configurações, aba Mapas, em alemão, uma palavra comprida saía do cartão (320 pontos, letra grande e para dislexia). O nome do ajuste fica um pouco menor nessa combinação.
+- **Conferido** sem outros cortes nas telas de menu em português, alemão, russo, holandês e húngaro.

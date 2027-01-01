@@ -1071,6 +1071,14 @@ input.chave:checked {
   min-width: min-content;
 }
 
+/* Palavra comprida (alemão) na letra para dislexia saía do cartão na tela mais estreita. */
+@media (max-width: 340px) {
+  html[data-fonte='dislexia'] .ajuste-rotulo {
+    font-size: 0.9em;
+    hyphens: auto;
+  }
+}
+
 .ajuste-valor {
   display: flex;
   margin-inline-start: auto;
