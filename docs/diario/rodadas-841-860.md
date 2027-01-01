@@ -75,3 +75,7 @@
 ## Rodada 858 — botões em tablet e computador (2026-12-31)
 
 - **Conferido** em 601x800 (letra grande), 768x1024 e 1366x600: nenhum botão visível encoberto ou fora da tela nos mapas. Sem mudança no código.
+
+## Rodada 859 — erros internos nas telas (2026-12-31)
+
+- **Conferido** em 18 telas: nenhum erro, exceção ou aviso do navegador. Sem mudança no código.
