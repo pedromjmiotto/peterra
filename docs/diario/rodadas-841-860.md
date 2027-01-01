@@ -19,3 +19,7 @@
 ## Rodada 845 — botões de zoom em telas apertadas (2026-12-31)
 
 - **Conferido** em 360x440 (teclado aberto) e 740x360 (deitada), no Digitar e no Clicar do Brasil: os botões de 44 pontos não cobrem nada. Sem mudança no código.
+
+## Rodada 846 — botões das telas restantes (2026-12-31)
+
+- **Medido** em 360 pontos: ajuda, busca, desafio diário, favoritos, pausa, fim de quiz, perguntas das Américas e mais quizzes. Nenhum botão abaixo de 44 pontos. Sem mudança no código.
