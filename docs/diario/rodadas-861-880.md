@@ -41,3 +41,7 @@
 ## Rodada 869 — estado sem bandeira (2026-12-31)
 
 - **Conferido no código:** no Modo domínio, o estado sem bandeira fica com o espaço em branco, como antes. A lista comum de estados não mostra bandeiras. Não visto na tela (o domínio fica travado num perfil novo). Sem mudança.
+
+## Rodada 870 — versão 0.147.0 (2026-12-31)
+
+- **Versão 0.147.0:** rodadas 863 a 868. Exe copiado para a pasta do Desktop, sem abrir para testar. Sem APK. Não publicada.

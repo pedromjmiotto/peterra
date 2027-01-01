@@ -217,3 +217,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.146.5 | 2026-12-31 | ver `git log --grep="Versão 0.146.5"` | Versão 0.146.5: idiomas, Importar e escala do Estudar |
 | 0.146.6 | 2026-12-31 | ver `git log --grep="Versão 0.146.6"` | Versão 0.146.6: botões de zoom |
 | 0.146.7 | 2026-12-31 | ver `git log --grep="Versão 0.146.7"` | Versão 0.146.7: textos que não cabiam e título do Estudar |
+| 0.147.0 | 2026-12-31 | ver `git log --grep="Versão 0.147.0"` | Versão 0.147.0: estados por continente e mais bandeiras nas Américas |
