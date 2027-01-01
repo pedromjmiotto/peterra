@@ -18,6 +18,7 @@ export const GUIA: SecaoGuia[] = [
     'No alto, escolha Países, Estados, Modo domínio ou Outros, e depois o quiz.',
     'Escolha como responder: Jogar: Clicar, Jogar: Digitar ou Jogar: Contagem regressiva.',
     'Estudar mostra o mapa com os nomes, para decorar antes de jogar.',
+    'Ao lado da porcentagem de cada quiz aparece quantos países, estados ou lugares ele pergunta.',
   ] },
   { id: 'clicar', titulo: 'Clicar e digitar', passos: [
     'Clicar: aparece o nome de um lugar; toque nele no mapa.',
@@ -45,7 +46,8 @@ export const GUIA: SecaoGuia[] = [
     'Estrela branca: ainda falta. Estrela dourada: conquistada.',
   ] },
   { id: 'capitais', titulo: 'Capitais e bandeiras', passos: [
-    'Em Modo treino, abra um continente e toque em Outros: lá estão Capitais, Bandeiras e Geografia física.',
+    'Em Modo treino, abra um continente e toque em Outros: lá estão Capitais, Bandeiras (de países e de estados) e Geografia física.',
+    'Em Mundo inteiro, Outros também tem o botão Mais quizzes. A busca do alto acha um quiz pelo nome.',
     'Modos: capital → país, país → capital, bandeira → país e país → bandeira.',
     'Cada rodada passa por todos os países do continente naquele modo.',
     'Os países que você já acertou ficam em verde na lista.',

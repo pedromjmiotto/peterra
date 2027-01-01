@@ -3,3 +3,7 @@
 ## Rodada 881 — ordem na busca
 
 - "capitais estados unidos" trazia os Emirados Árabes Unidos em primeiro; agora o lugar escrito por inteiro vem antes. Oito resultados novos abertos pela busca, voltando para ela, sem erros.
+
+## Rodada 882 — Ajuda atualizada
+
+- O guia em português agora diz que Outros tem bandeiras e capitais de estados, onde fica "Mais quizzes", e o que é o número ao lado da porcentagem.
