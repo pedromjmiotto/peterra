@@ -45,3 +45,7 @@
 - **Defeito corrigido:** no calendário do desafio diário, os nomes dos dias não cabiam em tâmil, télugo, canarês, malaiala, suaíli, quirguiz e birmanês (320 pontos, letra grande). Agora cabem nos 79 idiomas. Os quatro primeiros passaram a usar a inicial própria.
 - **Defeito corrigido:** em Configurações, um valor comprido saía do cartão (visto em tâmil); agora desce para a linha de baixo.
 - **Conferido** sem cortes: 14 telas de menu em alemão, filipino, grego, russo, vietnamita e tâmil.
+
+## Rodada 852 — cortes nas telas de quiz (2026-12-31)
+
+- **Conferido** em alemão, malaiala, birmanês, húngaro, tailandês e japonês, 320 pontos com letra grande: clicar, pausa, fim de quiz, estudar, ajuda e tela do continente. Nenhum corte fora do esperado. Sem mudança no código.
