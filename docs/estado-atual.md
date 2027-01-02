@@ -20,7 +20,7 @@
 
 Atualize este arquivo quando a versão, os ciclos ou a direção mudarem.
 
-- **Conta por e-mail (Supabase, 2027-01-01):** código pronto em `src/conta/`, SQL em `supabase/progresso.sql`; falta o usuário criar o projeto e mandar a URL e a chave publishable. Substitui o login com Google.
+- **Conta por e-mail (Supabase, 2027-01-01):** código pronto em `src/conta/`, SQL em `supabase/progresso.sql`; projeto criado, chaves públicas em `chaves.ts`, tabela e login conferidos sem conta; falta publicar e testar com uma conta de verdade. Substitui o login com Google.
 
 - **Servidor (rodada 501):** programa do placar, das sugestões e do progresso em `servidor/`, testado e não publicado. Espera o usuário ligar este computador à Cloudflare.
 
