@@ -73,3 +73,6 @@
 ### Conta por e-mail no Supabase (2027-01-01)
 
 - src/conta/ (tela, sincronia, junção), supabase/progresso.sql (tabela com RLS), permissão de internet no APK. A conta fica escondida até src/conta/chaves.ts ter a URL e a chave publishable. Testado com respostas simuladas; falta o projeto real. Não publicado.
+
+## 0.152.0 (2027-01-01)
+Conta por e-mail (Supabase) ligada: publicada no site e no APK.
