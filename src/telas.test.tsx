@@ -36,6 +36,7 @@ let raiz: Root
 let tela: HTMLElement
 
 beforeEach(async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true) // sair de um quiz sempre pergunta
   localStorage.clear()
   // Usuário já cadastrado: os testes começam depois da primeira abertura.
   localStorage.setItem('seterra:usuarios', JSON.stringify({ lista: ['Teste'], atual: 0 }))

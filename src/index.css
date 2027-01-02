@@ -1655,3 +1655,13 @@ html:lang(ja) {
   color: #1b2430;
   font-weight: 700;
 }
+
+.ajuste-explica img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-top: var(--espaco-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+}

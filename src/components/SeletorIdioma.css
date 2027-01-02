@@ -79,3 +79,10 @@ button.seletor-idioma-linha {
   width: auto;
   margin-inline-start: auto;
 }
+.seletor-idioma-busca {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--espaco-4));
+  margin: 0 var(--espaco-4);
+  min-height: 46px;
+  font: inherit;
+}

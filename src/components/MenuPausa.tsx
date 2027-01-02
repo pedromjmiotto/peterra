@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { TEXTOS } from '../textos'
-import { lerConfig, temaEscuro } from '../config'
+import { temaEscuro } from '../config'
 import { useTelaLigada } from './useTelaLigada'
 import { Chave } from './Chave'
 import { Ajustes, type usePausa } from './usePausa'
@@ -17,7 +17,7 @@ export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar },
   }, [pausado])
   useTelaLigada(rodando)
   const sair = () => {
-    if (comecou && lerConfig().confirmarSaida && !window.confirm(`${TEXTOS.sairDoQuiz}? ${TEXTOS.andamentoPerdido}`)) return
+    if (rodando && !window.confirm(`${TEXTOS.sairDoQuiz}? ${TEXTOS.andamentoPerdido}`)) return
     onSair()
   }
   if (!rodando)

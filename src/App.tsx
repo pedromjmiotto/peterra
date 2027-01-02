@@ -612,7 +612,6 @@ function Jogo() {
                 <Chave id="nomeLocal" rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
                 <Ajuste explica="porRodada" rotulo={ta('porRodada')} valor={config.porRodada ? String(config.porRodada) : ta('todas')} onClick={() => mudarConfig({ ...config, porRodada: config.porRodada === 10 ? 20 : config.porRodada === 20 ? 0 : 10 })} />
                 <Chave id="esconderTempo" rotulo={ta('esconderTempo')} marcado={config.esconderTempo} onChange={(v) => mudarConfig({ ...config, esconderTempo: v })} />
-                <Chave id="confirmarSaida" rotulo={ta('confirmarSaida')} marcado={config.confirmarSaida} onChange={(v) => mudarConfig({ ...config, confirmarSaida: v })} />
                 <Ajuste rotulo={TEXTOS.usuarios} valor={usuarios.lista[usuarios.atual]} onClick={() => setTela({ tipo: 'usuarios' })} />
               </section>
             )}

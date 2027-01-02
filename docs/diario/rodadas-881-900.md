@@ -85,3 +85,6 @@ Aba Dados redesenhada; novos: perguntas por rodada, esconder cronômetro, confir
 
 ## 0.153.0 (2027-01-01)
 Ajustes (explicações, aba Dados, sete opções novas) publicados no site e no APK.
+
+## Busca de idiomas e fotos nas explicações (2027-01-02)
+Busca de idioma que perdoa erro e acento; sair de quiz sempre pergunta (opção removida); fotos reais em `src/assets/explica` (refazer com `ferramentas/explicacoes-fotos.mjs`). Lupa e marcador sem foto (não muda nada parado). Não publicado.

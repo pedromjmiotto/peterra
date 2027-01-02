@@ -1,5 +1,5 @@
 import { useEffect, useId, useSyncExternalStore, type ReactNode } from 'react'
-import { explicar, type IdAjuste } from './explicacoes'
+import { explicar, fotoDe, type IdAjuste } from './explicacoes'
 
 export const DURACAO = 200 // o mesmo da transição em .ajuste-caixa
 
@@ -33,7 +33,12 @@ export function Explicavel({ id, rotulo, children }: { id: IdAjuste; rotulo: str
       <div id={caixa} className={aberto ? 'ajuste-caixa aberta' : 'ajuste-caixa'}>
         <div>
           <div className="ajuste-explica">
-            {explicar(id).map(([opcao, faz]) => <p key={opcao}>{opcao && <><strong>{opcao}</strong> — </>}{faz}</p>)}
+            {explicar(id).map(([opcao, faz], k) => (
+              <p key={opcao}>
+                {opcao && <><strong>{opcao}:</strong> </>}{faz}
+                {fotoDe(id, k) && <img src={fotoDe(id, k)} alt="" loading="lazy" width="240" height="160" />}
+              </p>
+            ))}
           </div>
         </div>
       </div>

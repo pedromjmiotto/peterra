@@ -1,17 +1,21 @@
 import { Explicavel } from './Explicavel'
 import type { IdAjuste } from './explicacoes'
 import { useState } from 'react'
-import { IDIOMAS, NOMES_IDIOMAS, type Idioma } from '../i18n/idiomas'
+import { buscarIdiomas } from './buscaIdioma'
+import { NOMES_IDIOMAS, type Idioma } from '../i18n/idiomas'
+import { TEXTOS } from '../textos'
 import './SeletorIdioma.css'
 
 // Idioma com a cara do app: a linha mostra o atual; ao tocar, abre a lista das línguas dentro da própria tela.
 export function SeletorIdioma({ explica, rotulo, valor, onMudar }: { explica?: IdAjuste; rotulo: string; valor: Idioma; onMudar: (i: Idioma) => void }) {
   const [aberto, setAberto] = useState(false)
+  const [busca, setBusca] = useState('')
+  const achados = aberto ? buscarIdiomas(busca, valor) : []
   return (
     <div className="seletor-idioma">
       {explica ? (
         <Explicavel id={explica} rotulo={rotulo}>
-          <button type="button" className="seletor-idioma-valor seletor-idioma-linha" aria-label={`${rotulo}: ${NOMES_IDIOMAS[valor]}`} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+          <button type="button" className="seletor-idioma-valor seletor-idioma-linha" aria-label={`${rotulo}: ${NOMES_IDIOMAS[valor]}`} aria-expanded={aberto} onClick={() => { setBusca(''); setAberto(!aberto) }}>
             {NOMES_IDIOMAS[valor]}
             <svg className={aberto ? 'girada' : ''} viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 10l5 5 5-5z" />
@@ -19,7 +23,7 @@ export function SeletorIdioma({ explica, rotulo, valor, onMudar }: { explica?: I
           </button>
         </Explicavel>
       ) : (
-        <button type="button" className="ajuste seletor-idioma-linha" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+        <button type="button" className="ajuste seletor-idioma-linha" aria-expanded={aberto} onClick={() => { setBusca(''); setAberto(!aberto) }}>
           <span className="ajuste-rotulo">{rotulo}</span>
           <span className="seletor-idioma-valor">
             {NOMES_IDIOMAS[valor]}
@@ -30,8 +34,10 @@ export function SeletorIdioma({ explica, rotulo, valor, onMudar }: { explica?: I
         </button>
       )}
       {aberto && (
+        <>
+        <input type="search" className="seletor-idioma-busca" aria-label={rotulo} placeholder={TEXTOS.rotuloBusca} value={busca} onChange={(e) => setBusca(e.target.value)} />
         <ul className="seletor-idioma-lista" role="listbox" aria-label={rotulo}>
-          {IDIOMAS.map((i) => (
+          {achados.map((i) => (
             <li key={i}>
               <button
                 type="button"
@@ -55,6 +61,7 @@ export function SeletorIdioma({ explica, rotulo, valor, onMudar }: { explica?: I
             </li>
           ))}
         </ul>
+        </>
       )}
     </div>
   )

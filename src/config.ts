@@ -38,14 +38,13 @@ export interface Config {
   mostrarFps: boolean
   porRodada: number // 0 = todas
   esconderTempo: boolean
-  confirmarSaida: boolean
   telaLigada: boolean
   traco: 'fina' | 'normal' | 'grossa'
   volume: 'baixo' | 'medio' | 'alto'
 }
 
 const CHAVE = 'seterra:config'
-export const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, mostrarDisputas: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: true, fpsLiberado: false, mostrarFps: false, porRodada: 10, esconderTempo: false, confirmarSaida: false, telaLigada: true, traco: 'normal', volume: 'medio' }
+export const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, mostrarDisputas: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: true, fpsLiberado: false, mostrarFps: false, porRodada: 10, esconderTempo: false, telaLigada: true, traco: 'normal', volume: 'medio' }
 
 // Primeira abertura: o idioma do aparelho, se o app tiver; se não, inglês.
 function idiomaDoAparelho(): Idioma {

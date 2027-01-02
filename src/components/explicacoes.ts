@@ -9,7 +9,11 @@ type Campo = (typeof CAMPOS)[number]
 export const LINHAS = new Map(textos.split(/\r?\n/).filter(Boolean).map((l) => { const [i, ...c] = l.split('|'); return [i, c] }))
 
 const CHAVES = ['lupa', 'nomeLocal', 'contraste', 'daltonismo', 'fonteDislexia', 'reduzirMovimento', 'mostrarFps', 'mapaRealista', 'mapaEscuro', 'mapaLimpo', 'tons', 'mostrarRios', 'mostrarDisputas', 'som', 'vibracao'] as const
-export type IdAjuste = (typeof CHAVES)[number] | 'dificuldade' | 'idioma' | 'tema' | 'tamanhoTexto' | 'corMapa' | 'marcador' | 'vista' | 'porRodada' | 'esconderTempo' | 'confirmarSaida' | 'telaLigada' | 'traco' | 'volume'
+export type IdAjuste = (typeof CHAVES)[number] | 'dificuldade' | 'idioma' | 'tema' | 'tamanhoTexto' | 'corMapa' | 'marcador' | 'vista' | 'porRodada' | 'esconderTempo' | 'telaLigada' | 'traco' | 'volume'
+
+// Fotos reais do app (ferramentas/explicacoes-fotos.mjs), na ordem das opções.
+const FOTOS = import.meta.glob<string>('../assets/explica/*.webp', { eager: true, query: '?url', import: 'default' })
+export const fotoDe = (id: IdAjuste, opcao: number): string | undefined => FOTOS[`../assets/explica/${id}-${opcao}.webp`]
 
 // [nome da opção, o que faz]. Nome vazio: explicação sem opção.
 export function explicar(id: IdAjuste): [string, string][] {
@@ -28,7 +32,6 @@ export function explicar(id: IdAjuste): [string, string][] {
     case 'traco': return [['', ta('expTraco')]]
     case 'volume': return [['', ta('expVolume')]]
     case 'esconderTempo': return [[t('ligado'), ta('expTempo')], [t('desligado'), t('nada')]]
-    case 'confirmarSaida': return [[t('ligado'), ta('expSaida')], [t('desligado'), t('nada')]]
     case 'telaLigada': return [[t('ligado'), ta('expTela')], [t('desligado'), t('nada')]]
     default: return [[t('ligado'), t(id)], [t('desligado'), t('nada')]]
   }
