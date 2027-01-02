@@ -2,7 +2,7 @@ import textos from './textosAjustes.txt?raw'
 import { IDIOMA } from '../textos'
 
 // Textos da aba Dados e dos ajustes novos. Uma linha por idioma, campos separados por "|", nesta ordem.
-export const CAMPOS_AJUSTES = ['porRodada', 'todas', 'esconderTempo', 'telaLigada', 'traco', 'fina', 'grossa', 'volume', 'baixo', 'alto', 'padrao', 'padraoPergunta', 'semConta', 'semContaDica', 'entrar', 'naNuvem', 'salvoEm', 'seuJogo', 'copia', 'cuidado', 'estatDesc', 'salvarDesc', 'restaurarDesc', 'sobreDesc', 'codigosDesc', 'padraoDesc', 'expRodada', 'expTempo', 'expTela', 'expTraco', 'expVolume'] as const
+export const CAMPOS_AJUSTES = ['porRodada', 'todas', 'esconderTempo', 'telaLigada', 'traco', 'fina', 'grossa', 'volume', 'baixo', 'alto', 'padrao', 'padraoPergunta', 'semConta', 'semContaDica', 'entrar', 'naNuvem', 'salvoEm', 'seuJogo', 'copia', 'cuidado', 'estatDesc', 'salvarDesc', 'restaurarDesc', 'sobreDesc', 'codigosDesc', 'padraoDesc', 'expRodada', 'expTempo', 'expTela', 'expTraco', 'expVolume', 'territorios'] as const
 export type CampoAjuste = (typeof CAMPOS_AJUSTES)[number]
 
 export const LINHAS_AJUSTES = new Map(textos.split(/\r?\n/).filter(Boolean).map((l) => { const [i, ...c] = l.split('|'); return [i, c] }))

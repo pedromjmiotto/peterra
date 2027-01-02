@@ -70,7 +70,7 @@
   transition: fill var(--transicao);
 }
 
-/* Hover só destaca quando o nível de dificuldade permite (ver sem-pistas). */
+/* Destaque ao passar o mouse. */
 /* Só com mouse: no toque o hover fica "preso" na região tocada. */
 @media (hover: hover) {
   .regiao:hover {
@@ -173,11 +173,6 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
   .estado-piscar {
     animation: none;
   }
-}
-
-.sem-pistas .regiao:not([class*='estado-']):hover {
-  stroke: var(--contorno);
-  stroke-width: calc(0.5px * var(--traco, 1));
 }
 
 .sem-fronteiras.geomap .regiao:not([class*='estado-']):hover {
@@ -396,15 +391,15 @@ html[data-tema='claro'] .geomap {
 }
 
 /* Os mesmos tons dos quizzes de países, quando os países são só o fundo das cidades. */
-html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .realista) .contexto.tom-1 {
+html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .realista) .contexto.tom-1 {
   fill: color-mix(in srgb, var(--mapa-neutro) 82%, white);
 }
 
-html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .realista) .contexto.tom-2 {
+html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .realista) .contexto.tom-2 {
   fill: color-mix(in srgb, var(--mapa-neutro) 82%, black);
 }
 
-html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .realista) .contexto.tom-3 {
+html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .realista) .contexto.tom-3 {
   fill: color-mix(in srgb, var(--mapa-neutro) 68%, #e8d98a);
 }
 
@@ -543,15 +538,15 @@ html[data-fonte='dislexia'] .escala-mapa {
 }
 
 /* Vizinhos em tons diferentes (dá para desligar em Configurações), só com fronteiras visíveis e antes de responder. */
-html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-1:not([class*='estado-']) {
+html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .realista) .regiao.tom-1:not([class*='estado-']) {
   fill: color-mix(in srgb, var(--mapa-neutro) 82%, white);
 }
 
-html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-2:not([class*='estado-']) {
+html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .realista) .regiao.tom-2:not([class*='estado-']) {
   fill: color-mix(in srgb, var(--mapa-neutro) 82%, black);
 }
 
-html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-3:not([class*='estado-']) {
+html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .realista) .regiao.tom-3:not([class*='estado-']) {
   fill: color-mix(in srgb, var(--mapa-neutro) 68%, #e8d98a);
 }
 

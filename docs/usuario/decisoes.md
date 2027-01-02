@@ -127,3 +127,4 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - 2027-01-01: nos Ajustes, só uma explicação aberta por vez (a antiga fecha antes), crescendo de cima para baixo, sem repetir o nome do ajuste dentro da caixa.
 - 2027-01-01: aprovados o desenho da aba Dados e as sete configurações sugeridas.
 - 2027-01-02: sair de um quiz sempre pergunta (sem configuração); explicações dos Ajustes com fotos; busca nos idiomas.
+- 2027-01-02: sem a opção Dificuldade/Sem pistas; quiz de cada continente com territórios, à parte do normal.

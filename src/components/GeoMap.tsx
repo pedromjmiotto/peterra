@@ -25,7 +25,7 @@ export type EstadoRegiao = 'neutro' | 'correto' | 'parcial' | 'errado' | 'revela
 // 'mundo': mapa-múndi com rolagem horizontal infinita. 'continente': mesmo mapa, mas o arraste fica limitado aos países do quiz. 'pais': abre ajustado aos estados de um país.
 export type Enquadramento = 'mundo' | 'continente' | 'eua' | 'pais'
 
-// Níveis de dificuldade do mapa: fronteiras visíveis; sem fronteiras; sem pistas (nada de destaque no hover nem nome depois do acerto).
+// Com ou sem fronteiras. 'sem-pistas' saiu do jogo e fica no tipo só para o histórico antigo.
 export type Dificuldade = 'fronteiras' | 'sem-fronteiras' | 'sem-pistas'
 
 // Ponto fixo sobre a posição real (capital de país sem forma, ou cidade dos EUA).
@@ -1680,7 +1680,7 @@ const travarVertical = useRef(false)
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
-            .filter((p) => dificuldade !== 'sem-pistas' && (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
+            .filter((p) => (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
             .map((p) => (
               <text key={`t-${p.id}`} data-id={p.id} data-tocado={p.id === tocado ? '' : undefined} x={p.cx} y={p.cy} data-x={p.cx} className={`rotulo-mapa rotulo-cidade${periodo > 0 ? ' na-copia' : ''}`}>
                 {p.nome}

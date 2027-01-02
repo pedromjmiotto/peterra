@@ -5,7 +5,6 @@ import { marcas } from '../components/Marca'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
 import { buscar, type ResultadoBusca } from './buscar'
-import type { Dificuldade } from '../components/GeoMap'
 import { IDIOMA, TEXTOS, virgula } from '../textos'
 
 export const MODOS = ['mapa', 'capital-pais', 'pais-capital', 'bandeira-pais', 'pais-bandeira', 'contorno'] as const
@@ -23,8 +22,6 @@ export const FILTROS_INICIAIS: Filtros = { texto: '', modo: 'mapa', lugar: 'pais
 interface Props {
   filtros: Filtros
   onFiltros: (f: Filtros) => void
-  dificuldade: Dificuldade
-  onDificuldade: (d: Dificuldade) => void
   // Quizzes possíveis com os filtros atuais.
   resultados: ResultadoBusca[]
   // Aparece quando só quizzes do Modo complexo têm o texto.
@@ -46,7 +43,7 @@ function Escolha<T extends string>({ titulo, opcoes, valor, onEscolher }: { titu
   )
 }
 
-export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificuldade, resultados, adiantar, onVoltar }: Props) {
+export function Pesquisa({ filtros: aplicados, onFiltros, resultados, adiantar, onVoltar }: Props) {
   const { modo, lugar, resposta, texto } = aplicados
   // A letra aparece na hora; a procura, que pode demorar em celular lento, vem logo depois.
   const [digitado, setDigitado] = useState(texto)
@@ -68,7 +65,6 @@ export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificul
       <Escolha titulo={T.tipo} valor={modo} onEscolher={mudarModo} opcoes={MODOS.map((v) => ({ v, rotulo: T.modos[v] }))} />
       <Escolha titulo={T.lugar} valor={lugar} onEscolher={(v) => onFiltros({ ...filtros, lugar: v })} opcoes={(['pais', 'estado', 'cidade'] as const).map((v) => ({ v, rotulo: T.lugares[v], desligada: v !== 'pais' && modo !== 'mapa' }))} />
       <Escolha titulo={T.resposta} valor={resposta} onEscolher={(v) => onFiltros({ ...filtros, resposta: v })} opcoes={[{ v: 'clicar', rotulo: TEXTOS.modoClicar }, { v: 'digitar', rotulo: TEXTOS.modoDigitar, desligada: modo === 'pais-bandeira' }]} />
-      {modo === 'mapa' && <Escolha titulo={TEXTOS.dificuldade} valor={dificuldade} onEscolher={onDificuldade} opcoes={(['fronteiras', 'sem-pistas'] as const).map((v) => ({ v, rotulo: TEXTOS.dificuldades[v] }))} />}
     </>
   )
   const [marcaDe] = useState(marcas)

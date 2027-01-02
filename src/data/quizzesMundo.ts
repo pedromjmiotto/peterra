@@ -4,6 +4,7 @@ import mundo from './world.json'
 import enquadramentos from './enquadramentos.json'
 import gruposRegiao from './gruposRegiao.json'
 import quizPaises from './quizPaises.json'
+import { TERRITORIOS } from './territorios'
 
 export interface QuizMundo {
   id: string
@@ -131,4 +132,12 @@ export const GRUPOS_CONHECIDOS: (QuizMundo & { continente: string })[] = ([
   ['grupo:caribe', 'Caribe', 'Américas', ['AG', 'BS', 'BB', 'CU', 'DM', 'DO', 'GD', 'HT', 'JM', 'KN', 'LC', 'TT', 'VC']],
 ] as [string, string, string, string[]][]).map(([id, titulo, continente, itens]) => ({ ...quiz(id, titulo, continente, itens), continente }))
 
-export const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS, ...GRUPOS_CONHECIDOS]
+// Continente inteiro mais os territórios em volta; o quiz normal e os recordes dele não mudam.
+export const QUIZZES_TERRITORIOS: (QuizMundo & { continente: string })[] = CONTINENTES.map((c) => ({
+  ...c.quiz,
+  id: `terr:${c.nome}`,
+  itens: [...c.quiz.itens, ...TERRITORIOS[c.nome]],
+  continente: c.nome,
+}))
+
+export const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS, ...GRUPOS_CONHECIDOS, ...QUIZZES_TERRITORIOS]

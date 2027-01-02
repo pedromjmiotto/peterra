@@ -11,9 +11,10 @@ import { telaAdiada } from './components/telaAdiada'
 import { useNumeros } from './components/useNumeros'
 import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
+import { separarUltramar } from './data/ultramar'
 import { carregarContornos, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
-import { CONTINENTES, GRUPOS_CONHECIDOS, FAIXA_LAT_EUROPA, QUIZZES_AMERICAS, QUIZZES_MUNDO } from './data/quizzesMundo'
+import { CONTINENTES, GRUPOS_CONHECIDOS, FAIXA_LAT_EUROPA, QUIZZES_AMERICAS, QUIZZES_MUNDO, QUIZZES_TERRITORIOS } from './data/quizzesMundo'
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
@@ -98,7 +99,7 @@ import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
-import { adiantarMapa, adiantarMapas, adiantarPaises, type Dificuldade, type Enquadramento } from './components/GeoMap'
+import { adiantarMapa, adiantarMapas, adiantarPaises, type Enquadramento } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, PADRAO, salvarConfig, temaEscuro, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
@@ -158,7 +159,6 @@ type Tela =
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio' | 'estudar'; pai: Tela }
 
 // Nas configurações, sem fronteiras não aparece: ele é escolhido em cada quiz, depois de liberado (SeletorFronteira).
-const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-pistas']
 
 
 const modos = (): { modo: Modo; rotulo: string }[] => [
@@ -192,7 +192,7 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
   if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', faixaLat: quizId === 'europa' ? FAIXA_LAT_EUROPA : undefined }
   const m = QUIZZES_MUNDO.find((q) => q.id === quizId)!
   // Títulos de continente e do mundo são montados aqui, no idioma atual.
-  const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${nomeRegiao(m.titulo)} · ${T.continenteInteiro}` : nomeRegiao(m.titulo)
+  const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${nomeRegiao(m.titulo)} · ${T.continenteInteiro}` : m.id.startsWith('terr:') ? `${nomeRegiao(m.titulo)} + ${ta('territorios')}` : nomeRegiao(m.titulo)
   return { titulo, itens: m.itens, estados: false, centro: m.centro, faixaLat: m.faixaLat }
 }
 
@@ -251,10 +251,12 @@ async function restaurarProgresso(arquivo: File | undefined) {
 // O mapa que o quiz abre.
 function mapaDoQuiz(quizId: string, dados: Dados) {
   const info = infoQuiz(quizId)
-  const features = ((info.estados ? dados.estadosLonLat : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
+  // Nos quizzes com territórios, os pedaços de ultramar saem de dentro do país dono.
+  const paises = quizId.startsWith('terr:') && dados.paises ? separarUltramar(dados.paises, lerConfig().idioma) : dados.paises
+  const features = ((info.estados ? dados.estadosLonLat : paises) ?? []).filter((f) => info.itens.includes(f.id))
   const enquadramento: Enquadramento = info.estados ? 'eua' : quizId === 'mundo' ? 'mundo' : 'continente'
   // Estados: os países em volta. Continente e mundo: tudo o que não é resposta (no mundo, a Groenlândia era mar).
-  const contexto = (dados.paises ?? []).filter((f) => (info.estados ? f.id === 'CA' || f.id === 'MX' : !info.itens.includes(f.id)))
+  const contexto = (paises ?? []).filter((f) => (info.estados ? f.id === 'CA' || f.id === 'MX' : !info.itens.includes(f.id)))
   return { features, enquadramento, contexto, centro: info.centro, faixaLat: info.faixaLat }
 }
 
@@ -409,7 +411,7 @@ function Jogo() {
   // Lista única de "Começar" e de Mapas: eram duas telas quase iguais, uma dentro da outra.
   const marcaDe = tela.tipo === 'mapas' || tela.tipo === 'continente' || tela.tipo === 'favoritos' ? marcas() : () => null
   const botaoQuiz = (rotulo: string, aoClicar: () => void, id: string, ids = [id], marca?: ReactNode) => botao(rotulo, aoClicar, iconeQuiz(id), undefined, undefined, undefined, undefined, marca ?? marcaDe(ids))
-  const idsDoContinente = (c: (typeof CONTINENTES)[number]) => [c.quiz.id, ...(c.subregioes.length > 1 ? c.subregioes.map((s) => s.id) : []), ...(c.nome === 'Américas' ? QUIZZES_AMERICAS.map((s) => s.id) : []), ...GRUPOS_CONHECIDOS.filter((g) => g.continente === c.nome).map((g) => g.id)]
+  const idsDoContinente = (c: (typeof CONTINENTES)[number]) => [c.quiz.id, ...QUIZZES_TERRITORIOS.filter((q) => q.continente === c.nome).map((q) => q.id), ...(c.subregioes.length > 1 ? c.subregioes.map((s) => s.id) : []), ...(c.nome === 'Américas' ? QUIZZES_AMERICAS.map((s) => s.id) : []), ...GRUPOS_CONHECIDOS.filter((g) => g.continente === c.nome).map((g) => g.id)]
   // Três estrelas por continente (ver estrelasDoContinente).
   const botaoContinente = (c: (typeof CONTINENTES)[number], pai: Tela) => {
     const paises = PAISES.filter((p) => c.quiz.itens.includes(p.alpha2))
@@ -606,7 +608,6 @@ function Jogo() {
           <div className="ajustes">
             {abaAjustes === 'jogo' && (
               <section className="ajustes-grupo">
-                <Ajuste explica="dificuldade" rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
                 <SeletorIdioma explica="idioma" rotulo={config.idioma === 'en' ? T.idioma : `${T.idioma} (Language)`} valor={config.idioma} onMudar={(idioma) => mudarConfig({ ...config, idioma })} />
                 <Chave id="lupa" rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
                 <Chave id="nomeLocal" rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
@@ -665,7 +666,7 @@ function Jogo() {
       {tela.tipo === 'zerar' && <TelaZerar onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'pesquisa' && (
-        <Pesquisa filtros={filtros} onFiltros={setFiltros} dificuldade={dificuldade} onDificuldade={(d) => mudarConfig({ ...config, dificuldade: d })} resultados={resultadosBusca()} adiantar={adiantarBusca} onVoltar={() => setTela({ tipo: 'inicio' })} />
+        <Pesquisa filtros={filtros} onFiltros={setFiltros} resultados={resultadosBusca()} adiantar={adiantarBusca} onVoltar={() => setTela({ tipo: 'inicio' })} />
       )}
 
       {tela.tipo === 'perguntaDireta' && (

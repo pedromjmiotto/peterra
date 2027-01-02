@@ -61,7 +61,9 @@ export function lerConfig(): Config {
     // Valor de tipo errado ou idioma que não existe volta ao padrão, sem perder o resto.
     const salvos = Object.entries((JSON.parse(localStorage.getItem(CHAVE) ?? '{}') ?? {}) as Partial<Config>)
     const bons = salvos.filter(([k, v]) => typeof v === typeof PADRAO[k as keyof Config] && (k !== 'idioma' || IDIOMAS.includes(v as Idioma)))
-    return { ...PADRAO, ...Object.fromEntries(bons), modoComplexo: true }
+    const lida = { ...PADRAO, ...Object.fromEntries(bons), modoComplexo: true }
+    // "Sem pistas" saiu do jogo: quem tinha escolhido volta ao normal.
+    return lida.dificuldade === 'sem-pistas' ? { ...lida, dificuldade: 'fronteiras' } : lida
   } catch {
     return PADRAO
   }

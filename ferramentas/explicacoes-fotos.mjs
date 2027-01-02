@@ -24,7 +24,6 @@ async function foto(nome, cfg, caminho, [x, y, width, height]) {
 
 // [ajuste, campo da configuração, valores na ordem das opções, caminho, recorte]
 const FOTOS = [
-  ['dificuldade', 'dificuldade', ['fronteiras', 'sem-pistas'], CENTRAL, MAPA],
   ['tons', 'tons', [true, false], CENTRAL, MAPA],
   ['contraste', 'contraste', [true, false], [], INICIO],
   ['mapaEscuro', 'mapaEscuro', [true, false], CENTRAL, MAPA],

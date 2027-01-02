@@ -4,7 +4,7 @@ import { classeDaParte } from '../components/Marca'
 import LUGARES from '../data/lugaresContinente.json'
 import QUANTOS from '../data/quantosLugares.json'
 import { nomeRegiao } from '../data/nomesRegioes'
-import { CONTINENTES, GRUPOS_CONHECIDOS, QUIZZES_AMERICAS, QUIZ_MUNDO, type Continente as ContinenteDados, type QuizMundo } from '../data/quizzesMundo'
+import { CONTINENTES, GRUPOS_CONHECIDOS, QUIZZES_AMERICAS, QUIZZES_TERRITORIOS, QUIZ_MUNDO, type Continente as ContinenteDados, type QuizMundo } from '../data/quizzesMundo'
 import type { TipoPergunta } from '../game/perguntas'
 import { PaisesDominio } from '../dominio/PaisesDominio'
 import type { Alcance } from '../dominio/paises'
@@ -83,7 +83,7 @@ export function Continente({ nome, icone, tituloDe, onQuiz, onPerguntas, onNatur
       </button>
     )
   }
-  const mapas: QuizMundo[] = [c.quiz, ...(c.subregioes.length > 1 ? c.subregioes : []), ...(nome === 'Américas' ? QUIZZES_AMERICAS : []), ...GRUPOS_CONHECIDOS.filter((g) => g.continente === nome)]
+  const mapas: QuizMundo[] = [c.quiz, ...QUIZZES_TERRITORIOS.filter((q) => q.continente === nome), ...(c.subregioes.length > 1 ? c.subregioes : []), ...(nome === 'Américas' ? QUIZZES_AMERICAS : []), ...GRUPOS_CONHECIDOS.filter((g) => g.continente === nome)]
   const natureza = (LUGARES as Record<string, Record<string, string[]>>)[nome] ?? {}
   const abas: [Aba, string][] = [['paises', TEXTOS.modoPaises], ['estados', TEXTOS.modoEstados], ['dominio', TEXTOS.modoDominio], ['outros', TEXTOS.outros]]
   return (

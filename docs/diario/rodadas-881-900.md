@@ -88,3 +88,6 @@ Ajustes (explicações, aba Dados, sete opções novas) publicados no site e no 
 
 ## Busca de idiomas e fotos nas explicações (2027-01-02)
 Busca de idioma que perdoa erro e acento; sair de quiz sempre pergunta (opção removida); fotos reais em `src/assets/explica` (refazer com `ferramentas/explicacoes-fotos.mjs`). Lupa e marcador sem foto (não muda nada parado). Não publicado.
+
+## Sem Dificuldade e quizzes com territórios (2027-01-02)
+Opção Dificuldade e "Sem pistas" removidas (histórico antigo continua). Novo quiz "Continente + territórios" nos cinco continentes (`src/data/territorios.ts`, `ultramar.ts`: Guiana Francesa etc. saem do contorno da França só nele). Fora, sem contorno na fonte: Cocos, Natal, Tokelau, Svalbard, Bouvet, Ilhas Distantes dos EUA. Não publicado; toque em território minúsculo não testado em celular.

@@ -41,6 +41,8 @@ const NOME_PARA_ID: Record<string, string> = { Kosovo: 'XK' }
 // Nome oficial em inglês dos 50 estados (Census).
 // Nomes no português do Brasil (world.json); o pacote de idiomas usa a grafia de Portugal ("Polónia").
 const NOMES_BR = new Map(MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => [p.alpha2, p.nome] as const))))
+// Territórios não estão em world.json: nome do CLDR em português do Brasil (o i18n-iso-countries traz o de Portugal).
+const nomeBr = (id: string): string | undefined => (id.length === 2 && id !== 'XK' ? new Intl.DisplayNames(['pt-BR'], { type: 'region' }).of(id) : countries.getName(id, 'pt'))
 
 export const ESTADOS_EN: Record<string, string> = estadosEn
 
@@ -205,7 +207,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
       geometry: juntos.get(id)?.inteiro ?? f.geometry,
       leve: juntosLeves.get(id)?.inteiro ?? (feature(topoLeve, g) as Feature).geometry ?? undefined,
       pedaco: juntos.get(id)?.pedaco,
-      properties: { name: nomeDoPais(id, NOMES_BR.get(id) ?? countries.getName(id, 'pt') ?? nome, idioma), local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
+      properties: { name: nomeDoPais(id, NOMES_BR.get(id) ?? nomeBr(id) ?? nome, idioma), local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)
     if (!atual || geoArea(item) > geoArea(atual)) porId.set(id, item)
@@ -213,7 +215,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
   // Países que o world-atlas não traz (Tuvalu, Gibraltar, Ilhas Menores Distantes dos EUA): do Natural Earth 10m.
   for (const [id, geometry] of Object.entries(PAISES_FALTANTES)) {
     if (porId.has(id)) continue
-    porId.set(id, { type: 'Feature', id, geometry: geometry as Geometry, properties: { name: nomeDoPais(id, NOMES_BR.get(id) ?? countries.getName(id, 'pt') ?? id, idioma) } })
+    porId.set(id, { type: 'Feature', id, geometry: geometry as Geometry, properties: { name: nomeDoPais(id, NOMES_BR.get(id) ?? nomeBr(id) ?? id, idioma) } })
   }
   // Ilhas pequenas de países pequenos (Natural Earth 10m): entram no contorno e no mapa afastado.
   for (const [id, ilhas] of Object.entries(ILHAS_PEQUENAS as Record<string, { type: 'MultiPolygon'; coordinates: number[][][][] }>)) {

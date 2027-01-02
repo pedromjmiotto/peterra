@@ -125,7 +125,7 @@ export function TypeGame(props: TypeGameProps) {
   const faltando = faltantes(estado)
   const ultimo = estado.encontrados.at(-1)
   // Mostra onde fica o que a pessoa acabou de escrever: num país pequeno só mudava um pontinho. A cidade já mostra o próprio nome.
-  const achado = !acabou && dificuldade !== 'sem-pistas' && !pontos.some((p) => p.id === ultimo) ? ultimo : undefined
+  const achado = !acabou && !pontos.some((p) => p.id === ultimo) ? ultimo : undefined
   const tempo = (fim ?? agora) - inicio
 
   // Cor: encontrada = verde; desistiu = faltantes em vermelho; resto = neutro.

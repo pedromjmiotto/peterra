@@ -613,3 +613,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - ⚠ Revisar: as explicações dos Ajustes nos 79 idiomas (`src/components/explicacoes.txt`, 2027-01-01) foram escritas pelo modelo, como os outros textos da interface.
 - ⚠ Revisar: textos da aba Dados e dos ajustes novos nos 79 idiomas (`src/components/textosAjustes.txt`, 2027-01-01), escritos pelo modelo.
+
+⚠ Revisar: a palavra "territórios" nos 79 idiomas (textosAjustes.txt) foi escrita pelo modelo (2027-01-02).
