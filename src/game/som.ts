@@ -20,7 +20,7 @@ export function tocar(tipo: 'acerto' | 'erro'): void {
       const vol = ctx.createGain()
       osc.type = tipo === 'acerto' ? 'sine' : 'square'
       osc.frequency.value = freq
-      vol.gain.setValueAtTime(0.12, inicio)
+      vol.gain.setValueAtTime({ baixo: 0.04, medio: 0.12, alto: 0.3 }[lerConfig().volume] ?? 0.12, inicio)
       vol.gain.exponentialRampToValueAtTime(0.001, inicio + 0.12)
       osc.connect(vol).connect(ctx.destination)
       osc.start(inicio)

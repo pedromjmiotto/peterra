@@ -185,7 +185,7 @@ export function ClickGame(props: ClickGameProps) {
         <span aria-live="polite" aria-atomic="true">
           {TEXTOS.erros}: {estado.erros}
         </span>
-        <span>
+        <span hidden={limiteMs === undefined && lerConfig().esconderTempo}>
           {TEXTOS.tempo}: {formatarTempo(limiteMs === undefined ? tempo : Math.max(0, limiteMs - tempo))}
         </span>
       </div>

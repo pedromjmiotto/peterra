@@ -36,10 +36,16 @@ export interface Config {
   // A opção de FPS só aparece depois de digitar "FPS" em Códigos.
   fpsLiberado: boolean
   mostrarFps: boolean
+  porRodada: number // 0 = todas
+  esconderTempo: boolean
+  confirmarSaida: boolean
+  telaLigada: boolean
+  traco: 'fina' | 'normal' | 'grossa'
+  volume: 'baixo' | 'medio' | 'alto'
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, mostrarDisputas: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: true, fpsLiberado: false, mostrarFps: false }
+export const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, mostrarDisputas: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: true, fpsLiberado: false, mostrarFps: false, porRodada: 10, esconderTempo: false, confirmarSaida: false, telaLigada: true, traco: 'normal', volume: 'medio' }
 
 // Primeira abertura: o idioma do aparelho, se o app tiver; se não, inglês.
 function idiomaDoAparelho(): Idioma {
@@ -90,6 +96,7 @@ export function aplicarConfig(c: Config): void {
   else delete el.dataset.reduzirMovimento
   if (c.contraste) el.dataset.contraste = 'sim'
   else delete el.dataset.contraste
+  el.style.setProperty('--traco', String({ fina: 0.5, normal: 1, grossa: 2 }[c.traco] ?? 1))
   el.style.setProperty('--marcador', String({ pequeno: 0.75, medio: 1, grande: 1.5 }[c.marcador] ?? 1))
   if (c.mapaLimpo) el.dataset.mapaLimpo = 'sim'
   else delete el.dataset.mapaLimpo

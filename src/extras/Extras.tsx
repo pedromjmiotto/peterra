@@ -1,3 +1,4 @@
+import { lerConfig } from '../config'
 import type { Geometry } from 'geojson'
 import { AosPoucos } from '../components/AosPoucos'
 import { Reacao } from '../components/Reacao'
@@ -75,7 +76,8 @@ import { nomeRegiao } from '../data/nomesRegioes'
 import { adiantarRelevo, CORTE, soltarRelevos, Terra } from './Terra'
 import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
-const RODADA = 10
+// Perguntas por rodada, escolhido nos Ajustes (0 = todas).
+const porRodada = () => lerConfig().porRodada || 999
 // O mapa usa a altura que sobra, até a largura dos botões: os 400 px são o resto da tela, com o botão "Próxima", e 1,3636 é a forma do quadro (300 x 220).
 const ESTILO_MAPA = { width: '100%', maxWidth: 'max(420px, (100vh - 400px) * 1.3636)', background: 'var(--mar)' }
 export { TIPOS, type Tipo }
@@ -271,7 +273,7 @@ function simOuNao<T extends { cca2: string }>(lista: T[], eSim: (x: T) => boolea
   const Q = TEXTOS.extras.quizPaises
   const opcoes = [{ id: 'sim', rotulo: Q.sim }, { id: 'nao', rotulo: Q.nao }]
   const sins = embaralhar(lista.filter(eSim)).slice(0, 4 + Math.floor(Math.random() * 3))
-  const naos = embaralhar(lista.filter((x) => !eSim(x))).slice(0, RODADA - sins.length)
+  const naos = embaralhar(lista.filter((x) => !eSim(x))).slice(0, porRodada() - sins.length)
   return embaralhar([...sins, ...naos]).map((x) => ({ texto: texto(x), sobre: [x.cca2], opcoes, ordemFixa: true as const, certo: eSim(x) ? 'sim' : 'nao' }))
 }
 
@@ -279,7 +281,7 @@ function simOuNao<T extends { cca2: string }>(lista: T[], eSim: (x: T) => boolea
 function primeiras<T>(lista: T[], fazer: (p: T) => Pergunta | null): Pergunta[] {
   const prontas: Pergunta[] = []
   for (const p of embaralhar(lista)) {
-    if (prontas.length === RODADA) break
+    if (prontas.length === porRodada()) break
     const pergunta = fazer(p)
     if (pergunta) prontas.push(pergunta)
   }
@@ -312,7 +314,7 @@ function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => numb
 // "Qual tem mais": cada país é a resposta uma vez só, e as erradas saem dos 12 de valor mais próximo.
 // Diferença de pelo menos 2 (ou errada com só 1): a conta de fusos muda com o horário de verão, e a de vizinhos, com fronteiras em disputa.
 function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: string): Pergunta[] {
-  return embaralhar(lista.filter((p) => p.n >= minimo)).slice(0, RODADA).map((certo) => {
+  return embaralhar(lista.filter((p) => p.n >= minimo)).slice(0, porRodada()).map((certo) => {
     const erradas = embaralhar(lista.filter((p) => p.n < certo.n && (p.n === 1 || p.n <= certo.n - 2))).sort((x, y) => y.n - x.n).slice(0, 12)
     return { texto, opcoes: quatro(pais(certo.a), erradas.map((p) => pais(p.a))), certo: certo.a }
   })
@@ -374,7 +376,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       }
       return achados
     }
-    return embaralhar(itens).slice(0, RODADA).map((x) => {
+    return embaralhar(itens).slice(0, porRodada()).map((x) => {
       // As opções de cada pergunta só quando ela aparece: medir os rios e mares das dez de uma vez parava a tela por 0,1 s num celular lento.
       let opcoes: Opcao[] | undefined
       return { texto: T.qualLugar[tipo as keyof typeof T.qualLugar], get opcoes() { return (opcoes ??= quatro(x, rivais(x))) }, certo: x.id, lugar: x.lugar }
@@ -405,7 +407,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Opções erradas: só o que é resposta de algum país, para a certa (Euro) não ser a única sem gentílico.
     const todas = [...porPais].flatMap(([a, o]) => semDica(a, o))
     return embaralhar([...porPais].filter(([a, o]) => semDica(a, o).length))
-      .slice(0, RODADA)
+      .slice(0, porRodada())
       .map(([a, certas]) => {
         const certa = embaralhar(semDica(a, certas))[0]
         const serve = (o: Opcao) => (tipo === 'moedas' ? curtas[o.id]?.tipo !== curtas[certa.id]?.tipo : !duvida.get(a)!.includes(o.id))
@@ -422,27 +424,27 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Só países cujos valores apontam para uma única categoria (ver governo.ts).
     const validos = validosQP.flatMap((p) => { const g = governoDe(p.cca2, p.governo); return g ? [{ a: p.cca2, g }] : [] })
     const opcoes = GOVERNOS.map((g) => ({ id: g, rotulo: Q.governos[g] }))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.governo(nome(p.a)), sobre: [p.a], opcoes, ordemFixa: true, certo: p.g }))
+    return embaralhar(validos).slice(0, porRodada()).map((p) => ({ texto: Q.governo(nome(p.a)), sobre: [p.a], opcoes, ordemFixa: true, certo: p.g }))
   }
   if (tipo === 'anoCriacao') {
     // Só quando a Wikidata e a lista de independência dão o mesmo ano: sozinha, ela às vezes traz outro marco (Kuwait 1991, Afeganistão 2021).
     const validos = validosQP.flatMap((p) => (p.inicio && p.inicio >= 1800 && anoIndependencia(p.cca2) === p.inicio ? [{ cca2: p.cca2, inicio: p.inicio }] : []))
     const anos = validos.map((p) => p.inicio)
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), sobre: [p.cca2], opcoes: opcoesDeAno(p.inicio, anos), ordemFixa: true, certo: String(p.inicio) }))
+    return embaralhar(validos).slice(0, porRodada()).map((p) => ({ texto: Q.ano(nome(p.cca2)), sobre: [p.cca2], opcoes: opcoesDeAno(p.inicio, anos), ordemFixa: true, certo: String(p.inicio) }))
   }
   // Data de independência (src/data/independencia.json, conhecimento do modelo, marcado para revisão). Só países sem observação.
   if (tipo === 'dominio') {
     // Domínio de internet de cada país (campo tld de countries.json); só os de 2 letras, sem os de alfabeto próprio.
     const dominios = (PAISES_FONTE as unknown as { cca2: string; tld: string[] }[]).flatMap((p) => (POR_CODIGO.has(p.cca2) && /^\.[a-z]{2}$/.test(p.tld[0] ?? '') ? [{ a: p.cca2, d: p.tld[0] }] : []))
     const todos = dominios.map((p) => ({ id: p.d, rotulo: p.d }))
-    return embaralhar(dominios).slice(0, RODADA).map((p) => ({ texto: Q.dominio(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
+    return embaralhar(dominios).slice(0, porRodada()).map((p) => ({ texto: Q.dominio(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
   }
   if (tipo === 'maiorArea' || tipo === 'densidade') {
     // O par sai de rivalProximo, com 15%: Svalbard ou o Kosovo não podem mudar a resposta. Na densidade, 30%: população e área vêm de fontes diferentes.
     const [valores, texto, unidade, minimo] = tipo === 'maiorArea' ? [AREAS, T.quemTemMaisArea, ' km²', 1.15] as const : [DENSIDADES, T.quemTemMaisDensidade, '/km²', 1.3] as const
     const numero = (c: string) => valores.get(c)!.toLocaleString(LOCALE_NUMEROS, tipo === 'densidade' ? { maximumFractionDigits: valores.get(c)! < 10 ? 1 : 0 } : undefined)
     const candidatos = PAISES.filter((p) => valores.has(p.alpha2))
-    const alvos = embaralhar(candidatos).slice(0, RODADA)
+    const alvos = embaralhar(candidatos).slice(0, porRodada())
     const usados = new Set(alvos.map((p) => p.alpha2))
     return alvos.map((alvo) => {
       const a = alvo.alpha2
@@ -454,7 +456,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Latitude do ponto de referência de countries.json (latlng). Só pares do mesmo continente com pelo menos 5° de diferença.
     const lat = new Map((PAISES_FONTE as unknown as { cca2: string; latlng: number[] }[]).filter((p) => POR_CODIGO.has(p.cca2) && p.latlng?.length === 2).map((p) => [p.cca2, p.latlng[0]]))
     const candidatos = PAISES.filter((p) => lat.has(p.alpha2))
-    const alvos = embaralhar(candidatos).slice(0, RODADA)
+    const alvos = embaralhar(candidatos).slice(0, porRodada())
     const usados = new Set(alvos.map((p) => p.alpha2))
     return alvos.map((alvo) => {
       const a = alvo.alpha2
@@ -466,19 +468,19 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Continente de cada país nos dados do projeto; as opções são os cinco continentes, no idioma do app.
     const regioes = TEXTOS.regioes as Record<string, string>
     const continentes = ['Américas', 'Europa', 'África', 'Ásia', 'Oceania'].map((c) => ({ id: c, rotulo: regioes[c] ?? c }))
-    return embaralhar(PAISES.filter((p) => !entregaPais(regioes[p.continente] ?? p.continente, p.alpha2))).slice(0, RODADA).map((p) => ({ texto: Q.continentePais(nome(p.alpha2)), sobre: [p.alpha2], opcoes: continentes, ordemFixa: true, certo: p.continente }))
+    return embaralhar(PAISES.filter((p) => !entregaPais(regioes[p.continente] ?? p.continente, p.alpha2))).slice(0, porRodada()).map((p) => ({ texto: Q.continentePais(nome(p.alpha2)), sobre: [p.alpha2], opcoes: continentes, ordemFixa: true, certo: p.continente }))
   }
   if (tipo === 'codigoIso') {
     // Código ISO 3166-1 alfa-2 (cca2 de countries.json). Kosovo (XK) não tem código ISO oficial; por isso não é cobrado como pergunta nem opção.
     const oficiais = PAISES.filter((p) => p.alpha2 !== 'XK')
     const todos = oficiais.map((p) => ({ id: p.alpha2, rotulo: p.alpha2 }))
-    return embaralhar(oficiais).slice(0, RODADA).map((p) => ({ texto: Q.codigoIso(nome(p.alpha2)), sobre: [p.alpha2], opcoes: quatro({ id: p.alpha2, rotulo: p.alpha2 }, codigosParecidos(p.alpha2, todos)), certo: p.alpha2 }))
+    return embaralhar(oficiais).slice(0, porRodada()).map((p) => ({ texto: Q.codigoIso(nome(p.alpha2)), sobre: [p.alpha2], opcoes: quatro({ id: p.alpha2, rotulo: p.alpha2 }, codigosParecidos(p.alpha2, todos)), certo: p.alpha2 }))
   }
   if (tipo === 'numVizinhos') {
     // Fora: Brasil, Suriname, França e Espanha, cuja conta muda com a Guiana Francesa ou Gibraltar, que não são países do app.
     const contagens = PAISES.filter((p) => !['BR', 'SR', 'FR', 'ES'].includes(p.alpha2)).map((p) => ({ a: p.alpha2, n: String(VIZINHOS[p.alpha2].length) }))
     const todas = [...new Set(contagens.map((c) => c.n))].map((n) => ({ id: n, rotulo: n }))
-    return embaralhar(contagens).slice(0, RODADA).map((c) => ({ texto: Q.quantosVizinhos(nome(c.a)), sobre: [c.a], opcoes: emOrdemDeAno(quatro({ id: c.n, rotulo: c.n }, todas)), ordemFixa: true, certo: c.n }))
+    return embaralhar(contagens).slice(0, porRodada()).map((c) => ({ texto: Q.quantosVizinhos(nome(c.a)), sobre: [c.a], opcoes: emOrdemDeAno(quatro({ id: c.n, rotulo: c.n }, todas)), ordemFixa: true, certo: c.n }))
   }
   if (tipo === 'codigoTelefone') {
     // Código de discagem (campo idd de countries.json): raiz + sufixo quando o país tem um só (+1876 Jamaica); senão só a raiz (+1, +7).
@@ -488,20 +490,20 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       return [{ a: p.cca2, d: p.idd.root + (p.idd.suffixes?.length === 1 ? p.idd.suffixes[0] : '') }]
     })
     const todos = codigos.map((p) => ({ id: p.d, rotulo: p.d }))
-    return embaralhar(codigos).slice(0, RODADA).map((p) => ({ texto: Q.codigoTelefone(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
+    return embaralhar(codigos).slice(0, porRodada()).map((p) => ({ texto: Q.codigoTelefone(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
   }
   if (tipo === 'anoIndependencia') {
     const validos = Object.entries(INDEPENDENCIA).flatMap(([a, x]) => (x.data && !x.nota && POR_CODIGO.has(a) ? [{ a, ano: anoIndependencia(a)! }] : []))
     const anos = validos.map((p) => p.ano)
     const criacao = new Map(validosQP.map((p) => [p.cca2, p.inicio]))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), sobre: [p.a], opcoes: opcoesDeAno(p.ano, anos, criacao.get(p.a)), ordemFixa: true, certo: String(p.ano) }))
+    return embaralhar(validos).slice(0, porRodada()).map((p) => ({ texto: Q.anoInd(nome(p.a)), sobre: [p.a], opcoes: opcoesDeAno(p.ano, anos, criacao.get(p.a)), ordemFixa: true, certo: String(p.ano) }))
   }
   if (tipo === 'orgs') {
     // As 8 organizações se revezam, para o continente não bastar. Erradas: só as de que o país não é membro.
     const orgs = embaralhar(Object.entries(Q.org).map(([id, rotulo]) => ({ id, rotulo })))
     const membros = embaralhar(validosQP)
     const usados = new Set<string>()
-    return Array.from({ length: RODADA }, (_, i) => {
+    return Array.from({ length: Math.min(porRodada(), 20) }, (_, i) => {
       const certa = orgs[i % orgs.length]
       const p = membros.find((m) => (m.orgs as string[]).includes(certa.id) && !usados.has(m.cca2) && !entregaPais(certa.rotulo, m.cca2))!
       usados.add(p.cca2)
@@ -519,7 +521,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Fora a Austrália: a fonte traz o Pico Mawson, numa ilha distante, e não o Kosciuszko, o mais alto do continente.
     // Opções erradas: montanhas mais altas de outros países do mesmo continente.
     const erradas = (a: string) => lista.filter((y) => POR_CODIGO.get(y.iso)!.continente === POR_CODIGO.get(a)!.continente).map((y) => pico(y.montanha))
-    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), sobre: [x.iso], opcoes: quatro(pico(x.montanha), erradas(x.iso), (x.tambem ?? []).map(pico)), certo: x.montanha }))
+    return embaralhar(lista).slice(0, porRodada()).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), sobre: [x.iso], opcoes: quatro(pico(x.montanha), erradas(x.iso), (x.tambem ?? []).map(pico)), certo: x.montanha }))
   }
   if (tipo === 'picoContinente') {
     const todas = LOTE3.continentes.map((y) => pico(y.montanha))
@@ -531,23 +533,23 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     const texto = tipo === 'esportes' ? T.quizPaises.esporte : tipo === 'instrumentos' ? T.quizPaises.instrumento : tipo === 'dancas' ? T.quizPaises.danca : tipo === 'moedaAntiga' ? T.quizPaises.moedaAntiga : T.quizPaises.nomeAntigo
     const validos = (lista as { iso: string; valor: string; evita?: string[]; comum?: boolean }[]).filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(nomeVia(x.valor), x.iso))
     const opcao = (valor: string) => ({ id: valor, rotulo: nomeVia(valor) })
-    return embaralhar(validos).slice(0, RODADA).map((x) => ({ texto: texto(nome(x.iso)), sobre: [x.iso], opcoes: quatro(opcao(x.valor), validos.filter((y) => !y.comum && !x.evita?.includes(y.valor)).map((y) => opcao(y.valor))), certo: x.valor }))
+    return embaralhar(validos).slice(0, porRodada()).map((x) => ({ texto: texto(nome(x.iso)), sobre: [x.iso], opcoes: quatro(opcao(x.valor), validos.filter((y) => !y.comum && !x.evita?.includes(y.valor)).map((y) => opcao(y.valor))), certo: x.valor }))
   }
   if (tipo === 'mudouNome') {
     const lista = MEMORIA.nomesAntigos.filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(nomeVia(x.valor), x.iso))
-    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.nomeAtual(nomeVia(x.valor)), sobre: [x.iso], opcoes: quatro(pais(x.iso), lista.map((y) => pais(y.iso))), certo: x.iso }))
+    return embaralhar(lista).slice(0, porRodada()).map((x) => ({ texto: T.quizPaises.nomeAtual(nomeVia(x.valor)), sobre: [x.iso], opcoes: quatro(pais(x.iso), lista.map((y) => pais(y.iso))), certo: x.iso }))
   }
   if (tipo === 'fronteirasMudaram') {
     const origem = (o: string) => (POR_CODIGO.has(o) ? pais(o) : { id: o, rotulo: nomeVia(o) })
     const lista = MEMORIA.fronteirasMudaram.filter((x) => POR_CODIGO.has(x.iso) && !(POR_CODIGO.has(x.origem) && entregaPais(nome(x.iso), x.origem)) && !entregaPais(origem(x.origem).rotulo, x.iso))
     const origens = [...new Set(lista.map((x) => x.origem))].map(origem)
     // Metade da lista saiu da União Soviética: no máximo três por origem.
-    return atePares(embaralhar(lista), (x) => x.origem, 3).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.origemDe(nome(x.iso)), sobre: [x.iso, x.origem].filter((a) => POR_CODIGO.has(a)), opcoes: quatro(origem(x.origem), origens), certo: x.origem }))
+    return atePares(embaralhar(lista), (x) => x.origem, 3).slice(0, porRodada()).map((x) => ({ texto: T.quizPaises.origemDe(nome(x.iso)), sobre: [x.iso, x.origem].filter((a) => POR_CODIGO.has(a)), opcoes: quatro(origem(x.origem), origens), certo: x.origem }))
   }
   if (tipo === 'extintos') {
     // Erradas entre os 6 nomes logo abaixo e os 6 logo acima em tamanho: o nome comprido não pode entregar a resposta.
     const atuais = [...POR_CODIGO.keys()].map(pais).sort((x, y) => x.rotulo.length - y.rotulo.length)
-    return embaralhar(MEMORIA.extintos).slice(0, RODADA).map((d) => {
+    return embaralhar(MEMORIA.extintos).slice(0, porRodada()).map((d) => {
       const certa = { id: d, rotulo: nomeVia(d) }
       const maior = atuais.findIndex((p) => p.rotulo.length >= certa.rotulo.length)
       const i = maior < 0 ? atuais.length : maior
@@ -566,7 +568,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       return rotulo && POR_CODIGO.has(x.iso) ? [{ ...x, rotulo, certos }] : []
     })
     const semDica = lista.filter((x) => !x.certos.some((a) => entregaPais(x.nome, a) || entregaPais(x.rotulo, a)))
-    return atePares(embaralhar(semDica), (x) => x.iso).slice(0, RODADA).map((x) => {
+    return atePares(embaralhar(semDica), (x) => x.iso).slice(0, porRodada()).map((x) => {
       // Lugares de mesmo nome em países diferentes: o outro país não pode ser opção errada.
       const tambem = lista.filter((o) => o.rotulo === x.rotulo).flatMap((o) => o.certos)
       return { texto: T.ondeFica(x.rotulo), opcoes: quatro(pais(x.iso), erradas(x.iso), tambem.map(pais)), certo: x.iso }
@@ -579,7 +581,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Prato de país da mesma região também seria aceitável (cuscuz no Egito), então as erradas vêm de outras regiões.
     const regiao = (a: string) => POR_CODIGO.get(a)!.subregiao
     const erradas = (x: (typeof lista)[number]) => lista.filter((y) => !parecidos(x[chave]!, y[chave]!) && (tipo === 'animalSimbolo' || regiao(y.iso) !== regiao(x.iso))).map((y) => opcao(y[chave]!))
-    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), sobre: [x.iso], opcoes: quatro(opcao(x[chave]!), erradas(x)), certo: x[chave]! }))
+    return embaralhar(lista).slice(0, porRodada()).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), sobre: [x.iso], opcoes: quatro(opcao(x[chave]!), erradas(x)), certo: x[chave]! }))
   }
   if (['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'].includes(tipo)) {
     if (tipo === 'doisIdiomas') return simOuNao(dadosIdioma.filter((p) => !p.duvida.length || p.idiomas.length > 2), (p) => p.idiomas.length === 2, (p) => T.quizPaises.dois(nome(p.cca2)))
@@ -939,8 +941,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Dois terços dos países são cristãos: com teto por religião, chutar sempre a mesma não basta.
     const teto: Record<string, number> = { Christians: 4, Muslims: 3 }
     const usados: Record<string, number> = {}
-    const sorteados = embaralhar(RELIGIAO.filter((r) => POR_CODIGO.has(r.cca2))).filter((r) => (usados[r.categoria] = (usados[r.categoria] ?? 0) + 1) <= (teto[r.categoria] ?? RODADA))
-    const outras = sorteados.filter((r) => !(r.categoria in teto)).slice(0, RODADA - 7)
+    const sorteados = embaralhar(RELIGIAO.filter((r) => POR_CODIGO.has(r.cca2))).filter((r) => (usados[r.categoria] = (usados[r.categoria] ?? 0) + 1) <= (teto[r.categoria] ?? porRodada()))
+    const outras = sorteados.filter((r) => !(r.categoria in teto)).slice(0, porRodada() - 7)
     return embaralhar([...sorteados.filter((r) => r.categoria in teto), ...outras]).map((r) => ({ texto: T.quizPaises.religiao(nome(r.cca2)), sobre: [r.cca2], opcoes: quatro(opcao(r.categoria), todas), certo: r.categoria }))
   }
   if (tipo === 'semSaida') return simOuNao(validosQP, (p) => p.semSaida, (p) => Q.semSaida(nome(p.cca2)))
@@ -949,7 +951,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).
     const comVulcao = new Set(validos.map((v) => v.pais))
     return atePares(embaralhar(validos.filter((v) => !v.raro)), (v) => v.pais)
-      .slice(0, RODADA)
+      .slice(0, porRodada())
       .map((v) => {
         const doMesmo = doContinente(POR_CODIGO.get(v.pais)!.continente).filter((c) => comVulcao.has(c))
         const pool = doMesmo.length >= 4 ? doMesmo : [...comVulcao] // shortcut: poucos países com vulcão no continente, usa o mundo todo
@@ -961,7 +963,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
   if (tipo === 'pontos') {
     const validos = comNomes(PONTOS).filter((p) => POR_CODIGO.has(p.pais) && ![p.pt, p.en, textoDeItem(p)].some((n) => entregaPais(n, p.pais)))
     return embaralhar(validos)
-      .slice(0, RODADA)
+      .slice(0, porRodada())
       .map((p) => ({ texto: T.ondeFica(textoDeItem(p)), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais), JERUSALEM.includes(p.pais) ? JERUSALEM.map(pais) : []), certo: p.pais }))
   }
   if (tipo === 'bandeirasEstados') {
@@ -971,10 +973,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       ...REGIOES.map((x) => ({ ...x, rotulo: textoDeItem(x) })),
       ...[...bandeirasDe].flatMap(([pais, imagens]) => Object.entries(imagens).map(([id, imagem]) => ({ id, pais, rotulo: nomeEstadoAmerica(id, IDIOMA), imagem }))),
     ]
-    return embaralhar(todos.filter((e) => !BANDEIRA_COM_NOME.includes(e.id) && (!so || e.pais === so))).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
+    return embaralhar(todos.filter((e) => !BANDEIRA_COM_NOME.includes(e.id) && (!so || e.pais === so))).slice(0, porRodada()).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
   }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
-  const alvos = embaralhar(elegiveis).slice(0, RODADA)
+  const alvos = embaralhar(elegiveis).slice(0, porRodada())
   const usados = new Set(alvos.map((p) => p.alpha2))
   return alvos.map((alvo) => {
     const a = alvo.alpha2
@@ -1304,7 +1306,7 @@ function Ordem({ tipo, valores, instrucao, unidade, minimo }: { tipo: Tipo; valo
   // A partida inteira de uma vez: um país que volta já teria o valor revelado.
   const sortear = () => {
     const grupos: Pais[][] = []
-    for (let i = 0; i < RODADA; i++) grupos.push(sortearDistintos(paises.filter((p) => !grupos.flat().includes(p)), (p) => valor(p.alpha2), 4, minimo))
+    for (let i = 0; i < porRodada(); i++) grupos.push(sortearDistintos(paises.filter((p) => !grupos.flat().includes(p)), (p) => valor(p.alpha2), 4, minimo))
     return grupos
   }
   const [grupos, setGrupos] = useState(sortear)
@@ -1386,7 +1388,7 @@ function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string;
   const [ultimo, setUltimo] = useState<string | null>(null)
   const [errados, setErrados] = useState<string[]>([])
   const [mapa] = useState(() => mapaDosMembros(certos, [...formas.values()], LINHA_DISCUTIVEL[tipo]))
-  const total = Math.min(RODADA, certos.filter((a) => formas.has(a)).length)
+  const total = Math.min(porRodada(), certos.filter((a) => formas.has(a)).length)
   const acabou = achados.length >= total
   const tempo = useAndamento(!acabou, tentativas > 0)
   const acertou = ultimo !== null && certos.includes(ultimo)

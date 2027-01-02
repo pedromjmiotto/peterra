@@ -43,6 +43,14 @@ public class MainActivity extends Activity {
         tela.addJavascriptInterface(new Object() {
             // A WebView não baixa arquivo gerado na página: o Android pergunta onde guardar.
             @JavascriptInterface
+            public void manterTela(boolean ligada) {
+                runOnUiThread(() -> {
+                    if (ligada) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                });
+            }
+
+            @JavascriptInterface
             public void salvar(String nome, String texto) {
                 paraSalvar = texto;
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, nome);

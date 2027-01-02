@@ -64,7 +64,7 @@
 .regiao {
   fill: var(--mapa-neutro);
   stroke: var(--contorno);
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--traco, 1));
   vector-effect: non-scaling-stroke;
   cursor: pointer;
   transition: fill var(--transicao);
@@ -177,7 +177,7 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
 
 .sem-pistas .regiao:not([class*='estado-']):hover {
   stroke: var(--contorno);
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--traco, 1));
 }
 
 .sem-fronteiras.geomap .regiao:not([class*='estado-']):hover {
@@ -214,7 +214,7 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
 .contorno {
   fill: var(--mapa-neutro);
   stroke: var(--contorno);
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--traco, 1));
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
@@ -387,7 +387,7 @@ html[data-tema='claro'] .geomap {
   fill: var(--mapa-contexto);
   fill-opacity: 0.55;
   stroke: #33413a;
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--traco, 1));
 }
 
 /* No mundo os vizinhos não se encostam, e o traço riscava a emenda do mapa no meio da Antártida. */
@@ -412,7 +412,7 @@ html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .reali
 .so-cidades .contexto {
   fill: var(--mapa-neutro);
   stroke: var(--contorno);
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--traco, 1));
 }
 
 .so-cidades.sem-fronteiras .contexto {

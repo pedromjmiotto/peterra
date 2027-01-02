@@ -146,7 +146,7 @@ export function TypeGame(props: TypeGameProps) {
         <span aria-live="polite" aria-atomic="true">
           <span className="clicar-rotulo">{TEXTOS.encontrados}: </span>{estado.encontrados.length}/{estado.ids.length}
         </span>
-        <span>
+        <span hidden={lerConfig().esconderTempo}>
           {TEXTOS.tempo}: {formatarTempo(tempo)}
         </span>
       </div>

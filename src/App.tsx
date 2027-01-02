@@ -65,8 +65,7 @@ import { BoasVindas } from './usuarios/BoasVindas'
 import { lerRegistros, registrarResposta, vencidos } from './game/leitner'
 import { chaveDia, diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
-import { CONTA_LIGADA } from './conta/servico'
-import { Conta, textosConta } from './conta/Conta'
+import { Conta } from './conta/Conta'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { APELIDOS_EUA } from './data/siglasEua'
 import { nomeDoPais, nomesCapitais, outrosNomesCapitais } from './data/nomesPaises'
@@ -75,6 +74,8 @@ import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import CIDADES_GRANDES from './data/cidadesGrandes.json'
 import { divisao } from './dominio/divisoes'
 import { fracao, temQuizEstados } from './game/dominio'
+import { AbaDados } from './components/AbaDados'
+import { ta } from './components/textosAjustes'
 import { Chave } from './components/Chave'
 import { Explicavel } from './components/Explicavel'
 import type { IdAjuste } from './components/explicacoes'
@@ -99,7 +100,7 @@ import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
 import { adiantarMapa, adiantarMapas, adiantarPaises, type Dificuldade, type Enquadramento } from './components/GeoMap'
 import { TEXTOS } from './textos'
-import { aplicarConfig, lerConfig, salvarConfig, temaEscuro, type Config, type Tema } from './config'
+import { aplicarConfig, lerConfig, PADRAO, salvarConfig, temaEscuro, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
 import { letrasDoIdioma, prepararLetras } from './fontes/letras'
 import { carregarIdioma, TEXTOS as T, type Idioma } from './i18n/idiomas'
@@ -225,10 +226,6 @@ function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): st
 const regiaoDe = (a: string) => MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
 
 const CORES_MAPA: Config['corMapa'][] = ['padrao', 'bege', 'cinza']
-function baixarEstatisticas() {
-  salvarJson(`peterra-estatisticas-${chaveDia()}.json`, localStorage.getItem('seterra:estatisticas') ?? '{}')
-}
-
 // No APK o Android pergunta onde salvar; no navegador, baixa.
 function salvarJson(nome: string, texto: string) {
   const app = (window as unknown as { PeTerraApp?: { salvar: (nome: string, texto: string) => void } }).PeTerraApp
@@ -613,6 +610,9 @@ function Jogo() {
                 <SeletorIdioma explica="idioma" rotulo={config.idioma === 'en' ? T.idioma : `${T.idioma} (Language)`} valor={config.idioma} onMudar={(idioma) => mudarConfig({ ...config, idioma })} />
                 <Chave id="lupa" rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
                 <Chave id="nomeLocal" rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
+                <Ajuste explica="porRodada" rotulo={ta('porRodada')} valor={config.porRodada ? String(config.porRodada) : ta('todas')} onClick={() => mudarConfig({ ...config, porRodada: config.porRodada === 10 ? 20 : config.porRodada === 20 ? 0 : 10 })} />
+                <Chave id="esconderTempo" rotulo={ta('esconderTempo')} marcado={config.esconderTempo} onChange={(v) => mudarConfig({ ...config, esconderTempo: v })} />
+                <Chave id="confirmarSaida" rotulo={ta('confirmarSaida')} marcado={config.confirmarSaida} onChange={(v) => mudarConfig({ ...config, confirmarSaida: v })} />
                 <Ajuste rotulo={TEXTOS.usuarios} valor={usuarios.lista[usuarios.atual]} onClick={() => setTela({ tipo: 'usuarios' })} />
               </section>
             )}
@@ -624,12 +624,14 @@ function Jogo() {
                 <Chave id="daltonismo" rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
                 <Chave id="fonteDislexia" rotulo={TEXTOS.fonteDislexia} marcado={config.fonteDislexia} onChange={(v) => mudarConfig({ ...config, fonteDislexia: v })} />
                 <Chave id="reduzirMovimento" rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
+                <Chave id="telaLigada" rotulo={ta('telaLigada')} marcado={config.telaLigada} onChange={(v) => mudarConfig({ ...config, telaLigada: v })} />
                 {config.fpsLiberado && <Chave id="mostrarFps" rotulo={TEXTOS.mostrarFps} marcado={config.mostrarFps} onChange={(v) => mudarConfig({ ...config, mostrarFps: v })} />}
               </section>
             )}
             {abaAjustes === 'mapa' && (
               <section className="ajustes-grupo">
                 <Chave id="mapaRealista" rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
+                <Ajuste explica="traco" rotulo={ta('traco')} valor={{ fina: ta('fina'), normal: TEXTOS.textoNormal, grossa: ta('grossa') }[config.traco]} onClick={() => mudarConfig({ ...config, traco: ({ fina: 'normal', normal: 'grossa', grossa: 'fina' } as const)[config.traco] })} />
                 {/* No tema escuro o fundo do mapa já é escuro: a opção some. */}
                 {!temaEscuro(config) && <Chave id="mapaEscuro" rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />}
                 <Ajuste explica="corMapa" rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
@@ -644,25 +646,17 @@ function Jogo() {
             {abaAjustes === 'audio' && (
               <section className="ajustes-grupo">
                 <Chave id="som" rotulo={TEXTOS.efeitoSonoro} marcado={config.som} onChange={(v) => mudarConfig({ ...config, som: v })} />
+                <Ajuste explica="volume" rotulo={ta('volume')} valor={{ baixo: ta('baixo'), medio: TEXTOS.marcadores.medio, alto: ta('alto') }[config.volume]} onClick={() => mudarConfig({ ...config, volume: ({ baixo: 'medio', medio: 'alto', alto: 'baixo' } as const)[config.volume] })} />
                 <Chave id="vibracao" rotulo={TEXTOS.vibracao} marcado={config.vibracao} onChange={(v) => mudarConfig({ ...config, vibracao: v })} />
               </section>
             )}
             {abaAjustes === 'dados' && (
-              <section className="ajustes-grupo">
-                {CONTA_LIGADA && <Ajuste rotulo={textosConta().titulo} onClick={() => setTela({ tipo: 'conta' })} />}
-                <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
-                <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
-                <Ajuste rotulo={TEXTOS.exportarEstatisticas} onClick={baixarEstatisticas} />
-                <Ajuste rotulo={TEXTOS.importar}>
-                  <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => {
-                    void restaurarProgresso(e.target.files?.[0])
-                    e.target.value = ''
-                  }} />
-                </Ajuste>
-                <Ajuste rotulo={TEXTOS.zerarQuiz} onClick={() => setTela({ tipo: 'zerar' })} />
-                <Ajuste rotulo={TEXTOS.codigos} onClick={() => setTela({ tipo: 'codigos' })} />
-                <Ajuste rotulo={TEXTOS.sobre} onClick={() => setTela({ tipo: 'sobre' })} />
-              </section>
+              <AbaDados
+                ir={(tipo) => setTela({ tipo })}
+                salvar={baixarProgresso}
+                restaurar={(arquivo) => void restaurarProgresso(arquivo)}
+                voltarAoPadrao={() => window.confirm(ta('padraoPergunta')) && mudarConfig({ ...PADRAO, idioma: config.idioma, fpsLiberado: config.fpsLiberado })}
+              />
             )}
           </div>
           <p className="versao">v{pacote.version}</p>

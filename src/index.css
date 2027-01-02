@@ -1592,3 +1592,66 @@ html:lang(ja) {
 .ajuste-caixa .ajuste-explica {
   margin-top: var(--espaco-2);
 }
+
+/* Aba Dados */
+.ajustes-grupo h3 {
+  text-align: start;
+}
+
+.ajuste.dado {
+  flex-wrap: nowrap;
+}
+
+.dado svg {
+  flex: none;
+  color: color-mix(in srgb, var(--cor-destaque) 60%, var(--cor-texto));
+}
+
+.dado-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.dado-texto strong,
+.dado-texto span {
+  display: block;
+}
+
+.dado-texto span {
+  font-size: 0.82em;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.ajuste.dado.perigo {
+  border-color: var(--cor-errado, #c0392b);
+}
+
+.dado.perigo strong,
+.dado.perigo svg {
+  color: var(--cor-errado, #c0392b);
+}
+
+.cartao-conta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: var(--espaco-4);
+  text-align: start;
+  border: 2px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  background: var(--cor-botao);
+}
+
+.cartao-conta span {
+  font-size: 0.85em;
+  color: var(--cor-texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.cartao-conta button {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: #1b2430;
+  font-weight: 700;
+}

@@ -1,5 +1,6 @@
 import textos from './explicacoes.txt?raw'
 import { IDIOMA, TEXTOS } from '../textos'
+import { ta } from './textosAjustes'
 
 // O que cada ajuste e cada opção fazem. explicacoes.txt: uma linha por idioma, campos separados por "|", nesta ordem.
 export const CAMPOS = ['ligado', 'desligado', 'nada', 'comFronteiras', 'semPistas', 'idioma', 'lupa', 'nomeLocal', 'temaAuto', 'temaClaro', 'temaEscuro', 'textoNormal', 'textoGrande', 'contraste', 'daltonismo', 'fonteDislexia', 'reduzirMovimento', 'mostrarFps', 'mapaRealista', 'mapaEscuro', 'corPadrao', 'corBege', 'corCinza', 'mapaLimpo', 'tons', 'mostrarRios', 'mostrarDisputas', 'marcPequeno', 'marcMedio', 'marcGrande', 'onu', 'controle', 'vistaIdioma', 'som', 'vibracao'] as const
@@ -8,7 +9,7 @@ type Campo = (typeof CAMPOS)[number]
 export const LINHAS = new Map(textos.split(/\r?\n/).filter(Boolean).map((l) => { const [i, ...c] = l.split('|'); return [i, c] }))
 
 const CHAVES = ['lupa', 'nomeLocal', 'contraste', 'daltonismo', 'fonteDislexia', 'reduzirMovimento', 'mostrarFps', 'mapaRealista', 'mapaEscuro', 'mapaLimpo', 'tons', 'mostrarRios', 'mostrarDisputas', 'som', 'vibracao'] as const
-export type IdAjuste = (typeof CHAVES)[number] | 'dificuldade' | 'idioma' | 'tema' | 'tamanhoTexto' | 'corMapa' | 'marcador' | 'vista'
+export type IdAjuste = (typeof CHAVES)[number] | 'dificuldade' | 'idioma' | 'tema' | 'tamanhoTexto' | 'corMapa' | 'marcador' | 'vista' | 'porRodada' | 'esconderTempo' | 'confirmarSaida' | 'telaLigada' | 'traco' | 'volume'
 
 // [nome da opção, o que faz]. Nome vazio: explicação sem opção.
 export function explicar(id: IdAjuste): [string, string][] {
@@ -23,6 +24,12 @@ export function explicar(id: IdAjuste): [string, string][] {
     case 'corMapa': return [[TEXTOS.coresMapa.padrao, t('corPadrao')], [TEXTOS.coresMapa.bege, t('corBege')], [TEXTOS.coresMapa.cinza, t('corCinza')]]
     case 'marcador': return [[TEXTOS.marcadores.pequeno, t('marcPequeno')], [TEXTOS.marcadores.medio, t('marcMedio')], [TEXTOS.marcadores.grande, t('marcGrande')]]
     case 'vista': return [[TEXTOS.vistas.onu, t('onu')], [TEXTOS.vistas.controle, t('controle')], [TEXTOS.vistas.idioma, t('vistaIdioma')]]
+    case 'porRodada': return [['', ta('expRodada')]]
+    case 'traco': return [['', ta('expTraco')]]
+    case 'volume': return [['', ta('expVolume')]]
+    case 'esconderTempo': return [[t('ligado'), ta('expTempo')], [t('desligado'), t('nada')]]
+    case 'confirmarSaida': return [[t('ligado'), ta('expSaida')], [t('desligado'), t('nada')]]
+    case 'telaLigada': return [[t('ligado'), ta('expTela')], [t('desligado'), t('nada')]]
     default: return [[t('ligado'), t(id)], [t('desligado'), t('nada')]]
   }
 }

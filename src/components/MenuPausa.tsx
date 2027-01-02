@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { TEXTOS } from '../textos'
-import { temaEscuro } from '../config'
+import { lerConfig, temaEscuro } from '../config'
+import { useTelaLigada } from './useTelaLigada'
 import { Chave } from './Chave'
 import { Ajustes, type usePausa } from './usePausa'
 import './MenuPausa.css'
@@ -14,6 +15,11 @@ export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar },
     if (pausado) caixa.current?.showModal()
     else setVendoAjustes(false)
   }, [pausado])
+  useTelaLigada(rodando)
+  const sair = () => {
+    if (comecou && lerConfig().confirmarSaida && !window.confirm(`${TEXTOS.sairDoQuiz}? ${TEXTOS.andamentoPerdido}`)) return
+    onSair()
+  }
   if (!rodando)
     return (
       <button type="button" className={classe} aria-label={TEXTOS.voltar} onClick={onSair}>
@@ -44,7 +50,7 @@ export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar },
           <>
             <button type="button" className="principal" autoFocus onClick={fechar}>{TEXTOS.voltarAoQuiz}</button>
             {ajustes && <button type="button" onClick={() => setVendoAjustes(true)}>{TEXTOS.configuracoes}</button>}
-            <button type="button" className="sair" onClick={onSair}>{TEXTOS.sairDoQuiz}</button>
+            <button type="button" className="sair" onClick={sair}>{TEXTOS.sairDoQuiz}</button>
             {comecou && <p>{TEXTOS.andamentoPerdido}</p>}
           </>
         )}

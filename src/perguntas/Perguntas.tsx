@@ -1,3 +1,4 @@
+import { lerConfig } from '../config'
 import { Reacao } from '../components/Reacao'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { ListaItens } from '../components/ListaItens'
@@ -25,7 +26,8 @@ import { focar } from '../components/focar'
 const nomeP = (p: Pais) => nomeDoPais(p.alpha2, p.nome)
 import './Perguntas.css'
 
-const RODADA = 10
+// Perguntas por rodada, escolhido nos Ajustes (0 = todas).
+const porRodada = () => lerConfig().porRodada || 999
 const MENU: TipoSessao[] = [...TIPOS_PERGUNTA, 'misto']
 
 type Fase = { t: 'menu' } | { t: 'jogo'; tipo: TipoSessao; rodada: Pergunta[]; i: number; acertos: number; erros: Pergunta[] } | { t: 'fim'; tipo: TipoSessao; rodada: Pergunta[]; acertos: number; erros: Pergunta[] }
@@ -176,7 +178,7 @@ interface PerguntasProps {
 }
 
 export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta, aoItem, inicio, favorito, tipos, titulo, alvos, direto }: PerguntasProps) {
-  const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, direto!.n ?? RODADA), i: 0, acertos: 0, erros: [] })
+  const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, direto!.n ?? porRodada()), i: 0, acertos: 0, erros: [] })
   const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0, erros: [] } : { t: 'menu' }))
 
   // Dentro do estudo, sem seta própria, a tela de fora já tem a dela.
@@ -184,7 +186,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
   const pausa = usePausaSemRelogio(fase.t === 'jogo' && !!onVoltar, fase.t === 'jogo' && !aoResposta && (fase.i > 0 || fase.acertos + fase.erros.length > 0))
   const tempo = useTempoDeJogo(pausa.pausado)
   const [treino, setTreino] = useState(false)
-  const iniciar = (tipo: TipoSessao) => { tempo.zerar(); setTreino(false); setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: novaRodada?.() ?? montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0, erros: [] }) }
+  const iniciar = (tipo: TipoSessao) => { tempo.zerar(); setTreino(false); setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: novaRodada?.() ?? montarRodada(alvos ?? PAISES, tipo, porRodada()), i: 0, acertos: 0, erros: [] }) }
 
   useVoltaNivel(!rodadaFixa && !direto && fase.t !== 'menu', () => setFase({ t: 'menu' }))
   const sair = () => (rodadaFixa || direto ? onVoltar?.() : setFase({ t: 'menu' }))

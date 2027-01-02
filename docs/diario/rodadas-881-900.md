@@ -79,3 +79,6 @@ Conta por e-mail (Supabase) ligada: publicada no site e no APK.
 
 ## Ajustes (2027-01-01)
 Nome do ajuste abre explicação nos 79 idiomas (`src/components/explicacoes.txt`), nomes em destaque, uma opção por linha; interruptor separado; "Idioma (Language)". Ainda não publicado.
+
+## Aba Dados e ajustes novos (2027-01-01)
+Aba Dados redesenhada; novos: perguntas por rodada, esconder cronômetro, confirmar saída, tela ligada, grossura das fronteiras, volume, voltar ao padrão. "Baixar estatísticas" saiu (a exportação já leva). Textos em `src/components/textosAjustes.txt`. Não publicado; não testado em celular.

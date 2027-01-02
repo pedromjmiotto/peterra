@@ -612,3 +612,4 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **A revisar:** vistas uma a uma, sem segunda fonte.
 
 - ⚠ Revisar: as explicações dos Ajustes nos 79 idiomas (`src/components/explicacoes.txt`, 2027-01-01) foram escritas pelo modelo, como os outros textos da interface.
+- ⚠ Revisar: textos da aba Dados e dos ajustes novos nos 79 idiomas (`src/components/textosAjustes.txt`, 2027-01-01), escritos pelo modelo.
