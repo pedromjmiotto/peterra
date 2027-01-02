@@ -78,4 +78,4 @@
 Conta por e-mail (Supabase) ligada: publicada no site e no APK.
 
 ## Ajustes (2027-01-01)
-Nome do ajuste abre explicação (só pt e en); interruptor separado; "Idioma (Language)". Ainda não publicado.
+Nome do ajuste abre explicação nos 79 idiomas (`src/components/explicacoes.txt`), nomes em destaque, uma opção por linha; interruptor separado; "Idioma (Language)". Ainda não publicado.

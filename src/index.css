@@ -1555,3 +1555,17 @@ html:lang(ja) {
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
 }
+
+.ajuste-explica p {
+  margin: 0;
+}
+
+/* Uma linha em branco entre o nome do ajuste e cada opção. */
+.ajuste-explica p + p {
+  margin-top: 1.4em;
+}
+
+/* O amarelo da paleta misturado à cor do texto: legível no claro e no escuro. */
+.ajuste-explica strong {
+  color: color-mix(in srgb, var(--cor-destaque) 60%, var(--cor-texto));
+}

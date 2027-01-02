@@ -610,3 +610,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Países novos:** Argentina, Chile, Colômbia, Costa Rica, El Salvador, Guatemala, Honduras, México, Nicarágua, Paraguai, Peru, Uruguai e Venezuela; o Equador ganhou bandeiras.
 - **Ficaram fora:** as que trazem o próprio nome escrito (lista em `ferramentas/empacotar-bandeiras.mjs`), as quase iguais, e países sem bandeiras livres suficientes na fonte (menos de 5).
 - **A revisar:** vistas uma a uma, sem segunda fonte.
+
+- ⚠ Revisar: as explicações dos Ajustes nos 79 idiomas (`src/components/explicacoes.txt`, 2027-01-01) foram escritas pelo modelo, como os outros textos da interface.

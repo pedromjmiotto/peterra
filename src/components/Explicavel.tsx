@@ -11,7 +11,12 @@ export function Explicavel({ id, rotulo, children }: { id: IdAjuste; rotulo: str
         <button type="button" className="ajuste-rotulo" aria-expanded={aberto} aria-controls={caixa} onClick={() => setAberto(!aberto)}>{rotulo}</button>
         {children}
       </div>
-      {aberto && <p id={caixa} className="ajuste-explica">{explicar(id)}</p>}
+      {aberto && (
+        <div id={caixa} className="ajuste-explica">
+          <p><strong>{rotulo}</strong></p>
+          {explicar(id).map(([opcao, faz]) => <p key={opcao}>{opcao && <><strong>{opcao}</strong> — </>}{faz}</p>)}
+        </div>
+      )}
     </>
   )
 }
