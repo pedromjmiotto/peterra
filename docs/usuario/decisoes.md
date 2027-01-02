@@ -124,3 +124,4 @@ A ordem e os cuidados de cada uma estão em `docs/pendencias/fazer.md`.
 - 2027-01-01: os recordes têm linhas finas separando linhas e colunas, em azul um pouco mais claro que o fundo (no claro, cor que combine).
 - 2027-01-01: progresso salvo com conta por e-mail e senha no **Supabase** (API direta, só Project URL e chave publishable). Substitui o login só com Google/Cloudflare de 2026-12-26. Não apagar o que está no aparelho. Nunca pedir a senha dele.
 - 2027-01-01: nos Ajustes, o interruptor é a única parte que liga/desliga; tocar no nome abre a explicação da opção. O idioma mostra "(Language)" ao lado quando não é inglês.
+- 2027-01-01: nos Ajustes, só uma explicação aberta por vez (a antiga fecha antes), crescendo de cima para baixo, sem repetir o nome do ajuste dentro da caixa.

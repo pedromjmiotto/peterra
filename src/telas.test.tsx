@@ -469,7 +469,9 @@ describe('telas', { timeout: 30_000 }, () => {
     const chave = nome.parentElement!.querySelector<HTMLInputElement>('input.chave')!
     await act(async () => nome.click())
     expect(chave.checked).toBe(false)
-    expect(tela.querySelector('.ajuste-explica')!.textContent).toContain('quadros por segundo')
+    const caixa = document.getElementById(nome.getAttribute('aria-controls')!)!
+    expect(caixa.className).toContain('aberta')
+    expect(caixa.textContent).toContain('quadros por segundo')
     await act(async () => chave.click())
     await ver('FPS 0')
     expect(JSON.parse(localStorage.getItem('seterra:config')!)).toMatchObject({ fpsLiberado: true, mostrarFps: true })

@@ -1569,3 +1569,26 @@ html:lang(ja) {
 .ajuste-explica strong {
   color: color-mix(in srgb, var(--cor-destaque) 60%, var(--cor-texto));
 }
+
+/* A explicação cresce de cima para baixo; fechada, some também do leitor de tela. */
+.ajuste-caixa {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 200ms ease, visibility 0s 200ms;
+}
+
+.ajuste-caixa.aberta {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 200ms ease;
+}
+
+.ajuste-caixa > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ajuste-caixa .ajuste-explica {
+  margin-top: var(--espaco-2);
+}
