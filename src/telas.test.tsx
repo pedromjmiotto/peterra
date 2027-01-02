@@ -464,7 +464,12 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('Mostrar FPS')
     await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
     await tocar('Tela')
-    const chave = [...tela.querySelectorAll('label')].find((l) => l.textContent!.includes('Mostrar FPS'))!.querySelector('input')!
+    // Tocar no nome só abre a explicação; quem liga é o interruptor.
+    const nome = [...tela.querySelectorAll<HTMLButtonElement>('button.ajuste-rotulo')].find((b) => b.textContent?.includes('FPS'))!
+    const chave = nome.parentElement!.querySelector<HTMLInputElement>('input.chave')!
+    await act(async () => nome.click())
+    expect(chave.checked).toBe(false)
+    expect(tela.querySelector('.ajuste-explica')!.textContent).toContain('quadros por segundo')
     await act(async () => chave.click())
     await ver('FPS 0')
     expect(JSON.parse(localStorage.getItem('seterra:config')!)).toMatchObject({ fpsLiberado: true, mostrarFps: true })

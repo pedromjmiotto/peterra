@@ -76,6 +76,8 @@ import CIDADES_GRANDES from './data/cidadesGrandes.json'
 import { divisao } from './dominio/divisoes'
 import { fracao, temQuizEstados } from './game/dominio'
 import { Chave } from './components/Chave'
+import { Explicavel } from './components/Explicavel'
+import type { IdAjuste } from './components/explicacoes'
 import { Ajustes } from './components/usePausa'
 import { TelaComPausa } from './components/TelaComPausa'
 import { Abas } from './components/Abas'
@@ -607,42 +609,42 @@ function Jogo() {
           <div className="ajustes">
             {abaAjustes === 'jogo' && (
               <section className="ajustes-grupo">
-                <Ajuste rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
-                <SeletorIdioma rotulo={T.idioma} valor={config.idioma} onMudar={(idioma) => mudarConfig({ ...config, idioma })} />
-                <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
-                <Chave rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
+                <Ajuste explica="dificuldade" rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
+                <SeletorIdioma explica="idioma" rotulo={config.idioma === 'en' ? T.idioma : `${T.idioma} (Language)`} valor={config.idioma} onMudar={(idioma) => mudarConfig({ ...config, idioma })} />
+                <Chave id="lupa" rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
+                <Chave id="nomeLocal" rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
                 <Ajuste rotulo={TEXTOS.usuarios} valor={usuarios.lista[usuarios.atual]} onClick={() => setTela({ tipo: 'usuarios' })} />
               </section>
             )}
             {abaAjustes === 'tela' && (
               <section className="ajustes-grupo">
-                <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema].charAt(0).toUpperCase() + nomeTema[config.tema].slice(1)} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
-                <Ajuste rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
-                <Chave rotulo={TEXTOS.contraste} marcado={config.contraste} onChange={(v) => mudarConfig({ ...config, contraste: v })} />
-                <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
-                <Chave rotulo={TEXTOS.fonteDislexia} marcado={config.fonteDislexia} onChange={(v) => mudarConfig({ ...config, fonteDislexia: v })} />
-                <Chave rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
-                {config.fpsLiberado && <Chave rotulo={TEXTOS.mostrarFps} marcado={config.mostrarFps} onChange={(v) => mudarConfig({ ...config, mostrarFps: v })} />}
+                <Ajuste explica="tema" rotulo={TEXTOS.tema} valor={nomeTema[config.tema].charAt(0).toUpperCase() + nomeTema[config.tema].slice(1)} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
+                <Ajuste explica="tamanhoTexto" rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
+                <Chave id="contraste" rotulo={TEXTOS.contraste} marcado={config.contraste} onChange={(v) => mudarConfig({ ...config, contraste: v })} />
+                <Chave id="daltonismo" rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
+                <Chave id="fonteDislexia" rotulo={TEXTOS.fonteDislexia} marcado={config.fonteDislexia} onChange={(v) => mudarConfig({ ...config, fonteDislexia: v })} />
+                <Chave id="reduzirMovimento" rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
+                {config.fpsLiberado && <Chave id="mostrarFps" rotulo={TEXTOS.mostrarFps} marcado={config.mostrarFps} onChange={(v) => mudarConfig({ ...config, mostrarFps: v })} />}
               </section>
             )}
             {abaAjustes === 'mapa' && (
               <section className="ajustes-grupo">
-                <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
+                <Chave id="mapaRealista" rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
                 {/* No tema escuro o fundo do mapa já é escuro: a opção some. */}
-                {!temaEscuro(config) && <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />}
-                <Ajuste rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
-                <Chave rotulo={TEXTOS.mapaLimpo} marcado={config.mapaLimpo} onChange={(v) => mudarConfig({ ...config, mapaLimpo: v })} />
-                <Chave rotulo={TEXTOS.tonsNoMapa} marcado={config.tons} onChange={(v) => mudarConfig({ ...config, tons: v })} />
-                <Chave rotulo={TEXTOS.mostrarRios} marcado={config.mostrarRios} onChange={(v) => mudarConfig({ ...config, mostrarRios: v })} />
-                <Chave rotulo={TEXTOS.mostrarDisputas} marcado={config.mostrarDisputas} onChange={(v) => mudarConfig({ ...config, mostrarDisputas: v })} />
-                <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
-                <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
+                {!temaEscuro(config) && <Chave id="mapaEscuro" rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />}
+                <Ajuste explica="corMapa" rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
+                <Chave id="mapaLimpo" rotulo={TEXTOS.mapaLimpo} marcado={config.mapaLimpo} onChange={(v) => mudarConfig({ ...config, mapaLimpo: v })} />
+                <Chave id="tons" rotulo={TEXTOS.tonsNoMapa} marcado={config.tons} onChange={(v) => mudarConfig({ ...config, tons: v })} />
+                <Chave id="mostrarRios" rotulo={TEXTOS.mostrarRios} marcado={config.mostrarRios} onChange={(v) => mudarConfig({ ...config, mostrarRios: v })} />
+                <Chave id="mostrarDisputas" rotulo={TEXTOS.mostrarDisputas} marcado={config.mostrarDisputas} onChange={(v) => mudarConfig({ ...config, mostrarDisputas: v })} />
+                <Ajuste explica="marcador" rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
+                <Ajuste explica="vista" rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
               </section>
             )}
             {abaAjustes === 'audio' && (
               <section className="ajustes-grupo">
-                <Chave rotulo={TEXTOS.efeitoSonoro} marcado={config.som} onChange={(v) => mudarConfig({ ...config, som: v })} />
-                <Chave rotulo={TEXTOS.vibracao} marcado={config.vibracao} onChange={(v) => mudarConfig({ ...config, vibracao: v })} />
+                <Chave id="som" rotulo={TEXTOS.efeitoSonoro} marcado={config.som} onChange={(v) => mudarConfig({ ...config, som: v })} />
+                <Chave id="vibracao" rotulo={TEXTOS.vibracao} marcado={config.vibracao} onChange={(v) => mudarConfig({ ...config, vibracao: v })} />
               </section>
             )}
             {abaAjustes === 'dados' && (
@@ -960,7 +962,7 @@ function Jogo() {
 }
 
 // Linha de ajuste: rótulo à esquerda, valor ou controle à direita, sempre da mesma altura.
-function Ajuste({ rotulo, valor, onClick, children }: { rotulo: string; valor?: string; onClick?: () => void; children?: ReactNode }) {
+function Ajuste({ explica, rotulo, valor, onClick, children }: { explica?: IdAjuste; rotulo: string; valor?: string; onClick?: () => void; children?: ReactNode }) {
   const conteudo = (
     <>
       <span className="ajuste-rotulo">{rotulo}</span>
@@ -970,6 +972,11 @@ function Ajuste({ rotulo, valor, onClick, children }: { rotulo: string; valor?: 
         {children}
       </span>
     </>
+  )
+  if (explica) return (
+    <Explicavel id={explica} rotulo={rotulo}>
+      <button type="button" className="ajuste-valor" aria-label={`${rotulo}: ${valor}`} onClick={onClick}>{valor} <span aria-hidden="true">›</span></button>
+    </Explicavel>
   )
   return onClick ? (
     <button type="button" className="ajuste" onClick={onClick}>

@@ -1,4 +1,4 @@
-.seletor-idioma { width: 100%; }
+.seletor-idioma { display: flex; flex-direction: column; gap: var(--espaco-2); width: 100%; }
 button.seletor-idioma-linha {
   width: 100%;
   border: 0;
@@ -71,7 +71,11 @@ button.seletor-idioma-linha {
 }
 
 /* Nas configurações, a linha tem a mesma caixa das outras. */
-.ajustes button.seletor-idioma-linha {
+.ajustes button.ajuste.seletor-idioma-linha {
   border: 1px solid var(--cor-borda);
   background: var(--cor-botao);
+}
+.ajuste-dividido button.seletor-idioma-linha {
+  width: auto;
+  margin-inline-start: auto;
 }

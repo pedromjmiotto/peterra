@@ -32,12 +32,12 @@ export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar },
         <h2 id="titulo-pausa">{vendoAjustes ? TEXTOS.configuracoes : TEXTOS.pausa}</h2>
         {vendoAjustes && ajustes ? (
           <>
-            <Chave rotulo={TEXTOS.efeitoSonoro} marcado={ajustes.config.som} onChange={(som) => mudar({ som })} />
-            <Chave rotulo={TEXTOS.vibracao} marcado={ajustes.config.vibracao} onChange={(vibracao) => mudar({ vibracao })} />
-            <Chave rotulo={TEXTOS.reduzirMovimento} marcado={ajustes.config.reduzirMovimento} onChange={(reduzirMovimento) => mudar({ reduzirMovimento })} />
-            <Chave rotulo={TEXTOS.mapaRealista} marcado={ajustes.config.realista} onChange={(realista) => mudar({ realista })} />
-            {!temaEscuro(ajustes.config) && <Chave rotulo={TEXTOS.mapaEscuro} marcado={ajustes.config.mapaEscuro} onChange={(mapaEscuro) => mudar({ mapaEscuro })} />}
-            {ajustes.config.fpsLiberado && <Chave rotulo={TEXTOS.mostrarFps} marcado={ajustes.config.mostrarFps} onChange={(mostrarFps) => mudar({ mostrarFps })} />}
+            <Chave id="som" rotulo={TEXTOS.efeitoSonoro} marcado={ajustes.config.som} onChange={(som) => mudar({ som })} />
+            <Chave id="vibracao" rotulo={TEXTOS.vibracao} marcado={ajustes.config.vibracao} onChange={(vibracao) => mudar({ vibracao })} />
+            <Chave id="reduzirMovimento" rotulo={TEXTOS.reduzirMovimento} marcado={ajustes.config.reduzirMovimento} onChange={(reduzirMovimento) => mudar({ reduzirMovimento })} />
+            <Chave id="mapaRealista" rotulo={TEXTOS.mapaRealista} marcado={ajustes.config.realista} onChange={(realista) => mudar({ realista })} />
+            {!temaEscuro(ajustes.config) && <Chave id="mapaEscuro" rotulo={TEXTOS.mapaEscuro} marcado={ajustes.config.mapaEscuro} onChange={(mapaEscuro) => mudar({ mapaEscuro })} />}
+            {ajustes.config.fpsLiberado && <Chave id="mostrarFps" rotulo={TEXTOS.mostrarFps} marcado={ajustes.config.mostrarFps} onChange={(mostrarFps) => mudar({ mostrarFps })} />}
             <button type="button" onClick={() => setVendoAjustes(false)}>{TEXTOS.voltar}</button>
           </>
         ) : (
